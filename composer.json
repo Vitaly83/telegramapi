@@ -1,19 +1,20 @@
 {
-    "name"        : "vitalyorbitsoft/telegramapi",
-    "description" : "Telegram API for PHP",
-    "type"        : "library",
-    "homepage"    : "https://bitbucket.org/VitalyOrbitSoft/telegramapi",
-    "require"     : {
+    "name"              : "vitalyorbitsoft/telegramapi",
+    "description"       : "Telegram API for PHP",
+    "type"              : "library",
+    "homepage"          : "https://bitbucket.org/VitalyOrbitSoft/telegramapi",
+    "require"           : {
         "php" : ">=5.3"
     },
-    "license"     : "MIT",
-    "authors"     : [
+    "license"           : "MIT",
+    "minimum-stability" : "stable",
+    "authors"           : [
         {
             "name"  : "Khatlamadzhiyan Vitaly",
             "email" : "vitaly.khatlamadzhiyan@orbitsoft.com"
         }
     ],
-    "autoload"    : {
+    "autoload"          : {
         "psr-4" : {
             "Telegram\\" : "src/"
         }
