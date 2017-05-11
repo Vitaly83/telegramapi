@@ -25,6 +25,11 @@
 
 namespace Telegram;
 
+use Telegram\Type\Message;
+use Telegram\Type\Update;
+use Telegram\Type\User;
+use Telegram\Type\WebhookInfo;
+
 /**
  * Class API
  * @package Telegram
@@ -140,7 +145,7 @@ class API
      * @param array $arguments
      *
      * @return mixed
-     * @throws \Telegram\Exception
+     * @throws Exception
      */
     public function __call($name, array $arguments)
     {
