@@ -8,6 +8,8 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * Abstract Class Type
  *
@@ -138,6 +140,7 @@ abstract class Generic
     /**
      * @param $var
      * @param bool $optional
+     * @param string|null $className
      */
     protected function checkVarAndSet($var, $optional = false, $className = null)
     {
@@ -146,11 +149,11 @@ abstract class Generic
                 if ($className === null) {
                     $this->$var = $this->_data->$var;
                 } else {
-                    $className = '\\Telegram\\' . $className;
+                    $className = __NAMESPACE__ . '\\' . $className;
                     $this->$var = new $className($this->_data->$var);
                 }
             } elseif ($className !== null) {
-                $className = '\\Telegram\\' . $className;
+                $className = __NAMESPACE__ . '\\' . $className;
                 if (get_class($this->$var) !== $className) {
                     $this->$var = new $className($this->$var);
                 }
@@ -158,6 +161,11 @@ abstract class Generic
         }
     }
 
+    /**
+     * @param array $vars
+     *
+     * @throws Exception
+     */
     protected function checkOneOf(array $vars)
     {
         if (count($vars) < 2) {
