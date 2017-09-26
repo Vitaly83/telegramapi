@@ -4,11 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-<<<<<<< HEAD
     "content-hash": "499eea17323b5ffc4c855607016fe038",
-=======
-    "content-hash": "53d7200ba1080eec1c00de5b24c03a36",
->>>>>>> 482b740abe05f3b3b143f3a7276f18f6f7f793c5
     "packages": [],
     "packages-dev": [],
     "aliases": [],
