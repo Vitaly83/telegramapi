@@ -1,6 +1,7 @@
 {
     "name"              : "vitalyorbitsoft/telegramapi",
     "description"       : "Telegram API for PHP",
+    "version"           : "0.0.3",
     "type"              : "library",
     "homepage"          : "https://bitbucket.org/VitalyOrbitSoft/telegramapi",
     "require"           : {
