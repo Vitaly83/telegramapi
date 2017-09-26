@@ -1,13 +1,14 @@
 {
     "name"              : "vitalyorbitsoft/telegramapi",
     "description"       : "Telegram API for PHP",
+    "version"           : "0.0.3",
     "type"              : "library",
     "homepage"          : "https://bitbucket.org/VitalyOrbitSoft/telegramapi",
     "require"           : {
         "php" : ">=5.3"
     },
     "license"           : "MIT",
-    "minimum-stability" : "dev",
+    "minimum-stability" : "stable",
     "authors"           : [
         {
             "name"  : "Vitaly Khatlamadzhiyan",
