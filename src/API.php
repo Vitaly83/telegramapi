@@ -68,6 +68,20 @@ class API
     protected $debug_id = null;
 
     /**
+     * Proxy type
+     *
+     * @var int
+     */
+    protected $proxy_type = CURLPROXY_HTTP;
+
+    /**
+     * Proxy settings
+     *
+     * @var string|null
+     */
+    protected $proxy = null;
+
+    /**
      * @return string
      */
     public function getBotToken()
@@ -128,6 +142,46 @@ class API
     }
 
     /**
+     * @return int
+     */
+    public function getProxyType()
+    {
+        return $this->proxy_type;
+    }
+
+    /**
+     * @param int $proxy_type
+     *
+     * @return $this
+     */
+    public function setProxyType($proxy_type)
+    {
+        $this->proxy_type = $proxy_type;
+
+        return $this;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getProxy()
+    {
+        return $this->proxy;
+    }
+
+    /**
+     * @param string|null $proxy
+     *
+     * @return $this
+     */
+    public function setProxy($proxy)
+    {
+        $this->proxy = $proxy;
+
+        return $this;
+    }
+
+    /**
      * @return \Telegram\API
      */
     public static function getInstance()
@@ -180,12 +234,17 @@ class API
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT        => 5,
         ));
+        if ($this->proxy !== null) {
+            curl_setopt($ch, CURLOPT_PROXYTYPE, $this->proxy_type);
+            curl_setopt($ch, CURLOPT_PROXY, $this->proxy);
+        }
         foreach ($params as $param) {
             if ($param instanceof \CURLFile || $param[0] == '@') {
                 curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: multipart/form-data'));
             }
         }
         $this->raw_response = curl_exec($ch);
+        $info = curl_getinfo($ch);
         curl_close($ch);
         $json = @json_decode($this->raw_response);
         if (empty($json) || $json->ok !== true || !isset($json->result)) {
@@ -198,7 +257,11 @@ class API
                     $this->raw_response
                 ));
             }
-            throw new Exception('Unexpected response: ' . htmlspecialchars($this->raw_response));
+            throw new Exception(sprintf(
+                'Unexpected response: %s\ncURL info: %s',
+                htmlspecialchars($this->raw_response),
+                print_r($info, true)
+            ));
         }
         return $json->result;
     }
