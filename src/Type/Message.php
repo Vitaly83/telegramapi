@@ -336,6 +336,8 @@ class Message extends Generic
      * @return bool
      */
     public function isCommand($command) {
-        return ('/' . $command) === trim($this->text);
+        $textCommand = trim($this->text);
+        (($at = strpos($textCommand, '@')) !== false) && ($textCommand = substr($textCommand, 0, $at));
+        return ('/' . $command) === $textCommand;
     }
 }
