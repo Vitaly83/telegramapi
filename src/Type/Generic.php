@@ -63,9 +63,13 @@ abstract class Generic
     }
 
     /**
-     * @inheritdoc
+     * @param string $name
+     * @param array  $arguments
+     *
+     * @return $this|array|bool
+     * @throws Exception
      */
-    public function __call($name, $arguments)
+    public function __call($name, array $arguments)
     {
         if ($name === 'toArray') {
             return $this->__toArray(reset($arguments));

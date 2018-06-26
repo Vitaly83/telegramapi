@@ -182,7 +182,7 @@ class API
     }
 
     /**
-     * @return \Telegram\API
+     * @return API
      */
     public static function getInstance()
     {
@@ -216,7 +216,7 @@ class API
      * @param array $params
      *
      * @return null|\stdClass
-     * @throws \Telegram\Exception
+     * @throws Exception
      */
     private function request($method, array $params = array())
     {
@@ -273,7 +273,7 @@ class API
      * @param array $optional
      *
      * @return null|\stdClass
-     * @throws \Telegram\Exception
+     * @throws Exception
      */
     private function call($method, array $params = array(), array $required = array(), array $optional = array())
     {
@@ -303,6 +303,7 @@ class API
      * 2. In order to avoid getting duplicate updates, recalculate offset after each server response.
      *
      * @return Update[]
+     * @throws Exception
      */
     public function getUpdates(array $params)
     {
@@ -347,6 +348,7 @@ class API
      * NEW! If you're having any trouble setting up webhooks, please check out this amazing guide to Webhooks.
      *
      * @return bool
+     * @throws Exception
      */
     public function setWebhook(array $params)
     {
@@ -376,6 +378,7 @@ class API
      * Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on success. Requires no parameters.
      *
      * @return bool
+     * @throws Exception
      */
     public function deleteWebhook()
     {
@@ -390,6 +393,7 @@ class API
      * Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url field empty.
      *
      * @return WebhookInfo
+     * @throws Exception
      */
     public function getWebhookInfo()
     {
@@ -404,6 +408,7 @@ class API
      * A simple method for testing your bot's auth token. Requires no parameters. Returns basic information about the bot in form of a User object.
      *
      * @return User
+     * @throws Exception
      */
     public function getMe()
     {
@@ -457,6 +462,7 @@ class API
      * 5. The API currently supports only the following named HTML entities: &lt;, &gt;, &amp; and &quot;.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendMessage(array $params)
     {
@@ -499,6 +505,7 @@ class API
      *  - disable_notification  Boolean         Optional    Sends the message silently. iOS users will not receive a notification, Android users will receive a notification with no sound.
      *
      * @return Message
+     * @throws Exception
      */
     public function forwardMessage(array $params)
     {
@@ -536,6 +543,7 @@ class API
      *  - reply_markup          InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional    Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendPhoto(array $params)
     {
