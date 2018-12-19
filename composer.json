@@ -1,9 +1,9 @@
 {
-    "name"              : "vitalyorbitsoft/telegramapi",
+    "name"              : "orbitsoft/telegramapi",
     "description"       : "Telegram API for PHP",
     "version"           : "0.0.3",
     "type"              : "library",
-    "homepage"          : "https://bitbucket.org/VitalyOrbitSoft/telegramapi",
+    "homepage"          : "https://gitlab.com/orbitsoft/telegramapi",
     "require"           : {
         "php" : ">=5.3"
     },
