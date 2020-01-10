@@ -25,6 +25,8 @@
 
 namespace Telegram;
 
+use CURLFile;
+use stdClass;
 use Telegram\Type\Message;
 use Telegram\Type\Update;
 use Telegram\Type\User;
@@ -215,7 +217,7 @@ class API
      * @param string $method
      * @param array $params
      *
-     * @return null|\stdClass
+     * @return null|stdClass
      * @throws Exception
      */
     private function request($method, array $params = array())
@@ -239,7 +241,7 @@ class API
             curl_setopt($ch, CURLOPT_PROXY, $this->proxy);
         }
         foreach ($params as $param) {
-            if ($param instanceof \CURLFile || $param[0] == '@') {
+            if ($param instanceof CURLFile || $param[0] == '@') {
                 curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: multipart/form-data'));
             }
         }
@@ -250,7 +252,7 @@ class API
         if (empty($json) || $json->ok !== true || !isset($json->result)) {
             if (isset($json->description)) {
                 throw new Exception(sprintf(
-                    '[Code %d]: %s\nRequest: %s\nResponse: %s',
+                    "[Code %d]: %s\nRequest: %s\nResponse: %s",
                     $json->error_code,
                     $json->description,
                     json_encode($params),
@@ -258,7 +260,7 @@ class API
                 ));
             }
             throw new Exception(sprintf(
-                'Unexpected response: %s\ncURL info: %s',
+                "Unexpected response: %s\ncURL info: %s",
                 htmlspecialchars($this->raw_response),
                 print_r($info, true)
             ));
@@ -272,7 +274,7 @@ class API
      * @param array $required
      * @param array $optional
      *
-     * @return null|\stdClass
+     * @return null|stdClass
      * @throws Exception
      */
     private function call($method, array $params = array(), array $required = array(), array $optional = array())
@@ -307,7 +309,7 @@ class API
      */
     public function getUpdates(array $params)
     {
-        /* @var \stdClass $result */
+        /* @var stdClass $result */
         $result = $this->call(
             __FUNCTION__,
             $params,
@@ -397,7 +399,7 @@ class API
      */
     public function getWebhookInfo()
     {
-        /* @var \stdClass $result */
+        /* @var stdClass $result */
         $result = $this->call(
             __FUNCTION__
         );
@@ -412,7 +414,7 @@ class API
      */
     public function getMe()
     {
-        /* @var \stdClass $result */
+        /* @var stdClass $result */
         $result = $this->call(
             __FUNCTION__
         );
@@ -476,7 +478,7 @@ class API
             'reply_markup'             => null,
         ));
         ($this->debug_id !== null) && $params['chat_id'] = $this->debug_id;
-        /* @var \stdClass $result */
+        /* @var stdClass $result */
         $result = $this->call(
             __FUNCTION__,
             $params,
@@ -515,7 +517,7 @@ class API
             'message_id'           => null,
             'disable_notification' => null,
         ));
-        /* @var \stdClass $result */
+        /* @var stdClass $result */
         $result = $this->call(
             __FUNCTION__,
             $params,
@@ -556,7 +558,7 @@ class API
             'reply_markup'         => null,
         ));
         ($this->debug_id !== null) && $params['chat_id'] = $this->debug_id;
-        /* @var \stdClass $result */
+        /* @var stdClass $result */
         $result = $this->call(
             __FUNCTION__,
             $params,

@@ -5,7 +5,9 @@
     "type"              : "library",
     "homepage"          : "https://bitbucket.org/VitalyOrbitSoft/telegramapi",
     "require"           : {
-        "php" : ">=5.3"
+        "php"      : ">=5.3",
+        "ext-curl" : "*",
+        "ext-json" : "*"
     },
     "license"           : "MIT",
     "minimum-stability" : "stable",
