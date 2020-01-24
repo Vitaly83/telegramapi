@@ -27,6 +27,7 @@ namespace Telegram;
 
 /**
  * Class Exception
+ *
  * @package Telegram
  */
 class Exception extends \Exception

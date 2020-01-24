@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -26,9 +26,10 @@
 namespace Telegram\Type;
 
 /**
- * This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+ * This object represents a game. Use BotFather to create and edit games, their short names will act as unique
+ * identifiers.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class Game extends Generic
 {
@@ -37,42 +38,44 @@ class Game extends Generic
      *
      * @var string
      */
-    public $title;
+    private $title;
 
     /**
      * Description of the game
      *
      * @var string
      */
-    public $description;
+    private $description;
 
     /**
      * Photo that will be displayed in the game message in chats.
      *
      * @var PhotoSize[]
      */
-    public $photo;
+    private $photo;
 
     /**
-     * Optional. Brief description of the game or high scores included in the game message. Can be automatically edited to include current high scores for the game when the bot calls setGameScore, or manually edited using editMessageText. 0-4096 characters.
+     * Optional. Brief description of the game or high scores included in the game message. Can be automatically edited
+     * to include current high scores for the game when the bot calls setGameScore, or manually edited using
+     * editMessageText. 0-4096 characters.
      *
      * @var string
      */
-    public $text;
+    private $text;
 
     /**
      * Optional. Special entities that appear in text, such as usernames, URLs, bot commands, etc.
      *
      * @var MessageEntity[]
      */
-    public $text_entities;
+    private $text_entities;
 
     /**
      * Optional. Animation that will be displayed in the game message in chats. Upload via BotFather
      *
      * @var Animation
      */
-    public $animation;
+    private $animation;
 
     /**
      * Run checks

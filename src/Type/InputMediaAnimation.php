@@ -1,0 +1,196 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * Represents an animation file (GIF or H.264/MPEG-4 AVC video without sound) to be sent.
+ *
+ * @package Telegram\Type
+ */
+class InputMediaAnimation extends InputMedia
+{
+    /**
+     * Type of the result, must be animation
+     *
+     * @var string
+     */
+    private $type;
+
+    /**
+     * File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL
+     * for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using
+     * multipart/form-data under <file_attach_name> name.
+     *
+     * @see https://core.telegram.org/bots/api#sending-files
+     *
+     * @var string
+     */
+    private $media;
+
+    /**
+     * Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported
+     * server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height
+     * should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused
+     * and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was
+     * uploaded using multipart/form-data under <file_attach_name>.
+     *
+     * @see https://core.telegram.org/bots/api#sending-files
+     *
+     * @var InputFile|string
+     */
+    private $thumb;
+
+    /**
+     * Optional. Caption of the animation to be sent, 0-1024 characters
+     *
+     * @var string
+     */
+    private $caption;
+
+    /**
+     * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
+     * in the media caption.
+     *
+     * @see https://core.telegram.org/bots/api#markdown-style
+     * @see https://core.telegram.org/bots/api#html-style
+     * @see https://core.telegram.org/bots/api#formatting-options
+     *
+     * @var string
+     */
+    private $parse_mode;
+
+    /**
+     * Optional. Animation width
+     *
+     * @var integer
+     */
+    private $width;
+
+    /**
+     * Optional. Animation height
+     *
+     * @var integer
+     */
+    private $height;
+
+    /**
+     * Optional. Animation duration
+     *
+     * @var integer
+     */
+    private $duration;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return string
+     */
+    public function getMedia()
+    {
+        return $this->media;
+    }
+
+    /**
+     * @return string|InputFile
+     */
+    public function getThumb()
+    {
+        return $this->thumb;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCaption()
+    {
+        return $this->caption;
+    }
+
+    /**
+     * @return string
+     */
+    public function getParseMode()
+    {
+        return $this->parse_mode;
+    }
+
+    /**
+     * @return int
+     */
+    public function getWidth()
+    {
+        return $this->width;
+    }
+
+    /**
+     * @return int
+     */
+    public function getHeight()
+    {
+        return $this->height;
+    }
+
+    /**
+     * @return int
+     */
+    public function getDuration()
+    {
+        return $this->duration;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check()
+    {
+        $this->checkVarAndSet('type');
+        $this->checkVarAndSet('media');
+
+        $this->checkVar('thumb', true, function ($var) {
+            try {
+                $this->$var = new InputFile($this->_data->$var);
+            } catch (Exception $e) {
+                $this->$var = $this->_data->$var;
+            }
+        });
+        $this->checkVarAndSet('caption', true);
+        $this->checkVarAndSet('parse_mode', true);
+        $this->checkVarAndSet('width', true);
+        $this->checkVarAndSet('height', true);
+        $this->checkVarAndSet('duration', true);
+    }
+}

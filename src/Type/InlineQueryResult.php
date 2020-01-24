@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -26,7 +26,8 @@
 namespace Telegram\Type;
 
 /**
- * This object represents one result of an inline query. Telegram clients currently support results of the following 20 types:
+ * This object represents one result of an inline query. Telegram clients currently support results of the following 20
+ * types:
  *  - InlineQueryResultCachedAudio
  *  - InlineQueryResultCachedDocument
  *  - InlineQueryResultCachedGif
@@ -48,7 +49,7 @@ namespace Telegram\Type;
  *  - InlineQueryResultVideo
  *  - InlineQueryResultVoice
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 abstract class InlineQueryResult extends Generic
 {

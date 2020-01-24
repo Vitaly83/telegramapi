@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,31 +25,54 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * Contains information about why a request was unsuccessfull.
+ * Contains information about why a request was unsuccessful.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class ResponseParameters extends Generic
 {
     /**
-     * Optional. The group has been migrated to a supergroup with the specified identifier. This number may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this identifier.
+     * Optional. The group has been migrated to a supergroup with the specified identifier. This number may be greater
+     * than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is
+     * smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this
+     * identifier.
      *
      * @var integer
      */
-    public $migrate_to_chat_id;
+    private $migrate_to_chat_id;
 
     /**
-     * Optional. In case of exceeding flood control, the number of seconds left to wait before the request can be repeated
+     * Optional. In case of exceeding flood control, the number of seconds left to wait before the request can be
+     * repeated
      *
      * @var integer
      */
-    public $retry_after;
+    private $retry_after;
+
+    /**
+     * @return int
+     */
+    public function getMigrateToChatId()
+    {
+        return $this->migrate_to_chat_id;
+    }
+
+    /**
+     * @return int
+     */
+    public function getRetryAfter()
+    {
+        return $this->retry_after;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {

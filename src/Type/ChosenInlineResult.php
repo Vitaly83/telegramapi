@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,14 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * Represents a result of an inline query that was chosen by the user and sent to their chat partner.
  *
- * @package Telegram
+ * Note: It is necessary to enable inline feedback via @Botfather in order to receive these objects in updates.
+ *
+ * @package Telegram\Type
  */
 class ChosenInlineResult extends Generic
 {
@@ -37,48 +41,90 @@ class ChosenInlineResult extends Generic
      *
      * @var string
      */
-    public $result_id;
+    private $result_id;
 
     /**
      * The user that chose the result
      *
      * @var User
      */
-    public $from;
+    private $from;
 
     /**
      * Optional. Sender location, only for bots that require user location
      *
      * @var Location
      */
-    public $location;
+    private $location;
 
     /**
-     * Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message. Will be also received in callback queries and can be used to edit the message.
+     * Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the
+     * message. Will be also received in callback queries and can be used to edit the message.
      *
      * @var string
      */
-    public $inline_message_id;
+    private $inline_message_id;
 
     /**
      * The query that was used to obtain the result
      *
      * @var string
      */
-    public $query;
+    private $query;
+
+    /**
+     * @return string
+     */
+    public function getResultId()
+    {
+        return $this->result_id;
+    }
+
+    /**
+     * @return User
+     */
+    public function getFrom()
+    {
+        return $this->from;
+    }
+
+    /**
+     * @return Location
+     */
+    public function getLocation()
+    {
+        return $this->location;
+    }
+
+    /**
+     * @return string
+     */
+    public function getInlineMessageId()
+    {
+        return $this->inline_message_id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getQuery()
+    {
+        return $this->query;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('result_id');
-        $this->checkVarAndSet('from', false, 'User');
+        $this->checkVarAndSet('from', false, User::class);
         $this->checkVarAndSet('query');
 
-        $this->checkVarAndSet('location', true, 'Location');
+        $this->checkVarAndSet('location', true, Location::class);
         $this->checkVarAndSet('inline_message_id', true);
     }
 }

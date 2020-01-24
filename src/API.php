@@ -261,8 +261,8 @@ class API
             }
             throw new Exception(sprintf(
                 "Unexpected response: %s\ncURL info: %s",
-                htmlspecialchars($this->raw_response),
-                print_r($info, true)
+                $this->raw_response,
+                json_encode($info)
             ));
         }
         return $json->result;

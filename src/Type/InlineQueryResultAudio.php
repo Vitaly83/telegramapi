@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,11 +25,15 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * Represents a link to an mp3 audio file. By default, this audio file will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the audio.
+ * Represents a link to an MP3 audio file. By default, this audio file will be sent by the user. Alternatively, you can
+ * use input_message_content to send a message with the specified content instead of the audio.
+ *
  * Note: This will only work in Telegram versions released after 9 April, 2016. Older clients will ignore them.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InlineQueryResultAudio extends InlineQueryResult
 {
@@ -38,68 +42,163 @@ class InlineQueryResultAudio extends InlineQueryResult
      *
      * @var string
      */
-    public $type;
+    private $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    public $id;
+    private $id;
 
     /**
      * A valid URL for the audio file
      *
      * @var string
      */
-    public $audio_url;
+    private $audio_url;
 
     /**
      * Title
      *
      * @var string
      */
-    public $title;
+    private $title;
 
     /**
-     * Optional. Caption, 0-200 characters
+     * Optional. Caption, 0-1024 characters
      *
      * @var string
      */
-    public $caption;
+    private $caption;
+
+    /**
+     * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
+     * in the media caption.
+     *
+     * @see https://core.telegram.org/bots/api#markdown-style
+     * @see https://core.telegram.org/bots/api#html-style
+     * @see https://core.telegram.org/bots/api#formatting-options
+     *
+     * @var string
+     */
+    private $parse_mode;
 
     /**
      * Optional. Performer
      *
      * @var string
      */
-    public $performer;
+    private $performer;
 
     /**
      * Optional. Audio duration in seconds
      *
      * @var integer
      */
-    public $audio_duration;
+    private $audio_duration;
 
     /**
      * Optional. Inline keyboard attached to the message
      *
+     * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+     *
      * @var InlineKeyboardMarkup
      */
-    public $reply_markup;
+    private $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the audio
      *
      * @var InputMessageContent
      */
-    public $input_message_content;
+    private $input_message_content;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getAudioUrl()
+    {
+        return $this->audio_url;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCaption()
+    {
+        return $this->caption;
+    }
+
+    /**
+     * @return string
+     */
+    public function getParseMode()
+    {
+        return $this->parse_mode;
+    }
+
+    /**
+     * @return string
+     */
+    public function getPerformer()
+    {
+        return $this->performer;
+    }
+
+    /**
+     * @return int
+     */
+    public function getAudioDuration()
+    {
+        return $this->audio_duration;
+    }
+
+    /**
+     * @return InlineKeyboardMarkup
+     */
+    public function getReplyMarkup()
+    {
+        return $this->reply_markup;
+    }
+
+    /**
+     * @return InputMessageContent
+     */
+    public function getInputMessageContent()
+    {
+        return $this->input_message_content;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
@@ -109,9 +208,10 @@ class InlineQueryResultAudio extends InlineQueryResult
         $this->checkVarAndSet('title');
 
         $this->checkVarAndSet('caption', true);
+        $this->checkVarAndSet('parse_mode', true);
         $this->checkVarAndSet('performer', true);
         $this->checkVarAndSet('audio_duration', true);
-        $this->checkVarAndSet('reply_markup', true, 'InlineKeyboardMarkup');
-        $this->checkVarAndSet('input_message_content', true, 'InputMessageContent');
+        $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
+        $this->checkVarAndSet('input_message_content', true, InputMessageContent::class);
     }
 }

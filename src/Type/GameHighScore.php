@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,7 +28,7 @@ namespace Telegram\Type;
 /**
  * This object represents one row of the high scores table for a game.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class GameHighScore extends Generic
 {
@@ -37,21 +37,21 @@ class GameHighScore extends Generic
      *
      * @var integer
      */
-    public $position;
+    private $position;
 
     /**
      * User
      *
      * @var User
      */
-    public $user;
+    private $user;
 
     /**
      * Score
      *
      * @var integer
      */
-    public $score;
+    private $score;
 
     /**
      * Run checks

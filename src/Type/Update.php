@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -29,65 +29,67 @@ namespace Telegram\Type;
  * This object represents an incoming update.
  * At most one of the optional parameters can be present in any given update.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class Update extends Generic
 {
     /**
-     * The update‘s unique identifier. Update identifiers start from a certain positive number and increase sequentially. This ID becomes especially handy if you’re using Webhooks, since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order.
+     * The update‘s unique identifier. Update identifiers start from a certain positive number and increase
+     * sequentially. This ID becomes especially handy if you’re using Webhooks, since it allows you to ignore repeated
+     * updates or to restore the correct update sequence, should they get out of order.
      *
      * @var integer
      */
-    public $update_id;
+    private $update_id;
 
     /**
      * Optional. New incoming message of any kind — text, photo, sticker, etc.
      *
      * @var Message
      */
-    public $message;
+    private $message;
 
     /**
      * Optional. New version of a message that is known to the bot and was edited
      *
      * @var Message
      */
-    public $edited_message;
+    private $edited_message;
 
     /**
      * Optional. New incoming channel post of any kind — text, photo, sticker, etc.
      *
      * @var Message
      */
-    public $channel_post;
+    private $channel_post;
 
     /**
      * Optional. New version of a channel post that is known to the bot and was edited
      *
      * @var Message
      */
-    public $edited_channel_post;
+    private $edited_channel_post;
 
     /**
      * Optional. New incoming inline query
      *
      * @var InlineQuery
      */
-    public $inline_query;
+    private $inline_query;
 
     /**
      * Optional. The result of an inline query that was chosen by a user and sent to their chat partner.
      *
      * @var ChosenInlineResult
      */
-    public $chosen_inline_result;
+    private $chosen_inline_result;
 
     /**
      * Optional. New incoming callback query
      *
      * @var CallbackQuery
      */
-    public $callback_query;
+    private $callback_query;
 
     /**
      * Run checks

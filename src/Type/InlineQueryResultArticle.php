@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * Represents a link to an article or web page.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InlineQueryResultArticle extends InlineQueryResult
 {
@@ -37,91 +39,182 @@ class InlineQueryResultArticle extends InlineQueryResult
      *
      * @var string
      */
-    public $type;
+    private $type;
 
     /**
      * Unique identifier for this result, 1-64 Bytes
      *
      * @var string
      */
-    public $id;
+    private $id;
 
     /**
      * Title of the result
      *
      * @var string
      */
-    public $title;
+    private $title;
 
     /**
      * Content of the message to be sent
      *
      * @var InputMessageContent
      */
-    public $input_message_content;
+    private $input_message_content;
 
     /**
      * Optional. Inline keyboard attached to the message
      *
+     * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+     *
      * @var InlineKeyboardMarkup
      */
-    public $reply_markup;
+    private $reply_markup;
 
     /**
      * Optional. URL of the result
      *
      * @var string
      */
-    public $url;
+    private $url;
 
     /**
      * Optional. Pass True, if you don't want the URL to be shown in the message
      *
      * @var boolean
      */
-    public $hide_url;
+    private $hide_url;
 
     /**
      * Optional. Short description of the result
      *
      * @var string
      */
-    public $description;
+    private $description;
 
     /**
      * Optional. Url of the thumbnail for the result
      *
      * @var string
      */
-    public $thumb_url;
+    private $thumb_url;
 
     /**
      * Optional. Thumbnail width
      *
      * @var integer
      */
-    public $thumb_width;
+    private $thumb_width;
 
     /**
      * Optional. Thumbnail height
      *
      * @var integer
      */
-    public $thumb_height;
+    private $thumb_height;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return InputMessageContent
+     */
+    public function getInputMessageContent()
+    {
+        return $this->input_message_content;
+    }
+
+    /**
+     * @return InlineKeyboardMarkup
+     */
+    public function getReplyMarkup()
+    {
+        return $this->reply_markup;
+    }
+
+    /**
+     * @return string
+     */
+    public function getUrl()
+    {
+        return $this->url;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isHideUrl()
+    {
+        return $this->hide_url;
+    }
+
+    /**
+     * @return string
+     */
+    public function getDescription()
+    {
+        return $this->description;
+    }
+
+    /**
+     * @return string
+     */
+    public function getThumbUrl()
+    {
+        return $this->thumb_url;
+    }
+
+    /**
+     * @return int
+     */
+    public function getThumbWidth()
+    {
+        return $this->thumb_width;
+    }
+
+    /**
+     * @return int
+     */
+    public function getThumbHeight()
+    {
+        return $this->thumb_height;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('type');
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('title');
-        $this->checkVarAndSet('input_message_content', false, 'InputMessageContent');
+        $this->checkVarAndSet('input_message_content', false, InputMessageContent::class);
 
-        $this->checkVarAndSet('reply_markup', true, 'InlineKeyboardMarkup');
+        $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
         $this->checkVarAndSet('url', true);
         $this->checkVarAndSet('hide_url', true);
         $this->checkVarAndSet('description', true);

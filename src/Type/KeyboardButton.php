@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,38 +25,72 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * This object represents one button of the reply keyboard. For simple text buttons String can be used instead of this object to specify text of the button. Optional fields are mutually exclusive.
+ * This object represents one button of the reply keyboard. For simple text buttons String can be used instead of this
+ * object to specify text of the button. Optional fields are mutually exclusive.
  *
- * @package Telegram
+ * Note: request_contact and request_location options will only work in Telegram versions released after 9 April, 2016.
+ * Older clients will ignore them.
+ *
+ * @package Telegram\Type
  */
 class KeyboardButton extends Generic
 {
     /**
-     * Text of the button. If none of the optional fields are used, it will be sent to the bot as a message when the button is pressed
+     * Text of the button. If none of the optional fields are used, it will be sent as a message when the button is
+     * pressed
      *
      * @var string
      */
-    public $text;
+    private $text;
 
     /**
-     * Optional. If True, the user's phone number will be sent as a contact when the button is pressed. Available in private chats only
+     * Optional. If True, the user's phone number will be sent as a contact when the button is pressed. Available in
+     * private chats only
      *
      * @var boolean
      */
-    public $request_contact;
+    private $request_contact;
 
     /**
-     * Optional. If True, the user's current location will be sent when the button is pressed. Available in private chats only
+     * Optional. If True, the user's current location will be sent when the button is pressed. Available in private
+     * chats only
      *
      * @var boolean
      */
-    public $request_location;
+    private $request_location;
+
+    /**
+     * @return string
+     */
+    public function getText()
+    {
+        return $this->text;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isRequestContact()
+    {
+        return $this->request_contact;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isRequestLocation()
+    {
+        return $this->request_location;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,17 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents an inline keyboard that appears right next to the message it belongs to.
  *
- * @package Telegram
+ * Note: This will only work in Telegram versions released after 9 April, 2016. Older clients will display unsupported
+ * message.
+ *
+ * @see     https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+ *
+ * @package Telegram\Type
  */
 class InlineKeyboardMarkup extends Generic
 {
@@ -37,24 +44,30 @@ class InlineKeyboardMarkup extends Generic
      *
      * @var InlineKeyboardButton[][]
      */
-    public $inline_keyboard;
+    private $inline_keyboard;
+
+    /**
+     * @return InlineKeyboardButton[][]
+     */
+    public function getInlineKeyboard()
+    {
+        return $this->inline_keyboard;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
-        if ($this->checkVar('inline_keyboard', true)) {
-            $this->inline_keyboard = array();
-            foreach ($this->_data->inline_keyboard as $inline_keyboard) {
-                $arr = array();
-                foreach ($inline_keyboard as $item) {
-                    $arr[] = new InlineKeyboardButton($item);
-                }
-                $this->inline_keyboard[] = $arr;
-            }
-        }
+        $this->checkVar('inline_keyboard', false, function ($var) {
+            $this->$var = array_map(function ($arr) {
+                return array_map(function ($item) {
+                    return new InlineKeyboardButton($item);
+                }, $arr);
+            }, $this->_data->$var);
+        });
     }
 }

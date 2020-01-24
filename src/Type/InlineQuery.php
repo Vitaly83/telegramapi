@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,13 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * This object represents an incoming inline query. When the user sends an empty query, your bot could return some default or trending results.
+ * This object represents an incoming inline query. When the user sends an empty query, your bot could return some
+ * default or trending results.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InlineQuery extends Generic
 {
@@ -37,48 +40,89 @@ class InlineQuery extends Generic
      *
      * @var string
      */
-    public $id;
+    private $id;
 
     /**
      * Sender
      *
      * @var User
      */
-    public $from;
+    private $from;
 
     /**
      * Optional. Sender location, only for bots that request user location
      *
      * @var Location
      */
-    public $location;
+    private $location;
 
     /**
      * Text of the query (up to 512 characters)
      *
      * @var string
      */
-    public $query;
+    private $query;
 
     /**
      * Offset of the results to be returned, can be controlled by the bot
      *
      * @var string
      */
-    public $offset;
+    private $offset;
+
+    /**
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return User
+     */
+    public function getFrom()
+    {
+        return $this->from;
+    }
+
+    /**
+     * @return Location
+     */
+    public function getLocation()
+    {
+        return $this->location;
+    }
+
+    /**
+     * @return string
+     */
+    public function getQuery()
+    {
+        return $this->query;
+    }
+
+    /**
+     * @return string
+     */
+    public function getOffset()
+    {
+        return $this->offset;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('id');
-        $this->checkVarAndSet('from', false, 'User');
+        $this->checkVarAndSet('from', false, User::class);
         $this->checkVarAndSet('query');
         $this->checkVarAndSet('offset');
 
-        $this->checkVarAndSet('location', true, 'Location');
+        $this->checkVarAndSet('location', true, Location::class);
     }
 }

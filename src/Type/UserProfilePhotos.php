@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represent a user's profile pictures.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class UserProfilePhotos extends Generic
 {
@@ -37,32 +39,46 @@ class UserProfilePhotos extends Generic
      *
      * @var integer
      */
-    public $total_count;
+    private $total_count;
 
     /**
      * Requested profile pictures (in up to 4 sizes each)
      *
      * @var PhotoSize[][]
      */
-    public $photos;
+    private $photos;
+
+    /**
+     * @return int
+     */
+    public function getTotalCount()
+    {
+        return $this->total_count;
+    }
+
+    /**
+     * @return PhotoSize[][]
+     */
+    public function getPhotos()
+    {
+        return $this->photos;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('total_count');
-        if ($this->checkVar('photos')) {
-            $this->photos = array();
-            foreach ($this->_data->photos as $photo) {
-                $arr = array();
-                foreach ($photo as $item) {
-                    $arr[] = new PhotoSize($item);
-                }
-                $this->photos[] = $arr;
-            }
-        }
+        $this->checkVar('photos', false, function ($var) {
+            $this->$var = array_map(function ($arr) {
+                return array_map(function ($item) {
+                    return new PhotoSize($item);
+                }, $arr);
+            }, $this->_data->$var);
+        });
     }
 }

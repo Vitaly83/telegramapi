@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,11 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * Represents the content of a location message to be sent as the result of an inline query.
- * Note: This will only work in Telegram versions released after 9 April, 2016. Older clients will ignore them.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InputLocationMessageContent extends InputMessageContent
 {
@@ -38,23 +39,57 @@ class InputLocationMessageContent extends InputMessageContent
      *
      * @var float
      */
-    public $latitude;
+    private $latitude;
 
     /**
      * Longitude of the location in degrees
      *
      * @var float
      */
-    public $longitude;
+    private $longitude;
+
+    /**
+     * Optional. Period in seconds for which the location can be updated, should be between 60 and 86400.
+     *
+     * @var integer
+     */
+    private $live_period;
+
+    /**
+     * @return float
+     */
+    public function getLatitude()
+    {
+        return $this->latitude;
+    }
+
+    /**
+     * @return float
+     */
+    public function getLongitude()
+    {
+        return $this->longitude;
+    }
+
+    /**
+     * @return int
+     */
+    public function getLivePeriod()
+    {
+        return $this->live_period;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('latitude');
         $this->checkVarAndSet('longitude');
+
+        $this->checkVarAndSet('live_period', true);
     }
 }

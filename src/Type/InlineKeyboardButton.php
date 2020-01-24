@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,12 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents one button of an inline keyboard. You must use exactly one of the optional fields.
  *
- * Note: This will only work in Telegram versions released after 9 April, 2016. Older clients will display unsupported message.
- *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InlineKeyboardButton extends Generic
 {
@@ -39,38 +39,53 @@ class InlineKeyboardButton extends Generic
      *
      * @var string
      */
-    public $text;
+    private $text;
 
     /**
-     * Optional. HTTP url to be opened when button is pressed
+     * Optional. HTTP or tg:// url to be opened when button is pressed
      *
      * @var string
      */
-    public $url;
+    private $url;
+
+    /**
+     * Optional. An HTTP URL used to automatically authorize the user. Can be used as a replacement for the Telegram
+     * Login Widget.
+     *
+     * @var LoginUrl
+     */
+    private $login_url;
 
     /**
      * Optional. Data to be sent in a callback query to the bot when button is pressed, 1-64 bytes
      *
      * @var string
      */
-    public $callback_data;
+    private $callback_data;
 
     /**
-     * Optional. If set, pressing the button will prompt the user to select one of their chats, open that chat and insert the bot‘s username and the specified inline query in the input field. Can be empty, in which case just the bot’s username will be inserted.
+     * Optional. If set, pressing the button will prompt the user to select one of their chats, open that chat and
+     * insert the bot‘s username and the specified inline query in the input field. Can be empty, in which case just
+     * the bot’s username will be inserted.
      *
-     * Note: This offers an easy way for users to start using your bot in inline mode when they are currently in a private chat with it. Especially useful when combined with switch_pm… actions – in this case the user will be automatically returned to the chat they switched from, skipping the chat selection screen.
+     * Note: This offers an easy way for users to start using your bot in inline mode when they are currently in a
+     * private chat with it. Especially useful when combined with switch_pm… actions – in this case the user will be
+     * automatically returned to the chat they switched from, skipping the chat selection screen.
      *
      * @var string
      */
-    public $switch_inline_query;
+    private $switch_inline_query;
 
     /**
-     * Optional. If set, pressing the button will insert the bot‘s username and the specified inline query in the current chat's input field. Can be empty, in which case only the bot’s username will be inserted.
-     * This offers a quick way for the user to open your bot in inline mode in the same chat – good for selecting something from multiple options.
+     * Optional. If set, pressing the button will insert the bot‘s username and the specified inline query in the
+     * current chat's input field. Can be empty, in which case only the bot’s username will be inserted.
+     *
+     * This offers a quick way for the user to open your bot in inline mode in the same chat – good for selecting
+     * something from multiple options.
      *
      * @var string
      */
-    public $switch_inline_query_current_chat;
+    private $switch_inline_query_current_chat;
 
     /**
      * Optional. Description of the game that will be launched when the user presses the button.
@@ -79,8 +94,87 @@ class InlineKeyboardButton extends Generic
      *
      * @var CallbackGame
      */
-    public $callback_game;
+    private $callback_game;
 
+    /**
+     * Optional. Specify True, to send a Pay button.
+     *
+     * NOTE: This type of button must always be the first button in the first row.
+     *
+     * @var boolean
+     */
+    private $pay;
+
+    /**
+     * @return string
+     */
+    public function getText()
+    {
+        return $this->text;
+    }
+
+    /**
+     * @return string
+     */
+    public function getUrl()
+    {
+        return $this->url;
+    }
+
+    /**
+     * @return LoginUrl
+     */
+    public function getLoginUrl()
+    {
+        return $this->login_url;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCallbackData()
+    {
+        return $this->callback_data;
+    }
+
+    /**
+     * @return string
+     */
+    public function getSwitchInlineQuery()
+    {
+        return $this->switch_inline_query;
+    }
+
+    /**
+     * @return string
+     */
+    public function getSwitchInlineQueryCurrentChat()
+    {
+        return $this->switch_inline_query_current_chat;
+    }
+
+    /**
+     * @return CallbackGame
+     */
+    public function getCallbackGame()
+    {
+        return $this->callback_game;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isPay()
+    {
+        return $this->pay;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
     public function _check()
     {
         $this->checkVarAndSet('text');
@@ -89,7 +183,8 @@ class InlineKeyboardButton extends Generic
         $this->checkVarAndSet('callback_data', true);
         $this->checkVarAndSet('switch_inline_query', true);
         $this->checkVarAndSet('switch_inline_query_current_chat', true);
-        $this->checkVarAndSet('callback_game', true, 'CallbackGame');
+        $this->checkVarAndSet('callback_game', true, CallbackGame::class);
+        $this->checkVarAndSet('pay', true);
 
         $this->checkOneOf(array(
             'url',
@@ -97,6 +192,7 @@ class InlineKeyboardButton extends Generic
             'switch_inline_query',
             'switch_inline_query_current_chat',
             'callback_game',
+            'pay',
         ));
     }
 }

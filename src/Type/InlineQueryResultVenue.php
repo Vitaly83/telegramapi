@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,11 +25,15 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * Represents a venue. By default, the venue will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the venue.
+ * Represents a venue. By default, the venue will be sent by the user. Alternatively, you can use input_message_content
+ * to send a message with the specified content instead of the venue.
+ *
  * Note: This will only work in Telegram versions released after 9 April, 2016. Older clients will ignore them.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InlineQueryResultVenue extends InlineQueryResult
 {
@@ -38,89 +42,204 @@ class InlineQueryResultVenue extends InlineQueryResult
      *
      * @var string
      */
-    public $type;
+    private $type;
 
     /**
      * Unique identifier for this result, 1-64 Bytes
      *
      * @var string
      */
-    public $id;
+    private $id;
 
     /**
      * Latitude of the venue location in degrees
      *
      * @var float
      */
-    public $latitude;
+    private $latitude;
 
     /**
      * Longitude of the venue location in degrees
      *
      * @var float
      */
-    public $longitude;
+    private $longitude;
 
     /**
      * Title of the venue
      *
      * @var string
      */
-    public $title;
+    private $title;
 
     /**
      * Address of the venue
      *
      * @var string
      */
-    public $address;
+    private $address;
 
     /**
      * Optional. Foursquare identifier of the venue if known
      *
      * @var string
      */
-    public $foursquare_id;
+    private $foursquare_id;
+
+    /**
+     * Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”,
+     * “arts_entertainment/aquarium” or “food/icecream”.)
+     *
+     * @var string
+     */
+    private $foursquare_type;
 
     /**
      * Optional. Inline keyboard attached to the message
      *
+     * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+     *
      * @var InlineKeyboardMarkup
      */
-    public $reply_markup;
+    private $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the venue
      *
      * @var InputMessageContent
      */
-    public $input_message_content;
+    private $input_message_content;
 
     /**
      * Optional. Url of the thumbnail for the result
      *
      * @var string
      */
-    public $thumb_url;
+    private $thumb_url;
 
     /**
      * Optional. Thumbnail width
      *
      * @var integer
      */
-    public $thumb_width;
+    private $thumb_width;
 
     /**
      * Optional. Thumbnail height
      *
      * @var integer
      */
-    public $thumb_height;
+    private $thumb_height;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return float
+     */
+    public function getLatitude()
+    {
+        return $this->latitude;
+    }
+
+    /**
+     * @return float
+     */
+    public function getLongitude()
+    {
+        return $this->longitude;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return string
+     */
+    public function getAddress()
+    {
+        return $this->address;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFoursquareId()
+    {
+        return $this->foursquare_id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFoursquareType()
+    {
+        return $this->foursquare_type;
+    }
+
+    /**
+     * @return InlineKeyboardMarkup
+     */
+    public function getReplyMarkup()
+    {
+        return $this->reply_markup;
+    }
+
+    /**
+     * @return InputMessageContent
+     */
+    public function getInputMessageContent()
+    {
+        return $this->input_message_content;
+    }
+
+    /**
+     * @return string
+     */
+    public function getThumbUrl()
+    {
+        return $this->thumb_url;
+    }
+
+    /**
+     * @return int
+     */
+    public function getThumbWidth()
+    {
+        return $this->thumb_width;
+    }
+
+    /**
+     * @return int
+     */
+    public function getThumbHeight()
+    {
+        return $this->thumb_height;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
@@ -132,8 +251,9 @@ class InlineQueryResultVenue extends InlineQueryResult
         $this->checkVarAndSet('address');
 
         $this->checkVarAndSet('foursquare_id', true);
-        $this->checkVarAndSet('reply_markup', true, 'InlineKeyboardMarkup');
-        $this->checkVarAndSet('input_message_content', true, 'InputMessageContent');
+        $this->checkVarAndSet('foursquare_type', true);
+        $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
+        $this->checkVarAndSet('input_message_content', true, InputMessageContent::class);
         $this->checkVarAndSet('thumb_url', true);
         $this->checkVarAndSet('thumb_width', true);
         $this->checkVarAndSet('thumb_height', true);

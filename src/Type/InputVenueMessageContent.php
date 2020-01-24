@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,11 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * Represents the content of a venue message to be sent as the result of an inline query.
- * Note: This will only work in Telegram versions released after 9 April, 2016. Older clients will ignore them.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InputVenueMessageContent extends InputMessageContent
 {
@@ -38,40 +39,97 @@ class InputVenueMessageContent extends InputMessageContent
      *
      * @var float
      */
-    public $latitude;
+    private $latitude;
 
     /**
      * Longitude of the venue in degrees
      *
      * @var float
      */
-    public $longitude;
+    private $longitude;
 
     /**
      * Name of the venue
      *
      * @var string
      */
-    public $title;
+    private $title;
 
     /**
      * Address of the venue
      *
      * @var string
      */
-    public $address;
+    private $address;
 
     /**
      * Optional. Foursquare identifier of the venue, if known
      *
      * @var string
      */
-    public $foursquare_id;
+    private $foursquare_id;
+
+    /**
+     * Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”,
+     * “arts_entertainment/aquarium” or “food/icecream”.)
+     *
+     * @var string
+     */
+    private $foursquare_type;
+
+    /**
+     * @return float
+     */
+    public function getLatitude()
+    {
+        return $this->latitude;
+    }
+
+    /**
+     * @return float
+     */
+    public function getLongitude()
+    {
+        return $this->longitude;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return string
+     */
+    public function getAddress()
+    {
+        return $this->address;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFoursquareId()
+    {
+        return $this->foursquare_id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFoursquareType()
+    {
+        return $this->foursquare_type;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
@@ -81,5 +139,6 @@ class InputVenueMessageContent extends InputMessageContent
         $this->checkVarAndSet('address');
 
         $this->checkVarAndSet('foursquare_id', true);
+        $this->checkVarAndSet('foursquare_type', true);
     }
 }

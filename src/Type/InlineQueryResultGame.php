@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,11 +25,17 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * Represents a Game.
- * Note: This will only work in Telegram versions released after October 1, 2016. Older clients will not display any inline results if a game result is among them.
  *
- * @package Telegram
+ * @see     https://core.telegram.org/bots/api#games
+ *
+ * Note: This will only work in Telegram versions released after October 1, 2016. Older clients will not display any
+ * inline results if a game result is among them.
+ *
+ * @package Telegram\Type
  */
 class InlineQueryResultGame extends InlineQueryResult
 {
@@ -38,33 +44,68 @@ class InlineQueryResultGame extends InlineQueryResult
      *
      * @var string
      */
-    public $type;
+    private $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    public $id;
+    private $id;
 
     /**
      * Short name of the game
      *
      * @var string
      */
-    public $game_short_name;
+    private $game_short_name;
 
     /**
      * Optional. Inline keyboard attached to the message
      *
+     * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+     *
      * @var InlineKeyboardMarkup
      */
-    public $reply_markup;
+    private $reply_markup;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getGameShortName()
+    {
+        return $this->game_short_name;
+    }
+
+    /**
+     * @return InlineKeyboardMarkup
+     */
+    public function getReplyMarkup()
+    {
+        return $this->reply_markup;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
@@ -72,6 +113,6 @@ class InlineQueryResultGame extends InlineQueryResult
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('game_short_name');
 
-        $this->checkVarAndSet('reply_markup', true, 'InlineKeyboardMarkup');
+        $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
     }
 }

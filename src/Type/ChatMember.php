@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,16 +25,19 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * This object contains information about one member of the chat.
+ * This object contains information about one member of a chat.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class ChatMember extends Generic
 {
     const STATUS_CREATOR       = 'creator';
     const STATUS_ADMINISTRATOR = 'administrator';
     const STATUS_MEMBER        = 'member';
+    const STATUS_RESTRICTED    = 'restricted';
     const STATUS_LEFT          = 'left';
     const STATUS_KICKED        = 'kicked';
 
@@ -43,23 +46,319 @@ class ChatMember extends Generic
      *
      * @var User
      */
-    public $user;
+    private $user;
 
     /**
-     * The member's status in the chat. Can be “creator”, “administrator”, “member”, “left” or “kicked”
+     * The member's status in the chat. Can be “creator”, “administrator”, “member”, “restricted”, “left” or “kicked”
      *
      * @var string
      */
-    public $status;
+    private $status;
+
+    /**
+     * Optional. Owner and administrators only. Custom title for this user
+     *
+     * @var string
+     */
+    private $custom_title;
+
+    /**
+     * Optional. Restricted and kicked only. Date when restrictions will be lifted for this user; unix time
+     *
+     * @var integer
+     */
+    private $until_date;
+
+    /**
+     * Optional. Administrators only. True, if the bot is allowed to edit administrator privileges of that user
+     *
+     * @var boolean
+     */
+    private $can_be_edited;
+
+    /**
+     * Optional. Administrators only. True, if the administrator can post in the channel; channels only
+     *
+     * @var boolean
+     */
+    private $can_post_messages;
+
+    /**
+     * Optional. Administrators only. True, if the administrator can edit messages of other users and can pin messages;
+     * channels only
+     *
+     * @var boolean
+     */
+    private $can_edit_messages;
+
+    /**
+     * Optional. Administrators only. True, if the administrator can delete messages of other users
+     *
+     * @var boolean
+     */
+    private $can_delete_messages;
+
+    /**
+     * Optional. Administrators only. True, if the administrator can restrict, ban or unban chat members
+     *
+     * @var boolean
+     */
+    private $can_restrict_members;
+
+    /**
+     * Optional. Administrators only. True, if the administrator can add new administrators with a subset of his own
+     * privileges or demote administrators that he has promoted, directly or indirectly (promoted by administrators
+     * that were appointed by the user)
+     *
+     * @var boolean
+     */
+    private $can_promote_members;
+
+    /**
+     * Optional. Administrators and restricted only. True, if the user is allowed to change the chat title, photo and
+     * other settings
+     *
+     * @var boolean
+     */
+    private $can_change_info;
+
+    /**
+     * Optional. Administrators and restricted only. True, if the user is allowed to invite new users to the chat
+     *
+     * @var boolean
+     */
+    private $can_invite_users;
+
+    /**
+     * Optional. Administrators and restricted only. True, if the user is allowed to pin messages; groups and
+     * supergroups only
+     *
+     * @var boolean
+     */
+    private $can_pin_messages;
+
+    /**
+     * Optional. Restricted only. True, if the user is a member of the chat at the moment of the request
+     *
+     * @var boolean
+     */
+    private $is_member;
+
+    /**
+     * Optional. Restricted only. True, if the user is allowed to send text messages, contacts, locations and venues
+     *
+     * @var boolean
+     */
+    private $can_send_messages;
+
+    /**
+     * Optional. Restricted only. True, if the user is allowed to send audios, documents, photos, videos, video notes
+     * and voice notes
+     *
+     * @var boolean
+     */
+    private $can_send_media_messages;
+
+    /**
+     * Optional. Restricted only. True, if the user is allowed to send polls
+     *
+     * @var boolean
+     */
+    private $can_send_polls;
+
+    /**
+     * Optional. Restricted only. True, if the user is allowed to send animations, games, stickers and use inline bots
+     *
+     * @var boolean
+     */
+    private $can_send_other_messages;
+
+    /**
+     * Optional. Restricted only. True, if the user is allowed to add web page previews to their messages
+     *
+     * @var boolean
+     */
+    private $can_add_web_page_previews;
+
+    /**
+     * @return User
+     */
+    public function getUser()
+    {
+        return $this->user;
+    }
+
+    /**
+     * @return string
+     */
+    public function getStatus()
+    {
+        return $this->status;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCustomTitle()
+    {
+        return $this->custom_title;
+    }
+
+    /**
+     * @return int
+     */
+    public function getUntilDate()
+    {
+        return $this->until_date;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanBeEdited()
+    {
+        return $this->can_be_edited;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanPostMessages()
+    {
+        return $this->can_post_messages;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanEditMessages()
+    {
+        return $this->can_edit_messages;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanDeleteMessages()
+    {
+        return $this->can_delete_messages;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanRestrictMembers()
+    {
+        return $this->can_restrict_members;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanPromoteMembers()
+    {
+        return $this->can_promote_members;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanChangeInfo()
+    {
+        return $this->can_change_info;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanInviteUsers()
+    {
+        return $this->can_invite_users;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanPinMessages()
+    {
+        return $this->can_pin_messages;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsMember()
+    {
+        return $this->is_member;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanSendMessages()
+    {
+        return $this->can_send_messages;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanSendMediaMessages()
+    {
+        return $this->can_send_media_messages;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanSendPolls()
+    {
+        return $this->can_send_polls;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanSendOtherMessages()
+    {
+        return $this->can_send_other_messages;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanAddWebPagePreviews()
+    {
+        return $this->can_add_web_page_previews;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
-        $this->checkVarAndSet('user', false, 'User');
+        $this->checkVarAndSet('user', false, User::class);
         $this->checkVarAndSet('status');
+
+        $this->checkVarAndSet('custom_title', true);
+        $this->checkVarAndSet('until_date', true);
+        $this->checkVarAndSet('can_be_edited', true);
+        $this->checkVarAndSet('can_post_messages', true);
+        $this->checkVarAndSet('can_edit_messages', true);
+        $this->checkVarAndSet('can_delete_messages', true);
+        $this->checkVarAndSet('can_restrict_members', true);
+        $this->checkVarAndSet('can_promote_members', true);
+        $this->checkVarAndSet('can_change_info', true);
+        $this->checkVarAndSet('can_invite_users', true);
+        $this->checkVarAndSet('can_pin_messages', true);
+        $this->checkVarAndSet('is_member', true);
+        $this->checkVarAndSet('can_send_messages', true);
+        $this->checkVarAndSet('can_send_media_messages', true);
+        $this->checkVarAndSet('can_send_polls', true);
+        $this->checkVarAndSet('can_send_other_messages', true);
+        $this->checkVarAndSet('can_add_web_page_previews', true);
     }
 }

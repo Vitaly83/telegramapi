@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,11 +25,17 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * Represents a link to a sticker stored on the Telegram servers. By default, this sticker will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the sticker.
- * Note: This will only work in Telegram versions released after 9 April, 2016. Older clients will ignore them.
+ * Represents a link to a sticker stored on the Telegram servers. By default, this sticker will be sent by the user.
+ * Alternatively, you can use input_message_content to send a message with the specified content instead of the
+ * sticker.
  *
- * @package Telegram
+ * Note: This will only work in Telegram versions released after 9 April, 2016 for static stickers and after 06 July,
+ * 2019 for animated stickers. Older clients will ignore them.
+ *
+ * @package Telegram\Type
  */
 class InlineQueryResultCachedSticker extends InlineQueryResult
 {
@@ -38,40 +44,85 @@ class InlineQueryResultCachedSticker extends InlineQueryResult
      *
      * @var string
      */
-    public $type;
+    private $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    public $id;
+    private $id;
 
     /**
      * A valid file identifier of the sticker
      *
      * @var string
      */
-    public $sticker_file_id;
+    private $sticker_file_id;
 
     /**
      * Optional. Inline keyboard attached to the message
      *
+     * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+     *
      * @var InlineKeyboardMarkup
      */
-    public $reply_markup;
+    private $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the sticker
      *
+     * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+     *
      * @var InputMessageContent
      */
-    public $input_message_content;
+    private $input_message_content;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getStickerFileId()
+    {
+        return $this->sticker_file_id;
+    }
+
+    /**
+     * @return InlineKeyboardMarkup
+     */
+    public function getReplyMarkup()
+    {
+        return $this->reply_markup;
+    }
+
+    /**
+     * @return InputMessageContent
+     */
+    public function getInputMessageContent()
+    {
+        return $this->input_message_content;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
@@ -79,7 +130,7 @@ class InlineQueryResultCachedSticker extends InlineQueryResult
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('sticker_file_id');
 
-        $this->checkVarAndSet('reply_markup', true, 'InlineKeyboardMarkup');
-        $this->checkVarAndSet('input_message_content', true, 'InputMessageContent');
+        $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
+        $this->checkVarAndSet('input_message_content', true, InputMessageContent::class);
     }
 }

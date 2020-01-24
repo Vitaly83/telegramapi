@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * Represents the content of a text message to be sent as the result of an inline query.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InputTextMessageContent extends InputMessageContent
 {
@@ -37,26 +39,56 @@ class InputTextMessageContent extends InputMessageContent
      *
      * @var string
      */
-    public $message_text;
+    private $message_text;
 
     /**
-     * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in your bot's message.
+     * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
+     * in your bot's message.
+     *
+     * @see https://core.telegram.org/bots/api#markdown-style
+     * @see https://core.telegram.org/bots/api#html-style
+     * @see https://core.telegram.org/bots/api#formatting-options
      *
      * @var string
      */
-    public $parse_mode;
+    private $parse_mode;
 
     /**
      * Optional. Disables link previews for links in the sent message
      *
      * @var boolean
      */
-    public $disable_web_page_preview;
+    private $disable_web_page_preview;
+
+    /**
+     * @return string
+     */
+    public function getMessageText()
+    {
+        return $this->message_text;
+    }
+
+    /**
+     * @return string
+     */
+    public function getParseMode()
+    {
+        return $this->parse_mode;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isDisableWebPagePreview()
+    {
+        return $this->disable_web_page_preview;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {

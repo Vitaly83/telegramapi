@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,56 +25,166 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * You can provide an animation for your game so that it looks stylish in chats (check out Lumberjack for an example). This object represents an animation file to be displayed in the message containing a game.
+ * This object represents an animation file (GIF or H.264/MPEG-4 AVC video without sound).
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class Animation extends Generic
 {
     /**
-     * Unique file identifier
+     * Identifier for this file, which can be used to download or reuse the file
      *
      * @var string
      */
-    public $file_id;
+    private $file_id;
+
+    /**
+     * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
+     * used to download or reuse the file.
+     *
+     * @var string
+     */
+    private $file_unique_id;
+
+    /**
+     * Video width as defined by sender
+     *
+     * @var integer
+     */
+    private $width;
+
+    /**
+     * Video height as defined by sender
+     *
+     * @var integer
+     */
+    private $height;
+
+    /**
+     * Duration of the video in seconds as defined by sender
+     *
+     * @var integer
+     */
+    private $duration;
 
     /**
      * Optional. Animation thumbnail as defined by sender
      *
      * @var PhotoSize
      */
-    public $thumb;
+    private $thumb;
 
     /**
      * Optional. Original animation filename as defined by sender
      *
      * @var string
      */
-    public $file_name;
+    private $file_name;
 
     /**
      * Optional. MIME type of the file as defined by sender
      *
      * @var string
      */
-    public $mime_type;
+    private $mime_type;
 
     /**
      * Optional. File size
      *
      * @var integer
      */
-    public $file_size;
+    private $file_size;
 
     /**
-     * @inheritdoc
+     * @return string
+     */
+    public function getFileId()
+    {
+        return $this->file_id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFileUniqueId()
+    {
+        return $this->file_unique_id;
+    }
+
+    /**
+     * @return int
+     */
+    public function getWidth()
+    {
+        return $this->width;
+    }
+
+    /**
+     * @return int
+     */
+    public function getHeight()
+    {
+        return $this->height;
+    }
+
+    /**
+     * @return int
+     */
+    public function getDuration()
+    {
+        return $this->duration;
+    }
+
+    /**
+     * @return PhotoSize
+     */
+    public function getThumb()
+    {
+        return $this->thumb;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFileName()
+    {
+        return $this->file_name;
+    }
+
+    /**
+     * @return string
+     */
+    public function getMimeType()
+    {
+        return $this->mime_type;
+    }
+
+    /**
+     * @return int
+     */
+    public function getFileSize()
+    {
+        return $this->file_size;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('file_id');
+        $this->checkVarAndSet('file_unique_id');
+        $this->checkVarAndSet('width');
+        $this->checkVarAndSet('height');
+        $this->checkVarAndSet('duration');
 
-        $this->checkVarAndSet('thumb', true);
+        $this->checkVarAndSet('thumb', true, PhotoSize::class);
         $this->checkVarAndSet('file_name', true);
         $this->checkVarAndSet('mime_type', true);
         $this->checkVarAndSet('file_size', true);

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents a phone contact.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class Contact extends Generic
 {
@@ -37,33 +39,83 @@ class Contact extends Generic
      *
      * @var string
      */
-    public $phone_number;
+    private $phone_number;
 
     /**
      * Contact's first name
      *
      * @var string
      */
-    public $first_name;
+    private $first_name;
 
     /**
      * Optional. Contact's last name
      *
      * @var string
      */
-    public $last_name;
+    private $last_name;
 
     /**
      * Optional. Contact's user identifier in Telegram
      *
      * @var integer
      */
-    public $user_id;
+    private $user_id;
+
+    /**
+     * Optional. Additional data about the contact in the form of a vCard
+     *
+     * @see https://en.wikipedia.org/wiki/VCard
+     *
+     * @var string
+     */
+    private $vcard;
+
+    /**
+     * @return string
+     */
+    public function getPhoneNumber()
+    {
+        return $this->phone_number;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFirstName()
+    {
+        return $this->first_name;
+    }
+
+    /**
+     * @return string
+     */
+    public function getLastName()
+    {
+        return $this->last_name;
+    }
+
+    /**
+     * @return int
+     */
+    public function getUserId()
+    {
+        return $this->user_id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getVcard()
+    {
+        return $this->vcard;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
@@ -72,5 +124,6 @@ class Contact extends Generic
 
         $this->checkVarAndSet('last_name', true);
         $this->checkVarAndSet('user_id', true);
+        $this->checkVarAndSet('vcard', true);
     }
 }

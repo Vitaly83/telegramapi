@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,14 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
+ * Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional
+ * caption. Alternatively, you can use input_message_content to send a message with the specified content instead of
+ * the animation.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InlineQueryResultGif extends InlineQueryResult
 {
@@ -37,75 +41,193 @@ class InlineQueryResultGif extends InlineQueryResult
      *
      * @var string
      */
-    public $type;
+    private $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    public $id;
+    private $id;
 
     /**
      * A valid URL for the GIF file. File size must not exceed 1MB
      *
      * @var string
      */
-    public $gif_url;
+    private $gif_url;
 
     /**
      * Optional. Width of the GIF
      *
      * @var integer
      */
-    public $gif_width;
+    private $gif_width;
 
     /**
      * Optional. Height of the GIF
      *
      * @var integer
      */
-    public $gif_height;
+    private $gif_height;
+
+    /**
+     * Optional. Duration of the GIF
+     *
+     * @var integer
+     */
+    private $gif_duration;
 
     /**
      * URL of the static thumbnail for the result (jpeg or gif)
      *
      * @var string
      */
-    public $thumb_url;
+    private $thumb_url;
 
     /**
      * Optional. Title for the result
      *
      * @var string
      */
-    public $title;
+    private $title;
 
     /**
-     * Optional. Caption of the GIF file to be sent, 0-200 characters
+     * Optional. Caption of the GIF file to be sent, 0-1024 characters
      *
      * @var string
      */
-    public $caption;
+    private $caption;
+
+    /**
+     * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
+     * in the media caption.
+     *
+     * @see https://core.telegram.org/bots/api#markdown-style
+     * @see https://core.telegram.org/bots/api#html-style
+     * @see https://core.telegram.org/bots/api#formatting-options
+     *
+     * @var string
+     */
+    private $parse_mode;
 
     /**
      * Optional. Inline keyboard attached to the message
      *
+     * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+     *
      * @var InlineKeyboardMarkup
      */
-    public $reply_markup;
+    private $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the GIF animation
      *
      * @var InputMessageContent
      */
-    public $input_message_content;
+    private $input_message_content;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getGifUrl()
+    {
+        return $this->gif_url;
+    }
+
+    /**
+     * @return int
+     */
+    public function getGifWidth()
+    {
+        return $this->gif_width;
+    }
+
+    /**
+     * @return int
+     */
+    public function getGifHeight()
+    {
+        return $this->gif_height;
+    }
+
+    /**
+     * @return int
+     */
+    public function getGifDuration()
+    {
+        return $this->gif_duration;
+    }
+
+    /**
+     * @return string
+     */
+    public function getThumbUrl()
+    {
+        return $this->thumb_url;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCaption()
+    {
+        return $this->caption;
+    }
+
+    /**
+     * @return string
+     */
+    public function getParseMode()
+    {
+        return $this->parse_mode;
+    }
+
+    /**
+     * @return InlineKeyboardMarkup
+     */
+    public function getReplyMarkup()
+    {
+        return $this->reply_markup;
+    }
+
+    /**
+     * @return InputMessageContent
+     */
+    public function getInputMessageContent()
+    {
+        return $this->input_message_content;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
@@ -115,10 +237,12 @@ class InlineQueryResultGif extends InlineQueryResult
 
         $this->checkVarAndSet('gif_width', true);
         $this->checkVarAndSet('gif_height', true);
+        $this->checkVarAndSet('gif_duration', true);
         $this->checkVarAndSet('thumb_url', true);
         $this->checkVarAndSet('title', true);
         $this->checkVarAndSet('caption', true);
-        $this->checkVarAndSet('reply_markup', true, 'InlineKeyboardMarkup');
-        $this->checkVarAndSet('input_message_content', true, 'InputMessageContent');
+        $this->checkVarAndSet('parse_mode', true);
+        $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
+        $this->checkVarAndSet('input_message_content', true, InputMessageContent::class);
     }
 }

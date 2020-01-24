@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents a Telegram user or bot.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class User extends Generic
 {
@@ -37,40 +39,107 @@ class User extends Generic
      *
      * @var integer
      */
-    public $id;
+    private $id;
+
+    /**
+     * True, if this user is a bot
+     *
+     * @var boolean
+     */
+    private $is_bot;
 
     /**
      * User‘s or bot’s first name
      *
      * @var string
      */
-    public $first_name;
+    private $first_name;
 
     /**
      * Optional. User‘s or bot’s last name
      *
      * @var string
      */
-    public $last_name;
+    private $last_name;
 
     /**
      * Optional. User‘s or bot’s username
      *
      * @var string
      */
-    public $username;
+    private $username;
+
+    /**
+     * Optional. IETF language tag of the user's language
+     *
+     * @see https://en.wikipedia.org/wiki/IETF_language_tag
+     *
+     * @var string
+     */
+    private $language_code;
+
+    /**
+     * @return int
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsBot()
+    {
+        return $this->is_bot;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFirstName()
+    {
+        return $this->first_name;
+    }
+
+    /**
+     * @return string
+     */
+    public function getLastName()
+    {
+        return $this->last_name;
+    }
+
+    /**
+     * @return string
+     */
+    public function getUsername()
+    {
+        return $this->username;
+    }
+
+    /**
+     * @return string
+     */
+    public function getLanguageCode()
+    {
+        return $this->language_code;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('id');
+        $this->checkVarAndSet('is_bot');
         $this->checkVarAndSet('first_name');
 
         $this->checkVarAndSet('last_name', true);
         $this->checkVarAndSet('username', true);
+        $this->checkVarAndSet('language_code', true);
     }
 }

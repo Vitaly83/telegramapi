@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,85 +25,177 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents one special entity in a text message. For example, hashtags, usernames, URLs, etc.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class MessageEntity extends Generic
 {
     /**
-     * @username
+     * Example: @username
      */
-    const TYPE_MENTION     = 'mention';
-    const TYPE_HASHTAG     = 'hashtag';
+    const TYPE_MENTION = 'mention';
+
+    /**
+     * Example: #hashtag
+     */
+    const TYPE_HASHTAG = 'hashtag';
+
+    /**
+     * Example: $USD
+     */
+    const TYPE_CASHTAG = 'cashtag';
+
+    /**
+     * Example: /start@jobs_bot
+     */
     const TYPE_BOT_COMMAND = 'bot_command';
-    const TYPE_URL         = 'url';
-    const TYPE_EMAIL       = 'email';
+
     /**
-     * bold text
+     * Example: https://telegram.org
      */
-    const TYPE_BOLD = 'bold';
+    const TYPE_URL = 'url';
+
     /**
-     * italic text
+     * Example: do-not-reply@telegram.org
+     */
+    const TYPE_EMAIL = 'email';
+
+    /**
+     * Example:  //
+     */
+    const TYPE_PHONE_NUMBER = 'phone_number';
+
+    /**
+     * Example: bold text
+     */
+
+    const TYPE_BOLD = 'bold';
+
+    /**
+     * Example: italic text
      */
     const TYPE_ITALIC = 'italic';
+
     /**
-     * monowidth string
+     * Example: underlined text
+     */
+    const TYPE_UNDERLINE = 'underline';
+
+    /**
+     * Example: strikethrough text
+     */
+    const TYPE_STRIKETHROUGH = 'strikethrough';
+
+    /**
+     * Example: monowidth string
      */
     const TYPE_CODE = 'code';
+
     /**
-     * monowidth block
+     * Example: monowidth block
      */
     const TYPE_PRE = 'pre';
+
     /**
-     * for clickable text URLs
+     * Example: for clickable text URLs
      */
     const TYPE_TEXT_LINK = 'text_link';
+
     /**
-     * for users without usernames
+     * Example: for users without usernames
+     *
+     * @see https://telegram.org/blog/edit#new-mentions
      */
     const TYPE_TEXT_MENTION = 'text_mention';
 
     /**
-     * Type of the entity. Can be mention (@username), hashtag, bot_command, url, email, bold (bold text), italic (italic text), code (monowidth string), pre (monowidth block), text_link (for clickable text URLs), text_mention (for users without usernames)
+     * Type of the entity. Can be “mention” (@username), “hashtag” (#hashtag), “cashtag” ($USD), “bot_command”
+     * (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org), “phone_number”
+     * (+1-212-555-0123), “bold” (bold text), “italic” (italic text), “underline” (underlined text), “strikethrough”
+     * (strikethrough text), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs),
+     * “text_mention” (for users without usernames)
      *
      * @var string
      */
-    public $type;
+    private $type;
 
     /**
      * Offset in UTF-16 code units to the start of the entity
      *
      * @var integer
      */
-    public $offset;
+    private $offset;
 
     /**
      * Length of the entity in UTF-16 code units
      *
      * @var integer
      */
-    public $length;
+    private $length;
 
     /**
      * Optional. For “text_link” only, url that will be opened after user taps on the text
      *
      * @var string
      */
-    public $url;
+    private $url;
 
     /**
      * Optional. For “text_mention” only, the mentioned user
      *
      * @var User
      */
-    public $user;
+    private $user;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return int
+     */
+    public function getOffset()
+    {
+        return $this->offset;
+    }
+
+    /**
+     * @return int
+     */
+    public function getLength()
+    {
+        return $this->length;
+    }
+
+    /**
+     * @return string
+     */
+    public function getUrl()
+    {
+        return $this->url;
+    }
+
+    /**
+     * @return User
+     */
+    public function getUser()
+    {
+        return $this->user;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
@@ -112,6 +204,6 @@ class MessageEntity extends Generic
 
         $this->checkVarAndSet('offset', true);
         $this->checkVarAndSet('url', true);
-        $this->checkVarAndSet('user', true, 'User');
+        $this->checkVarAndSet('user', true, User::class);
     }
 }

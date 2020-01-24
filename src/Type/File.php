@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,40 +25,53 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * This object represents a file ready to be downloaded. The file can be downloaded via the link https://api.telegram.org/file/bot<token>/<file_path>. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling getFile [https://core.telegram.org/bots/api#getfile].
- * Maximum file size to download is 20 MB
+ * This object represents a file ready to be downloaded. The file can be downloaded via the link
+ * https://api.telegram.org/file/bot<token>/<file_path>. It is guaranteed that the link will be valid for at least 1
+ * hour. When the link expires, a new one can be requested by calling getFile.
+ * Note: Maximum file size to download is 20 MB
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class File extends Generic
 {
     /**
-     * Unique identifier for this file
+     * Identifier for this file, which can be used to download or reuse the file
      *
      * @var string
      */
-    public $file_id;
+    private $file_id;
+
+    /**
+     * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
+     * used to download or reuse the file.
+     *
+     * @var string
+     */
+    private $file_unique_id;
 
     /**
      * Optional. File size, if known
      *
      * @var integer
      */
-    public $file_size;
+    private $file_size;
 
     /**
      * Optional. File path. Use https://api.telegram.org/file/bot<token>/<file_path> to get the file.
      *
      * @var string
      */
-    public $file_path;
+    private $file_path;
 
     /**
      * @return string
      * @throws Exception
      */
-    public function getFileLink() {
+    public function getFileLink()
+    {
         $api = API::getInstance();
         $token = $api->getBotToken();
         if (!empty($token)) {
@@ -68,13 +81,47 @@ class File extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getFileId()
+    {
+        return $this->file_id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFileUniqueId()
+    {
+        return $this->file_unique_id;
+    }
+
+    /**
+     * @return int
+     */
+    public function getFileSize()
+    {
+        return $this->file_size;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFilePath()
+    {
+        return $this->file_path;
+    }
+
+    /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('file_id');
+        $this->checkVarAndSet('file_unique_id');
 
         $this->checkVarAndSet('file_size', true);
         $this->checkVarAndSet('file_path', true);

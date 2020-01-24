@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,68 +25,152 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents an audio file to be treated as music by the Telegram clients.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class Audio extends Generic
 {
     /**
-     * Unique identifier for this file
+     * Identifier for this file, which can be used to download or reuse the file
      *
      * @var string
      */
-    public $file_id;
+    private $file_id;
+
+    /**
+     * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
+     * used to download or reuse the file.
+     *
+     * @var string
+     */
+    private $file_unique_id;
 
     /**
      * Duration of the audio in seconds as defined by sender
      *
      * @var integer
      */
-    public $duration;
+    private $duration;
 
     /**
      * Optional. Performer of the audio as defined by sender or by audio tags
      *
      * @var string
      */
-    public $performer;
+    private $performer;
 
     /**
      * Optional. Title of the audio as defined by sender or by audio tags
      *
      * @var string
      */
-    public $title;
+    private $title;
 
     /**
      * Optional. MIME type of the file as defined by sender
      *
      * @var string
      */
-    public $mime_type;
+    private $mime_type;
 
     /**
      * Optional. File size
      *
      * @var integer
      */
-    public $file_size;
+    private $file_size;
+
+    /**
+     * Optional. Thumbnail of the album cover to which the music file belongs
+     *
+     * @var PhotoSize
+     */
+    private $thumb;
+
+    /**
+     * @return string
+     */
+    public function getFileId()
+    {
+        return $this->file_id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFileUniqueId()
+    {
+        return $this->file_unique_id;
+    }
+
+    /**
+     * @return int
+     */
+    public function getDuration()
+    {
+        return $this->duration;
+    }
+
+    /**
+     * @return string
+     */
+    public function getPerformer()
+    {
+        return $this->performer;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return string
+     */
+    public function getMimeType()
+    {
+        return $this->mime_type;
+    }
+
+    /**
+     * @return int
+     */
+    public function getFileSize()
+    {
+        return $this->file_size;
+    }
+
+    /**
+     * @return PhotoSize
+     */
+    public function getThumb()
+    {
+        return $this->thumb;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('file_id');
+        $this->checkVarAndSet('file_unique_id');
         $this->checkVarAndSet('duration');
 
         $this->checkVarAndSet('performer', true);
         $this->checkVarAndSet('title', true);
         $this->checkVarAndSet('mime_type', true);
         $this->checkVarAndSet('file_size', true);
+        $this->checkVarAndSet('thumb', true, PhotoSize::class);
     }
 }

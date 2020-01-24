@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,7 +28,7 @@ namespace Telegram\Type;
 /**
  * This object represents a sticker.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class Sticker extends Generic
 {
@@ -37,42 +37,42 @@ class Sticker extends Generic
      *
      * @var string
      */
-    public $file_id;
+    private $file_id;
 
     /**
      * Sticker width
      *
      * @var integer
      */
-    public $width;
+    private $width;
 
     /**
      * Sticker height
      *
      * @var integer
      */
-    public $height;
+    private $height;
 
     /**
      * Optional. Sticker thumbnail in .webp or .jpg format
      *
      * @var PhotoSize
      */
-    public $thumb;
+    private $thumb;
 
     /**
      * Optional. Emoji associated with the sticker
      *
      * @var string
      */
-    public $emoji;
+    private $emoji;
 
     /**
      * Optional. File size
      *
      * @var integer
      */
-    public $file_size;
+    private $file_size;
 
     /**
      * Run checks

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,35 +25,29 @@
 
 namespace Telegram\Type;
 
+use stdClass;
 use Telegram\Exception;
 
 /**
  * Abstract Class Type
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 abstract class Generic
 {
     /**
      * Данные для обработки
      *
-     * @var \stdClass
+     * @var stdClass
      */
     protected $_data = null;
 
     /**
-     * Run checks
-     *
-     * @return void
-     */
-    abstract public function _check();
-
-    /**
      * Type constructor.
      *
-     * @param \stdClass|null $data
+     * @param stdClass|null $data
      */
-    public function __construct(\stdClass $data = null)
+    public function __construct(stdClass $data = null)
     {
         if ($data !== null) {
             $this->_data = $data;
@@ -61,6 +55,13 @@ abstract class Generic
             $this->_check();
         }
     }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     */
+    abstract protected function _check();
 
     /**
      * @param string $name
@@ -106,14 +107,6 @@ abstract class Generic
     }
 
     /**
-     * @inheritdoc
-     */
-    public function __toString()
-    {
-        return json_encode($this->__toArray());
-    }
-
-    /**
      * @param bool $all
      *
      * @return array
@@ -133,53 +126,94 @@ abstract class Generic
     }
 
     /**
-     * @param $var
-     * @param bool $optional
+     * @inheritdoc
+     */
+    public function __toString()
+    {
+        return json_encode($this->__toArray());
+    }
+
+    /**
+     * @param             $var
+     * @param bool        $optional
+     * @param string|null $className
      *
-     * @return bool
      * @throws Exception
      */
-    protected function checkVar($var, $optional = false)
+    protected function checkVarAndSet($var, $optional = false, $className = null)
+    {
+        $this->checkVar($var, $optional, function ($var) use ($className) {
+            if ($this->_data !== null) {
+                if ($className === null) {
+                    $this->$var = $this->_data->$var;
+                } else {
+                    $this->$var = new $className($this->_data->$var);
+                }
+            } elseif ($className !== null) {
+                if (get_class($this->$var) !== $className) {
+                    $this->$var = new $className($this->$var);
+                }
+            }
+        });
+    }
+
+    /**
+     * @param               $var
+     * @param bool          $optional
+     * @param callable|null $callback
+     *
+     * @throws Exception
+     */
+    protected function checkVar($var, $optional = false, callable $callback = null)
     {
         if ($this->_data !== null) {
             if (!isset($this->_data->$var)) {
                 if ($optional === false) {
                     throw new Exception(sprintf('Variable "%s" expected in data', $var));
                 }
-                return false;
+                return;
             }
         } elseif (!isset($this->$var)) {
             if ($optional === false) {
                 throw new Exception(sprintf('Variable "%s" is required', $var));
             }
-            return false;
+            return;
         }
-        //$this->$var = $this->_data->$var;
-        return true;
+
+        if ($callback !== null) {
+            if (!is_callable($callback, false)) {
+                throw new Exception('Callable parameter is not a valid callable');
+            }
+            $callback($var);
+        }
     }
 
     /**
-     * @param $var
-     * @param bool $optional
+     * @param             $var
+     * @param bool        $optional
      * @param string|null $className
+     *
+     * @throws Exception
      */
-    protected function checkVarAndSet($var, $optional = false, $className = null)
+    protected function checkVarArrayAndSet($var, $optional = false, $className = null)
     {
-        if ($this->checkVar($var, $optional)) {
+        $this->checkVar($var, $optional, function ($var) use ($className) {
             if ($this->_data !== null) {
                 if ($className === null) {
                     $this->$var = $this->_data->$var;
                 } else {
-                    $className = __NAMESPACE__ . '\\' . $className;
-                    $this->$var = new $className($this->_data->$var);
+                    $this->$var = array_map(function ($item) use ($className) {
+                        return new $className($item);
+                    }, $this->_data->$var);
                 }
             } elseif ($className !== null) {
-                $className = __NAMESPACE__ . '\\' . $className;
                 if (get_class($this->$var) !== $className) {
-                    $this->$var = new $className($this->$var);
+                    $this->$var = array_map(function ($item) use ($className) {
+                        return new $className($item);
+                    }, $this->_data->$var);
                 }
             }
-        }
+        });
     }
 
     /**
@@ -204,7 +238,9 @@ abstract class Generic
         }
         if ($isset === false) {
             $last = array_pop($vars);
-            throw new Exception(sprintf('Exactly one of the fields "%s" or "%s" will be present', implode('", "', $vars), $last));
+            throw new Exception(
+                sprintf('Exactly one of the fields "%s" or "%s" will be present', implode('", "', $vars), $last)
+            );
         }
     }
 }

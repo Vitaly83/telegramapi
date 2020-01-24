@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * Represents the content of a contact message to be sent as the result of an inline query.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InputContactMessageContent extends InputMessageContent
 {
@@ -37,26 +39,66 @@ class InputContactMessageContent extends InputMessageContent
      *
      * @var string
      */
-    public $phone_number;
+    private $phone_number;
 
     /**
      * Contact's first name
      *
      * @var string
      */
-    public $first_name;
+    private $first_name;
 
     /**
      * Optional. Contact's last name
      *
      * @var string
      */
-    public $last_name;
+    private $last_name;
+
+    /**
+     * Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
+     *
+     * @var string
+     */
+    private $vcard;
+
+    /**
+     * @return string
+     */
+    public function getPhoneNumber()
+    {
+        return $this->phone_number;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFirstName()
+    {
+        return $this->first_name;
+    }
+
+    /**
+     * @return string
+     */
+    public function getLastName()
+    {
+        return $this->last_name;
+    }
+
+    /**
+     * @return string
+     */
+    public function getVcard()
+    {
+        return $this->vcard;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
@@ -64,5 +106,6 @@ class InputContactMessageContent extends InputMessageContent
         $this->checkVarAndSet('first_name');
 
         $this->checkVarAndSet('last_name', true);
+        $this->checkVarAndSet('vcard', true);
     }
 }

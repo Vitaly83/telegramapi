@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,7 +28,7 @@ namespace Telegram\Type;
 /**
  * Contains information about the current status of a webhook.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class WebhookInfo extends Generic
 {
@@ -37,49 +37,50 @@ class WebhookInfo extends Generic
      *
      * @var string
      */
-    public $url;
+    private $url;
 
     /**
      * True, if a custom certificate was provided for webhook certificate checks
      *
      * @var boolean
      */
-    public $has_custom_certificate;
+    private $has_custom_certificate;
 
     /**
      * Number of updates awaiting delivery
      *
      * @var integer
      */
-    public $pending_update_count;
+    private $pending_update_count;
 
     /**
      * Optional. Unix time for the most recent error that happened when trying to deliver an update via webhook
      *
      * @var integer
      */
-    public $last_error_date;
+    private $last_error_date;
 
     /**
-     * Optional. Error message in human-readable format for the most recent error that happened when trying to deliver an update via webhook
+     * Optional. Error message in human-readable format for the most recent error that happened when trying to deliver
+     * an update via webhook
      *
      * @var string
      */
-    public $last_error_message;
+    private $last_error_message;
 
     /**
      * Optional. Maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery
      *
      * @var integer
      */
-    public $max_connections;
+    private $max_connections;
 
     /**
      * Optional. A list of update types the bot is subscribed to. Defaults to all update types
      *
      * @var string[]
      */
-    public $allowed_updates;
+    private $allowed_updates;
 
     /**
      * Run checks

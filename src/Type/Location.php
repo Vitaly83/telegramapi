@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents a point on the map.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class Location extends Generic
 {
@@ -37,19 +39,36 @@ class Location extends Generic
      *
      * @var float
      */
-    public $longitude;
+    private $longitude;
 
     /**
      * Latitude as defined by sender
      *
      * @var float
      */
-    public $latitude;
+    private $latitude;
+
+    /**
+     * @return float
+     */
+    public function getLongitude()
+    {
+        return $this->longitude;
+    }
+
+    /**
+     * @return float
+     */
+    public function getLatitude()
+    {
+        return $this->latitude;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents a venue.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class Venue extends Generic
 {
@@ -37,40 +39,90 @@ class Venue extends Generic
      *
      * @var Location
      */
-    public $location;
+    private $location;
 
     /**
      * Name of the venue
      *
      * @var string
      */
-    public $title;
+    private $title;
 
     /**
      * Address of the venue
      *
      * @var string
      */
-    public $address;
+    private $address;
 
     /**
      * Optional. Foursquare identifier of the venue
      *
      * @var string
      */
-    public $foursquare_id;
+    private $foursquare_id;
+
+    /**
+     * Optional. Foursquare type of the venue. (For example, “arts_entertainment/default”,
+     * “arts_entertainment/aquarium” or “food/icecream”.)
+     *
+     * @var string
+     */
+    private $foursquare_type;
+
+    /**
+     * @return Location
+     */
+    public function getLocation()
+    {
+        return $this->location;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return string
+     */
+    public function getAddress()
+    {
+        return $this->address;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFoursquareId()
+    {
+        return $this->foursquare_id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFoursquareType()
+    {
+        return $this->foursquare_type;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
-        $this->checkVarAndSet('location', false, 'Location');
+        $this->checkVarAndSet('location', false, Location::class);
         $this->checkVarAndSet('title');
         $this->checkVarAndSet('address');
 
         $this->checkVarAndSet('foursquare_id', true);
+        $this->checkVarAndSet('foursquare_type', true);
     }
 }

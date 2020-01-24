@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,10 +25,13 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo.
+ * Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively,
+ * you can use input_message_content to send a message with the specified content instead of the photo.
  *
- * @package Telegram
+ * @package Telegram\Type
  */
 class InlineQueryResultPhoto extends InlineQueryResult
 {
@@ -37,82 +40,193 @@ class InlineQueryResultPhoto extends InlineQueryResult
      *
      * @var string
      */
-    public $type;
+    private $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    public $id;
+    private $id;
 
     /**
      * A valid URL of the photo. Photo must be in jpeg format. Photo size must not exceed 5MB
      *
      * @var string
      */
-    public $photo_url;
+    private $photo_url;
 
     /**
      * URL of the thumbnail for the photo
      *
      * @var string
      */
-    public $thumb_url;
+    private $thumb_url;
 
     /**
      * Optional. Width of the photo
      *
      * @var integer
      */
-    public $photo_width;
+    private $photo_width;
 
     /**
      * Optional. Height of the photo
      *
      * @var integer
      */
-    public $photo_height;
+    private $photo_height;
 
     /**
      * Optional. Title for the result
      *
      * @var string
      */
-    public $title;
+    private $title;
 
     /**
      * Optional. Short description of the result
      *
      * @var string
      */
-    public $description;
+    private $description;
 
     /**
-     * Optional. Caption of the photo to be sent, 0-200 characters
+     * Optional. Caption of the photo to be sent, 0-1024 characters
      *
      * @var string
      */
-    public $caption;
+    private $caption;
+
+    /**
+     * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
+     * in the media caption.
+     *
+     * @see https://core.telegram.org/bots/api#markdown-style
+     * @see https://core.telegram.org/bots/api#html-style
+     * @see https://core.telegram.org/bots/api#formatting-options
+     *
+     * @var string
+     */
+    private $parse_mode;
 
     /**
      * Optional. Inline keyboard attached to the message
      *
+     * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+     *
      * @var InlineKeyboardMarkup
      */
-    public $reply_markup;
+    private $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the photo
      *
      * @var InputMessageContent
      */
-    public $input_message_content;
+    private $input_message_content;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getPhotoUrl()
+    {
+        return $this->photo_url;
+    }
+
+    /**
+     * @return string
+     */
+    public function getThumbUrl()
+    {
+        return $this->thumb_url;
+    }
+
+    /**
+     * @return int
+     */
+    public function getPhotoWidth()
+    {
+        return $this->photo_width;
+    }
+
+    /**
+     * @return int
+     */
+    public function getPhotoHeight()
+    {
+        return $this->photo_height;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return string
+     */
+    public function getDescription()
+    {
+        return $this->description;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCaption()
+    {
+        return $this->caption;
+    }
+
+    /**
+     * @return string
+     */
+    public function getParseMode()
+    {
+        return $this->parse_mode;
+    }
+
+    /**
+     * @return InlineKeyboardMarkup
+     */
+    public function getReplyMarkup()
+    {
+        return $this->reply_markup;
+    }
+
+    /**
+     * @return InputMessageContent
+     */
+    public function getInputMessageContent()
+    {
+        return $this->input_message_content;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
@@ -126,7 +240,8 @@ class InlineQueryResultPhoto extends InlineQueryResult
         $this->checkVarAndSet('title', true);
         $this->checkVarAndSet('description', true);
         $this->checkVarAndSet('caption', true);
-        $this->checkVarAndSet('reply_markup', true, 'InlineKeyboardMarkup');
-        $this->checkVarAndSet('input_message_content', true, 'InputMessageContent');
+        $this->checkVarAndSet('parse_mode', true);
+        $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
+        $this->checkVarAndSet('input_message_content', true, InputMessageContent::class);
     }
 }
