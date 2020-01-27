@@ -1,0 +1,236 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * Contains information about documents or other Telegram Passport elements shared with the bot by the user.
+ *
+ * @package Telegram\Type
+ */
+class EncryptedPassportElement extends Generic
+{
+    const TYPE_PERSONAL_DETAILS       = 'personal_details';
+    const TYPE_PASSPORT               = 'passport';
+    const TYPE_DRIVER_LICENSE         = 'driver_license';
+    const TYPE_IDENTITY_CARD          = 'identity_card';
+    const TYPE_INTERNAL_PASSPORT      = 'internal_passport';
+    const TYPE_ADDRESS                = 'address';
+    const TYPE_UTILITY_BILL           = 'utility_bill';
+    const TYPE_BANK_STATEMENT         = 'bank_statement';
+    const TYPE_RENTAL_AGREEMENT       = 'rental_agreement';
+    const TYPE_PASSPORT_REGISTRATION  = 'passport_registration';
+    const TYPE_TEMPORARY_REGISTRATION = 'temporary_registration';
+    const TYPE_PHONE_NUMBER           = 'phone_number';
+    const TYPE_EMAIL                  = 'email';
+
+    /**
+     * Element type. One of “personal_details”, “passport”, “driver_license”, “identity_card”, “internal_passport”,
+     * “address”, “utility_bill”, “bank_statement”, “rental_agreement”, “passport_registration”,
+     * “temporary_registration”, “phone_number”, “email”.
+     *
+     * @var string
+     */
+    private $type;
+
+    /**
+     * Optional. Base64-encoded encrypted Telegram Passport element data provided by the user, available for
+     * “personal_details”, “passport”, “driver_license”, “identity_card”, “internal_passport” and “address” types. Can
+     * be decrypted and verified using the accompanying EncryptedCredentials.
+     *
+     * @var string
+     */
+    private $data;
+
+    /**
+     * Optional. User's verified phone number, available only for “phone_number” type
+     *
+     * @var string
+     */
+    private $phone_number;
+
+    /**
+     * Optional. User's verified email address, available only for “email” type
+     *
+     * @var string
+     */
+    private $email;
+
+    /**
+     * Optional. Array of encrypted files with documents provided by the user, available for “utility_bill”,
+     * “bank_statement”, “rental_agreement”, “passport_registration” and “temporary_registration” types. Files can be
+     * decrypted and verified using the accompanying EncryptedCredentials.
+     *
+     * @var PassportFile[]
+     */
+    private $files;
+
+    /**
+     * Optional. Encrypted file with the front side of the document, provided by the user. Available for “passport”,
+     * “driver_license”, “identity_card” and “internal_passport”. The file can be decrypted and verified using the
+     * accompanying EncryptedCredentials.
+     *
+     * @var PassportFile
+     */
+    private $front_side;
+
+    /**
+     * Optional. Encrypted file with the reverse side of the document, provided by the user. Available for
+     * “driver_license” and “identity_card”. The file can be decrypted and verified using the accompanying
+     * EncryptedCredentials.
+     *
+     * @var PassportFile
+     */
+    private $reverse_side;
+
+    /**
+     * Optional. Encrypted file with the selfie of the user holding a document, provided by the user; available for
+     * “passport”, “driver_license”, “identity_card” and “internal_passport”. The file can be decrypted and verified
+     * using the accompanying EncryptedCredentials.
+     *
+     * @var PassportFile
+     */
+    private $selfie;
+
+    /**
+     * Optional. Array of encrypted files with translated versions of documents provided by the user. Available if
+     * requested for “passport”, “driver_license”, “identity_card”, “internal_passport”, “utility_bill”,
+     * “bank_statement”, “rental_agreement”, “passport_registration” and “temporary_registration” types. Files can be
+     * decrypted and verified using the accompanying EncryptedCredentials.
+     *
+     * @var PassportFile[]
+     */
+    private $translation;
+
+    /**
+     * Base64-encoded element hash for using in PassportElementErrorUnspecified
+     *
+     * @var string
+     */
+    private $hash;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return string
+     */
+    public function getData()
+    {
+        return $this->data;
+    }
+
+    /**
+     * @return string
+     */
+    public function getPhoneNumber()
+    {
+        return $this->phone_number;
+    }
+
+    /**
+     * @return string
+     */
+    public function getEmail()
+    {
+        return $this->email;
+    }
+
+    /**
+     * @return PassportFile[]
+     */
+    public function getFiles()
+    {
+        return $this->files;
+    }
+
+    /**
+     * @return PassportFile
+     */
+    public function getFrontSide()
+    {
+        return $this->front_side;
+    }
+
+    /**
+     * @return PassportFile
+     */
+    public function getReverseSide()
+    {
+        return $this->reverse_side;
+    }
+
+    /**
+     * @return PassportFile
+     */
+    public function getSelfie()
+    {
+        return $this->selfie;
+    }
+
+    /**
+     * @return PassportFile[]
+     */
+    public function getTranslation()
+    {
+        return $this->translation;
+    }
+
+    /**
+     * @return string
+     */
+    public function getHash()
+    {
+        return $this->hash;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check()
+    {
+        $this->checkVarAndSet('type');
+        $this->checkVarAndSet('hash');
+
+        $this->checkVarAndSet('data', true);
+        $this->checkVarAndSet('phone_number', true);
+        $this->checkVarAndSet('email', true);
+        $this->checkVarArrayAndSet('files', true, PassportFile::class);
+        $this->checkVarAndSet('front_side', true, PassportFile::class);
+        $this->checkVarAndSet('reverse_side', true, PassportFile::class);
+        $this->checkVarAndSet('selfie', true, PassportFile::class);
+        $this->checkVarArrayAndSet('translation', true, PassportFile::class);
+    }
+}

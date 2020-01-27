@@ -25,6 +25,8 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents one row of the high scores table for a game.
  *
@@ -57,11 +59,12 @@ class GameHighScore extends Generic
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('position');
-        $this->checkVarAndSet('user', false, 'User');
+        $this->checkVarAndSet('user', false, User::class);
         $this->checkVarAndSet('score');
     }
 }

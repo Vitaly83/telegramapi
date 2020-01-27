@@ -1,0 +1,142 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * This object represents a shipping address.
+ *
+ * @package Telegram\Type
+ */
+class ShippingAddress extends Generic
+{
+    /**
+     * ISO 3166-1 alpha-2 country code
+     *
+     * @var string
+     */
+    private $country_code;
+
+    /**
+     * State, if applicable
+     *
+     * @var string
+     */
+    private $state;
+
+    /**
+     * City
+     *
+     * @var string
+     */
+    private $city;
+
+    /**
+     * First line for the address
+     *
+     * @var string
+     */
+    private $street_line1;
+
+    /**
+     * Second line for the address
+     *
+     * @var string
+     */
+    private $street_line2;
+
+    /**
+     * Address post code
+     *
+     * @var string
+     */
+    private $post_code;
+
+    /**
+     * @return string
+     */
+    public function getCountryCode()
+    {
+        return $this->country_code;
+    }
+
+    /**
+     * @return string
+     */
+    public function getState()
+    {
+        return $this->state;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCity()
+    {
+        return $this->city;
+    }
+
+    /**
+     * @return string
+     */
+    public function getStreetLine1()
+    {
+        return $this->street_line1;
+    }
+
+    /**
+     * @return string
+     */
+    public function getStreetLine2()
+    {
+        return $this->street_line2;
+    }
+
+    /**
+     * @return string
+     */
+    public function getPostCode()
+    {
+        return $this->post_code;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check()
+    {
+        $this->checkVarAndSet('country_code');
+        $this->checkVarAndSet('state');
+        $this->checkVarAndSet('city');
+        $this->checkVarAndSet('street_line1');
+        $this->checkVarAndSet('street_line2');
+        $this->checkVarAndSet('post_code');
+    }
+}

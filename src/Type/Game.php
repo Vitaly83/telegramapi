@@ -25,6 +25,8 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents a game. Use BotFather to create and edit games, their short names will act as unique
  * identifiers.
@@ -78,28 +80,67 @@ class Game extends Generic
     private $animation;
 
     /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return string
+     */
+    public function getDescription()
+    {
+        return $this->description;
+    }
+
+    /**
+     * @return PhotoSize[]
+     */
+    public function getPhoto()
+    {
+        return $this->photo;
+    }
+
+    /**
+     * @return string
+     */
+    public function getText()
+    {
+        return $this->text;
+    }
+
+    /**
+     * @return MessageEntity[]
+     */
+    public function getTextEntities()
+    {
+        return $this->text_entities;
+    }
+
+    /**
+     * @return Animation
+     */
+    public function getAnimation()
+    {
+        return $this->animation;
+    }
+
+    /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('title');
         $this->checkVarAndSet('description');
-        if ($this->checkVar('photo')) {
-            $this->photo = array();
-            foreach ($this->_data->photo as $photo) {
-                $this->photo[] = new PhotoSize($photo);
-            }
-        }
+        $this->checkVarArrayAndSet('photo', false, PhotoSize::class);
 
         $this->checkVarAndSet('text', true);
-        if ($this->checkVar('text_entities', true)) {
-            $this->text_entities = array();
-            foreach ($this->text_entities as $text_entity) {
-                $this->text_entities[] = new MessageEntity($text_entity);
-            }
-        }
-        $this->checkVarAndSet('animation', true, 'Animation');
+        $this->checkVarArrayAndSet('text_entities', true, MessageEntity::class);
+        $this->checkVarAndSet('animation', true, Animation::class);
     }
 }
