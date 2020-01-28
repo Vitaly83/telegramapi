@@ -38,6 +38,8 @@ namespace Telegram\Type;
  *  - PassportElementErrorTranslationFiles
  *  - PassportElementErrorUnspecified
  *
+ * @see     https://core.telegram.org/bots/api#passportelementerror
+ *
  * @package Telegram\Type
  */
 abstract class PassportElementError extends Generic

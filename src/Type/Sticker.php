@@ -25,19 +25,31 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents a sticker.
+ *
+ * @see     https://core.telegram.org/bots/api#sticker
  *
  * @package Telegram\Type
  */
 class Sticker extends Generic
 {
     /**
-     * Unique identifier for this file
+     * Identifier for this file, which can be used to download or reuse the file
      *
      * @var string
      */
     private $file_id;
+
+    /**
+     * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
+     * used to download or reuse the file.
+     *
+     * @var string
+     */
+    private $file_unique_id;
 
     /**
      * Sticker width
@@ -54,7 +66,16 @@ class Sticker extends Generic
     private $height;
 
     /**
-     * Optional. Sticker thumbnail in .webp or .jpg format
+     * True, if the sticker is animated
+     *
+     * @see https://telegram.org/blog/animated-stickers
+     *
+     * @var boolean
+     */
+    private $is_animated;
+
+    /**
+     * Optional. Sticker thumbnail in the .webp or .jpg format
      *
      * @var PhotoSize
      */
@@ -68,6 +89,20 @@ class Sticker extends Generic
     private $emoji;
 
     /**
+     * Optional. Name of the sticker set to which the sticker belongs
+     *
+     * @var string
+     */
+    private $set_name;
+
+    /**
+     * Optional. For mask stickers, the position where the mask should be placed
+     *
+     * @var MaskPosition
+     */
+    private $mask_position;
+
+    /**
      * Optional. File size
      *
      * @var integer
@@ -75,18 +110,103 @@ class Sticker extends Generic
     private $file_size;
 
     /**
+     * @return string
+     */
+    public function getFileId()
+    {
+        return $this->file_id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFileUniqueId()
+    {
+        return $this->file_unique_id;
+    }
+
+    /**
+     * @return int
+     */
+    public function getWidth()
+    {
+        return $this->width;
+    }
+
+    /**
+     * @return int
+     */
+    public function getHeight()
+    {
+        return $this->height;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsAnimated()
+    {
+        return $this->is_animated;
+    }
+
+    /**
+     * @return PhotoSize
+     */
+    public function getThumb()
+    {
+        return $this->thumb;
+    }
+
+    /**
+     * @return string
+     */
+    public function getEmoji()
+    {
+        return $this->emoji;
+    }
+
+    /**
+     * @return string
+     */
+    public function getSetName()
+    {
+        return $this->set_name;
+    }
+
+    /**
+     * @return MaskPosition
+     */
+    public function getMaskPosition()
+    {
+        return $this->mask_position;
+    }
+
+    /**
+     * @return int
+     */
+    public function getFileSize()
+    {
+        return $this->file_size;
+    }
+
+    /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('file_id');
+        $this->checkVarAndSet('file_unique_id');
         $this->checkVarAndSet('width');
         $this->checkVarAndSet('height');
+        $this->checkVarAndSet('is_animated');
 
-        $this->checkVarAndSet('thumb', true, 'PhotoSize');
+        $this->checkVarAndSet('thumb', true, PhotoSize::class);
         $this->checkVarAndSet('emoji', true);
+        $this->checkVarAndSet('set_name', true);
+        $this->checkVarAndSet('mask_position', true, MaskPosition::class);
         $this->checkVarAndSet('file_size', true);
     }
 }

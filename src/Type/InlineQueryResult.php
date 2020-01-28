@@ -49,6 +49,8 @@ namespace Telegram\Type;
  *  - InlineQueryResultVideo
  *  - InlineQueryResultVoice
  *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresult
+ *
  * @package Telegram\Type
  */
 abstract class InlineQueryResult extends Generic

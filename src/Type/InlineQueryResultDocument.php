@@ -34,6 +34,8 @@ use Telegram\Exception;
  *
  * Note: This will only work in Telegram versions released after 9 April, 2016. Older clients will ignore them.
  *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresultdocument
+ *
  * @package Telegram\Type
  */
 class InlineQueryResultDocument extends InlineQueryResult

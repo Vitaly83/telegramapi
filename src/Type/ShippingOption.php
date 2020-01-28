@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents one shipping option.
  *
+ * @see     https://core.telegram.org/bots/api#shippingoption
+ *
  * @package Telegram\Type
  */
 class ShippingOption extends Generic

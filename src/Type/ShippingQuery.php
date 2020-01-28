@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object contains information about an incoming shipping query.
  *
+ * @see     https://core.telegram.org/bots/api#shippingquery
+ *
  * @package Telegram\Type
  */
 class ShippingQuery extends Generic

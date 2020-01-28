@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents a point on the map.
  *
+ * @see     https://core.telegram.org/bots/api#location
+ *
  * @package Telegram\Type
  */
 class Location extends Generic

@@ -35,6 +35,8 @@ use Telegram\Exception;
  * Note: This will only work in Telegram versions released after 9 April, 2016 for static stickers and after 06 July,
  * 2019 for animated stickers. Older clients will ignore them.
  *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresultcachedsticker
+ *
  * @package Telegram\Type
  */
 class InlineQueryResultCachedSticker extends InlineQueryResult

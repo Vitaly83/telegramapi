@@ -31,6 +31,8 @@ use Telegram\Exception;
  * Represents an issue with the front side of a document. The error is considered resolved when the file with the front
  * side of the document changes.
  *
+ * @see     https://core.telegram.org/bots/api#passportelementerrorfrontside
+ *
  * @package Telegram\Type
  */
 class PassportElementErrorFrontSide extends PassportElementError

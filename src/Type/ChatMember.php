@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object contains information about one member of a chat.
  *
+ * @see     https://core.telegram.org/bots/api#chatmember
+ *
  * @package Telegram\Type
  */
 class ChatMember extends Generic

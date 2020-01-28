@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * Represents an audio file to be treated as music to be sent.
  *
+ * @see     https://core.telegram.org/bots/api#inputmediaaudio
+ *
  * @package Telegram\Type
  */
 class InputMediaAudio extends InputMedia

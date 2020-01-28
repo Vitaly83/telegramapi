@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * Describes actions that a non-administrator user is allowed to take in a chat.
  *
+ * @see     https://core.telegram.org/bots/api#chatpermissions
+ *
  * @package Telegram\Type
  */
 class ChatPermissions extends Generic

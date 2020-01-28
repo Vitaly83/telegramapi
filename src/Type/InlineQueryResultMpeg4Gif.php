@@ -32,6 +32,8 @@ use Telegram\Exception;
  * will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message
  * with the specified content instead of the animation.
  *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresultmpeg4gif
+ *
  * @package Telegram\Type
  */
 class InlineQueryResultMpeg4Gif extends InlineQueryResult

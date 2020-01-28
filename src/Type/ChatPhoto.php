@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents a chat photo.
  *
+ * @see     https://core.telegram.org/bots/api#chatphoto
+ *
  * @package Telegram\Type
  */
 class ChatPhoto extends Generic

@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * Contains information about documents or other Telegram Passport elements shared with the bot by the user.
  *
+ * @see     https://core.telegram.org/bots/api#encryptedpassportelement
+ *
  * @package Telegram\Type
  */
 class EncryptedPassportElement extends Generic

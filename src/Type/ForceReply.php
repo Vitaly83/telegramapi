@@ -32,8 +32,6 @@ use Telegram\Exception;
  * the user has selected the bot‘s message and tapped ’Reply'). This can be extremely useful if you want to create
  * user-friendly step-by-step interfaces without having to sacrifice privacy mode.
  *
- * @see     https://core.telegram.org/bots#privacy-mode
- *
  * Example: A poll bot for groups runs in privacy mode (only receives commands, replies to its messages and mentions).
  * There could be two ways to create a new poll:
  *  - Explain the user how to send a command with parameters (e.g. /newpoll question answer1 answer2). May be appealing
@@ -43,6 +41,9 @@ use Telegram\Exception;
  *
  * The last option is definitely more attractive. And if you use ForceReply in your bot‘s questions, it will receive
  * the user’s answers even if it only receives replies, commands and mentions — without any extra work for the user.
+ *
+ * @see     https://core.telegram.org/bots/api#forcereply
+ * @see     https://core.telegram.org/bots#privacy-mode
  *
  * @package Telegram\Type
  */

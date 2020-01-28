@@ -33,6 +33,7 @@ use Telegram\Exception;
  * Note: This will only work in Telegram versions released after 9 April, 2016. Older clients will display unsupported
  * message.
  *
+ * @see     https://core.telegram.org/bots/api#inlinekeyboardmarkup
  * @see     https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
  *
  * @package Telegram\Type

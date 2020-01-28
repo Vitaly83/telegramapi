@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents a phone contact.
  *
+ * @see     https://core.telegram.org/bots/api#contact
+ *
  * @package Telegram\Type
  */
 class Contact extends Generic

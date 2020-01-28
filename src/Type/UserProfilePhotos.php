@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represent a user's profile pictures.
  *
+ * @see     https://core.telegram.org/bots/api#userprofilephotos
+ *
  * @package Telegram\Type
  */
 class UserProfilePhotos extends Generic

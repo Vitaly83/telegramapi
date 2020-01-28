@@ -33,6 +33,8 @@ use Telegram\Exception;
  *
  * Note: This will only work in Telegram versions released after 9 April, 2016. Older clients will ignore them.
  *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresultaudio
+ *
  * @package Telegram\Type
  */
 class InlineQueryResultAudio extends InlineQueryResult

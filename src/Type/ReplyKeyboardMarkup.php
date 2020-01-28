@@ -30,6 +30,7 @@ use Telegram\Exception;
 /**
  * This object represents a custom keyboard with reply options (see Introduction to bots for details and examples).
  *
+ * @see     https://core.telegram.org/bots/api#replykeyboardmarkup
  * @see     https://core.telegram.org/bots#keyboards
  *
  * @package Telegram\Type

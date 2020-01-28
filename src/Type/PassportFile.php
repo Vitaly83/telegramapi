@@ -31,6 +31,8 @@ use Telegram\Exception;
  * This object represents a file uploaded to Telegram Passport. Currently all Telegram Passport files are in JPEG
  * format when decrypted and don't exceed 10MB.
  *
+ * @see     https://core.telegram.org/bots/api#passportfile
+ *
  * @package Telegram\Type
  */
 class PassportFile extends Generic
@@ -63,6 +65,38 @@ class PassportFile extends Generic
      * @var integer
      */
     private $file_date;
+
+    /**
+     * @return string
+     */
+    public function getFileId()
+    {
+        return $this->file_id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFileUniqueId()
+    {
+        return $this->file_unique_id;
+    }
+
+    /**
+     * @return int
+     */
+    public function getFileSize()
+    {
+        return $this->file_size;
+    }
+
+    /**
+     * @return int
+     */
+    public function getFileDate()
+    {
+        return $this->file_date;
+    }
 
     /**
      * Run checks

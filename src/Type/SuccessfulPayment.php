@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object contains basic information about a successful payment.
  *
+ * @see     https://core.telegram.org/bots/api#successfulpayment
+ *
  * @package Telegram\Type
  */
 class SuccessfulPayment extends Generic

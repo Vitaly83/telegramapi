@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents one special entity in a text message. For example, hashtags, usernames, URLs, etc.
  *
+ * @see     https://core.telegram.org/bots/api#messageentity
+ *
  * @package Telegram\Type
  */
 class MessageEntity extends Generic

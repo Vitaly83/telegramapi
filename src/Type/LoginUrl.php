@@ -32,12 +32,13 @@ use Telegram\Exception;
  * great replacement for the Telegram Login Widget when the user is coming from Telegram. All the user needs to do is
  * tap/click a button and confirm that they want to log in
  *
- * @see     https://core.telegram.org/widgets/login
- *
  * Note: Telegram apps support these buttons as of version 5.7.
- * @see     https://telegram.org/blog/privacy-discussions-web-bots#meet-seamless-web-bots
  *
  * Sample bot: @discussbot
+ *
+ * @see     https://core.telegram.org/bots/api#loginurl
+ * @see     https://core.telegram.org/widgets/login
+ * @see     https://telegram.org/blog/privacy-discussions-web-bots#meet-seamless-web-bots
  *
  * @package Telegram\Type
  */

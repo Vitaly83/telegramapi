@@ -28,6 +28,8 @@ namespace Telegram\Type;
 /**
  * A placeholder, currently holds no information. Use BotFather to set up your game.
  *
+ * @see     https://core.telegram.org/bots/api#callbackgame
+ *
  * @package Telegram\Type
  */
 class CallbackGame extends Generic

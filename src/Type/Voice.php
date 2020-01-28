@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents a voice note.
  *
+ * @see     https://core.telegram.org/bots/api#voice
+ *
  * @package Telegram\Type
  */
 class Voice extends Generic

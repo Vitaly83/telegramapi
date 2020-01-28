@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * Represents a link to an article or web page.
  *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresultarticle
+ *
  * @package Telegram\Type
  */
 class InlineQueryResultArticle extends InlineQueryResult

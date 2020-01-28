@@ -30,6 +30,7 @@ use Telegram\Exception;
 /**
  * This object represents a video message (available in Telegram apps as of v.4.0).
  *
+ * @see     https://core.telegram.org/bots/api#videonote
  * @see     https://telegram.org/blog/video-messages-and-telescope
  *
  * @package Telegram\Type

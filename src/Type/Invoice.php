@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object contains basic information about an invoice.
  *
+ * @see     https://core.telegram.org/bots/api#invoice
+ *
  * @package Telegram\Type
  */
 class Invoice extends Generic

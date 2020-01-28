@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents information about an order.
  *
+ * @see     https://core.telegram.org/bots/api#orderinfo
+ *
  * @package Telegram\Type
  */
 class OrderInfo extends Generic

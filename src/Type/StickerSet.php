@@ -1,0 +1,130 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * This object represents a sticker set.
+ *
+ * @see     https://core.telegram.org/bots/api#stickerset
+ *
+ * @package Telegram\Type
+ */
+class StickerSet extends Generic
+{
+    /**
+     * Sticker set name
+     *
+     * @var string
+     */
+    private $name;
+
+    /**
+     * Sticker set title
+     *
+     * @var string
+     */
+    private $title;
+
+    /**
+     * True, if the sticker set contains animated stickers
+     *
+     * @see https://telegram.org/blog/animated-stickers
+     *
+     * @var boolean
+     */
+    private $is_animated;
+
+    /**
+     * True, if the sticker set contains masks
+     *
+     * @var boolean
+     */
+    private $contains_masks;
+
+    /**
+     * List of all set stickers
+     *
+     * @var Sticker[]
+     */
+    private $stickers;
+
+    /**
+     * @return string
+     */
+    public function getName()
+    {
+        return $this->name;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsAnimated()
+    {
+        return $this->is_animated;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isContainsMasks()
+    {
+        return $this->contains_masks;
+    }
+
+    /**
+     * @return Sticker[]
+     */
+    public function getStickers()
+    {
+        return $this->stickers;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check()
+    {
+        $this->checkVarAndSet('name');
+        $this->checkVarAndSet('title');
+        $this->checkVarAndSet('is_animated');
+        $this->checkVarAndSet('contains_masks');
+        $this->checkVarArrayAndSet('stickers', false, Sticker::class);
+    }
+}

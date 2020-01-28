@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * Represents a photo to be sent.
  *
+ * @see     https://core.telegram.org/bots/api#inputmediaphoto
+ *
  * @package Telegram\Type
  */
 class InputMediaPhoto extends InputMedia

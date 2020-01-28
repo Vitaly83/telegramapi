@@ -33,6 +33,8 @@ namespace Telegram\Type;
  *  - InputMediaPhoto
  *  - InputMediaVideo
  *
+ * @https   ://core.telegram.org/bots/api#inputmedia
+ *
  * @package Telegram\Type
  */
 abstract class InputMedia extends Generic

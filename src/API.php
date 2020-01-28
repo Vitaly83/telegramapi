@@ -33,7 +33,10 @@ use Telegram\Type\User;
 use Telegram\Type\WebhookInfo;
 
 /**
- * Class API
+ * The Bot API is an HTTP-based interface created for developers keen on building bots for Telegram. To learn how to
+ * create and set up a bot, please consult our Introduction to Bots and Bot FAQ.
+ *
+ * @see     https://core.telegram.org/bots/api
  * @package Telegram
  */
 class API
@@ -198,7 +201,7 @@ class API
      * Перезагрузка вызовов
      *
      * @param string $name
-     * @param array $arguments
+     * @param array  $arguments
      *
      * @return mixed
      * @throws Exception
@@ -215,7 +218,7 @@ class API
      * Метод для выполнения запросов к API
      *
      * @param string $method
-     * @param array $params
+     * @param array  $params
      *
      * @return null|stdClass
      * @throws Exception
@@ -269,7 +272,7 @@ class API
     }
 
     /**
-     * @param $method
+     * @param       $method
      * @param array $params
      * @param array $required
      * @param array $optional
@@ -295,14 +298,35 @@ class API
      * Use this method to receive incoming updates using long polling (wiki). An Array of Update objects is returned.
      *
      * @param array $params
-     *  - offset            Integer         Optional    Identifier of the first update to be returned. Must be greater by one than the highest among the identifiers of previously received updates. By default, updates starting with the earliest unconfirmed update are returned. An update is considered confirmed as soon as getUpdates is called with an offset higher than its update_id. The negative offset can be specified to retrieve updates starting from -offset update from the end of the updates queue. All previous updates will forgotten.
-     *  - limit             Integer         Optional    Limits the number of updates to be retrieved. Values between 1—100 are accepted. Defaults to 100.
-     *  - timeout           Integer         Optional    Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive, short polling should be used for testing purposes only.
-     *  - allowed_updates   Array of String Optional    List the types of updates you want your bot to receive. For example, specify [“message”, “edited_channel_post”, “callback_query”] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all updates regardless of type (default). If not specified, the previous setting will be used.
-     *                                                  Please note that this parameter doesn't affect updates created before the call to the getUpdates, so unwanted updates may be received for a short period of time.
-     * Notes
-     * 1. This method will not work if an outgoing webhook is set up.
-     * 2. In order to avoid getting duplicate updates, recalculate offset after each server response.
+     *                                                  - offset            Integer         Optional    Identifier of
+     *                                                  the first update to be returned. Must be greater by one than
+     *                                                  the highest among the identifiers of previously received
+     *                                                  updates. By default, updates starting with the earliest
+     *                                                  unconfirmed update are returned. An update is considered
+     *                                                  confirmed as soon as getUpdates is called with an offset higher
+     *                                                  than its update_id. The negative offset can be specified to
+     *                                                  retrieve updates starting from -offset update from the end of
+     *                                                  the updates queue. All previous updates will forgotten.
+     *                                                  - limit             Integer         Optional    Limits the
+     *                                                  number of updates to be retrieved. Values between 1—100 are
+     *                                                  accepted. Defaults to 100.
+     *                                                  - timeout           Integer         Optional    Timeout in
+     *                                                  seconds for long polling. Defaults to 0, i.e. usual short
+     *                                                  polling. Should be positive, short polling should be used for
+     *                                                  testing purposes only.
+     *                                                  - allowed_updates   Array of String Optional    List the types
+     *                                                  of updates you want your bot to receive. For example, specify
+     *                                                  [“message”, “edited_channel_post”, “callback_query”] to only
+     *                                                  receive updates of these types. See Update for a complete list
+     *                                                  of available update types. Specify an empty list to receive all
+     *                                                  updates regardless of type (default). If not specified, the
+     *                                                  previous setting will be used. Please note that this parameter
+     *                                                  doesn't affect updates created before the call to the
+     *                                                  getUpdates, so unwanted updates may be received for a short
+     *                                                  period of time. Notes
+     *                                                  1. This method will not work if an outgoing webhook is set up.
+     *                                                  2. In order to avoid getting duplicate updates, recalculate
+     *                                                  offset after each server response.
      *
      * @return Update[]
      * @throws Exception
@@ -333,19 +357,40 @@ class API
     }
 
     /**
-     * Use this method to specify a url and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified url, containing a JSON-serialized Update. In case of an unsuccessful request, we will give up after a reasonable amount of attempts. Returns true.
-     * If you'd like to make sure that the Webhook request comes from Telegram, we recommend using a secret path in the URL, e.g. https://www.example.com/<token>. Since nobody else knows your bot‘s token, you can be pretty sure it’s us.
+     * Use this method to specify a url and receive incoming updates via an outgoing webhook. Whenever there is an
+     * update for the bot, we will send an HTTPS POST request to the specified url, containing a JSON-serialized
+     * Update. In case of an unsuccessful request, we will give up after a reasonable amount of attempts. Returns true.
+     * If you'd like to make sure that the Webhook request comes from Telegram, we recommend using a secret path in the
+     * URL, e.g. https://www.example.com/<token>. Since nobody else knows your bot‘s token, you can be pretty sure it’s
+     * us.
      *
      * @param array $params
-     *  - url               String          Required    HTTPS url to send updates to. Use an empty string to remove webhook integration
-     *  - certificate       InputFile       Optional    Upload your public key certificate so that the root certificate in use can be checked. See our self-signed guide for details.
-     *  - max_connections   Integer         Optional    Maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40. Use lower values to limit the load on your bot‘s server, and higher values to increase your bot’s throughput.
-     *  - allowed_updates   Array of String Optional    List the types of updates you want your bot to receive. For example, specify [“message”, “edited_channel_post”, “callback_query”] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all updates regardless of type (default). If not specified, the previous setting will be used.
-     *                                                  Please note that this parameter doesn't affect updates created before the call to the setWebhook, so unwanted updates may be received for a short period of time.
+     *                                                  - url               String          Required    HTTPS url to
+     *                                                  send updates to. Use an empty string to remove webhook
+     *                                                  integration
+     *                                                  - certificate       InputFile       Optional    Upload your
+     *                                                  public key certificate so that the root certificate in use can
+     *                                                  be checked. See our self-signed guide for details.
+     *                                                  - max_connections   Integer         Optional    Maximum allowed
+     *                                                  number of simultaneous HTTPS connections to the webhook for
+     *                                                  update delivery, 1-100. Defaults to 40. Use lower values to
+     *                                                  limit the load on your bot‘s server, and higher values to
+     *                                                  increase your bot’s throughput.
+     *                                                  - allowed_updates   Array of String Optional    List the types
+     *                                                  of updates you want your bot to receive. For example, specify
+     *                                                  [“message”, “edited_channel_post”, “callback_query”] to only
+     *                                                  receive updates of these types. See Update for a complete list
+     *                                                  of available update types. Specify an empty list to receive all
+     *                                                  updates regardless of type (default). If not specified, the
+     *                                                  previous setting will be used. Please note that this parameter
+     *                                                  doesn't affect updates created before the call to the
+     *                                                  setWebhook, so unwanted updates may be received for a short
+     *                                                  period of time.
      *
      * Notes
      * 1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.
-     * 2. To use a self-signed certificate, you need to upload your public key certificate using certificate parameter. Please upload as InputFile, sending a String will not work.
+     * 2. To use a self-signed certificate, you need to upload your public key certificate using certificate parameter.
+     * Please upload as InputFile, sending a String will not work.
      * 3. Ports currently supported for Webhooks: 443, 80, 88, 8443.
      * NEW! If you're having any trouble setting up webhooks, please check out this amazing guide to Webhooks.
      *
@@ -365,7 +410,7 @@ class API
             __FUNCTION__,
             $params,
             array(
-                'url'
+                'url',
             ),
             array(
                 'certificate',
@@ -377,7 +422,8 @@ class API
     }
 
     /**
-     * Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on success. Requires no parameters.
+     * Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on
+     * success. Requires no parameters.
      *
      * @return bool
      * @throws Exception
@@ -392,7 +438,8 @@ class API
     }
 
     /**
-     * Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url field empty.
+     * Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object.
+     * If the bot is using getUpdates, will return an object with the url field empty.
      *
      * @return WebhookInfo
      * @throws Exception
@@ -407,7 +454,8 @@ class API
     }
 
     /**
-     * A simple method for testing your bot's auth token. Requires no parameters. Returns basic information about the bot in form of a User object.
+     * A simple method for testing your bot's auth token. Requires no parameters. Returns basic information about the
+     * bot in form of a User object.
      *
      * @return User
      * @throws Exception
@@ -425,21 +473,30 @@ class API
      * Use this method to send text messages. On success, the sent Message is returned.
      *
      * @param array $params
-     *  - chat_id                   Integer|String  Required    Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     *  - chat_id                   Integer|String  Required    Unique identifier for the target chat or username of
+     *  the target channel (in the format @channelusername)
      *  - text                      String          Required    Text of the message to be sent
-     *  - parse_mode                String          Optional    Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in your bot's message.
+     *  - parse_mode                String          Optional    Send Markdown or HTML, if you want Telegram apps to
+     *  show bold, italic, fixed-width text or inline URLs in your bot's message.
      *  - disable_web_page_preview  Boolean         Optional    Disables link previews for links in this message
-     *  - disable_notification      Boolean         Optional    Sends the message silently. iOS users will not receive a notification, Android users will receive a notification with no sound.
+     *  - disable_notification      Boolean         Optional    Sends the message silently. iOS users will not receive
+     *  a notification, Android users will receive a notification with no sound.
      *  - reply_to_message_id       Integer         Optional    If the message is a reply, ID of the original message
-     *  - reply_markup              InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional    Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *  - reply_markup              InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional
+     *  Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard,
+     *  instructions to remove reply keyboard or to force a reply from the user.
      *
      * Formatting options
-     * The Bot API supports basic formatting for messages. You can use bold and italic text, as well as inline links and pre-formatted code in your bots' messages. Telegram clients will render them accordingly. You can use either markdown-style or HTML-style formatting.
+     * The Bot API supports basic formatting for messages. You can use bold and italic text, as well as inline links
+     * and pre-formatted code in your bots' messages. Telegram clients will render them accordingly. You can use either
+     * markdown-style or HTML-style formatting.
      *
-     * Note that Telegram clients will display an alert to the user before opening an inline link (‘Open this link?’ together with the full URL).
+     * Note that Telegram clients will display an alert to the user before opening an inline link (‘Open this link?’
+     * together with the full URL).
      *
      * Markdown style
-     * To use this mode, pass Markdown in the parse_mode field when using sendMessage. Use the following syntax in your message:
+     * To use this mode, pass Markdown in the parse_mode field when using sendMessage. Use the following syntax in your
+     * message:
      *     *bold text*
      *    _italic text_
      *    [text](http://www.example.com/)
@@ -449,7 +506,8 @@ class API
      *    ```
      *
      * HTML style
-     * To use this mode, pass HTML in the parse_mode field when using sendMessage. The following tags are currently supported:
+     * To use this mode, pass HTML in the parse_mode field when using sendMessage. The following tags are currently
+     * supported:
      *    <b>bold</b>, <strong>bold</strong>
      *    <i>italic</i>, <em>italic</em>
      *    <a href="http://www.example.com/">inline URL</a>
@@ -459,7 +517,8 @@ class API
      * Please note:
      * 1. Only the tags mentioned above are currently supported.
      * 2. Tags must not be nested.
-     * 3. All <, > and & symbols that are not a part of a tag or an HTML entity must be replaced with the corresponding HTML entities (< with &lt;, > with &gt; and & with &amp;).
+     * 3. All <, > and & symbols that are not a part of a tag or an HTML entity must be replaced with the corresponding
+     * HTML entities (< with &lt;, > with &gt; and & with &amp;).
      * 4. All numerical HTML entities are supported.
      * 5. The API currently supports only the following named HTML entities: &lt;, &gt;, &amp; and &quot;.
      *
@@ -501,10 +560,13 @@ class API
      * Use this method to forward messages of any kind. On success, the sent Message is returned.
      *
      * @param array $params
-     *  - chat_id               Integer|String  Required    Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     *  - from_chat_id          Integer|String  Required    Unique identifier for the chat where the original message was sent (or channel username in the format @channelusername)
+     *  - chat_id               Integer|String  Required    Unique identifier for the target chat or username of the
+     *  target channel (in the format @channelusername)
+     *  - from_chat_id          Integer|String  Required    Unique identifier for the chat where the original message
+     *  was sent (or channel username in the format @channelusername)
      *  - message_id            Integer         Required    Message identifier in the chat specified in from_chat_id
-     *  - disable_notification  Boolean         Optional    Sends the message silently. iOS users will not receive a notification, Android users will receive a notification with no sound.
+     *  - disable_notification  Boolean         Optional    Sends the message silently. iOS users will not receive a
+     *  notification, Android users will receive a notification with no sound.
      *
      * @return Message
      * @throws Exception
@@ -537,12 +599,19 @@ class API
      * Use this method to send photos. On success, the sent Message is returned.
      *
      * @param array $params
-     *  - chat_id               Integer|String      Required    Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     *  - photo                 InputFile|String    Required    Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data. More info on Sending Files »
-     *  - caption               String              Optional    Photo caption (may also be used when resending photos by file_id), 0-200 characters
-     *  - disable_notification  Boolean             Optional    Sends the message silently. iOS users will not receive a notification, Android users will receive a notification with no sound.
+     *  - chat_id               Integer|String      Required    Unique identifier for the target chat or username of
+     *  the target channel (in the format @channelusername)
+     *  - photo                 InputFile|String    Required    Photo to send. Pass a file_id as String to send a photo
+     *  that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo
+     *  from the Internet, or upload a new photo using multipart/form-data. More info on Sending Files »
+     *  - caption               String              Optional    Photo caption (may also be used when resending photos
+     *  by file_id), 0-200 characters
+     *  - disable_notification  Boolean             Optional    Sends the message silently. iOS users will not receive
+     *  a notification, Android users will receive a notification with no sound.
      *  - reply_to_message_id   Integer             Optional    If the message is a reply, ID of the original message
-     *  - reply_markup          InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional    Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *  - reply_markup          InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional
+     *  Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard,
+     *  instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception

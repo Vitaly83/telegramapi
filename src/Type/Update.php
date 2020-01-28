@@ -25,9 +25,13 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents an incoming update.
  * At most one of the optional parameters can be present in any given update.
+ *
+ * @see     https://core.telegram.org/bots/api#update
  *
  * @package Telegram\Type
  */
@@ -36,7 +40,8 @@ class Update extends Generic
     /**
      * The update‘s unique identifier. Update identifiers start from a certain positive number and increase
      * sequentially. This ID becomes especially handy if you’re using Webhooks, since it allows you to ignore repeated
-     * updates or to restore the correct update sequence, should they get out of order.
+     * updates or to restore the correct update sequence, should they get out of order. If there are no new updates for
+     * at least a week, then identifier of the next update will be chosen randomly instead of sequentially.
      *
      * @var integer
      */
@@ -78,7 +83,8 @@ class Update extends Generic
     private $inline_query;
 
     /**
-     * Optional. The result of an inline query that was chosen by a user and sent to their chat partner.
+     * Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our
+     * documentation on the feedback collecting for details on how to enable these updates for your bot.
      *
      * @var ChosenInlineResult
      */
@@ -92,21 +98,151 @@ class Update extends Generic
     private $callback_query;
 
     /**
+     * Optional. New incoming shipping query. Only for invoices with flexible price
+     *
+     * @var ShippingQuery
+     */
+    private $shipping_query;
+
+    /**
+     * Optional. New incoming pre-checkout query. Contains full information about checkout
+     *
+     * @var PreCheckoutQuery
+     */
+    private $pre_checkout_query;
+
+    /**
+     * Optional. New poll state. Bots receive only updates about stopped polls and polls, which are sent by the bot
+     *
+     * @var Poll
+     */
+    private $poll;
+
+    /**
+     * Optional. A user changed their answer in a non-anonymous poll. Bots receive new votes only in polls that were
+     * sent by the bot itself.
+     *
+     * @var PollAnswer
+     */
+    private $poll_answer;
+
+    /**
+     * @return int
+     */
+    public function getUpdateId()
+    {
+        return $this->update_id;
+    }
+
+    /**
+     * @return Message
+     */
+    public function getMessage()
+    {
+        return $this->message;
+    }
+
+    /**
+     * @return Message
+     */
+    public function getEditedMessage()
+    {
+        return $this->edited_message;
+    }
+
+    /**
+     * @return Message
+     */
+    public function getChannelPost()
+    {
+        return $this->channel_post;
+    }
+
+    /**
+     * @return Message
+     */
+    public function getEditedChannelPost()
+    {
+        return $this->edited_channel_post;
+    }
+
+    /**
+     * @return InlineQuery
+     */
+    public function getInlineQuery()
+    {
+        return $this->inline_query;
+    }
+
+    /**
+     * @return ChosenInlineResult
+     */
+    public function getChosenInlineResult()
+    {
+        return $this->chosen_inline_result;
+    }
+
+    /**
+     * @return CallbackQuery
+     */
+    public function getCallbackQuery()
+    {
+        return $this->callback_query;
+    }
+
+    /**
+     * @return ShippingQuery
+     */
+    public function getShippingQuery()
+    {
+        return $this->shipping_query;
+    }
+
+    /**
+     * @return PreCheckoutQuery
+     */
+    public function getPreCheckoutQuery()
+    {
+        return $this->pre_checkout_query;
+    }
+
+    /**
+     * @return Poll
+     */
+    public function getPoll()
+    {
+        return $this->poll;
+    }
+
+    /**
+     * @return PollAnswer
+     */
+    public function getPollAnswer()
+    {
+        return $this->poll_answer;
+    }
+
+    /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {
         $this->checkVarAndSet('update_id');
 
-        $this->checkVarAndSet('message', true, 'Message');
-        $this->checkVarAndSet('edited_message', true, 'Message');
-        $this->checkVarAndSet('channel_post', true, 'Message');
-        $this->checkVarAndSet('edited_channel_post', true, 'Message');
-        $this->checkVarAndSet('inline_query', true, 'InlineQuery');
-        $this->checkVarAndSet('chosen_inline_result', true, 'ChosenInlineResult');
-        $this->checkVarAndSet('callback_query', true, 'CallbackQuery');
+        $this->checkVarAndSet('message', true, Message::class);
+        $this->checkVarAndSet('edited_message', true, Message::class);
+        $this->checkVarAndSet('channel_post', true, Message::class);
+        $this->checkVarAndSet('edited_channel_post', true, Message::class);
+        $this->checkVarAndSet('inline_query', true, InlineQuery::class);
+        $this->checkVarAndSet('chosen_inline_result', true, ChosenInlineResult::class);
+        $this->checkVarAndSet('callback_query', true, CallbackQuery::class);
+        $this->checkVarAndSet('shipping_query', true, ShippingQuery::class);
+        $this->checkVarAndSet('pre_checkout_query', true, PreCheckoutQuery::class);
+        $this->checkVarAndSet('poll', true, Poll::class);
+        $this->checkVarAndSet('poll_answer', true, PollAnswer::class);
 
         $this->checkOneOf(array(
             'message',
@@ -116,6 +252,10 @@ class Update extends Generic
             'inline_query',
             'chosen_inline_result',
             'callback_query',
+            'shipping_query',
+            'pre_checkout_query',
+            'poll',
+            'poll_answer',
         ));
     }
 }

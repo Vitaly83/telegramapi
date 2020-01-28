@@ -33,12 +33,13 @@ use Telegram\Exception;
  * attached to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of
  * the fields data or game_short_name will be present.
  *
- * @see     https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
- * @see     https://core.telegram.org/bots/api#inline-mode
- *
  * NOTE: After the user presses a callback button, Telegram clients will display a progress bar until you call
  * answerCallbackQuery. It is, therefore, necessary to react by calling answerCallbackQuery even if no notification to
  * the user is needed (e.g., without specifying any of the optional parameters).
+ *
+ * @see     https://core.telegram.org/bots/api#callbackquery
+ * @see     https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+ * @see     https://core.telegram.org/bots/api#inline-mode
  *
  * @package Telegram\Type
  */

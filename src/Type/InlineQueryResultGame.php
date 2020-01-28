@@ -30,10 +30,11 @@ use Telegram\Exception;
 /**
  * Represents a Game.
  *
- * @see     https://core.telegram.org/bots/api#games
- *
  * Note: This will only work in Telegram versions released after October 1, 2016. Older clients will not display any
  * inline results if a game result is among them.
+ *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresultgame
+ * @see     https://core.telegram.org/bots/api#games
  *
  * @package Telegram\Type
  */

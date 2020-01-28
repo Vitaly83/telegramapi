@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents a portion of the price for goods or services.
  *
+ * @see     https://core.telegram.org/bots/api#labeledprice
+ *
  * @package Telegram\Type
  */
 class LabeledPrice extends Generic

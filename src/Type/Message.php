@@ -28,6 +28,8 @@ namespace Telegram\Type;
 /**
  * This object represents a message.
  *
+ * @see     https://core.telegram.org/bots/api#message
+ *
  * @package Telegram\Type
  */
 class Message extends Generic

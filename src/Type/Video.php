@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents a video file.
  *
+ * @see     https://core.telegram.org/bots/api#video
+ *
  * @package Telegram\Type
  */
 class Video extends Generic

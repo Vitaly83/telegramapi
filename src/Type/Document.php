@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents a general file (as opposed to photos, voice messages and audio files).
  *
+ * @see     https://core.telegram.org/bots/api#document
+ *
  * @package Telegram\Type
  */
 class Document extends Generic

@@ -33,6 +33,8 @@ namespace Telegram\Type;
  *  - InputVenueMessageContent
  *  - InputContactMessageContent
  *
+ * @see     https://core.telegram.org/bots/api#inputmessagecontent
+ *
  * @package Telegram\Type
  */
 abstract class InputMessageContent extends Generic

@@ -25,8 +25,12 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * Contains information about the current status of a webhook.
+ *
+ * @see     https://core.telegram.org/bots/api#webhookinfo
  *
  * @package Telegram\Type
  */
@@ -83,9 +87,66 @@ class WebhookInfo extends Generic
     private $allowed_updates;
 
     /**
+     * @return string
+     */
+    public function getUrl()
+    {
+        return $this->url;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isHasCustomCertificate()
+    {
+        return $this->has_custom_certificate;
+    }
+
+    /**
+     * @return int
+     */
+    public function getPendingUpdateCount()
+    {
+        return $this->pending_update_count;
+    }
+
+    /**
+     * @return int
+     */
+    public function getLastErrorDate()
+    {
+        return $this->last_error_date;
+    }
+
+    /**
+     * @return string
+     */
+    public function getLastErrorMessage()
+    {
+        return $this->last_error_message;
+    }
+
+    /**
+     * @return int
+     */
+    public function getMaxConnections()
+    {
+        return $this->max_connections;
+    }
+
+    /**
+     * @return string[]
+     */
+    public function getAllowedUpdates()
+    {
+        return $this->allowed_updates;
+    }
+
+    /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     public function _check()
     {

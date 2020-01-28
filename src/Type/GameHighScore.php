@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents one row of the high scores table for a game.
  *
+ * @see     https://core.telegram.org/bots/api#gamehighscore
+ *
  * @package Telegram\Type
  */
 class GameHighScore extends Generic
@@ -54,6 +56,30 @@ class GameHighScore extends Generic
      * @var integer
      */
     private $score;
+
+    /**
+     * @return int
+     */
+    public function getPosition()
+    {
+        return $this->position;
+    }
+
+    /**
+     * @return User
+     */
+    public function getUser()
+    {
+        return $this->user;
+    }
+
+    /**
+     * @return int
+     */
+    public function getScore()
+    {
+        return $this->score;
+    }
 
     /**
      * Run checks

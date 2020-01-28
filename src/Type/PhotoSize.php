@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents one size of a photo or a file / sticker thumbnail.
  *
+ * @see     https://core.telegram.org/bots/api#photosize
+ *
  * @package Telegram\Type
  */
 class PhotoSize extends Generic

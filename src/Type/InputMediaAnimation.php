@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * Represents an animation file (GIF or H.264/MPEG-4 AVC video without sound) to be sent.
  *
+ * @see     https://core.telegram.org/bots/api#inputmediaanimation
+ *
  * @package Telegram\Type
  */
 class InputMediaAnimation extends InputMedia

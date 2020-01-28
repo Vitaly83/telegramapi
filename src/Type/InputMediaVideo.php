@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * Represents a video to be sent.
  *
+ * @see     https://core.telegram.org/bots/api#inputmediavideo
+ *
  * @package Telegram\Type
  */
 class InputMediaVideo extends InputMedia

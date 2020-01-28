@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents one button of an inline keyboard. You must use exactly one of the optional fields.
  *
+ * @see     https://core.telegram.org/bots/api#inlinekeyboardbutton
+ *
  * @package Telegram\Type
  */
 class InlineKeyboardButton extends Generic

@@ -31,6 +31,8 @@ use Telegram\Exception;
  * Represents an issue with the translated version of a document. The error is considered resolved when a file with the
  * document translation change.
  *
+ * @see     https://core.telegram.org/bots/api#passportelementerrortranslationfiles
+ *
  * @package Telegram\Type
  */
 class PassportElementErrorTranslationFiles extends PassportElementError

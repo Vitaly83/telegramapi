@@ -33,6 +33,8 @@ use Telegram\Exception;
  * hour. When the link expires, a new one can be requested by calling getFile.
  * Note: Maximum file size to download is 20 MB
  *
+ * @see     https://core.telegram.org/bots/api#file
+ *
  * @package Telegram\Type
  */
 class File extends Generic

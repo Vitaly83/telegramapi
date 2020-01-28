@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents a venue.
  *
+ * @see     https://core.telegram.org/bots/api#venue
+ *
  * @package Telegram\Type
  */
 class Venue extends Generic

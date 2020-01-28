@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * Contains information about why a request was unsuccessful.
  *
+ * @see     https://core.telegram.org/bots/api#responseparameters
+ *
  * @package Telegram\Type
  */
 class ResponseParameters extends Generic

@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents a chat.
  *
+ * @see     https://core.telegram.org/bots/api#chat
+ *
  * @package Telegram\Type
  */
 class Chat extends Generic

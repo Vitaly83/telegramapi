@@ -31,6 +31,8 @@ use Telegram\Exception;
  * This object represents a game. Use BotFather to create and edit games, their short names will act as unique
  * identifiers.
  *
+ * @see     https://core.telegram.org/bots/api#game
+ *
  * @package Telegram\Type
  */
 class Game extends Generic

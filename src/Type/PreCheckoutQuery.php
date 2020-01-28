@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object contains information about an incoming pre-checkout query.
  *
+ * @see     https://core.telegram.org/bots/api#precheckoutquery
+ *
  * @package Telegram\Type
  */
 class PreCheckoutQuery extends Generic

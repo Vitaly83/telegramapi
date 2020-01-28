@@ -31,6 +31,8 @@ use Telegram\Exception;
  * Represents an issue with a document scan. The error is considered resolved when the file with the document scan
  * changes.
  *
+ * @see     https://core.telegram.org/bots/api#passportelementerrorfile
+ *
  * @package Telegram\Type
  */
 class PassportElementErrorFile extends PassportElementError

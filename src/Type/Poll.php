@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object contains information about a poll.
  *
+ * @see     https://core.telegram.org/bots/api#poll
+ *
  * @package Telegram\Type
  */
 class Poll extends Generic

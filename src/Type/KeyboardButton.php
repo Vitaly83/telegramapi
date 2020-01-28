@@ -29,10 +29,16 @@ use Telegram\Exception;
 
 /**
  * This object represents one button of the reply keyboard. For simple text buttons String can be used instead of this
- * object to specify text of the button. Optional fields are mutually exclusive.
+ * object to specify text of the button. Optional fields request_contact, request_location, and request_poll are
+ * mutually exclusive.
  *
  * Note: request_contact and request_location options will only work in Telegram versions released after 9 April, 2016.
- * Older clients will ignore them.
+ * Older clients will display unsupported message.
+ *
+ * Note: request_poll option will only work in Telegram versions released after 23 January, 2020. Older clients will
+ * display unsupported message.
+ *
+ * @see     https://core.telegram.org/bots/api#keyboardbutton
  *
  * @package Telegram\Type
  */
@@ -63,6 +69,14 @@ class KeyboardButton extends Generic
     private $request_location;
 
     /**
+     * Optional. If specified, the user will be asked to create a poll and send it to the bot when the button is
+     * pressed. Available in private chats only
+     *
+     * @var KeyboardButtonPollType
+     */
+    private $request_poll;
+
+    /**
      * @return string
      */
     public function getText()
@@ -87,6 +101,14 @@ class KeyboardButton extends Generic
     }
 
     /**
+     * @return KeyboardButtonPollType
+     */
+    public function getRequestPoll()
+    {
+        return $this->request_poll;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -98,5 +120,6 @@ class KeyboardButton extends Generic
 
         $this->checkVarAndSet('request_contact', true);
         $this->checkVarAndSet('request_location', true);
+        $this->checkVarAndSet('request_location', true, KeyboardButtonPollType::class);
     }
 }

@@ -35,6 +35,8 @@ use Telegram\Exception;
  * Note: If an InlineQueryResultVideo message contains an embedded video (e.g., YouTube), you must replace its content
  * using input_message_content.
  *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresultvideo
+ *
  * @package Telegram\Type
  */
 class InlineQueryResultVideo extends InlineQueryResult

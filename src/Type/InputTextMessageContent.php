@@ -30,6 +30,9 @@ use Telegram\Exception;
 /**
  * Represents the content of a text message to be sent as the result of an inline query.
  *
+ * @see     https://core.telegram.org/bots/api#inputtextmessagecontent
+ * @see     https://core.telegram.org/bots/api#inputmessagecontent
+ *
  * @package Telegram\Type
  */
 class InputTextMessageContent extends InputMessageContent

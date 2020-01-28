@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents an animation file (GIF or H.264/MPEG-4 AVC video without sound).
  *
+ * @see     https://core.telegram.org/bots/api#animation
+ *
  * @package Telegram\Type
  */
 class Animation extends Generic

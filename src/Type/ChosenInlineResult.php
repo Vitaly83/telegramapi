@@ -32,6 +32,9 @@ use Telegram\Exception;
  *
  * Note: It is necessary to enable inline feedback via @Botfather in order to receive these objects in updates.
  *
+ * @see     https://core.telegram.org/bots/api#choseninlineresult
+ * @see     https://core.telegram.org/bots/api#inlinequeryresult
+ *
  * @package Telegram\Type
  */
 class ChosenInlineResult extends Generic

@@ -32,6 +32,8 @@ use Telegram\Exception;
  * user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified
  * content instead of the video.
  *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresultcachedvideo
+ *
  * @package Telegram\Type
  */
 class InlineQueryResultCachedVideo extends InlineQueryResult

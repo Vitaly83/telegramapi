@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * Represents a general file to be sent.
  *
+ * @see     https://core.telegram.org/bots/api#inputmediadocument
+ *
  * @package Telegram\Type
  */
 class InputMediaDocument extends InputMedia

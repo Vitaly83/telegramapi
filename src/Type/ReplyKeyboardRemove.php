@@ -33,6 +33,8 @@ use Telegram\Exception;
  * exception is made for one-time keyboards that are hidden immediately after the user presses a button (see
  * ReplyKeyboardMarkup).
  *
+ * @see     https://core.telegram.org/bots/api#replykeyboardremove
+ *
  * @package Telegram\Type
  */
 class ReplyKeyboardRemove extends Generic
@@ -57,6 +59,22 @@ class ReplyKeyboardRemove extends Generic
      * @var boolean
      */
     private $selective;
+
+    /**
+     * @return bool
+     */
+    public function isRemoveKeyboard()
+    {
+        return $this->remove_keyboard;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isSelective()
+    {
+        return $this->selective;
+    }
 
     /**
      * Run checks

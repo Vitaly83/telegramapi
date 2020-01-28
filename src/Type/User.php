@@ -30,6 +30,8 @@ use Telegram\Exception;
 /**
  * This object represents a Telegram user or bot.
  *
+ * @see     https://core.telegram.org/bots/api#user
+ *
  * @package Telegram\Type
  */
 class User extends Generic
