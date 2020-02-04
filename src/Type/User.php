@@ -81,6 +81,27 @@ class User extends Generic
     private $language_code;
 
     /**
+     * Optional. True, if the bot can be invited to groups. Returned only in getMe.
+     *
+     * @var boolean
+     */
+    private $can_join_groups;
+
+    /**
+     * Optional. True, if privacy mode is disabled for the bot. Returned only in getMe.
+     *
+     * @var boolean
+     */
+    private $can_read_all_group_messages;
+
+    /**
+     * Optional. True, if the bot supports inline queries. Returned only in getMe.
+     *
+     * @var boolean
+     */
+    private $supports_inline_queries;
+
+    /**
      * @return int
      */
     public function getId()
@@ -129,6 +150,30 @@ class User extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isCanJoinGroups()
+    {
+        return $this->can_join_groups;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanReadAllGroupMessages()
+    {
+        return $this->can_read_all_group_messages;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isSupportsInlineQueries()
+    {
+        return $this->supports_inline_queries;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -143,5 +188,8 @@ class User extends Generic
         $this->checkVarAndSet('last_name', true);
         $this->checkVarAndSet('username', true);
         $this->checkVarAndSet('language_code', true);
+        $this->checkVarAndSet('can_join_groups', true);
+        $this->checkVarAndSet('can_read_all_group_messages', true);
+        $this->checkVarAndSet('supports_inline_queries', true);
     }
 }

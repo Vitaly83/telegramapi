@@ -36,6 +36,9 @@ use Telegram\Exception;
  */
 class Poll extends Generic
 {
+    const TYPE_REGULAR = 'regular';
+    const TYPE_QUIZ    = 'quiz';
+
     /**
      * Unique poll identifier
      *
@@ -58,11 +61,47 @@ class Poll extends Generic
     private $options;
 
     /**
+     * Total number of users that voted in the poll
+     *
+     * @var integer
+     */
+    private $total_voter_count;
+
+    /**
      * True, if the poll is closed
      *
      * @var boolean
      */
     private $is_closed;
+
+    /**
+     * True, if the poll is anonymous
+     *
+     * @var boolean
+     */
+    private $is_anonymous;
+
+    /**
+     * Poll type, currently can be “regular” or “quiz”
+     *
+     * @var string
+     */
+    private $type;
+
+    /**
+     * True, if the poll allows multiple answers
+     *
+     * @var boolean
+     */
+    private $allows_multiple_answers;
+
+    /**
+     * Optional. 0-based identifier of the correct answer option. Available only for polls in the quiz mode, which are
+     * closed, or was sent (not forwarded) by the bot or to the private chat with the bot.
+     *
+     * @var integer
+     */
+    private $correct_option_id;
 
     /**
      * @return string
@@ -89,11 +128,51 @@ class Poll extends Generic
     }
 
     /**
+     * @return int
+     */
+    public function getTotalVoterCount()
+    {
+        return $this->total_voter_count;
+    }
+
+    /**
      * @return bool
      */
     public function isIsClosed()
     {
         return $this->is_closed;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsAnonymous()
+    {
+        return $this->is_anonymous;
+    }
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isAllowsMultipleAnswers()
+    {
+        return $this->allows_multiple_answers;
+    }
+
+    /**
+     * @return int
+     */
+    public function getCorrectOptionId()
+    {
+        return $this->correct_option_id;
     }
 
     /**
@@ -107,6 +186,12 @@ class Poll extends Generic
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('question');
         $this->checkVarArrayAndSet('options', false, PollOption::class);
+        $this->checkVarAndSet('total_voter_count');
         $this->checkVarAndSet('is_closed');
+        $this->checkVarAndSet('is_anonymous');
+        $this->checkVarAndSet('type');
+        $this->checkVarAndSet('allows_multiple_answers');
+
+        $this->checkVarAndSet('correct_option_id', true);
     }
 }

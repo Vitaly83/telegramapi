@@ -154,6 +154,13 @@ class MessageEntity extends Generic
     private $user;
 
     /**
+     * Optional. For “pre” only, the programming language of the entity text
+     *
+     * @var string
+     */
+    private $language;
+
+    /**
      * @return string
      */
     public function getType()
@@ -194,6 +201,14 @@ class MessageEntity extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getLanguage()
+    {
+        return $this->language;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -207,5 +222,6 @@ class MessageEntity extends Generic
         $this->checkVarAndSet('offset', true);
         $this->checkVarAndSet('url', true);
         $this->checkVarAndSet('user', true, User::class);
+        $this->checkVarAndSet('language', true);
     }
 }
