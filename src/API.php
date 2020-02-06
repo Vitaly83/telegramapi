@@ -27,9 +27,30 @@ namespace Telegram;
 
 use CURLFile;
 use stdClass;
+use Telegram\Type\Chat;
+use Telegram\Type\ChatMember;
+use Telegram\Type\ChatPermissions;
+use Telegram\Type\File;
+use Telegram\Type\ForceReply;
+use Telegram\Type\GameHighScore;
+use Telegram\Type\InlineKeyboardMarkup;
+use Telegram\Type\InlineQueryResult;
+use Telegram\Type\InputFile;
+use Telegram\Type\InputMedia;
+use Telegram\Type\InputMediaPhoto;
+use Telegram\Type\InputMediaVideo;
+use Telegram\Type\LabeledPrice;
+use Telegram\Type\MaskPosition;
 use Telegram\Type\Message;
+use Telegram\Type\PassportElementError;
+use Telegram\Type\Poll;
+use Telegram\Type\ReplyKeyboardMarkup;
+use Telegram\Type\ReplyKeyboardRemove;
+use Telegram\Type\ShippingOption;
+use Telegram\Type\StickerSet;
 use Telegram\Type\Update;
 use Telegram\Type\User;
+use Telegram\Type\UserProfilePhotos;
 use Telegram\Type\WebhookInfo;
 
 /**
@@ -45,6 +66,14 @@ class API
      * API calls URL
      */
     const TELEGRAM_URL = 'https://api.telegram.org/bot%s/%s';
+
+    /**
+     * API methods params default value
+     */
+    const DEFAULT_OPTIONAL_VALUE = null;
+
+    const PARSE_MODE_MARKDOWN = 'Markdown';
+    const PARSE_MODE_HTML     = 'HTML';
 
     /**
      * @var API
@@ -293,355 +322,2160 @@ class API
         }
         return $this->request($method, $params);
     }
+    //
+    ///**
+    // * Use this method to receive incoming updates using long polling (wiki). An Array of Update objects is returned.
+    // *
+    // * @param array $params
+    // *                                                  - offset            Integer         Optional    Identifier of
+    // *                                                  the first update to be returned. Must be greater by one than
+    // *                                                  the highest among the identifiers of previously received
+    // *                                                  updates. By default, updates starting with the earliest
+    // *                                                  unconfirmed update are returned. An update is considered
+    // *                                                  confirmed as soon as getUpdates is called with an offset higher
+    // *                                                  than its update_id. The negative offset can be specified to
+    // *                                                  retrieve updates starting from -offset update from the end of
+    // *                                                  the updates queue. All previous updates will forgotten.
+    // *                                                  - limit             Integer         Optional    Limits the
+    // *                                                  number of updates to be retrieved. Values between 1—100 are
+    // *                                                  accepted. Defaults to 100.
+    // *                                                  - timeout           Integer         Optional    Timeout in
+    // *                                                  seconds for long polling. Defaults to 0, i.e. usual short
+    // *                                                  polling. Should be positive, short polling should be used for
+    // *                                                  testing purposes only.
+    // *                                                  - allowed_updates   Array of String Optional    List the types
+    // *                                                  of updates you want your bot to receive. For example, specify
+    // *                                                  [“message”, “edited_channel_post”, “callback_query”] to only
+    // *                                                  receive updates of these types. See Update for a complete list
+    // *                                                  of available update types. Specify an empty list to receive all
+    // *                                                  updates regardless of type (default). If not specified, the
+    // *                                                  previous setting will be used. Please note that this parameter
+    // *                                                  doesn't affect updates created before the call to the
+    // *                                                  getUpdates, so unwanted updates may be received for a short
+    // *                                                  period of time. Notes
+    // *                                                  1. This method will not work if an outgoing webhook is set up.
+    // *                                                  2. In order to avoid getting duplicate updates, recalculate
+    // *                                                  offset after each server response.
+    // *
+    // * @return Update[]
+    // * @throws Exception
+    // */
+    //public function getUpdates(array $params)
+    //{
+    //    /* @var stdClass $result */
+    //    $result = $this->call(
+    //        __FUNCTION__,
+    //        $params,
+    //        array(),
+    //        array(
+    //            'offset',
+    //            'limit',
+    //            'timeout',
+    //            'allowed_updates',
+    //        )
+    //    );
+    //    if (is_array($result)) {
+    //        foreach ($result as $key => $value) {
+    //            $result[$key] = new Update($value);
+    //        }
+    //    } else {
+    //        $result = array(new Update($result));
+    //    }
+    //    /* @var Update[] $result */
+    //    return $result;
+    //}
+    //
+    ///**
+    // * Use this method to specify a url and receive incoming updates via an outgoing webhook. Whenever there is an
+    // * update for the bot, we will send an HTTPS POST request to the specified url, containing a JSON-serialized
+    // * Update. In case of an unsuccessful request, we will give up after a reasonable amount of attempts. Returns true.
+    // * If you'd like to make sure that the Webhook request comes from Telegram, we recommend using a secret path in the
+    // * URL, e.g. https://www.example.com/<token>. Since nobody else knows your bot‘s token, you can be pretty sure it’s
+    // * us.
+    // *
+    // * @param array $params
+    // *                                                  - url               String          Required    HTTPS url to
+    // *                                                  send updates to. Use an empty string to remove webhook
+    // *                                                  integration
+    // *                                                  - certificate       InputFile       Optional    Upload your
+    // *                                                  public key certificate so that the root certificate in use can
+    // *                                                  be checked. See our self-signed guide for details.
+    // *                                                  - max_connections   Integer         Optional    Maximum allowed
+    // *                                                  number of simultaneous HTTPS connections to the webhook for
+    // *                                                  update delivery, 1-100. Defaults to 40. Use lower values to
+    // *                                                  limit the load on your bot‘s server, and higher values to
+    // *                                                  increase your bot’s throughput.
+    // *                                                  - allowed_updates   Array of String Optional    List the types
+    // *                                                  of updates you want your bot to receive. For example, specify
+    // *                                                  [“message”, “edited_channel_post”, “callback_query”] to only
+    // *                                                  receive updates of these types. See Update for a complete list
+    // *                                                  of available update types. Specify an empty list to receive all
+    // *                                                  updates regardless of type (default). If not specified, the
+    // *                                                  previous setting will be used. Please note that this parameter
+    // *                                                  doesn't affect updates created before the call to the
+    // *                                                  setWebhook, so unwanted updates may be received for a short
+    // *                                                  period of time.
+    // *
+    // * Notes
+    // * 1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.
+    // * 2. To use a self-signed certificate, you need to upload your public key certificate using certificate parameter.
+    // * Please upload as InputFile, sending a String will not work.
+    // * 3. Ports currently supported for Webhooks: 443, 80, 88, 8443.
+    // * NEW! If you're having any trouble setting up webhooks, please check out this amazing guide to Webhooks.
+    // *
+    // * @return bool
+    // * @throws Exception
+    // */
+    //public function setWebhook(array $params)
+    //{
+    //    $params = array_intersect_key($params, array(
+    //        'url'             => null,
+    //        'certificate'     => null,
+    //        'max_connections' => null,
+    //        'allowed_updates' => null,
+    //    ));
+    //    /* @var bool $result */
+    //    $result = $this->call(
+    //        __FUNCTION__,
+    //        $params,
+    //        array(
+    //            'url',
+    //        ),
+    //        array(
+    //            'certificate',
+    //            'max_connections',
+    //            'allowed_updates',
+    //        )
+    //    );
+    //    return $result;
+    //}
+    //
+    ///**
+    // * Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on
+    // * success. Requires no parameters.
+    // *
+    // * @return bool
+    // * @throws Exception
+    // */
+    //public function deleteWebhook()
+    //{
+    //    /* @var bool $result */
+    //    $result = $this->call(
+    //        __FUNCTION__
+    //    );
+    //    return $result;
+    //}
+    //
+    ///**
+    // * Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object.
+    // * If the bot is using getUpdates, will return an object with the url field empty.
+    // *
+    // * @return WebhookInfo
+    // * @throws Exception
+    // */
+    //public function getWebhookInfo()
+    //{
+    //    /* @var stdClass $result */
+    //    $result = $this->call(
+    //        __FUNCTION__
+    //    );
+    //    return new WebhookInfo($result);
+    //}
+    //
+    ///**
+    // * A simple method for testing your bot's auth token. Requires no parameters. Returns basic information about the
+    // * bot in form of a User object.
+    // *
+    // * @return User
+    // * @throws Exception
+    // */
+    //public function getMe()
+    //{
+    //    /* @var stdClass $result */
+    //    $result = $this->call(
+    //        __FUNCTION__
+    //    );
+    //    return new User($result);
+    //}
+    //
+    ///**
+    // * Use this method to send text messages. On success, the sent Message is returned.
+    // *
+    // * @param array $params
+    // *  - chat_id                   Integer|String  Required    Unique identifier for the target chat or username of
+    // *  the target channel (in the format @channelusername)
+    // *  - text                      String          Required    Text of the message to be sent
+    // *  - parse_mode                String          Optional    Send Markdown or HTML, if you want Telegram apps to
+    // *  show bold, italic, fixed-width text or inline URLs in your bot's message.
+    // *  - disable_web_page_preview  Boolean         Optional    Disables link previews for links in this message
+    // *  - disable_notification      Boolean         Optional    Sends the message silently. iOS users will not receive
+    // *  a notification, Android users will receive a notification with no sound.
+    // *  - reply_to_message_id       Integer         Optional    If the message is a reply, ID of the original message
+    // *  - reply_markup              InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional
+    // *  Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard,
+    // *  instructions to remove reply keyboard or to force a reply from the user.
+    // *
+    // * Formatting options
+    // * The Bot API supports basic formatting for messages. You can use bold and italic text, as well as inline links
+    // * and pre-formatted code in your bots' messages. Telegram clients will render them accordingly. You can use either
+    // * markdown-style or HTML-style formatting.
+    // *
+    // * Note that Telegram clients will display an alert to the user before opening an inline link (‘Open this link?’
+    // * together with the full URL).
+    // *
+    // * Markdown style
+    // * To use this mode, pass Markdown in the parse_mode field when using sendMessage. Use the following syntax in your
+    // * message:
+    // *     *bold text*
+    // *    _italic text_
+    // *    [text](http://www.example.com/)
+    // *    `inline fixed-width code`
+    // *    ```text
+    // *    pre-formatted fixed-width code block
+    // *    ```
+    // *
+    // * HTML style
+    // * To use this mode, pass HTML in the parse_mode field when using sendMessage. The following tags are currently
+    // * supported:
+    // *    <b>bold</b>, <strong>bold</strong>
+    // *    <i>italic</i>, <em>italic</em>
+    // *    <a href="http://www.example.com/">inline URL</a>
+    // *    <code>inline fixed-width code</code>
+    // *    <pre>pre-formatted fixed-width code block</pre>
+    // *
+    // * Please note:
+    // * 1. Only the tags mentioned above are currently supported.
+    // * 2. Tags must not be nested.
+    // * 3. All <, > and & symbols that are not a part of a tag or an HTML entity must be replaced with the corresponding
+    // * HTML entities (< with &lt;, > with &gt; and & with &amp;).
+    // * 4. All numerical HTML entities are supported.
+    // * 5. The API currently supports only the following named HTML entities: &lt;, &gt;, &amp; and &quot;.
+    // *
+    // * @return Message
+    // * @throws Exception
+    // */
+    //public function sendMessage(array $params)
+    //{
+    //    $params = array_intersect_key($params, array(
+    //        'chat_id'                  => null,
+    //        'text'                     => null,
+    //        'parse_mode'               => null,
+    //        'disable_web_page_preview' => null,
+    //        'disable_notification'     => null,
+    //        'reply_to_message_id'      => null,
+    //        'reply_markup'             => null,
+    //    ));
+    //    ($this->debug_id !== null) && $params['chat_id'] = $this->debug_id;
+    //    /* @var stdClass $result */
+    //    $result = $this->call(
+    //        __FUNCTION__,
+    //        $params,
+    //        array(
+    //            'chat_id',
+    //            'text',
+    //        ),
+    //        array(
+    //            'parse_mode',
+    //            'disable_web_page_preview',
+    //            'disable_notification',
+    //            'reply_to_message_id',
+    //            'reply_markup',
+    //        )
+    //    );
+    //    return new Message($result);
+    //}
+    //
+    ///**
+    // * Use this method to forward messages of any kind. On success, the sent Message is returned.
+    // *
+    // * @param array $params
+    // *  - chat_id               Integer|String  Required    Unique identifier for the target chat or username of the
+    // *  target channel (in the format @channelusername)
+    // *  - from_chat_id          Integer|String  Required    Unique identifier for the chat where the original message
+    // *  was sent (or channel username in the format @channelusername)
+    // *  - message_id            Integer         Required    Message identifier in the chat specified in from_chat_id
+    // *  - disable_notification  Boolean         Optional    Sends the message silently. iOS users will not receive a
+    // *  notification, Android users will receive a notification with no sound.
+    // *
+    // * @return Message
+    // * @throws Exception
+    // */
+    //public function forwardMessage(array $params)
+    //{
+    //    $params = array_intersect_key($params, array(
+    //        'chat_id'              => null,
+    //        'from_chat_id'         => null,
+    //        'message_id'           => null,
+    //        'disable_notification' => null,
+    //    ));
+    //    /* @var stdClass $result */
+    //    $result = $this->call(
+    //        __FUNCTION__,
+    //        $params,
+    //        array(
+    //            'chat_id',
+    //            'from_chat_id',
+    //            'message_id',
+    //        ),
+    //        array(
+    //            'disable_notification',
+    //        )
+    //    );
+    //    return new Message($result);
+    //}
+    //
+    ///**
+    // * Use this method to send photos. On success, the sent Message is returned.
+    // *
+    // * @param array $params
+    // *  - chat_id               Integer|String      Required    Unique identifier for the target chat or username of
+    // *  the target channel (in the format @channelusername)
+    // *  - photo                 InputFile|String    Required    Photo to send. Pass a file_id as String to send a photo
+    // *  that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo
+    // *  from the Internet, or upload a new photo using multipart/form-data. More info on Sending Files »
+    // *  - caption               String              Optional    Photo caption (may also be used when resending photos
+    // *  by file_id), 0-200 characters
+    // *  - disable_notification  Boolean             Optional    Sends the message silently. iOS users will not receive
+    // *  a notification, Android users will receive a notification with no sound.
+    // *  - reply_to_message_id   Integer             Optional    If the message is a reply, ID of the original message
+    // *  - reply_markup          InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional
+    // *  Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard,
+    // *  instructions to remove reply keyboard or to force a reply from the user.
+    // *
+    // * @return Message
+    // * @throws Exception
+    // */
+    //public function sendPhoto(array $params)
+    //{
+    //    $params = array_intersect_key($params, array(
+    //        'chat_id'              => null,
+    //        'photo'                => null,
+    //        'caption'              => null,
+    //        'disable_notification' => null,
+    //        'reply_to_message_id'  => null,
+    //        'reply_markup'         => null,
+    //    ));
+    //    ($this->debug_id !== null) && $params['chat_id'] = $this->debug_id;
+    //    /* @var stdClass $result */
+    //    $result = $this->call(
+    //        __FUNCTION__,
+    //        $params,
+    //        array(
+    //            'chat_id',
+    //            'photo',
+    //        ),
+    //        array(
+    //            'caption',
+    //            'disable_notification',
+    //            'reply_to_message_id',
+    //            'reply_markup',
+    //        )
+    //    );
+    //    return new Message($result);
+    //}
 
     /**
      * Use this method to receive incoming updates using long polling (wiki). An Array of Update objects is returned.
      *
-     * @param array $params
-     *                                                  - offset            Integer         Optional    Identifier of
-     *                                                  the first update to be returned. Must be greater by one than
-     *                                                  the highest among the identifiers of previously received
-     *                                                  updates. By default, updates starting with the earliest
-     *                                                  unconfirmed update are returned. An update is considered
-     *                                                  confirmed as soon as getUpdates is called with an offset higher
-     *                                                  than its update_id. The negative offset can be specified to
-     *                                                  retrieve updates starting from -offset update from the end of
-     *                                                  the updates queue. All previous updates will forgotten.
-     *                                                  - limit             Integer         Optional    Limits the
-     *                                                  number of updates to be retrieved. Values between 1—100 are
-     *                                                  accepted. Defaults to 100.
-     *                                                  - timeout           Integer         Optional    Timeout in
-     *                                                  seconds for long polling. Defaults to 0, i.e. usual short
-     *                                                  polling. Should be positive, short polling should be used for
-     *                                                  testing purposes only.
-     *                                                  - allowed_updates   Array of String Optional    List the types
-     *                                                  of updates you want your bot to receive. For example, specify
-     *                                                  [“message”, “edited_channel_post”, “callback_query”] to only
-     *                                                  receive updates of these types. See Update for a complete list
-     *                                                  of available update types. Specify an empty list to receive all
-     *                                                  updates regardless of type (default). If not specified, the
-     *                                                  previous setting will be used. Please note that this parameter
-     *                                                  doesn't affect updates created before the call to the
-     *                                                  getUpdates, so unwanted updates may be received for a short
-     *                                                  period of time. Notes
-     *                                                  1. This method will not work if an outgoing webhook is set up.
-     *                                                  2. In order to avoid getting duplicate updates, recalculate
-     *                                                  offset after each server response.
+     * Notes:
+     * 1. This method will not work if an outgoing webhook is set up.
+     * 2. In order to avoid getting duplicate updates, recalculate offset after each server response.
+     *
+     * @see https://core.telegram.org/bots/api#getupdates
+     * @see https://en.wikipedia.org/wiki/Push_technology#Long_polling
+     *
+     * @param integer  $offset          Optional. Identifier of the first update to be returned. Must be greater by one
+     *                                  than the highest among the identifiers of previously received updates. By
+     *                                  default, updates starting with the earliest unconfirmed update are returned. An
+     *                                  update is considered confirmed as soon as getUpdates is called with an offset
+     *                                  higher than its update_id. The negative offset can be specified to retrieve
+     *                                  updates starting from -offset update from the end of the updates queue. All
+     *                                  previous updates will forgotten.
+     * @param integer  $limit           Optional. Limits the number of updates to be retrieved. Values between 1—100 are
+     *                                  accepted. Defaults to 100.
+     * @param integer  $timeout         Optional. Timeout in seconds for long polling. Defaults to 0, i.e. usual short
+     *                                  polling. Should be positive, short polling should be used for testing purposes
+     *                                  only.
+     * @param string[] $allowed_updates Optional. A JSON-serialized list of the update types you want your bot to
+     *                                  receive. For example, specify [“message”, “edited_channel_post”,
+     *                                  “callback_query”] to only receive updates of these types. See Update for a
+     *                                  complete list of available update types. Specify an empty list to receive all
+     *                                  updates regardless of type (default). If not specified, the previous setting
+     *                                  will be used. Please note that this parameter doesn't affect updates created
+     *                                  before the call to the getUpdates, so unwanted updates may be received for a
+     *                                  short period of time.
      *
      * @return Update[]
-     * @throws Exception
      */
-    public function getUpdates(array $params)
-    {
-        /* @var stdClass $result */
-        $result = $this->call(
-            __FUNCTION__,
-            $params,
-            array(),
-            array(
-                'offset',
-                'limit',
-                'timeout',
-                'allowed_updates',
-            )
-        );
-        if (is_array($result)) {
-            foreach ($result as $key => $value) {
-                $result[$key] = new Update($value);
-            }
-        } else {
-            $result = array(new Update($result));
-        }
-        /* @var Update[] $result */
-        return $result;
+    public function getUpdates(
+        $offset = self::DEFAULT_OPTIONAL_VALUE,
+        $limit = self::DEFAULT_OPTIONAL_VALUE,
+        $timeout = self::DEFAULT_OPTIONAL_VALUE,
+        array $allowed_updates = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return array();
     }
 
     /**
      * Use this method to specify a url and receive incoming updates via an outgoing webhook. Whenever there is an
      * update for the bot, we will send an HTTPS POST request to the specified url, containing a JSON-serialized
-     * Update. In case of an unsuccessful request, we will give up after a reasonable amount of attempts. Returns true.
+     * Update. In case of an unsuccessful request, we will give up after a reasonable amount of attempts. Returns True
+     * on success.
+     *
      * If you'd like to make sure that the Webhook request comes from Telegram, we recommend using a secret path in the
      * URL, e.g. https://www.example.com/<token>. Since nobody else knows your bot‘s token, you can be pretty sure it’s
      * us.
-     *
-     * @param array $params
-     *                                                  - url               String          Required    HTTPS url to
-     *                                                  send updates to. Use an empty string to remove webhook
-     *                                                  integration
-     *                                                  - certificate       InputFile       Optional    Upload your
-     *                                                  public key certificate so that the root certificate in use can
-     *                                                  be checked. See our self-signed guide for details.
-     *                                                  - max_connections   Integer         Optional    Maximum allowed
-     *                                                  number of simultaneous HTTPS connections to the webhook for
-     *                                                  update delivery, 1-100. Defaults to 40. Use lower values to
-     *                                                  limit the load on your bot‘s server, and higher values to
-     *                                                  increase your bot’s throughput.
-     *                                                  - allowed_updates   Array of String Optional    List the types
-     *                                                  of updates you want your bot to receive. For example, specify
-     *                                                  [“message”, “edited_channel_post”, “callback_query”] to only
-     *                                                  receive updates of these types. See Update for a complete list
-     *                                                  of available update types. Specify an empty list to receive all
-     *                                                  updates regardless of type (default). If not specified, the
-     *                                                  previous setting will be used. Please note that this parameter
-     *                                                  doesn't affect updates created before the call to the
-     *                                                  setWebhook, so unwanted updates may be received for a short
-     *                                                  period of time.
      *
      * Notes
      * 1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.
      * 2. To use a self-signed certificate, you need to upload your public key certificate using certificate parameter.
      * Please upload as InputFile, sending a String will not work.
      * 3. Ports currently supported for Webhooks: 443, 80, 88, 8443.
+     *
      * NEW! If you're having any trouble setting up webhooks, please check out this amazing guide to Webhooks.
      *
-     * @return bool
-     * @throws Exception
+     * @see https://core.telegram.org/bots/api#setwebhook
+     * @see https://core.telegram.org/bots/self-signed
+     * @see https://core.telegram.org/bots/webhooks
+     *
+     * @param string    $url             HTTPS url to send updates to. Use an empty string to remove webhook
+     *                                   integration
+     * @param InputFile $certificate     Optional. Upload your public key certificate so that the root certificate in
+     *                                   use can be checked. See our self-signed guide for details.
+     * @param integer   $max_connections Optional. Maximum allowed number of simultaneous HTTPS connections to the
+     *                                   webhook for update delivery, 1-100. Defaults to 40. Use lower values to limit
+     *                                   the load on your bot‘s server, and higher values to increase your bot’s
+     *                                   throughput.
+     * @param string[]  $allowed_updates Optional. A JSON-serialized list of the update types you want your bot to
+     *                                   receive. For example, specify [“message”, “edited_channel_post”,
+     *                                   “callback_query”] to only receive updates of these types. See Update for a
+     *                                   complete list of available update types. Specify an empty list to receive all
+     *                                   updates regardless of type (default). If not specified, the previous setting
+     *                                   will be used. Please note that this parameter doesn't affect updates created
+     *                                   before the call to the setWebhook, so unwanted updates may be received for a
+     *                                   short period of time.
+     *
+     * @return boolean
      */
-    public function setWebhook(array $params)
-    {
-        $params = array_intersect_key($params, array(
-            'url'             => null,
-            'certificate'     => null,
-            'max_connections' => null,
-            'allowed_updates' => null,
-        ));
-        /* @var bool $result */
-        $result = $this->call(
-            __FUNCTION__,
-            $params,
-            array(
-                'url',
-            ),
-            array(
-                'certificate',
-                'max_connections',
-                'allowed_updates',
-            )
-        );
-        return $result;
+    public function setWebhook(
+        $url,
+        InputFile $certificate = self::DEFAULT_OPTIONAL_VALUE,
+        $max_connections = self::DEFAULT_OPTIONAL_VALUE,
+        array $allowed_updates = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return true;
     }
 
     /**
      * Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on
      * success. Requires no parameters.
      *
-     * @return bool
-     * @throws Exception
+     * @see https://core.telegram.org/bots/api#deletewebhook
+     *
+     * @return boolean
      */
     public function deleteWebhook()
     {
-        /* @var bool $result */
-        $result = $this->call(
-            __FUNCTION__
-        );
-        return $result;
+        return true;
     }
 
     /**
      * Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object.
      * If the bot is using getUpdates, will return an object with the url field empty.
      *
+     * @see https://core.telegram.org/bots/api#getwebhookinfo
+     *
      * @return WebhookInfo
-     * @throws Exception
      */
     public function getWebhookInfo()
     {
-        /* @var stdClass $result */
-        $result = $this->call(
-            __FUNCTION__
-        );
-        return new WebhookInfo($result);
+        return null;
     }
 
     /**
      * A simple method for testing your bot's auth token. Requires no parameters. Returns basic information about the
      * bot in form of a User object.
      *
+     * @see https://core.telegram.org/bots/api#getme
+     *
      * @return User
-     * @throws Exception
      */
     public function getMe()
     {
-        /* @var stdClass $result */
-        $result = $this->call(
-            __FUNCTION__
-        );
-        return new User($result);
+        return null;
     }
 
     /**
      * Use this method to send text messages. On success, the sent Message is returned.
      *
-     * @param array $params
-     *  - chat_id                   Integer|String  Required    Unique identifier for the target chat or username of
-     *  the target channel (in the format @channelusername)
-     *  - text                      String          Required    Text of the message to be sent
-     *  - parse_mode                String          Optional    Send Markdown or HTML, if you want Telegram apps to
-     *  show bold, italic, fixed-width text or inline URLs in your bot's message.
-     *  - disable_web_page_preview  Boolean         Optional    Disables link previews for links in this message
-     *  - disable_notification      Boolean         Optional    Sends the message silently. iOS users will not receive
-     *  a notification, Android users will receive a notification with no sound.
-     *  - reply_to_message_id       Integer         Optional    If the message is a reply, ID of the original message
-     *  - reply_markup              InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional
-     *  Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard,
-     *  instructions to remove reply keyboard or to force a reply from the user.
+     * @see https://core.telegram.org/bots/api#sendmessage
      *
-     * Formatting options
-     * The Bot API supports basic formatting for messages. You can use bold and italic text, as well as inline links
-     * and pre-formatted code in your bots' messages. Telegram clients will render them accordingly. You can use either
-     * markdown-style or HTML-style formatting.
-     *
-     * Note that Telegram clients will display an alert to the user before opening an inline link (‘Open this link?’
-     * together with the full URL).
-     *
-     * Markdown style
-     * To use this mode, pass Markdown in the parse_mode field when using sendMessage. Use the following syntax in your
-     * message:
-     *     *bold text*
-     *    _italic text_
-     *    [text](http://www.example.com/)
-     *    `inline fixed-width code`
-     *    ```text
-     *    pre-formatted fixed-width code block
-     *    ```
-     *
-     * HTML style
-     * To use this mode, pass HTML in the parse_mode field when using sendMessage. The following tags are currently
-     * supported:
-     *    <b>bold</b>, <strong>bold</strong>
-     *    <i>italic</i>, <em>italic</em>
-     *    <a href="http://www.example.com/">inline URL</a>
-     *    <code>inline fixed-width code</code>
-     *    <pre>pre-formatted fixed-width code block</pre>
-     *
-     * Please note:
-     * 1. Only the tags mentioned above are currently supported.
-     * 2. Tags must not be nested.
-     * 3. All <, > and & symbols that are not a part of a tag or an HTML entity must be replaced with the corresponding
-     * HTML entities (< with &lt;, > with &gt; and & with &amp;).
-     * 4. All numerical HTML entities are supported.
-     * 5. The API currently supports only the following named HTML entities: &lt;, &gt;, &amp; and &quot;.
+     * @param integer|string                                                          $chat_id                  Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param string                                                                  $text                     Text of the message to be sent
+     * @param string                                                                  $parse_mode               Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in your bot's message.
+     * @param boolean                                                                 $disable_web_page_preview Optional. Disables link previews for links in this message
+     * @param boolean                                                                 $disable_notification     Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id      Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup             Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
-     * @throws Exception
+     *
      */
-    public function sendMessage(array $params)
-    {
-        $params = array_intersect_key($params, array(
-            'chat_id'                  => null,
-            'text'                     => null,
-            'parse_mode'               => null,
-            'disable_web_page_preview' => null,
-            'disable_notification'     => null,
-            'reply_to_message_id'      => null,
-            'reply_markup'             => null,
-        ));
-        ($this->debug_id !== null) && $params['chat_id'] = $this->debug_id;
-        /* @var stdClass $result */
-        $result = $this->call(
-            __FUNCTION__,
-            $params,
-            array(
-                'chat_id',
-                'text',
-            ),
-            array(
-                'parse_mode',
-                'disable_web_page_preview',
-                'disable_notification',
-                'reply_to_message_id',
-                'reply_markup',
-            )
-        );
-        return new Message($result);
+    public function sendMessage(
+        $chat_id,
+        $text,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_web_page_preview = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
     }
 
     /**
      * Use this method to forward messages of any kind. On success, the sent Message is returned.
      *
-     * @param array $params
-     *  - chat_id               Integer|String  Required    Unique identifier for the target chat or username of the
-     *  target channel (in the format @channelusername)
-     *  - from_chat_id          Integer|String  Required    Unique identifier for the chat where the original message
-     *  was sent (or channel username in the format @channelusername)
-     *  - message_id            Integer         Required    Message identifier in the chat specified in from_chat_id
-     *  - disable_notification  Boolean         Optional    Sends the message silently. iOS users will not receive a
-     *  notification, Android users will receive a notification with no sound.
+     * @see https://core.telegram.org/bots/api#forwardmessage
+     *
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             channel (in the format @channelusername)
+     * @param integer|string $from_chat_id         Unique identifier for the chat where the original message was sent
+     *                                             (or channel username in the format @channelusername)
+     * @param integer        $message_id           Message identifier in the chat specified in from_chat_id
+     * @param boolean        $disable_notification Optional. Sends the message silently. Users will receive a
+     *                                             notification with no sound.
      *
      * @return Message
-     * @throws Exception
      */
-    public function forwardMessage(array $params)
-    {
-        $params = array_intersect_key($params, array(
-            'chat_id'              => null,
-            'from_chat_id'         => null,
-            'message_id'           => null,
-            'disable_notification' => null,
-        ));
-        /* @var stdClass $result */
-        $result = $this->call(
-            __FUNCTION__,
-            $params,
-            array(
-                'chat_id',
-                'from_chat_id',
-                'message_id',
-            ),
-            array(
-                'disable_notification',
-            )
-        );
-        return new Message($result);
+    public function forwardMessage(
+        $chat_id,
+        $from_chat_id,
+        $message_id,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
     }
 
     /**
      * Use this method to send photos. On success, the sent Message is returned.
      *
-     * @param array $params
-     *  - chat_id               Integer|String      Required    Unique identifier for the target chat or username of
-     *  the target channel (in the format @channelusername)
-     *  - photo                 InputFile|String    Required    Photo to send. Pass a file_id as String to send a photo
-     *  that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo
-     *  from the Internet, or upload a new photo using multipart/form-data. More info on Sending Files »
-     *  - caption               String              Optional    Photo caption (may also be used when resending photos
-     *  by file_id), 0-200 characters
-     *  - disable_notification  Boolean             Optional    Sends the message silently. iOS users will not receive
-     *  a notification, Android users will receive a notification with no sound.
-     *  - reply_to_message_id   Integer             Optional    If the message is a reply, ID of the original message
-     *  - reply_markup          InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional
-     *  Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard,
-     *  instructions to remove reply keyboard or to force a reply from the user.
+     * @see https://core.telegram.org/bots/api#sendphoto
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $photo                Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data.
+     * @param string                                                                  $caption              Optional. Photo caption (may also be used when resending photos by file_id), 0-1024 characters
+     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
-     * @throws Exception
      */
-    public function sendPhoto(array $params)
+    public function sendPhoto(
+        $chat_id,
+        $photo,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to send audio files, if you want Telegram clients to display them in the music player. Your
+     * audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send
+     * audio files of up to 50 MB in size, this limit may be changed in the future.
+     *
+     * For sending voice messages, use the sendVoice method instead.
+     *
+     * @see https://core.telegram.org/bots/api#sendaudio
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $audio                Audio file to send. Pass a file_id as String to send an audio file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an audio file from the Internet, or upload a new one using multipart/form-data.
+     * @param string                                                                  $caption              Optional. Audio caption, 0-1024 characters
+     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
+     * @param integer                                                                 $duration             Optional. Duration of the audio in seconds
+     * @param string                                                                  $performer            Optional. Performer
+     * @param string                                                                  $title                Optional. Track name
+     * @param InputFile|string                                                        $thumb                Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendAudio(
+        $chat_id,
+        $audio,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $duration = self::DEFAULT_OPTIONAL_VALUE,
+        $performer = self::DEFAULT_OPTIONAL_VALUE,
+        $title = self::DEFAULT_OPTIONAL_VALUE,
+        $thumb = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to send general files. On success, the sent Message is returned. Bots can currently send files
+     * of any type of up to 50 MB in size, this limit may be changed in the future.
+     *
+     * @see https://core.telegram.org/bots/api#senddocument
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $document             File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
+     * @param InputFile|string                                                        $thumb                Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param string                                                                  $caption              Optional. Document caption (may also be used when resending documents by file_id), 0-1024 characters
+     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendDocument(
+        $chat_id,
+        $document,
+        $thumb = self::DEFAULT_OPTIONAL_VALUE,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to send video files, Telegram clients support mp4 videos (other formats may be sent as
+     * Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size,
+     * this limit may be changed in the future.
+     *
+     * @see https://core.telegram.org/bots/api#sendvideo
+     *
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $video                Video to send. Pass a file_id as String to send a video that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a video from the Internet, or upload a new video using multipart/form-data.
+     * @param integer                                                                 $duration             Optional. Duration of sent video in seconds
+     * @param integer                                                                 $width                Optional. Video width
+     * @param integer                                                                 $height               Optional. Video height
+     * @param InputFile|string                                                        $thumb                Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param string                                                                  $caption              Optional. Video caption (may also be used when resending videos by file_id), 0-1024 characters
+     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
+     * @param boolean                                                                 $supports_streaming   Optional. Pass True, if the uploaded video is suitable for streaming
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendVideo(
+        $chat_id,
+        $video,
+        $duration = self::DEFAULT_OPTIONAL_VALUE,
+        $width = self::DEFAULT_OPTIONAL_VALUE,
+        $height = self::DEFAULT_OPTIONAL_VALUE,
+        $thumb = self::DEFAULT_OPTIONAL_VALUE,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $supports_streaming = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent
+     * Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed
+     * in the future.
+     *
+     * @see https://core.telegram.org/bots/api#sendanimation
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $animation            Animation to send. Pass a file_id as String to send an animation that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an animation from the Internet, or upload a new animation using multipart/form-data.
+     * @param integer                                                                 $duration             Optional. Duration of sent animation in seconds
+     * @param integer                                                                 $width                Optional. Animation width
+     * @param integer                                                                 $height               Optional. Animation height
+     * @param InputFile|string                                                        $thumb                Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param string                                                                  $caption              Optional. Animation caption (may also be used when resending animation by file_id), 0-1024 characters
+     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendAnimation(
+        $chat_id,
+        $animation,
+        $duration = self::DEFAULT_OPTIONAL_VALUE,
+        $width = self::DEFAULT_OPTIONAL_VALUE,
+        $height = self::DEFAULT_OPTIONAL_VALUE,
+        $thumb = self::DEFAULT_OPTIONAL_VALUE,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to send audio files, if you want Telegram clients to display the file as a playable voice
+     * message. For this to work, your audio must be in an .ogg file encoded with OPUS (other formats may be sent as
+     * Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50
+     * MB in size, this limit may be changed in the future.
+     *
+     * @see https://core.telegram.org/bots/api#sendvoice
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $voice                Audio file to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
+     * @param string                                                                  $caption              Optional. Voice message caption, 0-1024 characters
+     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
+     * @param integer                                                                 $duration             Optional. Duration of the voice message in seconds
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendVoice(
+        $chat_id,
+        $voice,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $duration = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * As of v.4.0, Telegram clients support rounded square mp4 videos of up to 1 minute long. Use this method to send
+     * video messages. On success, the sent Message is returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendvideonote
+     * @see https://telegram.org/blog/video-messages-and-telescope
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $video_note           Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. Sending video notes by a URL is currently unsupported
+     * @param integer                                                                 $duration             Optional. Duration of sent video in seconds
+     * @param integer                                                                 $length               Optional. Video width and height, i.e. diameter of the video message
+     * @param InputFile|string                                                        $thumb                Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendVideoNote(
+        $chat_id,
+        $video_note,
+        $duration = self::DEFAULT_OPTIONAL_VALUE,
+        $length = self::DEFAULT_OPTIONAL_VALUE,
+        $thumb = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to send a group of photos or videos as an album. On success, an array of the sent Messages is
+     * returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendmediagroup
+     *
+     * @param integer|string                      $chat_id              Unique identifier for the target chat or
+     *                                                                  username of the target channel (in the format
+     *                                                                  @channelusername)
+     * @param InputMediaPhoto[]|InputMediaVideo[] $media                A JSON-serialized array describing photos and
+     *                                                                  videos to be sent, must include 2–10 items
+     * @param boolean                             $disable_notification Optional. Sends the messages silently. Users
+     *                                                                  will receive a notification with no sound.
+     * @param integer                             $reply_to_message_id  Optional. If the messages are a reply, ID of
+     *                                                                  the original message
+     *
+     * @return Message[]
+     */
+    public function sendMediaGroup(
+        $chat_id,
+        $media,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return array();
+    }
+
+    /**
+     * Use this method to send point on the map. On success, the sent Message is returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendlocation
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param float                                                                   $latitude             Latitude of the location
+     * @param float                                                                   $longitude            Longitude of the location
+     * @param integer                                                                 $live_period          Optional. Period in seconds for which the location will be updated (see Live Locations, should be between 60 and 86400.
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendLocation(
+        $chat_id,
+        $latitude,
+        $longitude,
+        $live_period = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to edit live location messages. A location can be edited until its live_period expires or
+     * editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message was sent
+     * by the bot, the edited Message is returned, otherwise True is returned.
+     *
+     * @see https://core.telegram.org/bots/api#editmessagelivelocation
+     *
+     * @param float                $latitude          Latitude of new location
+     * @param float                $longitude         Longitude of new location
+     * @param integer|string       $chat_id           Optional. Required if inline_message_id is not specified. Unique
+     *                                                identifier for the target chat or username of the target channel
+     *                                                (in the format @channelusername)
+     * @param integer              $message_id        Optional. Required if inline_message_id is not specified.
+     *                                                Identifier of the message to edit
+     * @param string               $inline_message_id Optional. Required if chat_id and message_id are not specified.
+     *                                                Identifier of the inline message
+     * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for a new inline keyboard.
+     *
+     * @return Message|true
+     */
+    public function editMessageLiveLocation(
+        $latitude,
+        $longitude,
+        $chat_id = self::DEFAULT_OPTIONAL_VALUE,
+        $message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to stop updating a live location message before live_period expires. On success, if the message
+     * was sent by the bot, the sent Message is returned, otherwise True is returned.
+     *
+     * @see https://core.telegram.org/bots/api#stopmessagelivelocation
+     *
+     * @param integer|string       $chat_id           Optional. Required if inline_message_id is not specified. Unique
+     *                                                identifier for the target chat or username of the target channel
+     *                                                (in the format @channelusername)
+     * @param integer              $message_id        Optional. Required if inline_message_id is not specified.
+     *                                                Identifier of the message with live location to stop
+     * @param string               $inline_message_id Optional. Required if chat_id and message_id are not specified.
+     *                                                Identifier of the inline message
+     * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for a new inline keyboard.
+     *
+     * @return Message|true
+     */
+    public function stopMessageLiveLocation(
+        $chat_id = self::DEFAULT_OPTIONAL_VALUE,
+        $message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to send information about a venue. On success, the sent Message is returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendvenue
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param float                                                                   $latitude             Latitude of the venue
+     * @param float                                                                   $longitude            Longitude of the venue
+     * @param string                                                                  $title                Name of the venue
+     * @param string                                                                  $address              Address of the venue
+     * @param string                                                                  $foursquare_id        Optional. Foursquare identifier of the venue
+     * @param string                                                                  $foursquare_type      Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendVenue(
+        $chat_id,
+        $latitude,
+        $longitude,
+        $title,
+        $address,
+        $foursquare_id = self::DEFAULT_OPTIONAL_VALUE,
+        $foursquare_type = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to send phone contacts. On success, the sent Message is returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendcontact
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param string                                                                  $phone_number         Contact's phone number
+     * @param string                                                                  $first_name           Contact's first name
+     * @param string                                                                  $last_name            Optional. Contact's last name
+     * @param string                                                                  $vcard                Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendContact(
+        $chat_id,
+        $phone_number,
+        $first_name,
+        $last_name = self::DEFAULT_OPTIONAL_VALUE,
+        $vcard = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to send a native poll. On success, the sent Message is returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendpoll
+     *
+     * @param integer                                                                 $chat_id                 Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param string                                                                  $question                Poll question, 1-255 characters
+     * @param string[]                                                                $options                 A JSON-serialized list of answer options, 2-10 strings 1-100 characters each
+     * @param boolean                                                                 $is_anonymous            Optional. True, if the poll needs to be anonymous, defaults to True
+     * @param string                                                                  $type                    Optional. Poll type, “quiz” or “regular”, defaults to “regular”
+     * @param boolean                                                                 $allows_multiple_answers Optional. True, if the poll allows multiple answers, ignored for polls in quiz mode, defaults to False
+     * @param integer                                                                 $correct_option_id       Optional. 0-based identifier of the correct answer option, required for polls in quiz mode
+     * @param boolean                                                                 $is_closed               Optional. Pass True, if the poll needs to be immediately closed. This can be useful for poll preview.
+     * @param boolean                                                                 $disable_notification    Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id     Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup            Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendPoll(
+        $chat_id,
+        $question,
+        array $options,
+        $is_anonymous = self::DEFAULT_OPTIONAL_VALUE,
+        $type = self::DEFAULT_OPTIONAL_VALUE,
+        $allows_multiple_answers = self::DEFAULT_OPTIONAL_VALUE,
+        $correct_option_id = self::DEFAULT_OPTIONAL_VALUE,
+        $is_closed = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method when you need to tell the user that something is happening on the bot's side. The status is set
+     * for 5 seconds or less (when a message arrives from your bot, Telegram clients clear its typing status). Returns
+     * True on success.
+     *
+     * Example: The ImageBot needs some time to process a request and upload the image. Instead of sending a text
+     * message along the lines of “Retrieving image, please wait…”, the bot may use sendChatAction with action =
+     * upload_photo. The user will see a “sending photo” status for the bot.
+     *
+     * We only recommend using this method when a response from the bot will take a noticeable amount of time to
+     * arrive.
+     *
+     * @see https://core.telegram.org/bots/api#sendchataction
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
+     *                                format @channelusername)
+     * @param string         $action  Type of action to broadcast. Choose one, depending on what the user is about to
+     *                                receive: typing for text messages, upload_photo for photos, record_video or
+     *                                upload_video for videos, record_audio or upload_audio for audio files,
+     *                                upload_document for general files, find_location for location data,
+     *                                record_video_note or upload_video_note for video notes.
+     *
+     * @return boolean
+     */
+    public function sendChatAction($chat_id, $action)
     {
-        $params = array_intersect_key($params, array(
-            'chat_id'              => null,
-            'photo'                => null,
-            'caption'              => null,
-            'disable_notification' => null,
-            'reply_to_message_id'  => null,
-            'reply_markup'         => null,
-        ));
-        ($this->debug_id !== null) && $params['chat_id'] = $this->debug_id;
-        /* @var stdClass $result */
-        $result = $this->call(
-            __FUNCTION__,
-            $params,
-            array(
-                'chat_id',
-                'photo',
-            ),
-            array(
-                'caption',
-                'disable_notification',
-                'reply_to_message_id',
-                'reply_markup',
-            )
-        );
-        return new Message($result);
+        return true;
+    }
+
+    /**
+     * Use this method to get a list of profile pictures for a user. Returns a UserProfilePhotos object.
+     * @see https://core.telegram.org/bots/api#getuserprofilephotos
+     *
+     * @return UserProfilePhotos
+     */
+
+    /**
+     * Use this method to get a list of profile pictures for a user. Returns a UserProfilePhotos object.
+     *
+     * @see https://core.telegram.org/bots/api#getuserprofilephotos
+     *
+     * @param integer|string $user_id Unique identifier of the target user
+     * @param integer        $offset  Sequential number of the first photo to be returned. By default, all photos are
+     *                                returned.
+     * @param integer        $limit   Limits the number of photos to be retrieved. Values between 1—100 are accepted.
+     *                                Defaults to 100.
+     *
+     * @return null
+     */
+    public function getUserProfilePhotos($user_id, $offset = 0, $limit = 100)
+    {
+        return null;
+    }
+
+    /**
+     * Use this method to get basic info about a file and prepare it for downloading. For the moment, bots can download
+     * files of up to 20MB in size. On success, a File object is returned. The file can then be downloaded via the link
+     * https://api.telegram.org/file/bot<token>/<file_path>, where <file_path> is taken from the response. It is
+     * guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by
+     * calling getFile again.
+     *
+     * @see https://core.telegram.org/bots/api#getfile
+     *
+     * @param string $file_id File identifier to get info about
+     *
+     * @return File
+     */
+    public function getFile($file_id)
+    {
+        return null;
+    }
+
+    /**
+     * Use this method to kick a user from a group, a supergroup or a channel. In the case of supergroups and channels,
+     * the user will not be able to return to the group on their own using invite links, etc., unless unbanned first.
+     * The bot must be an administrator in the chat for this to work and must have the appropriate admin rights.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#kickchatmember
+     *
+     * @param integer|string $chat_id    Unique identifier for the target group or username of the target supergroup or
+     *                                   channel (in the format @channelusername)
+     * @param integer        $user_id    Unique identifier of the target user
+     * @param integer        $until_date Optional. Date when the user will be unbanned, unix time. If user is banned
+     *                                   for more than 366 days or less than 30 seconds from the current time they are
+     *                                   considered to be banned forever
+     *
+     * @return bool
+     */
+    public function kickChatMember($chat_id, $user_id, $until_date = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to unban a previously kicked user in a supergroup or channel. The user will not return to the
+     * group or channel automatically, but will be able to join via link, etc. The bot must be an administrator for
+     * this to work. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#unbanchatmember
+     *
+     * @param integer|string $chat_id Unique identifier for the target group or username of the target supergroup or
+     *                                channel (in the format @username)
+     * @param integer        $user_id Unique identifier of the target user
+     *
+     * @return bool
+     */
+    public function unbanChatMember($chat_id, $user_id)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to restrict a user in a supergroup. The bot must be an administrator in the supergroup for this
+     * to work and must have the appropriate admin rights. Pass True for all permissions to lift restrictions from a
+     * user. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#restrictchatmember
+     *
+     * @param integer|string  $chat_id     Unique identifier for the target chat or username of the target supergroup
+     *                                     (in the format @supergroupusername)
+     * @param integer         $user_id     Unique identifier of the target user
+     * @param ChatPermissions $permissions New user permissions
+     * @param integer         $until_date  Optional. Date when restrictions will be lifted for the user, unix time. If
+     *                                     user is restricted for more than 366 days or less than 30 seconds from the
+     *                                     current time, they are considered to be restricted forever
+     *
+     * @return bool
+     */
+    public function restrictChatMember(
+        $chat_id,
+        $user_id,
+        ChatPermissions $permissions,
+        $until_date = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return true;
+    }
+
+    /**
+     * Use this method to promote or demote a user in a supergroup or a channel. The bot must be an administrator in
+     * the chat for this to work and must have the appropriate admin rights. Pass False for all boolean parameters to
+     * demote a user. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#promotechatmember
+     *
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             channel (in the format @channelusername)
+     * @param integer        $user_id              Unique identifier of the target user
+     * @param boolean        $can_change_info      Optional. Pass True, if the administrator can change chat title,
+     *                                             photo and other settings
+     * @param boolean        $can_post_messages    Optional. Pass True, if the administrator can create channel posts,
+     *                                             channels only
+     * @param boolean        $can_edit_messages    Optional. Pass True, if the administrator can edit messages of other
+     *                                             users and can pin messages, channels only
+     * @param boolean        $can_delete_messages  Optional. Pass True, if the administrator can delete messages of
+     *                                             other users
+     * @param boolean        $can_invite_users     Optional. Pass True, if the administrator can invite new users to
+     *                                             the chat
+     * @param boolean        $can_restrict_members Optional. Pass True, if the administrator can restrict, ban or unban
+     *                                             chat members
+     * @param boolean        $can_pin_messages     Optional. Pass True, if the administrator can pin messages,
+     *                                             supergroups only
+     * @param boolean        $can_promote_members  Optional. Pass True, if the administrator can add new administrators
+     *                                             with a subset of his own privileges or demote administrators that he
+     *                                             has promoted, directly or indirectly (promoted by administrators
+     *                                             that were appointed by him)
+     *
+     * @return bool
+     */
+    public function promoteChatMember(
+        $chat_id,
+        $user_id,
+        $can_change_info = self::DEFAULT_OPTIONAL_VALUE,
+        $can_post_messages = self::DEFAULT_OPTIONAL_VALUE,
+        $can_edit_messages = self::DEFAULT_OPTIONAL_VALUE,
+        $can_delete_messages = self::DEFAULT_OPTIONAL_VALUE,
+        $can_invite_users = self::DEFAULT_OPTIONAL_VALUE,
+        $can_restrict_members = self::DEFAULT_OPTIONAL_VALUE,
+        $can_pin_messages = self::DEFAULT_OPTIONAL_VALUE,
+        $can_promote_members = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return true;
+    }
+
+    /**
+     * Use this method to set a custom title for an administrator in a supergroup promoted by the bot. Returns True on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#setchatadministratorcustomtitle
+     *
+     * @param integer|string $chat_id      Unique identifier for the target chat or username of the target supergroup
+     *                                     (in the format @supergroupusername)
+     * @param integer        $user_id      Unique identifier of the target user
+     * @param string         $custom_title New custom title for the administrator; 0-16 characters, emoji are not
+     *                                     allowed
+     *
+     * @return bool
+     */
+    public function setChatAdministratorCustomTitle($chat_id, $user_id, $custom_title)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to set default chat permissions for all members. The bot must be an administrator in the group
+     * or a supergroup for this to work and must have the can_restrict_members admin rights. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setchatpermissions
+     *
+     * @param integer|string  $chat_id     Unique identifier for the target chat or username of the target supergroup
+     *                                     (in the format @supergroupusername)
+     * @param ChatPermissions $permissions New default chat permissions
+     *
+     * @return bool
+     */
+    public function setChatPermissions($chat_id, ChatPermissions $permissions)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to generate a new invite link for a chat; any previously generated link is revoked. The bot must
+     * be an administrator in the chat for this to work and must have the appropriate admin rights. Returns the new
+     * invite link as String on success.
+     *
+     * Note: Each administrator in a chat generates their own invite links. Bots can't use invite links generated by
+     * other administrators. If you want your bot to work with invite links, it will need to generate its own link
+     * using exportChatInviteLink – after this the link will become available to the bot via the getChat method. If
+     * your bot needs to generate a new invite link replacing its previous one, use exportChatInviteLink again.
+     *
+     * @see https://core.telegram.org/bots/api#exportchatinvitelink
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
+     *                                format @channelusername)
+     *
+     * @return string
+     */
+    public function exportChatInviteLink($chat_id)
+    {
+        return '';
+    }
+
+    /**
+     * Use this method to set a new profile photo for the chat. Photos can't be changed for private chats. The bot must
+     * be an administrator in the chat for this to work and must have the appropriate admin rights. Returns True on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#setchatphoto
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
+     *                                format @channelusername)
+     * @param InputFile      $photo   New chat photo, uploaded using multipart/form-data
+     *
+     * @return bool
+     */
+    public function setChatPhoto($chat_id, InputFile $photo)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to delete a chat photo. Photos can't be changed for private chats. The bot must be an
+     * administrator in the chat for this to work and must have the appropriate admin rights. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#deletechatphoto
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
+     *                                format @channelusername)
+     *
+     * @return bool
+     */
+    public function deleteChatPhoto($chat_id)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to change the title of a chat. Titles can't be changed for private chats. The bot must be an
+     * administrator in the chat for this to work and must have the appropriate admin rights. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setchattitle
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
+     *                                format @channelusername)
+     * @param string         $title   New chat title, 1-255 characters
+     *
+     * @return bool
+     */
+    public function setChatTitle($chat_id, $title)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to change the description of a group, a supergroup or a channel. The bot must be an
+     * administrator in the chat for this to work and must have the appropriate admin rights. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setchatdescription
+     *
+     * @param integer|string $chat_id     Unique identifier for the target chat or username of the target channel (in
+     *                                    the format @channelusername)
+     * @param string         $description Optional. New chat description, 0-255 characters
+     *
+     * @return bool
+     */
+    public function setChatDescription($chat_id, $description = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to pin a message in a group, a supergroup, or a channel. The bot must be an administrator in the
+     * chat for this to work and must have the ‘can_pin_messages’ admin right in the supergroup or ‘can_edit_messages’
+     * admin right in the channel. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#pinchatmessage
+     *
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             channel (in the format @channelusername)
+     * @param integer        $message_id           Identifier of a message to pin
+     * @param boolean        $disable_notification Optional. Pass True, if it is not necessary to send a notification
+     *                                             to all chat members about the new pinned message. Notifications are
+     *                                             always disabled in channels.
+     *
+     * @return bool
+     */
+    public function pinChatMessage($chat_id, $message_id, $disable_notification = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to unpin a message in a group, a supergroup, or a channel. The bot must be an administrator in
+     * the chat for this to work and must have the ‘can_pin_messages’ admin right in the supergroup or
+     * ‘can_edit_messages’ admin right in the channel. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#unpinchatmessage
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
+     *                                format @channelusername)
+     *
+     * @return bool
+     */
+    public function unpinChatMessage($chat_id)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method for your bot to leave a group, supergroup or channel. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#leavechat
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target supergroup or
+     *                                channel (in the format @channelusername)
+     *
+     * @return bool
+     */
+    public function leaveChat($chat_id)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to get up to date information about the chat (current name of the user for one-on-one
+     * conversations, current username of a user, group or channel, etc.). Returns a Chat object on success.
+     *
+     * @see https://core.telegram.org/bots/api#getchat
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target supergroup or
+     *                                channel (in the format @channelusername)
+     *
+     * @return Chat
+     */
+    public function getChat($chat_id)
+    {
+        return null;
+    }
+
+    /**
+     * Use this method to get a list of administrators in a chat. On success, returns an Array of ChatMember objects
+     * that contains information about all chat administrators except other bots. If the chat is a group or a
+     * supergroup and no administrators were appointed, only the creator will be returned.
+     *
+     * @see https://core.telegram.org/bots/api#getchatadministrators
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target supergroup or
+     *                                channel (in the format @channelusername)
+     *
+     * @return ChatMember[]
+     */
+    public function getChatAdministrators($chat_id)
+    {
+        return array();
+    }
+
+    /**
+     * Use this method to get the number of members in a chat. Returns Int on success.
+     *
+     * @see https://core.telegram.org/bots/api#getchatmemberscount
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target supergroup or
+     *                                channel (in the format @channelusername)
+     *
+     * @return integer
+     */
+    public function getChatMembersCount($chat_id)
+    {
+        return 0;
+    }
+
+    /**
+     * Use this method to get information about a member of a chat. Returns a ChatMember object on success.
+     *
+     * @see https://core.telegram.org/bots/api#getchatmember
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target supergroup or
+     *                                channel (in the format @channelusername)
+     * @param integer        $user_id Unique identifier of the target user
+     *
+     * @return ChatMember
+     */
+    public function getChatMember($chat_id, $user_id)
+    {
+        return null;
+    }
+
+    /**
+     * Use this method to set a new group sticker set for a supergroup. The bot must be an administrator in the chat
+     * for this to work and must have the appropriate admin rights. Use the field can_set_sticker_set optionally
+     * returned in getChat requests to check if the bot can use this method. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setchatstickerset
+     *
+     * @param integer|string $chat_id          Unique identifier for the target chat or username of the target
+     *                                         supergroup (in the format @supergroupusername)
+     * @param string         $sticker_set_name Name of the sticker set to be set as the group sticker set
+     *
+     * @return bool
+     */
+    public function setChatStickerSet($chat_id, $sticker_set_name)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to delete a group sticker set from a supergroup. The bot must be an administrator in the chat
+     * for this to work and must have the appropriate admin rights. Use the field can_set_sticker_set optionally
+     * returned in getChat requests to check if the bot can use this method. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#deletechatstickerset
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target supergroup (in
+     *                                the format @supergroupusername)
+     *
+     * @return bool
+     */
+    public function deleteChatStickerSet($chat_id)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to
+     * the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
+     *
+     * Note: Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must
+     * first create a game for your bot via @Botfather and accept the terms. Otherwise, you may use links like
+     * t.me/your_bot?start=XXXX that open your bot with a parameter.
+     *
+     * @see https://core.telegram.org/bots/api#answercallbackquery
+     *
+     * @param string  $callback_query_id Unique identifier for the query to be answered
+     * @param string  $text              Optional. Text of the notification. If not specified, nothing will be shown to
+     *                                   the user, 0-200 characters
+     * @param boolean $show_alert        Optional. If true, an alert will be shown by the client instead of a
+     *                                   notification at the top of the chat screen. Defaults to false.
+     * @param string  $url               Optional. URL that will be opened by the user's client. If you have created a
+     *                                   Game and accepted the conditions via @Botfather, specify the URL that opens
+     *                                   your game – note that this will only work if the query comes from a
+     *                                   callback_game button. Otherwise, you may use links like
+     *                                   t.me/your_bot?start=XXXX that open your bot with a parameter.
+     * @param integer $cache_time        Optional. The maximum amount of time in seconds that the result of the
+     *                                   callback query may be cached client-side. Telegram apps will support caching
+     *                                   starting in version 3.14. Defaults to 0.
+     *
+     * @return bool
+     */
+    public function answerCallbackQuery(
+        $callback_query_id,
+        $text = self::DEFAULT_OPTIONAL_VALUE,
+        $show_alert = self::DEFAULT_OPTIONAL_VALUE,
+        $url = self::DEFAULT_OPTIONAL_VALUE,
+        $cache_time = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return true;
+    }
+
+    /*******************************************************************************************************************
+     * Updating messages
+     *
+     * The following methods allow you to change an existing message in the message history instead of sending a new
+     * one with a result of an action. This is most useful for messages with inline keyboards using callback queries,
+     * but can also help reduce clutter in conversations with regular chat bots. Please note, that it is currently only
+     * possible to edit messages without reply_markup or with inline keyboards.
+     ******************************************************************************************************************/
+
+    /**
+     * Use this method to edit text and game messages. On success, if edited message is sent by the bot, the edited
+     * Message is returned, otherwise True is returned.
+     *
+     * @see https://core.telegram.org/bots/api#editmessagetext
+     *
+     * @param string               $text                     New text of the message
+     * @param integer|string       $chat_id                  Optional. Required if inline_message_id is not specified.
+     *                                                       Unique identifier for the target chat or username of the
+     *                                                       target channel (in the format @channelusername)
+     * @param integer              $message_id               Optional. Required if inline_message_id is not specified.
+     *                                                       Identifier of the message to edit
+     * @param string               $inline_message_id        Optional. Required if chat_id and message_id are not
+     *                                                       specified. Identifier of the inline message
+     * @param string               $parse_mode               Optional. Send Markdown or HTML, if you want Telegram apps
+     *                                                       to show bold, italic, fixed-width text or inline URLs in
+     *                                                       your bot's message.
+     * @param boolean              $disable_web_page_preview Optional. Disables link previews for links in this message
+     * @param InlineKeyboardMarkup $reply_markup             Optional. A JSON-serialized object for an inline keyboard.
+     *
+     * @return Message|true
+     */
+    public function editMessageText(
+        $text,
+        $chat_id = self::DEFAULT_OPTIONAL_VALUE,
+        $message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_web_page_preview = self::DEFAULT_OPTIONAL_VALUE,
+        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to edit captions of messages. On success, if edited message is sent by the bot, the edited
+     * Message is returned, otherwise True is returned.
+     *
+     * @see https://core.telegram.org/bots/api#editmessagecaption
+     *
+     * @param integer|string       $chat_id           Optional. Required if inline_message_id is not specified. Unique
+     *                                                identifier for the target chat or username of the target channel
+     *                                                (in the format @channelusername)
+     * @param integer              $message_id        Optional. Required if inline_message_id is not specified.
+     *                                                Identifier of the message to edit
+     * @param string               $inline_message_id Optional. Required if chat_id and message_id are not specified.
+     *                                                Identifier of the inline message
+     * @param string               $caption           Optional. New caption of the message
+     * @param string               $parse_mode        Optional. Send Markdown or HTML, if you want Telegram apps to
+     *                                                show bold, italic, fixed-width text or inline URLs in the media
+     *                                                caption.
+     * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for an inline keyboard.
+     *
+     * @return Message|true
+     */
+    public function editMessageCaption(
+        $chat_id = self::DEFAULT_OPTIONAL_VALUE,
+        $message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to edit animation, audio, document, photo, or video messages. If a message is a part of a
+     * message album, then it can be edited only to a photo or a video. Otherwise, message type can be changed
+     * arbitrarily. When inline message is edited, new file can't be uploaded. Use previously uploaded file via its
+     * file_id or specify a URL. On success, if the edited message was sent by the bot, the edited Message is returned,
+     * otherwise True is returned.
+     *
+     * @see https://core.telegram.org/bots/api#editmessagemedia
+     *
+     * @param InputMedia           $media             A JSON-serialized object for a new media content of the message
+     * @param integer|string       $chat_id           Optional. Required if inline_message_id is not specified. Unique
+     *                                                identifier for the target chat or username of the target channel
+     *                                                (in the format @channelusername)
+     * @param integer              $message_id        Optional. Required if inline_message_id is not specified.
+     *                                                Identifier of the message to edit
+     * @param string               $inline_message_id Optional. Required if chat_id and message_id are not specified.
+     *                                                Identifier of the inline message
+     * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for a new inline keyboard.
+     *
+     * @return Message|true
+     */
+    public function editMessageMedia(
+        $media,
+        $chat_id = self::DEFAULT_OPTIONAL_VALUE,
+        $message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to edit only the reply markup of messages. On success, if edited message is sent by the bot, the
+     * edited Message is returned, otherwise True is returned.
+     *
+     * @see https://core.telegram.org/bots/api#editmessagereplymarkup
+     *
+     * @param integer|string       $chat_id           Optional. Required if inline_message_id is not specified. Unique
+     *                                                identifier for the target chat or username of the target channel
+     *                                                (in the format @channelusername)
+     * @param integer              $message_id        Optional. Required if inline_message_id is not specified.
+     *                                                Identifier of the message to edit
+     * @param string               $inline_message_id Optional. Required if chat_id and message_id are not specified.
+     *                                                Identifier of the inline message
+     * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for an inline keyboard.
+     *
+     * @return Message|true
+     */
+    public function editMessageReplyMarkup(
+        $chat_id = self::DEFAULT_OPTIONAL_VALUE,
+        $message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to stop a poll which was sent by the bot. On success, the stopped Poll with the final results is
+     * returned.
+     *
+     * @see https://core.telegram.org/bots/api#stoppoll
+     *
+     * @param integer|string       $chat_id      Unique identifier for the target chat or username of the target
+     *                                           channel (in the format @channelusername)
+     * @param integer              $message_id   Identifier of the original message with the poll
+     * @param InlineKeyboardMarkup $reply_markup Optional. A JSON-serialized object for a new message inline keyboard.
+     *
+     * @return Poll
+     */
+    public function stopPoll($chat_id, $message_id, InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return null;
+    }
+
+    /**
+     * Use this method to delete a message, including service messages, with the following limitations:
+     * - A message can only be deleted if it was sent less than 48 hours ago.
+     * - Bots can delete outgoing messages in private chats, groups, and supergroups.
+     * - Bots can delete incoming messages in private chats.
+     * - Bots granted can_post_messages permissions can delete outgoing messages in channels.
+     * - If the bot is an administrator of a group, it can delete any message there.
+     * - If the bot has can_delete_messages permission in a supergroup or a channel, it can delete any message there.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#deletemessage
+     *
+     * @param integer|string $chat_id    Unique identifier for the target chat or username of the target channel (in
+     *                                   the format @channelusername)
+     * @param integer        $message_id Identifier of the message to delete
+     *
+     * @return bool
+     */
+    public function deleteMessage($chat_id, $message_id)
+    {
+        return true;
+    }
+
+    /*******************************************************************************************************************
+     * Stickers
+     *
+     * The following methods and objects allow your bot to handle stickers and sticker sets.
+     ******************************************************************************************************************/
+
+    /**
+     * Use this method to send static .WEBP or animated .TGS stickers. On success, the sent Message is returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendsticker
+     *
+     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $sticker              Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .webp file from the Internet, or upload a new one using multipart/form-data.
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id 	Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return Message
+     */
+    public function sendSticker(
+        $chat_id,
+        $sticker,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to get a sticker set. On success, a StickerSet object is returned.
+     *
+     * @see https://core.telegram.org/bots/api#getstickerset
+     *
+     * @param string $name Name of the sticker set
+     *
+     * @return StickerSet
+     */
+    public function getStickerSet($name)
+    {
+        return null;
+    }
+
+    /**
+     * Use this method to upload a .png file with a sticker for later use in createNewStickerSet and addStickerToSet
+     * methods (can be used multiple times). Returns the uploaded File on success.
+     *
+     * @see https://core.telegram.org/bots/api#uploadstickerfile
+     *
+     * @param integer   $user_id     User identifier of sticker file owner
+     * @param InputFile $png_sticker Png image with the sticker, must be up to 512 kilobytes in size, dimensions must
+     *                               not exceed 512px, and either width or height must be exactly 512px.
+     *
+     * @return File
+     */
+    public function uploadStickerFile($user_id, InputFile $png_sticker)
+    {
+        return null;
+    }
+
+    /**
+     * Use this method to create new sticker set owned by a user. The bot will be able to edit the created sticker set.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#createnewstickerset
+     *
+     * @param integer          $user_id        User identifier of created sticker set owner
+     * @param string           $name           Short name of sticker set, to be used in t.me/addstickers/ URLs (e.g.,
+     *                                         animals). Can contain only english letters, digits and underscores. Must
+     *                                         begin with a letter, can't contain consecutive underscores and must end
+     *                                         in “_by_<bot username>”. <bot_username> is case insensitive. 1-64
+     *                                         characters.
+     * @param string           $title          Sticker set title, 1-64 characters
+     * @param InputFile|string $png_sticker    Png image with the sticker, must be up to 512 kilobytes in size,
+     *                                         dimensions must not exceed 512px, and either width or height must be
+     *                                         exactly 512px. Pass a file_id as a String to send a file that already
+     *                                         exists on the Telegram servers, pass an HTTP URL as a String for
+     *                                         Telegram to get a file from the Internet, or upload a new one using
+     *                                         multipart/form-data.
+     * @param string           $emojis         One or more emoji corresponding to the sticker
+     * @param boolean          $contains_masks Optional. Pass True, if a set of mask stickers should be created
+     * @param MaskPosition     $mask_position  Optional. A JSON-serialized object for position where the mask should be
+     *                                         placed on faces
+     *
+     * @return bool
+     */
+    public function createNewStickerSet(
+        $user_id,
+        $name,
+        $title,
+        $png_sticker,
+        $emojis,
+        $contains_masks = self::DEFAULT_OPTIONAL_VALUE,
+        MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return true;
+    }
+
+    /**
+     * Use this method to add a new sticker to a set created by the bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#addstickertoset
+     *
+     * @param integer          $user_id       User identifier of sticker set owner
+     * @param string           $name          Sticker set name
+     * @param InputFile|string $png_sticker   Png image with the sticker, must be up to 512 kilobytes in size,
+     *                                        dimensions must not exceed 512px, and either width or height must be
+     *                                        exactly 512px. Pass a file_id as a String to send a file that already
+     *                                        exists on the Telegram servers, pass an HTTP URL as a String for Telegram
+     *                                        to get a file from the Internet, or upload a new one using
+     *                                        multipart/form-data.
+     * @param string           $emojis        One or more emoji corresponding to the sticker
+     * @param MaskPosition     $mask_position Optional. A JSON-serialized object for position where the mask should be
+     *                                        placed on faces
+     *
+     * @return bool
+     */
+    public function addStickerToSet(
+        $user_id,
+        $name,
+        $png_sticker,
+        $emojis,
+        MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return true;
+    }
+
+    /**
+     * Use this method to move a sticker in a set created by the bot to a specific position . Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setstickerpositioninset
+     *
+     * @param string  $sticker  File identifier of the sticker
+     * @param integer $position New sticker position in the set, zero-based
+     *
+     * @return bool
+     */
+    public function setStickerPositionInSet($sticker, $position)
+    {
+        return true;
+    }
+
+    /**
+     * Use this method to delete a sticker from a set created by the bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#deletestickerfromset
+     *
+     * @param string $sticker File identifier of the sticker
+     *
+     * @return bool
+     */
+    public function deleteStickerFromSet($sticker)
+    {
+        return true;
+    }
+
+    /*******************************************************************************************************************
+     * Inline mode
+     *
+     * The following methods and objects allow your bot to work in inline mode.
+     * Please see our Introduction to Inline bots for more details.
+     *
+     * To enable this option, send the /setinline command to @BotFather and provide the placeholder text that the user
+     * will see in the input field after typing your bot’s name.
+     ******************************************************************************************************************/
+
+    /**
+     * Use this method to send answers to an inline query. On success, True is returned.
+     * No more than 50 results per query are allowed.
+     *
+     * @see https://core.telegram.org/bots/api#answerinlinequery
+     *
+     * @param string              $inline_query_id     Unique identifier for the answered query
+     * @param InlineQueryResult[] $results             A JSON-serialized array of results for the inline query
+     * @param integer             $cache_time          Optional. The maximum amount of time in seconds that the result
+     *                                                 of the inline query may be cached on the server. Defaults to
+     *                                                 300.
+     * @param boolean             $is_personal         Optional. Pass True, if results may be cached on the server side
+     *                                                 only for the user that sent the query. By default, results may
+     *                                                 be returned to any user who sends the same query
+     * @param string              $next_offset         Optional. Pass the offset that a client should send in the next
+     *                                                 query with the same text to receive more results. Pass an empty
+     *                                                 string if there are no more results or if you don‘t support
+     *                                                 pagination. Offset length can’t exceed 64 bytes.
+     * @param string              $switch_pm_text      Optional. If passed, clients will display a button with
+     *                                                 specified text that switches the user to a private chat with the
+     *                                                 bot and sends the bot a start message with the parameter
+     *                                                 switch_pm_parameter
+     * @param string              $switch_pm_parameter Optional. Deep-linking parameter for the /start message sent to
+     *                                                 the bot when user presses the switch button. 1-64 characters,
+     *                                                 only A-Z, a-z, 0-9, _ and - are allowed.
+     *                                                 Example: An inline bot that sends YouTube videos can ask the
+     *                                                 user to connect the bot to their YouTube account to adapt search
+     *                                                 results accordingly. To do this, it displays a ‘Connect your
+     *                                                 YouTube account’ button above the results, or even before
+     *                                                 showing any. The user presses the button, switches to a private
+     *                                                 chat with the bot and, in doing so, passes a start parameter
+     *                                                 that instructs the bot to return an oauth link. Once done, the
+     *                                                 bot can offer a switch_inline button so that the user can easily
+     *                                                 return to the chat where they wanted to use the bot's inline
+     *                                                 capabilities.
+     *
+     * @return bool
+     */
+    public function answerInlineQuery(
+        $inline_query_id,
+        array $results,
+        $cache_time = self::DEFAULT_OPTIONAL_VALUE,
+        $is_personal = self::DEFAULT_OPTIONAL_VALUE,
+        $next_offset = self::DEFAULT_OPTIONAL_VALUE,
+        $switch_pm_text = self::DEFAULT_OPTIONAL_VALUE,
+        $switch_pm_parameter = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return true;
+    }
+
+    /*******************************************************************************************************************
+     * Payments
+     *
+     * Your bot can accept payments from Telegram users. Please see the introduction to payments for more details on
+     * the process and how to set up payments for your bot. Please note that users will need Telegram v.4.0 or higher
+     * to use payments (released on May 18, 2017).
+     ******************************************************************************************************************/
+
+    /**
+     * Use this method to send invoices. On success, the sent Message is returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendinvoice
+     *
+     * @param integer              $chat_id                       Unique identifier for the target private chat
+     * @param string               $title                         Product name, 1-32 characters
+     * @param string               $description                   Product description, 1-255 characters
+     * @param string               $payload                       Bot-defined invoice payload, 1-128 bytes. This will
+     *                                                            not be displayed to the user, use for your internal
+     *                                                            processes.
+     * @param string               $provider_token                Payments provider token, obtained via Botfather
+     * @param string               $start_parameter               Unique deep-linking parameter that can be used to
+     *                                                            generate this invoice when used as a start parameter
+     * @param string               $currency                      Three-letter ISO 4217 currency code, see more on
+     *                                                            currencies
+     * @param LabeledPrice[]       $prices                        Price breakdown, a JSON-serialized list of components
+     *                                                            (e.g. product price, tax, discount, delivery cost,
+     *                                                            delivery tax, bonus, etc.)
+     * @param string               $provider_data                 Optional. JSON-encoded data about the invoice, which
+     *                                                            will be shared with the payment provider. A detailed
+     *                                                            description of required fields should be provided by
+     *                                                            the payment provider.
+     * @param string               $photo_url                     Optional. URL of the product photo for the invoice.
+     *                                                            Can be a photo of the goods or a marketing image for
+     *                                                            a service. People like it better when they see what
+     *                                                            they are paying for.
+     * @param integer              $photo_size                    Optional. Photo size
+     * @param integer              $photo_width                   Optional. Photo width
+     * @param integer              $photo_height                  Optional. Photo height
+     * @param boolean              $need_name                     Optional. Pass True, if you require the user's full
+     *                                                            name to complete the order
+     * @param boolean              $need_phone_number             Optional. Pass True, if you require the user's phone
+     *                                                            number to complete the order
+     * @param boolean              $need_email                    Optional. Pass True, if you require the user's email
+     *                                                            address to complete the order
+     * @param boolean              $need_shipping_address         Optional. Pass True, if you require the user's
+     *                                                            shipping address to complete the order
+     * @param boolean              $send_phone_number_to_provider Optional. Pass True, if user's phone number should be
+     *                                                            sent to provider
+     * @param boolean              $send_email_to_provider        Optional. Pass True, if user's email address should
+     *                                                            be sent to provider
+     * @param boolean              $is_flexible                   Optional. Pass True, if the final price depends on
+     *                                                            the shipping method
+     * @param boolean              $disable_notification          Optional. Sends the message silently. Users will
+     *                                                            receive a notification with no sound.
+     * @param integer              $reply_to_message_id           Optional. If the message is a reply, ID of the
+     *                                                            original message
+     * @param InlineKeyboardMarkup $reply_markup                  Optional. A JSON-serialized object for an inline
+     *                                                            keyboard. If empty, one 'Pay total price' button will
+     *                                                            be shown. If not empty, the first button must be a
+     *                                                            Pay button.
+     *
+     * @return Message
+     */
+    public function sendInvoice(
+        $chat_id,
+        $title,
+        $description,
+        $payload,
+        $provider_token,
+        $start_parameter,
+        $currency,
+        $prices,
+        $provider_data = self::DEFAULT_OPTIONAL_VALUE,
+        $photo_url = self::DEFAULT_OPTIONAL_VALUE,
+        $photo_size = self::DEFAULT_OPTIONAL_VALUE,
+        $photo_width = self::DEFAULT_OPTIONAL_VALUE,
+        $photo_height = self::DEFAULT_OPTIONAL_VALUE,
+        $need_name = self::DEFAULT_OPTIONAL_VALUE,
+        $need_phone_number = self::DEFAULT_OPTIONAL_VALUE,
+        $need_email = self::DEFAULT_OPTIONAL_VALUE,
+        $need_shipping_address = self::DEFAULT_OPTIONAL_VALUE,
+        $send_phone_number_to_provider = self::DEFAULT_OPTIONAL_VALUE,
+        $send_email_to_provider = self::DEFAULT_OPTIONAL_VALUE,
+        $is_flexible = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * If you sent an invoice requesting a shipping address and the parameter is_flexible was specified, the Bot API
+     * will send an Update with a shipping_query field to the bot. Use this method to reply to shipping queries. On
+     * success, True is returned.
+     *
+     * @see https://core.telegram.org/bots/api#answershippingquery
+     *
+     * @param string           $shipping_query_id Unique identifier for the query to be answered
+     * @param boolean          $ok                Specify True if delivery to the specified address is possible and
+     *                                            False if there are any problems (for example, if delivery to the
+     *                                            specified address is not possible)
+     * @param ShippingOption[] $shipping_options  Optional. Required if ok is True. A JSON-serialized array of
+     *                                            available shipping options.
+     * @param string           $error_message     Optional. Required if ok is False. Error message in human readable
+     *                                            form that explains why it is impossible to complete the order (e.g.
+     *                                            "Sorry, delivery to your desired address is unavailable'). Telegram
+     *                                            will display this message to the user.
+     *
+     * @return bool
+     */
+    public function answerShippingQuery(
+        $shipping_query_id,
+        $ok,
+        $shipping_options = self::DEFAULT_OPTIONAL_VALUE,
+        $error_message = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return true;
+    }
+
+    /**
+     * Once the user has confirmed their payment and shipping details, the Bot API sends the final confirmation in the
+     * form of an Update with the field pre_checkout_query. Use this method to respond to such pre-checkout queries. On
+     * success, True is returned. Note: The Bot API must receive an answer within 10 seconds after the pre-checkout
+     * query was sent.
+     *
+     * @see https://core.telegram.org/bots/api#answerprecheckoutquery
+     *
+     * @param string  $pre_checkout_query_id Unique identifier for the query to be answered
+     * @param boolean $ok                    Specify True if everything is alright (goods are available, etc.) and the
+     *                                       bot is ready to proceed with the order. Use False if there are any
+     *                                       problems.
+     * @param string  $error_message         Optional. Required if ok is False. Error message in human readable form
+     *                                       that explains the reason for failure to proceed with the checkout (e.g.
+     *                                       "Sorry, somebody just bought the last of our amazing black T-shirts while
+     *                                       you were busy filling out your payment details. Please choose a different
+     *                                       color or garment!"). Telegram will display this message to the user.
+     *
+     * @return bool
+     */
+    public function answerPreCheckoutQuery($pre_checkout_query_id, $ok, $error_message = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return true;
+    }
+
+    /*******************************************************************************************************************
+     * Telegram Passport
+     *
+     * Telegram Passport is a unified authorization method for services that require personal identification. Users can
+     * upload their documents once, then instantly share their data with services that require real-world ID (finance,
+     * ICOs, etc.). Please see the manual for details.
+     ******************************************************************************************************************/
+
+    /**
+     * Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be
+     * able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you
+     * returned the error must change). Returns True on success.
+     *
+     * Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason.
+     * For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of
+     * tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
+     *
+     * @see https://core.telegram.org/bots/api#setpassportdataerrors
+     *
+     * @param integer                $user_id User identifier
+     * @param PassportElementError[] $errors  A JSON-serialized array describing the errors
+     *
+     * @return boolean
+     */
+    public function setPassportDataErrors($user_id, $errors)
+    {
+        return true;
+    }
+
+    /*******************************************************************************************************************
+     * Games
+     *
+     * Your bot can offer users HTML5 games to play solo or to compete against each other in groups and one-on-one
+     * chats. Create games via @BotFather using the /newgame command. Please note that this kind of power requires
+     * responsibility: you will need to accept the terms for each game that your bots will be offering.
+     *
+     * - Games are a new type of content on Telegram, represented by the Game and InlineQueryResultGame objects.
+     * - Once you've created a game via BotFather, you can send games to chats as regular messages using the sendGame
+     *   method, or use inline mode with InlineQueryResultGame.
+     * - If you send the game message without any buttons, it will automatically have a 'Play GameName' button. When
+     *   this button is pressed, your bot gets a CallbackQuery with the game_short_name of the requested game. You
+     *   provide the correct URL for this particular user and the app opens the game in the in-app browser.
+     * - You can manually add multiple buttons to your game message. Please note that the first button in the first row
+     *   must always launch the game, using the field callback_game in InlineKeyboardButton. You can add extra buttons
+     *   according to taste: e.g., for a description of the rules, or to open the game's official community.
+     * - To make your game more attractive, you can upload a GIF animation that demonstrates the game to the users via
+     *   BotFather (see Lumberjack for example).
+     * - A game message will also display high scores for the current chat. Use setGameScore to post high scores to the
+     *   chat with the game, add the edit_message parameter to automatically update the message with the current
+     *   scoreboard.
+     * - Use getGameHighScores to get data for in-game high score tables.
+     * - You can also add an extra sharing button for users to share their best score to different chats.
+     * - For examples of what can be done using this new stuff, check the @gamebot and @gamee bots.
+     ******************************************************************************************************************/
+
+    /**
+     * Use this method to send a game. On success, the sent Message is returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendgame
+     *
+     * @param integer              $chat_id              Unique identifier for the target chat
+     * @param string               $game_short_name      Short name of the game, serves as the unique identifier for
+     *                                                   the game. Set up your games via Botfather.
+     * @param boolean              $disable_notification Optional. Sends the message silently. Users will receive a
+     *                                                   notification with no sound.
+     * @param integer              $reply_to_message_id  Optional. If the message is a reply, ID of the original
+     *                                                   message
+     * @param InlineKeyboardMarkup $reply_markup         Optional. A JSON-serialized object for an inline keyboard. If
+     *                                                   empty, one ‘Play game_title’ button will be shown. If not
+     *                                                   empty, the first button must launch the game.
+     *
+     * @return Message
+     */
+    public function sendGame(
+        $chat_id,
+        $game_short_name,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to set the score of the specified user in a game. On success, if the message was sent by the
+     * bot, returns the edited Message, otherwise returns True. Returns an error, if the new score is not greater than
+     * the user's current score in the chat and force is False.
+     *
+     * @see https://core.telegram.org/bots/api#setgamescore
+     *
+     * @param integer $user_id              User identifier
+     * @param integer $score                New score, must be non-negative
+     * @param boolean $force                Optional. Pass True, if the high score is allowed to decrease. This can be
+     *                                      useful when fixing mistakes or banning cheaters
+     * @param boolean $disable_edit_message Optional. Pass True, if the game message should not be automatically edited
+     *                                      to include the current scoreboard
+     * @param integer $chat_id              Optional. Required if inline_message_id is not specified. Unique identifier
+     *                                      for the target chat
+     * @param integer $message_id           Optional. Required if inline_message_id is not specified. Identifier of the
+     *                                      sent message
+     * @param string  $inline_message_id    Optional. Required if chat_id and message_id are not specified. Identifier
+     *                                      of the inline message
+     *
+     * @return Message|true
+     */
+    public function setGameScore(
+        $user_id,
+        $score,
+        $force = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_edit_message = self::DEFAULT_OPTIONAL_VALUE,
+        $chat_id = self::DEFAULT_OPTIONAL_VALUE,
+        $message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $inline_message_id = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return null;
+    }
+
+    /**
+     * Use this method to get data for high score tables. Will return the score of the specified user and several of
+     * his neighbors in a game. On success, returns an Array of GameHighScore objects.
+     *
+     * Node: This method will currently return scores for the target user, plus two of his closest neighbors on each
+     * side. Will also return the top three users if the user and his neighbors are not among them. Please note that
+     * this behavior is subject to change.
+     *
+     * @see https://core.telegram.org/bots/api#getgamehighscores
+     *
+     * @param integer $user_id           Target user id
+     * @param integer $chat_id           Optional. Required if inline_message_id is not specified. Unique identifier
+     *                                   for the target chat
+     * @param integer $message_id        Optional. Required if inline_message_id is not specified. Identifier of the
+     *                                   sent message
+     * @param string  $inline_message_id Optional. Required if chat_id and message_id are not specified. Identifier of
+     *                                   the inline message
+     *
+     * @return GameHighScore[]
+     */
+    public function getGameHighScores(
+        $user_id,
+        $chat_id = self::DEFAULT_OPTIONAL_VALUE,
+        $message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $inline_message_id = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return array();
     }
 }
