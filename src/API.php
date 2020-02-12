@@ -314,11 +314,13 @@ class API
      */
     public function call($endpoint, Method $method, array $params)
     {
+        $params = $method->prepareRequestData($params);
+        ($this->debug_id !== null)
+            && array_key_exists('chat_id', $params)
+            && ($params['chat_id'] = $this->debug_id);
+
         return $method->castResult(
-            $this->request(
-                $endpoint,
-                $method->prepareRequestData($params)
-            )
+            $this->request($endpoint, $params)
         );
     }
 
