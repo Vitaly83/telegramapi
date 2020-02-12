@@ -41,14 +41,14 @@ class PollOption extends Generic
      *
      * @var string
      */
-    private $text;
+    protected $text;
 
     /**
      * Number of users that voted for this option
      *
      * @var integer
      */
-    private $voter_count;
+    protected $voter_count;
 
     /**
      * @return string

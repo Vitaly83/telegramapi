@@ -42,7 +42,7 @@ class InputTextMessageContent extends InputMessageContent
      *
      * @var string
      */
-    private $message_text;
+    protected $message_text;
 
     /**
      * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
@@ -54,14 +54,14 @@ class InputTextMessageContent extends InputMessageContent
      *
      * @var string
      */
-    private $parse_mode;
+    protected $parse_mode;
 
     /**
      * Optional. Disables link previews for links in the sent message
      *
      * @var boolean
      */
-    private $disable_web_page_preview;
+    protected $disable_web_page_preview;
 
     /**
      * @return string

@@ -41,14 +41,14 @@ class Location extends Generic
      *
      * @var float
      */
-    private $longitude;
+    protected $longitude;
 
     /**
      * Latitude as defined by sender
      *
      * @var float
      */
-    private $latitude;
+    protected $latitude;
 
     /**
      * @return float

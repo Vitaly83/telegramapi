@@ -41,7 +41,7 @@ class Voice extends Generic
      *
      * @var string
      */
-    private $file_id;
+    protected $file_id;
 
     /**
      * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
@@ -49,28 +49,28 @@ class Voice extends Generic
      *
      * @var string
      */
-    private $file_unique_id;
+    protected $file_unique_id;
 
     /**
      * Duration of the audio in seconds as defined by sender
      *
      * @var integer
      */
-    private $duration;
+    protected $duration;
 
     /**
      * Optional. MIME type of the file as defined by sender
      *
      * @var string
      */
-    private $mime_type;
+    protected $mime_type;
 
     /**
      * Optional. File size
      *
      * @var integer
      */
-    private $file_size;
+    protected $file_size;
 
     /**
      * @return string

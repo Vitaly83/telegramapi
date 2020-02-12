@@ -44,42 +44,42 @@ class InlineQueryResultLocation extends InlineQueryResult
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 Bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * Location latitude in degrees
      *
      * @var float
      */
-    private $latitude;
+    protected $latitude;
 
     /**
      * Location longitude in degrees
      *
      * @var float
      */
-    private $longitude;
+    protected $longitude;
 
     /**
      * Location title
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Optional. Period in seconds for which the location can be updated, should be between 60 and 86400.
      *
      * @var integer
      */
-    private $live_period;
+    protected $live_period;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -88,35 +88,35 @@ class InlineQueryResultLocation extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the location
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * Optional. Url of the thumbnail for the result
      *
      * @var string
      */
-    private $thumb_url;
+    protected $thumb_url;
 
     /**
      * Optional. Thumbnail width
      *
      * @var integer
      */
-    private $thumb_width;
+    protected $thumb_width;
 
     /**
      * Optional. Thumbnail height
      *
      * @var integer
      */
-    private $thumb_height;
+    protected $thumb_height;
 
     /**
      * @return string

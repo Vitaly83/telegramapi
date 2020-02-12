@@ -42,63 +42,63 @@ class InlineQueryResultPhoto extends InlineQueryResult
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * A valid URL of the photo. Photo must be in jpeg format. Photo size must not exceed 5MB
      *
      * @var string
      */
-    private $photo_url;
+    protected $photo_url;
 
     /**
      * URL of the thumbnail for the photo
      *
      * @var string
      */
-    private $thumb_url;
+    protected $thumb_url;
 
     /**
      * Optional. Width of the photo
      *
      * @var integer
      */
-    private $photo_width;
+    protected $photo_width;
 
     /**
      * Optional. Height of the photo
      *
      * @var integer
      */
-    private $photo_height;
+    protected $photo_height;
 
     /**
      * Optional. Title for the result
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Optional. Short description of the result
      *
      * @var string
      */
-    private $description;
+    protected $description;
 
     /**
      * Optional. Caption of the photo to be sent, 0-1024 characters
      *
      * @var string
      */
-    private $caption;
+    protected $caption;
 
     /**
      * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
@@ -110,7 +110,7 @@ class InlineQueryResultPhoto extends InlineQueryResult
      *
      * @var string
      */
-    private $parse_mode;
+    protected $parse_mode;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -119,14 +119,14 @@ class InlineQueryResultPhoto extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the photo
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * @return string

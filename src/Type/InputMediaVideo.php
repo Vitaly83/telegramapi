@@ -41,7 +41,7 @@ class InputMediaVideo extends InputMedia
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL
@@ -52,7 +52,7 @@ class InputMediaVideo extends InputMedia
      *
      * @var string
      */
-    private $media;
+    protected $media;
 
     /**
      * Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported
@@ -65,14 +65,14 @@ class InputMediaVideo extends InputMedia
      *
      * @var InputFile|string
      */
-    private $thumb;
+    protected $thumb;
 
     /**
      * Optional. Caption of the video to be sent, 0-1024 characters
      *
      * @var string
      */
-    private $caption;
+    protected $caption;
 
     /**
      * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
@@ -84,35 +84,35 @@ class InputMediaVideo extends InputMedia
      *
      * @var string
      */
-    private $parse_mode;
+    protected $parse_mode;
 
     /**
      * Optional. Video width
      *
      * @var integer
      */
-    private $width;
+    protected $width;
 
     /**
      * Optional. Video height
      *
      * @var integer
      */
-    private $height;
+    protected $height;
 
     /**
      * Optional. Video duration
      *
      * @var integer
      */
-    private $duration;
+    protected $duration;
 
     /**
      * Optional. Pass True, if the uploaded video is suitable for streaming
      *
      * @var boolean
      */
-    private $supports_streaming;
+    protected $supports_streaming;
 
     /**
      * @return string

@@ -50,7 +50,7 @@ class KeyboardButton extends Generic
      *
      * @var string
      */
-    private $text;
+    protected $text;
 
     /**
      * Optional. If True, the user's phone number will be sent as a contact when the button is pressed. Available in
@@ -58,7 +58,7 @@ class KeyboardButton extends Generic
      *
      * @var boolean
      */
-    private $request_contact;
+    protected $request_contact;
 
     /**
      * Optional. If True, the user's current location will be sent when the button is pressed. Available in private
@@ -66,7 +66,7 @@ class KeyboardButton extends Generic
      *
      * @var boolean
      */
-    private $request_location;
+    protected $request_location;
 
     /**
      * Optional. If specified, the user will be asked to create a poll and send it to the bot when the button is
@@ -74,7 +74,7 @@ class KeyboardButton extends Generic
      *
      * @var KeyboardButtonPollType
      */
-    private $request_poll;
+    protected $request_poll;
 
     /**
      * @return string

@@ -42,35 +42,35 @@ class InlineQuery extends Generic
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * Sender
      *
      * @var User
      */
-    private $from;
+    protected $from;
 
     /**
      * Optional. Sender location, only for bots that request user location
      *
      * @var Location
      */
-    private $location;
+    protected $location;
 
     /**
      * Text of the query (up to 512 characters)
      *
      * @var string
      */
-    private $query;
+    protected $query;
 
     /**
      * Offset of the results to be returned, can be controlled by the bot
      *
      * @var string
      */
-    private $offset;
+    protected $offset;
 
     /**
      * @return string

@@ -57,7 +57,7 @@ class EncryptedPassportElement extends Generic
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Optional. Base64-encoded encrypted Telegram Passport element data provided by the user, available for
@@ -66,21 +66,21 @@ class EncryptedPassportElement extends Generic
      *
      * @var string
      */
-    private $data;
+    protected $data;
 
     /**
      * Optional. User's verified phone number, available only for “phone_number” type
      *
      * @var string
      */
-    private $phone_number;
+    protected $phone_number;
 
     /**
      * Optional. User's verified email address, available only for “email” type
      *
      * @var string
      */
-    private $email;
+    protected $email;
 
     /**
      * Optional. Array of encrypted files with documents provided by the user, available for “utility_bill”,
@@ -89,7 +89,7 @@ class EncryptedPassportElement extends Generic
      *
      * @var PassportFile[]
      */
-    private $files;
+    protected $files;
 
     /**
      * Optional. Encrypted file with the front side of the document, provided by the user. Available for “passport”,
@@ -98,7 +98,7 @@ class EncryptedPassportElement extends Generic
      *
      * @var PassportFile
      */
-    private $front_side;
+    protected $front_side;
 
     /**
      * Optional. Encrypted file with the reverse side of the document, provided by the user. Available for
@@ -107,7 +107,7 @@ class EncryptedPassportElement extends Generic
      *
      * @var PassportFile
      */
-    private $reverse_side;
+    protected $reverse_side;
 
     /**
      * Optional. Encrypted file with the selfie of the user holding a document, provided by the user; available for
@@ -116,7 +116,7 @@ class EncryptedPassportElement extends Generic
      *
      * @var PassportFile
      */
-    private $selfie;
+    protected $selfie;
 
     /**
      * Optional. Array of encrypted files with translated versions of documents provided by the user. Available if
@@ -126,14 +126,14 @@ class EncryptedPassportElement extends Generic
      *
      * @var PassportFile[]
      */
-    private $translation;
+    protected $translation;
 
     /**
      * Base64-encoded element hash for using in PassportElementErrorUnspecified
      *
      * @var string
      */
-    private $hash;
+    protected $hash;
 
     /**
      * @return string

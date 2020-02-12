@@ -41,7 +41,7 @@ class PhotoSize extends Generic
      *
      * @var string
      */
-    private $file_id;
+    protected $file_id;
 
     /**
      * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
@@ -49,28 +49,28 @@ class PhotoSize extends Generic
      *
      * @var string
      */
-    private $file_unique_id;
+    protected $file_unique_id;
 
     /**
      * Photo width
      *
      * @var integer
      */
-    private $width;
+    protected $width;
 
     /**
      * Photo height
      *
      * @var integer
      */
-    private $height;
+    protected $height;
 
     /**
      * Optional. File size
      *
      * @var integer
      */
-    private $file_size;
+    protected $file_size;
 
     /**
      * @return string

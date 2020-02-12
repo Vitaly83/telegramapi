@@ -41,7 +41,7 @@ class Document extends Generic
      *
      * @var string
      */
-    private $file_id;
+    protected $file_id;
 
     /**
      * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
@@ -49,35 +49,35 @@ class Document extends Generic
      *
      * @var string
      */
-    private $file_unique_id;
+    protected $file_unique_id;
 
     /**
      * Optional. Document thumbnail as defined by sender
      *
      * @var PhotoSize
      */
-    private $thumb;
+    protected $thumb;
 
     /**
      * Optional. Original filename as defined by sender
      *
      * @var string
      */
-    private $file_name;
+    protected $file_name;
 
     /**
      * Optional. MIME type of the file as defined by sender
      *
      * @var string
      */
-    private $mime_type;
+    protected $mime_type;
 
     /**
      * Optional. File size
      *
      * @var integer
      */
-    private $file_size;
+    protected $file_size;
 
     /**
      * @return string

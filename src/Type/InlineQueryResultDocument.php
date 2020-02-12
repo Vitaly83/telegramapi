@@ -48,28 +48,28 @@ class InlineQueryResultDocument extends InlineQueryResult
      *
      * @var
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * Title for the result
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Optional. Caption of the document to be sent, 0-1024 characters
      *
      * @var string
      */
-    private $caption;
+    protected $caption;
 
     /**
      * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
@@ -81,28 +81,28 @@ class InlineQueryResultDocument extends InlineQueryResult
      *
      * @var string
      */
-    private $parse_mode;
+    protected $parse_mode;
 
     /**
      * A valid URL for the file
      *
      * @var string
      */
-    private $document_url;
+    protected $document_url;
 
     /**
      * Mime type of the content of the file, either “application/pdf” or “application/zip”
      *
      * @var string
      */
-    private $mime_type;
+    protected $mime_type;
 
     /**
      * Optional. Short description of the result
      *
      * @var string
      */
-    private $description;
+    protected $description;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -111,35 +111,35 @@ class InlineQueryResultDocument extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the file
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * Optional. URL of the thumbnail (jpeg only) for the file
      *
      * @var string
      */
-    private $thumb_url;
+    protected $thumb_url;
 
     /**
      * Optional. Thumbnail width
      *
      * @var integer
      */
-    private $thumb_width;
+    protected $thumb_width;
 
     /**
      * Optional. Thumbnail height
      *
      * @var integer
      */
-    private $thumb_height;
+    protected $thumb_height;
 
     /**
      * @return mixed

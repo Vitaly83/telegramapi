@@ -44,21 +44,21 @@ class ChosenInlineResult extends Generic
      *
      * @var string
      */
-    private $result_id;
+    protected $result_id;
 
     /**
      * The user that chose the result
      *
      * @var User
      */
-    private $from;
+    protected $from;
 
     /**
      * Optional. Sender location, only for bots that require user location
      *
      * @var Location
      */
-    private $location;
+    protected $location;
 
     /**
      * Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the
@@ -66,14 +66,14 @@ class ChosenInlineResult extends Generic
      *
      * @var string
      */
-    private $inline_message_id;
+    protected $inline_message_id;
 
     /**
      * The query that was used to obtain the result
      *
      * @var string
      */
-    private $query;
+    protected $query;
 
     /**
      * @return string

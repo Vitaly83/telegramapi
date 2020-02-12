@@ -45,28 +45,28 @@ class InlineQueryResultCachedAudio extends InlineQueryResult
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * A valid file identifier for the audio file
      *
      * @var string
      */
-    private $audio_file_id;
+    protected $audio_file_id;
 
     /**
      * Optional. Caption, 0-1024 characters
      *
      * @var string
      */
-    private $caption;
+    protected $caption;
 
     /**
      * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
@@ -78,7 +78,7 @@ class InlineQueryResultCachedAudio extends InlineQueryResult
      *
      * @var string
      */
-    private $parse_mode;
+    protected $parse_mode;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -87,14 +87,14 @@ class InlineQueryResultCachedAudio extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the audio
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * @return string

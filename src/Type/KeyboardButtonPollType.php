@@ -43,7 +43,7 @@ class KeyboardButtonPollType extends Generic
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * @return string

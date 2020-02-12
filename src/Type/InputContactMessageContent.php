@@ -42,28 +42,28 @@ class InputContactMessageContent extends InputMessageContent
      *
      * @var string
      */
-    private $phone_number;
+    protected $phone_number;
 
     /**
      * Contact's first name
      *
      * @var string
      */
-    private $first_name;
+    protected $first_name;
 
     /**
      * Optional. Contact's last name
      *
      * @var string
      */
-    private $last_name;
+    protected $last_name;
 
     /**
      * Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
      *
      * @var string
      */
-    private $vcard;
+    protected $vcard;
 
     /**
      * @return string

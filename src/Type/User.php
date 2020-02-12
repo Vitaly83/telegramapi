@@ -41,35 +41,35 @@ class User extends Generic
      *
      * @var integer
      */
-    private $id;
+    protected $id;
 
     /**
      * True, if this user is a bot
      *
      * @var boolean
      */
-    private $is_bot;
+    protected $is_bot;
 
     /**
      * User‘s or bot’s first name
      *
      * @var string
      */
-    private $first_name;
+    protected $first_name;
 
     /**
      * Optional. User‘s or bot’s last name
      *
      * @var string
      */
-    private $last_name;
+    protected $last_name;
 
     /**
      * Optional. User‘s or bot’s username
      *
      * @var string
      */
-    private $username;
+    protected $username;
 
     /**
      * Optional. IETF language tag of the user's language
@@ -78,28 +78,28 @@ class User extends Generic
      *
      * @var string
      */
-    private $language_code;
+    protected $language_code;
 
     /**
      * Optional. True, if the bot can be invited to groups. Returned only in getMe.
      *
      * @var boolean
      */
-    private $can_join_groups;
+    protected $can_join_groups;
 
     /**
      * Optional. True, if privacy mode is disabled for the bot. Returned only in getMe.
      *
      * @var boolean
      */
-    private $can_read_all_group_messages;
+    protected $can_read_all_group_messages;
 
     /**
      * Optional. True, if the bot supports inline queries. Returned only in getMe.
      *
      * @var boolean
      */
-    private $supports_inline_queries;
+    protected $supports_inline_queries;
 
     /**
      * @return int

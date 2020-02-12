@@ -41,28 +41,28 @@ class ShippingQuery extends Generic
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * User who sent the query
      *
      * @var User
      */
-    private $from;
+    protected $from;
 
     /**
      * Bot specified invoice payload
      *
      * @var string
      */
-    private $invoice_payload;
+    protected $invoice_payload;
 
     /**
      * User specified shipping address
      *
      * @var ShippingAddress
      */
-    private $shipping_address;
+    protected $shipping_address;
 
     /**
      * @return string

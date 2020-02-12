@@ -45,7 +45,7 @@ class InlineKeyboardMarkup extends Generic
      *
      * @var InlineKeyboardButton[][]
      */
-    private $inline_keyboard;
+    protected $inline_keyboard;
 
     /**
      * @return InlineKeyboardButton[][]

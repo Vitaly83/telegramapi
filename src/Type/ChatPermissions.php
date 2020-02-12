@@ -41,7 +41,7 @@ class ChatPermissions extends Generic
      *
      * @var boolean
      */
-    private $can_send_messages;
+    protected $can_send_messages;
 
     /**
      * Optional. True, if the user is allowed to send audios, documents, photos, videos, video notes and voice notes,
@@ -49,14 +49,14 @@ class ChatPermissions extends Generic
      *
      * @var boolean
      */
-    private $can_send_media_messages;
+    protected $can_send_media_messages;
 
     /**
      * Optional. True, if the user is allowed to send polls, implies can_send_messages
      *
      * @var boolean
      */
-    private $can_send_polls;
+    protected $can_send_polls;
 
     /**
      * Optional. True, if the user is allowed to send animations, games, stickers and use inline bots, implies
@@ -64,7 +64,7 @@ class ChatPermissions extends Generic
      *
      * @var boolean
      */
-    private $can_send_other_messages;
+    protected $can_send_other_messages;
 
     /**
      * Optional. True, if the user is allowed to add web page previews to their messages, implies
@@ -72,7 +72,7 @@ class ChatPermissions extends Generic
      *
      * @var boolean
      */
-    private $can_add_web_page_previews;
+    protected $can_add_web_page_previews;
 
     /**
      * Optional. True, if the user is allowed to change the chat title, photo and other settings. Ignored in public
@@ -80,21 +80,21 @@ class ChatPermissions extends Generic
      *
      * @var boolean
      */
-    private $can_change_info;
+    protected $can_change_info;
 
     /**
      * Optional. True, if the user is allowed to invite new users to the chat
      *
      * @var boolean
      */
-    private $can_invite_users;
+    protected $can_invite_users;
 
     /**
      * Optional. True, if the user is allowed to pin messages. Ignored in public supergroups
      *
      * @var boolean
      */
-    private $can_pin_messages;
+    protected $can_pin_messages;
 
     /**
      * @return bool

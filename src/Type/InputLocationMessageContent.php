@@ -42,21 +42,21 @@ class InputLocationMessageContent extends InputMessageContent
      *
      * @var float
      */
-    private $latitude;
+    protected $latitude;
 
     /**
      * Longitude of the location in degrees
      *
      * @var float
      */
-    private $longitude;
+    protected $longitude;
 
     /**
      * Optional. Period in seconds for which the location can be updated, should be between 60 and 86400.
      *
      * @var integer
      */
-    private $live_period;
+    protected $live_period;
 
     /**
      * @return float

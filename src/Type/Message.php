@@ -39,56 +39,56 @@ class Message extends Generic
      *
      * @var integer
      */
-    private $message_id;
+    protected $message_id;
 
     /**
      * Optional. Sender, empty for messages sent to channels
      *
      * @var User
      */
-    private $from;
+    protected $from;
 
     /**
      * Date the message was sent in Unix time
      *
      * @var integer
      */
-    private $date;
+    protected $date;
 
     /**
      * Conversation the message belongs to
      *
      * @var Chat
      */
-    private $chat;
+    protected $chat;
 
     /**
      * Optional. For forwarded messages, sender of the original message
      *
      * @var User
      */
-    private $forward_from;
+    protected $forward_from;
 
     /**
      * Optional. For messages forwarded from channels, information about the original channel
      *
      * @var Chat
      */
-    private $forward_from_chat;
+    protected $forward_from_chat;
 
     /**
      * Optional. For messages forwarded from channels, identifier of the original message in the channel
      *
      * @var integer
      */
-    private $forward_from_message_id;
+    protected $forward_from_message_id;
 
     /**
      * Optional. For messages forwarded from channels, signature of the post author if present
      *
      * @var string
      */
-    private $forward_signature;
+    protected $forward_signature;
 
     /**
      * Optional. Sender's name for messages forwarded from users who disallow adding a link to their account in
@@ -96,14 +96,14 @@ class Message extends Generic
      *
      * @var string
      */
-    private $forward_sender_name;
+    protected $forward_sender_name;
 
     /**
      * Optional. For forwarded messages, date the original message was sent in Unix time
      *
      * @var integer
      */
-    private $forward_date;
+    protected $forward_date;
 
     /**
      * Optional. For replies, the original message. Note that the Message object in this field will not contain further
@@ -111,42 +111,42 @@ class Message extends Generic
      *
      * @var Message
      */
-    private $reply_to_message;
+    protected $reply_to_message;
 
     /**
      * Optional. Date the message was last edited in Unix time
      *
      * @var integer
      */
-    private $edit_date;
+    protected $edit_date;
 
     /**
      * Optional. The unique identifier of a media message group this message belongs to
      *
      * @var string
      */
-    private $media_group_id;
+    protected $media_group_id;
 
     /**
      * Optional. Signature of the post author for messages in channels
      *
      * @var string
      */
-    private $author_signature;
+    protected $author_signature;
 
     /**
      * Optional. For text messages, the actual UTF-8 text of the message, 0-4096 characters.
      *
      * @var string
      */
-    private $text;
+    protected $text;
 
     /**
      * Optional. For text messages, special entities like usernames, URLs, bot commands, etc. that appear in the text
      *
      * @var MessageEntity[]
      */
-    private $entities;
+    protected $entities;
 
     /**
      * Optional. For messages with a caption, special entities like usernames, URLs, bot commands, etc. that appear in
@@ -154,21 +154,21 @@ class Message extends Generic
      *
      * @var MessageEntity[]
      */
-    private $caption_entities;
+    protected $caption_entities;
 
     /**
      * Optional. Message is an audio file, information about the file
      *
      * @var Audio
      */
-    private $audio;
+    protected $audio;
 
     /**
      * Optional. Message is a general file, information about the file
      *
      * @var Document
      */
-    private $document;
+    protected $document;
 
     /**
      * Optional. Message is an animation, information about the animation. For backward compatibility, when this field
@@ -176,7 +176,7 @@ class Message extends Generic
      *
      * @var Animation
      */
-    private $animation;
+    protected $animation;
 
     /**
      * Optional. Message is a game, information about the game.
@@ -185,77 +185,77 @@ class Message extends Generic
      *
      * @var Game
      */
-    private $game;
+    protected $game;
 
     /**
      * Optional. Message is a photo, available sizes of the photo
      *
      * @var PhotoSize[]
      */
-    private $photo;
+    protected $photo;
 
     /**
      * Optional. Message is a sticker, information about the sticker
      *
      * @var Sticker
      */
-    private $sticker;
+    protected $sticker;
 
     /**
      * Optional. Message is a video, information about the video
      *
      * @var Video
      */
-    private $video;
+    protected $video;
 
     /**
      * Optional. Message is a voice message, information about the file
      *
      * @var Voice
      */
-    private $voice;
+    protected $voice;
 
     /**
      * Optional. Message is a video note, information about the video message
      *
      * @var VideoNote
      */
-    private $video_note;
+    protected $video_note;
 
     /**
      * Optional. Caption for the animation, audio, document, photo, video or voice, 0-1024 characters
      *
      * @var string
      */
-    private $caption;
+    protected $caption;
 
     /**
      * Optional. Message is a shared contact, information about the contact
      *
      * @var Contact
      */
-    private $contact;
+    protected $contact;
 
     /**
      * Optional. Message is a shared location, information about the location
      *
      * @var Location
      */
-    private $location;
+    protected $location;
 
     /**
      * Optional. Message is a venue, information about the venue
      *
      * @var Venue
      */
-    private $venue;
+    protected $venue;
 
     /**
      * Optional. Message is a native poll, information about the poll
      *
      * @var Poll
      */
-    private $poll;
+    protected $poll;
 
     /**
      * Optional. New members that were added to the group or supergroup and information about them (the bot itself may
@@ -263,42 +263,42 @@ class Message extends Generic
      *
      * @var User[]
      */
-    private $new_chat_members;
+    protected $new_chat_members;
 
     /**
      * Optional. A member was removed from the group, information about them (this member may be the bot itself)
      *
      * @var User
      */
-    private $left_chat_member;
+    protected $left_chat_member;
 
     /**
      * Optional. A chat title was changed to this value
      *
      * @var string
      */
-    private $new_chat_title;
+    protected $new_chat_title;
 
     /**
      * Optional. A chat photo was change to this value
      *
      * @var PhotoSize[]
      */
-    private $new_chat_photo;
+    protected $new_chat_photo;
 
     /**
      * Optional. Service message: the chat photo was deleted
      *
      * @var boolean
      */
-    private $delete_chat_photo = true;
+    protected $delete_chat_photo = true;
 
     /**
      * Optional. Service message: the group has been created
      *
      * @var boolean
      */
-    private $group_chat_created = true;
+    protected $group_chat_created = true;
 
     /**
      * Optional. Service message: the supergroup has been created. This field can‘t be received in a message coming
@@ -307,7 +307,7 @@ class Message extends Generic
      *
      * @var boolean
      */
-    private $supergroup_chat_created = true;
+    protected $supergroup_chat_created = true;
 
     /**
      * Optional. Service message: the channel has been created. This field can‘t be received in a message coming
@@ -316,7 +316,7 @@ class Message extends Generic
      *
      * @var boolean
      */
-    private $channel_chat_created = true;
+    protected $channel_chat_created = true;
 
     /**
      * Optional. The group has been migrated to a supergroup with the specified identifier. This number may be greater
@@ -326,7 +326,7 @@ class Message extends Generic
      *
      * @var integer
      */
-    private $migrate_to_chat_id;
+    protected $migrate_to_chat_id;
 
     /**
      * Optional. The supergroup has been migrated from a group with the specified identifier. This number may be
@@ -336,7 +336,7 @@ class Message extends Generic
      *
      * @var integer
      */
-    private $migrate_from_chat_id;
+    protected $migrate_from_chat_id;
 
     /**
      * Optional. Specified message was pinned. Note that the Message object in this field will not contain further
@@ -344,7 +344,7 @@ class Message extends Generic
      *
      * @var Message
      */
-    private $pinned_message;
+    protected $pinned_message;
 
     /**
      * Optional. Message is an invoice for a payment, information about the invoice.
@@ -353,7 +353,7 @@ class Message extends Generic
      *
      * @var Invoice
      */
-    private $invoice;
+    protected $invoice;
 
     /**
      * Optional. Message is a service message about a successful payment, information about the payment.
@@ -362,7 +362,7 @@ class Message extends Generic
      *
      * @var SuccessfulPayment
      */
-    private $successful_payment;
+    protected $successful_payment;
 
     /**
      * Optional. The domain name of the website on which the user has logged in.
@@ -371,14 +371,14 @@ class Message extends Generic
      *
      * @var string
      */
-    private $connected_website;
+    protected $connected_website;
 
     /**
      * Optional. Telegram Passport data
      *
      * @var PassportData
      */
-    private $passport_data;
+    protected $passport_data;
 
     /**
      * Optional. Inline keyboard attached to the message. "login_url" buttons are represented as ordinary "url" buttons.
@@ -387,7 +387,7 @@ class Message extends Generic
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * @return int

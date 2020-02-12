@@ -42,7 +42,7 @@ class PassportElementErrorFiles extends PassportElementError
      *
      * @var string
      */
-    private $source;
+    protected $source;
 
     /**
      * The section of the user's Telegram Passport which has the issue, one of “utility_bill”, “bank_statement”,
@@ -50,21 +50,21 @@ class PassportElementErrorFiles extends PassportElementError
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * List of base64-encoded file hashes
      *
      * @var string[]
      */
-    private $file_hashes;
+    protected $file_hashes;
 
     /**
      * Error message
      *
      * @var string
      */
-    private $message;
+    protected $message;
 
     /**
      * @return string

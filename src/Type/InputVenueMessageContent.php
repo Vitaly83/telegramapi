@@ -42,35 +42,35 @@ class InputVenueMessageContent extends InputMessageContent
      *
      * @var float
      */
-    private $latitude;
+    protected $latitude;
 
     /**
      * Longitude of the venue in degrees
      *
      * @var float
      */
-    private $longitude;
+    protected $longitude;
 
     /**
      * Name of the venue
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Address of the venue
      *
      * @var string
      */
-    private $address;
+    protected $address;
 
     /**
      * Optional. Foursquare identifier of the venue, if known
      *
      * @var string
      */
-    private $foursquare_id;
+    protected $foursquare_id;
 
     /**
      * Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”,
@@ -78,7 +78,7 @@ class InputVenueMessageContent extends InputMessageContent
      *
      * @var string
      */
-    private $foursquare_type;
+    protected $foursquare_type;
 
     /**
      * @return float

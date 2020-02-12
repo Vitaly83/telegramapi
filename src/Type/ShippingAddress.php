@@ -41,42 +41,42 @@ class ShippingAddress extends Generic
      *
      * @var string
      */
-    private $country_code;
+    protected $country_code;
 
     /**
      * State, if applicable
      *
      * @var string
      */
-    private $state;
+    protected $state;
 
     /**
      * City
      *
      * @var string
      */
-    private $city;
+    protected $city;
 
     /**
      * First line for the address
      *
      * @var string
      */
-    private $street_line1;
+    protected $street_line1;
 
     /**
      * Second line for the address
      *
      * @var string
      */
-    private $street_line2;
+    protected $street_line2;
 
     /**
      * Address post code
      *
      * @var string
      */
-    private $post_code;
+    protected $post_code;
 
     /**
      * @return string

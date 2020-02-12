@@ -41,28 +41,28 @@ class Venue extends Generic
      *
      * @var Location
      */
-    private $location;
+    protected $location;
 
     /**
      * Name of the venue
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Address of the venue
      *
      * @var string
      */
-    private $address;
+    protected $address;
 
     /**
      * Optional. Foursquare identifier of the venue
      *
      * @var string
      */
-    private $foursquare_id;
+    protected $foursquare_id;
 
     /**
      * Optional. Foursquare type of the venue. (For example, “arts_entertainment/default”,
@@ -70,7 +70,7 @@ class Venue extends Generic
      *
      * @var string
      */
-    private $foursquare_type;
+    protected $foursquare_type;
 
     /**
      * @return Location

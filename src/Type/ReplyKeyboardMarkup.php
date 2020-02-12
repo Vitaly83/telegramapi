@@ -42,7 +42,7 @@ class ReplyKeyboardMarkup extends Generic
      *
      * @var KeyboardButton[][]
      */
-    private $keyboard;
+    protected $keyboard;
 
     /**
      * Optional. Requests clients to resize the keyboard vertically for optimal fit (e.g., make the keyboard smaller if
@@ -51,7 +51,7 @@ class ReplyKeyboardMarkup extends Generic
      *
      * @var boolean
      */
-    private $resize_keyboard;
+    protected $resize_keyboard;
 
     /**
      * Optional. Requests clients to hide the keyboard as soon as it's been used. The keyboard will still be available,
@@ -60,7 +60,7 @@ class ReplyKeyboardMarkup extends Generic
      *
      * @var boolean
      */
-    private $one_time_keyboard;
+    protected $one_time_keyboard;
 
     /**
      * Optional. Use this parameter if you want to show the keyboard to specific users only.
@@ -73,7 +73,7 @@ class ReplyKeyboardMarkup extends Generic
      *
      * @var boolean
      */
-    private $selective;
+    protected $selective;
 
     /**
      * @return KeyboardButton[][]

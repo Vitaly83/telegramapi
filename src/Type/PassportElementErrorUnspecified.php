@@ -41,28 +41,28 @@ class PassportElementErrorUnspecified extends PassportElementError
      *
      * @var string
      */
-    private $source;
+    protected $source;
 
     /**
      * Type of element of the user's Telegram Passport which has the issue
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Base64-encoded element hash
      *
      * @var string
      */
-    private $element_hash;
+    protected $element_hash;
 
     /**
      * Error message
      *
      * @var string
      */
-    private $message;
+    protected $message;
 
     /**
      * @return string

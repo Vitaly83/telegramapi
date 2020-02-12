@@ -41,28 +41,28 @@ class OrderInfo extends Generic
      *
      * @var string
      */
-    private $name;
+    protected $name;
 
     /**
      * Optional. User's phone number
      *
      * @var string
      */
-    private $phone_number;
+    protected $phone_number;
 
     /**
      * Optional. User email
      *
      * @var string
      */
-    private $email;
+    protected $email;
 
     /**
      * Optional. User shipping address
      *
      * @var ShippingAddress
      */
-    private $shipping_address;
+    protected $shipping_address;
 
     /**
      * @return string

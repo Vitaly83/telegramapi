@@ -45,35 +45,35 @@ class InlineQueryResultCachedVoice extends InlineQueryResult
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * A valid file identifier for the voice message
      *
      * @var string
      */
-    private $voice_file_id;
+    protected $voice_file_id;
 
     /**
      * Voice message title
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Optional. Caption, 0-1024 characters
      *
      * @var string
      */
-    private $caption;
+    protected $caption;
 
     /**
      * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
@@ -85,7 +85,7 @@ class InlineQueryResultCachedVoice extends InlineQueryResult
      *
      * @var string
      */
-    private $parse_mode;
+    protected $parse_mode;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -94,14 +94,14 @@ class InlineQueryResultCachedVoice extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the voice message
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * @return string

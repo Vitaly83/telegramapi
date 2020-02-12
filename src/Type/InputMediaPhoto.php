@@ -41,7 +41,7 @@ class InputMediaPhoto extends InputMedia
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL
@@ -52,14 +52,14 @@ class InputMediaPhoto extends InputMedia
      *
      * @var string
      */
-    private $media;
+    protected $media;
 
     /**
      * Optional. Caption of the photo to be sent, 0-1024 characters
      *
      * @var string
      */
-    private $caption;
+    protected $caption;
 
     /**
      * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
@@ -71,7 +71,7 @@ class InputMediaPhoto extends InputMedia
      *
      * @var string
      */
-    private $parse_mode;
+    protected $parse_mode;
 
     /**
      * @return string

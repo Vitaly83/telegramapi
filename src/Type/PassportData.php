@@ -41,14 +41,14 @@ class PassportData extends Generic
      *
      * @var EncryptedPassportElement[]
      */
-    private $data;
+    protected $data;
 
     /**
      * Encrypted credentials required to decrypt the data
      *
      * @var EncryptedCredentials
      */
-    private $credentials;
+    protected $credentials;
 
     /**
      * @return EncryptedPassportElement[]

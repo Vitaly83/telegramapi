@@ -49,49 +49,49 @@ class InlineQueryResultVideo extends InlineQueryResult
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * A valid URL for the embedded video player or video file
      *
      * @var string
      */
-    private $video_url;
+    protected $video_url;
 
     /**
      * Mime type of the content of video url, “text/html” or “video/mp4”
      *
      * @var string
      */
-    private $mime_type;
+    protected $mime_type;
 
     /**
      * URL of the thumbnail (jpeg only) for the video
      *
      * @var string
      */
-    private $thumb_url;
+    protected $thumb_url;
 
     /**
      * Title for the result
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Optional. Caption of the video to be sent, 0-1024 characters
      *
      * @var string
      */
-    private $caption;
+    protected $caption;
 
     /**
      * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
@@ -103,35 +103,35 @@ class InlineQueryResultVideo extends InlineQueryResult
      *
      * @var string
      */
-    private $parse_mode;
+    protected $parse_mode;
 
     /**
      * Optional. Video width
      *
      * @var integer
      */
-    private $video_width;
+    protected $video_width;
 
     /**
      * Optional. Video height
      *
      * @var integer
      */
-    private $video_height;
+    protected $video_height;
 
     /**
      * Optional. Video duration in seconds
      *
      * @var integer
      */
-    private $video_duration;
+    protected $video_duration;
 
     /**
      * Optional. Short description of the result
      *
      * @var string
      */
-    private $description;
+    protected $description;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -140,7 +140,7 @@ class InlineQueryResultVideo extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the video. This field is required if
@@ -148,7 +148,7 @@ class InlineQueryResultVideo extends InlineQueryResult
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * @return string

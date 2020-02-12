@@ -44,7 +44,7 @@ class File extends Generic
      *
      * @var string
      */
-    private $file_id;
+    protected $file_id;
 
     /**
      * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
@@ -52,21 +52,21 @@ class File extends Generic
      *
      * @var string
      */
-    private $file_unique_id;
+    protected $file_unique_id;
 
     /**
      * Optional. File size, if known
      *
      * @var integer
      */
-    private $file_size;
+    protected $file_size;
 
     /**
      * Optional. File path. Use https://api.telegram.org/file/bot<token>/<file_path> to get the file.
      *
      * @var string
      */
-    private $file_path;
+    protected $file_path;
 
     /**
      * @return string

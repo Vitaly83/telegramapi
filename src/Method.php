@@ -84,14 +84,19 @@ class Method
      */
     public function prepareRequestData(array $params)
     {
-        $data = array_combine(array_merge($this->required, $this->optional), $params);
+        $keys = array_merge($this->required, $this->optional);
+        if (count($keys) > count($params)) {
+            $keys = array_slice($keys, 0, count($params));
+        }
+        $data = array_combine($keys, $params);
+
         foreach ($this->required as $item) {
-            if (!is_object($params[$item]) && ($params[$item] === null || (string)$params[$item] === '')) {
+            if (!is_object($data[$item]) && ($data[$item] === null || (string)$data[$item] === '')) {
                 throw new Exception(sprintf('Required param "%s" is empty', $item));
             }
         }
         foreach ($this->optional as $item) {
-            if ($data[$item] === API::DEFAULT_OPTIONAL_VALUE) {
+            if (array_key_exists($item, $data) && $data[$item] === API::DEFAULT_OPTIONAL_VALUE) {
                 unset($data[$item]);
             }
         }

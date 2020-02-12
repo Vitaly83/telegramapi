@@ -44,7 +44,7 @@ class ResponseParameters extends Generic
      *
      * @var integer
      */
-    private $migrate_to_chat_id;
+    protected $migrate_to_chat_id;
 
     /**
      * Optional. In case of exceeding flood control, the number of seconds left to wait before the request can be
@@ -52,7 +52,7 @@ class ResponseParameters extends Generic
      *
      * @var integer
      */
-    private $retry_after;
+    protected $retry_after;
 
     /**
      * @return int

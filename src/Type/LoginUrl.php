@@ -57,14 +57,14 @@ class LoginUrl extends Generic
      *
      * @var string
      */
-    private $url;
+    protected $url;
 
     /**
      * Optional. New text of the button in forwarded messages.
      *
      * @var string
      */
-    private $forward_text;
+    protected $forward_text;
 
     /**
      * Optional. Username of a bot, which will be used for user authorization. See Setting up a bot for more details.
@@ -76,14 +76,14 @@ class LoginUrl extends Generic
      *
      * @var string
      */
-    private $bot_username;
+    protected $bot_username;
 
     /**
      * Optional. Pass True to request the permission for your bot to send messages to the user.
      *
      * @var boolean
      */
-    private $request_write_access;
+    protected $request_write_access;
 
     /**
      * @return string

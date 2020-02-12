@@ -50,14 +50,14 @@ class CallbackQuery extends Generic
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * Sender
      *
      * @var User
      */
-    private $from;
+    protected $from;
 
     /**
      * Optional. Message with the callback button that originated the query. Note that message content and message date
@@ -65,14 +65,14 @@ class CallbackQuery extends Generic
      *
      * @var Message
      */
-    private $message;
+    protected $message;
 
     /**
      * Optional. Identifier of the message sent via the bot in inline mode, that originated the query.
      *
      * @var string
      */
-    private $inline_message_id;
+    protected $inline_message_id;
 
     /**
      * Global identifier, uniquely corresponding to the chat to which the message with the callback button was sent.
@@ -80,7 +80,7 @@ class CallbackQuery extends Generic
      *
      * @var string
      */
-    private $chat_instance;
+    protected $chat_instance;
 
     /**
      * Optional. Data associated with the callback button. Be aware that a bad client can send arbitrary data in this
@@ -88,14 +88,14 @@ class CallbackQuery extends Generic
      *
      * @var string
      */
-    private $data;
+    protected $data;
 
     /**
      * Optional. Short name of a Game to be returned, serves as the unique identifier for the game
      *
      * @var string
      */
-    private $game_short_name;
+    protected $game_short_name;
 
     /**
      * @return string

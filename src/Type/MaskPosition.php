@@ -46,7 +46,7 @@ class MaskPosition extends Generic
      *
      * @var string
      */
-    private $point;
+    protected $point;
 
     /**
      * Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example,
@@ -54,7 +54,7 @@ class MaskPosition extends Generic
      *
      * @var float
      */
-    private $x_shift;
+    protected $x_shift;
 
     /**
      * Shift by Y-axis measured in heights of the mask scaled to the face size, from top to bottom. For example, 1.0
@@ -62,14 +62,14 @@ class MaskPosition extends Generic
      *
      * @var float
      */
-    private $y_shift;
+    protected $y_shift;
 
     /**
      * Mask scaling coefficient. For example, 2.0 means double size.
      *
      * @var float
      */
-    private $scale;
+    protected $scale;
 
     /**
      * @return string

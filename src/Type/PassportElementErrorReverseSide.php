@@ -42,28 +42,28 @@ class PassportElementErrorReverseSide extends PassportElementError
      *
      * @var string
      */
-    private $source;
+    protected $source;
 
     /**
      * The section of the user's Telegram Passport which has the issue, one of “driver_license”, “identity_card”
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Base64-encoded hash of the file with the reverse side of the document
      *
      * @var string
      */
-    private $file_hash;
+    protected $file_hash;
 
     /**
      * Error message
      *
      * @var string
      */
-    private $message;
+    protected $message;
 
     /**
      * @return string

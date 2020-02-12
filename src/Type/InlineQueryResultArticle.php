@@ -41,28 +41,28 @@ class InlineQueryResultArticle extends InlineQueryResult
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 Bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * Title of the result
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Content of the message to be sent
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -71,49 +71,49 @@ class InlineQueryResultArticle extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. URL of the result
      *
      * @var string
      */
-    private $url;
+    protected $url;
 
     /**
      * Optional. Pass True, if you don't want the URL to be shown in the message
      *
      * @var boolean
      */
-    private $hide_url;
+    protected $hide_url;
 
     /**
      * Optional. Short description of the result
      *
      * @var string
      */
-    private $description;
+    protected $description;
 
     /**
      * Optional. Url of the thumbnail for the result
      *
      * @var string
      */
-    private $thumb_url;
+    protected $thumb_url;
 
     /**
      * Optional. Thumbnail width
      *
      * @var integer
      */
-    private $thumb_width;
+    protected $thumb_width;
 
     /**
      * Optional. Thumbnail height
      *
      * @var integer
      */
-    private $thumb_height;
+    protected $thumb_height;
 
     /**
      * @return string

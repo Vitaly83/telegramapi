@@ -44,21 +44,21 @@ class EncryptedCredentials extends Generic
      *
      * @var string
      */
-    private $data;
+    protected $data;
 
     /**
      * Base64-encoded data hash for data authentication
      *
      * @var string
      */
-    private $hash;
+    protected $hash;
 
     /**
      * Base64-encoded secret, encrypted with the bot's public RSA key, required for data decryption
      *
      * @var string
      */
-    private $secret;
+    protected $secret;
 
     /**
      * @return string

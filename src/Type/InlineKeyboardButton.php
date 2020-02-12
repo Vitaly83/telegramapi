@@ -41,14 +41,14 @@ class InlineKeyboardButton extends Generic
      *
      * @var string
      */
-    private $text;
+    protected $text;
 
     /**
      * Optional. HTTP or tg:// url to be opened when button is pressed
      *
      * @var string
      */
-    private $url;
+    protected $url;
 
     /**
      * Optional. An HTTP URL used to automatically authorize the user. Can be used as a replacement for the Telegram
@@ -56,14 +56,14 @@ class InlineKeyboardButton extends Generic
      *
      * @var LoginUrl
      */
-    private $login_url;
+    protected $login_url;
 
     /**
      * Optional. Data to be sent in a callback query to the bot when button is pressed, 1-64 bytes
      *
      * @var string
      */
-    private $callback_data;
+    protected $callback_data;
 
     /**
      * Optional. If set, pressing the button will prompt the user to select one of their chats, open that chat and
@@ -76,7 +76,7 @@ class InlineKeyboardButton extends Generic
      *
      * @var string
      */
-    private $switch_inline_query;
+    protected $switch_inline_query;
 
     /**
      * Optional. If set, pressing the button will insert the bot‘s username and the specified inline query in the
@@ -87,7 +87,7 @@ class InlineKeyboardButton extends Generic
      *
      * @var string
      */
-    private $switch_inline_query_current_chat;
+    protected $switch_inline_query_current_chat;
 
     /**
      * Optional. Description of the game that will be launched when the user presses the button.
@@ -96,7 +96,7 @@ class InlineKeyboardButton extends Generic
      *
      * @var CallbackGame
      */
-    private $callback_game;
+    protected $callback_game;
 
     /**
      * Optional. Specify True, to send a Pay button.
@@ -105,7 +105,7 @@ class InlineKeyboardButton extends Generic
      *
      * @var boolean
      */
-    private $pay;
+    protected $pay;
 
     /**
      * @return string

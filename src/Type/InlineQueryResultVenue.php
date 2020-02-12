@@ -44,49 +44,49 @@ class InlineQueryResultVenue extends InlineQueryResult
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 Bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * Latitude of the venue location in degrees
      *
      * @var float
      */
-    private $latitude;
+    protected $latitude;
 
     /**
      * Longitude of the venue location in degrees
      *
      * @var float
      */
-    private $longitude;
+    protected $longitude;
 
     /**
      * Title of the venue
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Address of the venue
      *
      * @var string
      */
-    private $address;
+    protected $address;
 
     /**
      * Optional. Foursquare identifier of the venue if known
      *
      * @var string
      */
-    private $foursquare_id;
+    protected $foursquare_id;
 
     /**
      * Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”,
@@ -94,7 +94,7 @@ class InlineQueryResultVenue extends InlineQueryResult
      *
      * @var string
      */
-    private $foursquare_type;
+    protected $foursquare_type;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -103,35 +103,35 @@ class InlineQueryResultVenue extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the venue
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * Optional. Url of the thumbnail for the result
      *
      * @var string
      */
-    private $thumb_url;
+    protected $thumb_url;
 
     /**
      * Optional. Thumbnail width
      *
      * @var integer
      */
-    private $thumb_width;
+    protected $thumb_width;
 
     /**
      * Optional. Thumbnail height
      *
      * @var integer
      */
-    private $thumb_height;
+    protected $thumb_height;
 
     /**
      * @return string

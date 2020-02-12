@@ -42,7 +42,7 @@ class ChatPhoto extends Generic
      *
      * @var string
      */
-    private $small_file_id;
+    protected $small_file_id;
 
     /**
      * Unique file identifier of small (160x160) chat photo, which is supposed to be the same over time and for
@@ -50,7 +50,7 @@ class ChatPhoto extends Generic
      *
      * @var string
      */
-    private $small_file_unique_id;
+    protected $small_file_unique_id;
 
     /**
      * File identifier of big (640x640) chat photo. This file_id can be used only for photo download and only for as
@@ -58,7 +58,7 @@ class ChatPhoto extends Generic
      *
      * @var string
      */
-    private $big_file_id;
+    protected $big_file_id;
 
     /**
      * Unique file identifier of big (640x640) chat photo, which is supposed to be the same over time and for different
@@ -66,7 +66,7 @@ class ChatPhoto extends Generic
      *
      * @var string
      */
-    private $big_file_unique_id;
+    protected $big_file_unique_id;
 
     /**
      * @return string

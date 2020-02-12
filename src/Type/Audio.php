@@ -41,7 +41,7 @@ class Audio extends Generic
      *
      * @var string
      */
-    private $file_id;
+    protected $file_id;
 
     /**
      * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
@@ -49,49 +49,49 @@ class Audio extends Generic
      *
      * @var string
      */
-    private $file_unique_id;
+    protected $file_unique_id;
 
     /**
      * Duration of the audio in seconds as defined by sender
      *
      * @var integer
      */
-    private $duration;
+    protected $duration;
 
     /**
      * Optional. Performer of the audio as defined by sender or by audio tags
      *
      * @var string
      */
-    private $performer;
+    protected $performer;
 
     /**
      * Optional. Title of the audio as defined by sender or by audio tags
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Optional. MIME type of the file as defined by sender
      *
      * @var string
      */
-    private $mime_type;
+    protected $mime_type;
 
     /**
      * Optional. File size
      *
      * @var integer
      */
-    private $file_size;
+    protected $file_size;
 
     /**
      * Optional. Thumbnail of the album cover to which the music file belongs
      *
      * @var PhotoSize
      */
-    private $thumb;
+    protected $thumb;
 
     /**
      * @return string

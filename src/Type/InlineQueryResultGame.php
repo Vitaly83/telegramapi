@@ -45,21 +45,21 @@ class InlineQueryResultGame extends InlineQueryResult
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * Short name of the game
      *
      * @var string
      */
-    private $game_short_name;
+    protected $game_short_name;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -68,7 +68,7 @@ class InlineQueryResultGame extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * @return string

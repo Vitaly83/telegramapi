@@ -42,7 +42,7 @@ class PassportElementErrorSelfie extends PassportElementError
      *
      * @var string
      */
-    private $source;
+    protected $source;
 
     /**
      * The section of the user's Telegram Passport which has the issue, one of “passport”, “driver_license”,
@@ -50,21 +50,21 @@ class PassportElementErrorSelfie extends PassportElementError
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Base64-encoded hash of the file with the selfie
      *
      * @var string
      */
-    private $file_hash;
+    protected $file_hash;
 
     /**
      * Error message
      *
      * @var string
      */
-    private $message;
+    protected $message;
 
     /**
      * @return string

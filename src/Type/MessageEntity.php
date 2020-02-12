@@ -123,42 +123,42 @@ class MessageEntity extends Generic
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Offset in UTF-16 code units to the start of the entity
      *
      * @var integer
      */
-    private $offset;
+    protected $offset;
 
     /**
      * Length of the entity in UTF-16 code units
      *
      * @var integer
      */
-    private $length;
+    protected $length;
 
     /**
      * Optional. For “text_link” only, url that will be opened after user taps on the text
      *
      * @var string
      */
-    private $url;
+    protected $url;
 
     /**
      * Optional. For “text_mention” only, the mentioned user
      *
      * @var User
      */
-    private $user;
+    protected $user;
 
     /**
      * Optional. For “pre” only, the programming language of the entity text
      *
      * @var string
      */
-    private $language;
+    protected $language;
 
     /**
      * @return string

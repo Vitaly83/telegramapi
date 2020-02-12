@@ -54,7 +54,7 @@ class ForceReply extends Generic
      *
      * @var boolean
      */
-    private $force_reply = true;
+    protected $force_reply = true;
 
     /**
      * Optional. Use this parameter if you want to force reply from specific users only.
@@ -64,7 +64,7 @@ class ForceReply extends Generic
      *
      * @var boolean
      */
-    private $selective;
+    protected $selective;
 
     /**
      * @return bool

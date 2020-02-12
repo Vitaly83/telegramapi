@@ -305,17 +305,18 @@ class API
     }
 
     /**
+     * @param string $endpoint
      * @param Method $method
      * @param array  $params
      *
      * @return mixed
      * @throws Exception
      */
-    public function call(Method $method, array $params)
+    public function call($endpoint, Method $method, array $params)
     {
         return $method->castResult(
             $this->request(
-                $method,
+                $endpoint,
                 $method->prepareRequestData($params)
             )
         );
@@ -362,6 +363,7 @@ class API
         array $allowed_updates = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method([], ['offset', 'limit', 'timeout', 'allowed_updates'], [Update::class], true),
             func_get_args()
         );
@@ -416,6 +418,7 @@ class API
         array $allowed_updates = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(['url'], ['certificate', 'max_connections', 'allowed_updates'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -433,6 +436,7 @@ class API
     public function deleteWebhook()
     {
         return $this->call(
+            __FUNCTION__,
             new Method([], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -450,6 +454,7 @@ class API
     public function getWebhookInfo()
     {
         return $this->call(
+            __FUNCTION__,
             new Method([], [], [WebhookInfo::class]),
             func_get_args()
         );
@@ -467,6 +472,7 @@ class API
     public function getMe()
     {
         return $this->call(
+            __FUNCTION__,
             new Method([], [], [User::class]),
             func_get_args()
         );
@@ -498,6 +504,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'text'],
                 [
@@ -536,6 +543,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'from_chat_id', 'message_id'], ['disable_notification'], [Message::class]),
             func_get_args()
         );
@@ -567,6 +575,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'photo'],
                 ['caption', 'parse_mode', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
@@ -614,6 +623,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'audio'],
                 [
@@ -662,6 +672,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'document'],
                 ['thumb', 'caption', 'parse_mode', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
@@ -710,6 +721,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'video'],
                 [
@@ -766,6 +778,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'animation'],
                 [
@@ -816,6 +829,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'voice'],
                 ['caption', 'parse_mode', 'duration', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
@@ -855,6 +869,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'video_note'],
                 ['duration', 'length', 'thumb', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
@@ -890,6 +905,7 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'media'],
                 ['disable_notification', 'reply_to_message_id'],
@@ -926,6 +942,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'latitude', 'longitude'],
                 ['live_period', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
@@ -965,6 +982,7 @@ class API
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['latitude', 'longitude'],
                 ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
@@ -999,6 +1017,7 @@ class API
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 [],
                 ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
@@ -1040,6 +1059,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'latitude', 'longitude', 'title', 'address'],
                 ['foursquare_id', 'foursquare_type', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
@@ -1077,6 +1097,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'phone_number', 'first_name'],
                 ['last_name', 'vcard', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
@@ -1120,6 +1141,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'question', 'options'],
                 [
@@ -1166,6 +1188,7 @@ class API
     public function sendChatAction($chat_id, $action)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'action'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1191,6 +1214,7 @@ class API
         $limit = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(['user_id'], ['offset', 'limit'], [UserProfilePhotos::class]),
             func_get_args()
         );
@@ -1213,6 +1237,7 @@ class API
     public function getFile($file_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['file_id'], [], [File::class]),
             func_get_args()
         );
@@ -1239,6 +1264,7 @@ class API
     public function kickChatMember($chat_id, $user_id, $until_date = self::DEFAULT_OPTIONAL_VALUE)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'user_id'], ['until_date'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1261,6 +1287,7 @@ class API
     public function unbanChatMember($chat_id, $user_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'user_id'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1291,6 +1318,7 @@ class API
         $until_date = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'user_id', 'permissions'], ['until_date'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1341,6 +1369,7 @@ class API
         $can_promote_members = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'user_id'],
                 [
@@ -1377,6 +1406,7 @@ class API
     public function setChatAdministratorCustomTitle($chat_id, $user_id, $custom_title)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'user_id', 'custom_title'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1398,6 +1428,7 @@ class API
     public function setChatPermissions($chat_id, ChatPermissions $permissions)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'permissions'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1424,6 +1455,7 @@ class API
     public function exportChatInviteLink($chat_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id'], [], [Method::TYPE_STRING]),
             func_get_args()
         );
@@ -1446,6 +1478,7 @@ class API
     public function setChatPhoto($chat_id, InputFile $photo)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'photo'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1466,6 +1499,7 @@ class API
     public function deleteChatPhoto($chat_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1487,6 +1521,7 @@ class API
     public function setChatTitle($chat_id, $title)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'title'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1508,6 +1543,7 @@ class API
     public function setChatDescription($chat_id, $description = self::DEFAULT_OPTIONAL_VALUE)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id'], ['description'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1533,6 +1569,7 @@ class API
     public function pinChatMessage($chat_id, $message_id, $disable_notification = self::DEFAULT_OPTIONAL_VALUE)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'message_id'], ['disable_notification'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1554,6 +1591,7 @@ class API
     public function unpinChatMessage($chat_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1573,6 +1611,7 @@ class API
     public function leaveChat($chat_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1593,6 +1632,7 @@ class API
     public function getChat($chat_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id'], [], [Chat::class]),
             func_get_args()
         );
@@ -1614,6 +1654,7 @@ class API
     public function getChatAdministrators($chat_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id'], [], [ChatMember::class], true),
             func_get_args()
         );
@@ -1633,6 +1674,7 @@ class API
     public function getChatMembersCount($chat_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id'], [], [Method::TYPE_INTEGER]),
             func_get_args()
         );
@@ -1653,6 +1695,7 @@ class API
     public function getChatMember($chat_id, $user_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'user_id'], [], [ChatMember::class]),
             func_get_args()
         );
@@ -1675,6 +1718,7 @@ class API
     public function setChatStickerSet($chat_id, $sticker_set_name)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'sticker_set_name'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1696,6 +1740,7 @@ class API
     public function deleteChatStickerSet($chat_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1736,6 +1781,7 @@ class API
         $cache_time = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(['callback_query_id'], ['text', 'show_alert', 'url', 'cache_time'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1783,6 +1829,7 @@ class API
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['text'],
                 [
@@ -1830,6 +1877,7 @@ class API
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 [],
                 ['chat_id', 'message_id', 'inline_message_id', 'caption', 'parse_mode', 'reply_markup'],
@@ -1869,6 +1917,7 @@ class API
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['media'],
                 ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
@@ -1903,6 +1952,7 @@ class API
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 [],
                 ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
@@ -1929,6 +1979,7 @@ class API
     public function stopPoll($chat_id, $message_id, InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id, $message_id'], ['reply_markup'], [Poll::class]),
             func_get_args()
         );
@@ -1956,6 +2007,7 @@ class API
     public function deleteMessage($chat_id, $message_id)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['chat_id', 'message_id'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -1989,6 +2041,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'sticker'],
                 ['disable_notification', 'reply_to_message_id', 'reply_markup'],
@@ -2011,6 +2064,7 @@ class API
     public function getStickerSet($name)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['name'], [], [StickerSet::class]),
             func_get_args()
         );
@@ -2032,6 +2086,7 @@ class API
     public function uploadStickerFile($user_id, InputFile $png_sticker)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['user_id', 'png_sticker'], [], [File::class]),
             func_get_args()
         );
@@ -2074,6 +2129,7 @@ class API
         MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['user_id', 'name', 'title', 'png_sticker', 'emojis'],
                 ['contains_masks', 'mask_position'],
@@ -2111,6 +2167,7 @@ class API
         MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(['user_id', 'name', 'png_sticker', 'emojis'], ['mask_position'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -2130,6 +2187,7 @@ class API
     public function setStickerPositionInSet($sticker, $position)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['sticker', 'position'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -2148,6 +2206,7 @@ class API
     public function deleteStickerFromSet($sticker)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['sticker'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -2212,6 +2271,7 @@ class API
         $switch_pm_parameter = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['inline_query_id', 'results'],
                 ['cache_time', 'is_personal', 'next_offset', 'switch_pm_text', 'switch_pm_parameter'],
@@ -2311,6 +2371,7 @@ class API
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 [
                     'chat_id',
@@ -2373,6 +2434,7 @@ class API
         $error_message = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(['shipping_query_id', 'ok'], ['shipping_options', 'error_message'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -2402,6 +2464,7 @@ class API
     public function answerPreCheckoutQuery($pre_checkout_query_id, $ok, $error_message = self::DEFAULT_OPTIONAL_VALUE)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['pre_checkout_query_id', 'ok'], ['error_message'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -2435,6 +2498,7 @@ class API
     public function setPassportDataErrors($user_id, $errors)
     {
         return $this->call(
+            __FUNCTION__,
             new Method(['user_id', 'errors'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
@@ -2493,6 +2557,7 @@ class API
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['chat_id', 'game_short_name'],
                 ['disable_notification', 'reply_to_message_id', 'reply_markup'],
@@ -2535,6 +2600,7 @@ class API
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(
                 ['user_id', 'score'],
                 ['force', 'disable_edit_message', 'chat_id', 'message_id', 'inline_message_id'],
@@ -2572,6 +2638,7 @@ class API
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
+            __FUNCTION__,
             new Method(['user_id'], ['chat_id', 'message_id', 'inline_message_id'], [GameHighScore::class], true),
             func_get_args()
         );

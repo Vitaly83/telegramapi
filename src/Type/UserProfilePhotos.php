@@ -41,14 +41,14 @@ class UserProfilePhotos extends Generic
      *
      * @var integer
      */
-    private $total_count;
+    protected $total_count;
 
     /**
      * Requested profile pictures (in up to 4 sizes each)
      *
      * @var PhotoSize[][]
      */
-    private $photos;
+    protected $photos;
 
     /**
      * @return int

@@ -43,63 +43,63 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
      *
      * @var
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * A valid URL for the MP4 file. File size must not exceed 1MB
      *
      * @var string
      */
-    private $mpeg4_url;
+    protected $mpeg4_url;
 
     /**
      * Optional. Video width
      *
      * @var integer
      */
-    private $mpeg4_width;
+    protected $mpeg4_width;
 
     /**
      * Optional. Video height
      *
      * @var integer
      */
-    private $mpeg4_height;
+    protected $mpeg4_height;
 
     /**
      * Optional. Video duration
      *
      * @var integer
      */
-    private $mpeg4_duration;
+    protected $mpeg4_duration;
 
     /**
      * URL of the static thumbnail (jpeg or gif) for the result
      *
      * @var string
      */
-    private $thumb_url;
+    protected $thumb_url;
 
     /**
      * Optional. Title for the result
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Optional. Caption of the MPEG-4 file to be sent, 0-1024 characters
      *
      * @var string
      */
-    private $caption;
+    protected $caption;
 
     /**
      * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
@@ -111,7 +111,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
      *
      * @var string
      */
-    private $parse_mode;
+    protected $parse_mode;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -120,14 +120,14 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the video animation
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * @return mixed

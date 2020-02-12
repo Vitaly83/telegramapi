@@ -42,7 +42,7 @@ class PassportElementErrorTranslationFile extends PassportElementError
      *
      * @var string
      */
-    private $source;
+    protected $source;
 
     /**
      * Type of element of the user's Telegram Passport which has the issue, one of “passport”, “driver_license”,
@@ -51,21 +51,21 @@ class PassportElementErrorTranslationFile extends PassportElementError
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Base64-encoded file hash
      *
      * @var string
      */
-    private $file_hash;
+    protected $file_hash;
 
     /**
      * Error message
      *
      * @var string
      */
-    private $message;
+    protected $message;
 
     /**
      * @return string

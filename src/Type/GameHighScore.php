@@ -41,21 +41,21 @@ class GameHighScore extends Generic
      *
      * @var integer
      */
-    private $position;
+    protected $position;
 
     /**
      * User
      *
      * @var User
      */
-    private $user;
+    protected $user;
 
     /**
      * Score
      *
      * @var integer
      */
-    private $score;
+    protected $score;
 
     /**
      * @return int

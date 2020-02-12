@@ -42,21 +42,21 @@ class Game extends Generic
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Description of the game
      *
      * @var string
      */
-    private $description;
+    protected $description;
 
     /**
      * Photo that will be displayed in the game message in chats.
      *
      * @var PhotoSize[]
      */
-    private $photo;
+    protected $photo;
 
     /**
      * Optional. Brief description of the game or high scores included in the game message. Can be automatically edited
@@ -65,21 +65,21 @@ class Game extends Generic
      *
      * @var string
      */
-    private $text;
+    protected $text;
 
     /**
      * Optional. Special entities that appear in text, such as usernames, URLs, bot commands, etc.
      *
      * @var MessageEntity[]
      */
-    private $text_entities;
+    protected $text_entities;
 
     /**
      * Optional. Animation that will be displayed in the game message in chats. Upload via BotFather
      *
      * @var Animation
      */
-    private $animation;
+    protected $animation;
 
     /**
      * @return string

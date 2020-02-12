@@ -41,21 +41,21 @@ class PollAnswer extends Generic
      *
      * @var string
      */
-    private $poll_id;
+    protected $poll_id;
 
     /**
      * The user, who changed the answer to the poll
      *
      * @var User
      */
-    private $user;
+    protected $user;
 
     /**
      * 0-based identifiers of answer options, chosen by the user. May be empty if the user retracted their vote.
      *
      * @var integer[]
      */
-    private $option_ids;
+    protected $option_ids;
 
     /**
      * @return string

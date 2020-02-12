@@ -45,7 +45,7 @@ class ReplyKeyboardRemove extends Generic
      *
      * @var boolean
      */
-    private $remove_keyboard = true;
+    protected $remove_keyboard = true;
 
     /**
      * Optional. Use this parameter if you want to remove the keyboard for specific users only.
@@ -58,7 +58,7 @@ class ReplyKeyboardRemove extends Generic
      *
      * @var boolean
      */
-    private $selective;
+    protected $selective;
 
     /**
      * @return bool

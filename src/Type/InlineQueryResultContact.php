@@ -44,42 +44,42 @@ class InlineQueryResultContact extends InlineQueryResult
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 Bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * Contact's phone number
      *
      * @var string
      */
-    private $phone_number;
+    protected $phone_number;
 
     /**
      * Contact's first name
      *
      * @var string
      */
-    private $first_name;
+    protected $first_name;
 
     /**
      * Optional. Contact's last name
      *
      * @var string
      */
-    private $last_name;
+    protected $last_name;
 
     /**
      * Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
      *
      * @var string
      */
-    private $vcard;
+    protected $vcard;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -88,35 +88,35 @@ class InlineQueryResultContact extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the contact
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * Optional. Url of the thumbnail for the result
      *
      * @var string
      */
-    private $thumb_url;
+    protected $thumb_url;
 
     /**
      * Optional. Thumbnail width
      *
      * @var integer
      */
-    private $thumb_width;
+    protected $thumb_width;
 
     /**
      * Optional. Thumbnail height
      *
      * @var integer
      */
-    private $thumb_height;
+    protected $thumb_height;
 
     /**
      * @return string

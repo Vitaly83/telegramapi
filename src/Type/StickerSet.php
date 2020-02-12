@@ -41,14 +41,14 @@ class StickerSet extends Generic
      *
      * @var string
      */
-    private $name;
+    protected $name;
 
     /**
      * Sticker set title
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * True, if the sticker set contains animated stickers
@@ -57,21 +57,21 @@ class StickerSet extends Generic
      *
      * @var boolean
      */
-    private $is_animated;
+    protected $is_animated;
 
     /**
      * True, if the sticker set contains masks
      *
      * @var boolean
      */
-    private $contains_masks;
+    protected $contains_masks;
 
     /**
      * List of all set stickers
      *
      * @var Sticker[]
      */
-    private $stickers;
+    protected $stickers;
 
     /**
      * @return string

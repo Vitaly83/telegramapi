@@ -41,7 +41,7 @@ class LabeledPrice extends Generic
      *
      * @var string
      */
-    private $label;
+    protected $label;
 
     /**
      * Price of the product in the smallest units of the currency (integer, not float/double). For example, for a price
@@ -50,7 +50,7 @@ class LabeledPrice extends Generic
      *
      * @var integer
      */
-    private $amount;
+    protected $amount;
 
     /**
      * @return string

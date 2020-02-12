@@ -41,28 +41,28 @@ class WebhookInfo extends Generic
      *
      * @var string
      */
-    private $url;
+    protected $url;
 
     /**
      * True, if a custom certificate was provided for webhook certificate checks
      *
      * @var boolean
      */
-    private $has_custom_certificate;
+    protected $has_custom_certificate;
 
     /**
      * Number of updates awaiting delivery
      *
      * @var integer
      */
-    private $pending_update_count;
+    protected $pending_update_count;
 
     /**
      * Optional. Unix time for the most recent error that happened when trying to deliver an update via webhook
      *
      * @var integer
      */
-    private $last_error_date;
+    protected $last_error_date;
 
     /**
      * Optional. Error message in human-readable format for the most recent error that happened when trying to deliver
@@ -70,21 +70,21 @@ class WebhookInfo extends Generic
      *
      * @var string
      */
-    private $last_error_message;
+    protected $last_error_message;
 
     /**
      * Optional. Maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery
      *
      * @var integer
      */
-    private $max_connections;
+    protected $max_connections;
 
     /**
      * Optional. A list of update types the bot is subscribed to. Defaults to all update types
      *
      * @var string[]
      */
-    private $allowed_updates;
+    protected $allowed_updates;
 
     /**
      * @return string

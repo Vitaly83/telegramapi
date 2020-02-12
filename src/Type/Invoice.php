@@ -41,21 +41,21 @@ class Invoice extends Generic
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Product description
      *
      * @var string
      */
-    private $description;
+    protected $description;
 
     /**
      * Unique bot deep-linking parameter that can be used to generate this invoice
      *
      * @var string
      */
-    private $start_parameter;
+    protected $start_parameter;
 
     /**
      * Three-letter ISO 4217 currency code
@@ -63,7 +63,7 @@ class Invoice extends Generic
      * @var string
      *
      */
-    private $currency;
+    protected $currency;
 
     /**
      * Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$
@@ -72,7 +72,7 @@ class Invoice extends Generic
      *
      * @var integer
      */
-    private $total_amount;
+    protected $total_amount;
 
     /**
      * @return string

@@ -42,7 +42,7 @@ class PassportElementErrorDataField extends PassportElementError
      *
      * @var string
      */
-    private $source;
+    protected $source;
 
     /**
      * The section of the user's Telegram Passport which has the error, one of “personal_details”, “passport”,
@@ -50,28 +50,28 @@ class PassportElementErrorDataField extends PassportElementError
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Name of the data field which has the error
      *
      * @var string
      */
-    private $field_name;
+    protected $field_name;
 
     /**
      * Base64-encoded data hash
      *
      * @var string
      */
-    private $data_hash;
+    protected $data_hash;
 
     /**
      * Error message
      *
      * @var string
      */
-    private $message;
+    protected $message;
 
     /**
      * @return string

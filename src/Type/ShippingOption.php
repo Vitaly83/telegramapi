@@ -41,21 +41,21 @@ class ShippingOption extends Generic
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * Option title
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * List of price portions
      *
      * @var LabeledPrice[]
      */
-    private $prices;
+    protected $prices;
 
     /**
      * @return string

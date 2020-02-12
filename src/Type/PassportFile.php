@@ -42,7 +42,7 @@ class PassportFile extends Generic
      *
      * @var string
      */
-    private $file_id;
+    protected $file_id;
 
     /**
      * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
@@ -50,21 +50,21 @@ class PassportFile extends Generic
      *
      * @var string
      */
-    private $file_unique_id;
+    protected $file_unique_id;
 
     /**
      * File size
      *
      * @var integer
      */
-    private $file_size;
+    protected $file_size;
 
     /**
      * Unix time when the file was uploaded
      *
      * @var integer
      */
-    private $file_date;
+    protected $file_date;
 
     /**
      * @return string

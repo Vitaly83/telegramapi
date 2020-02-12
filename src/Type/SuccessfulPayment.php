@@ -41,7 +41,7 @@ class SuccessfulPayment extends Generic
      *
      * @var string
      */
-    private $currency;
+    protected $currency;
 
     /**
      * Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$
@@ -50,42 +50,42 @@ class SuccessfulPayment extends Generic
      *
      * @var integer
      */
-    private $total_amount;
+    protected $total_amount;
 
     /**
      * Bot specified invoice payload
      *
      * @var string
      */
-    private $invoice_payload;
+    protected $invoice_payload;
 
     /**
      * Optional. Identifier of the shipping option chosen by the user
      *
      * @var string
      */
-    private $shipping_option_id;
+    protected $shipping_option_id;
 
     /**
      * Optional. Order info provided by the user
      *
      * @var OrderInfo
      */
-    private $order_info;
+    protected $order_info;
 
     /**
      * Telegram payment identifier
      *
      * @var string
      */
-    private $telegram_payment_charge_id;
+    protected $telegram_payment_charge_id;
 
     /**
      * Provider payment identifier
      *
      * @var string
      */
-    private $provider_payment_charge_id;
+    protected $provider_payment_charge_id;
 
     /**
      * @return string

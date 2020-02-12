@@ -43,42 +43,42 @@ class InlineQueryResultCachedVideo extends InlineQueryResult
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Unique identifier for this result, 1-64 bytes
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * A valid file identifier for the video file
      *
      * @var string
      */
-    private $video_file_id;
+    protected $video_file_id;
 
     /**
      * Title for the result
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Optional. Short description of the result
      *
      * @var string
      */
-    private $description;
+    protected $description;
 
     /**
      * Optional. Caption of the video to be sent, 0-1024 characters
      *
      * @var string
      */
-    private $caption;
+    protected $caption;
 
     /**
      * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
@@ -90,7 +90,7 @@ class InlineQueryResultCachedVideo extends InlineQueryResult
      *
      * @var string
      */
-    private $parse_mode;
+    protected $parse_mode;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -99,14 +99,14 @@ class InlineQueryResultCachedVideo extends InlineQueryResult
      *
      * @var InlineKeyboardMarkup
      */
-    private $reply_markup;
+    protected $reply_markup;
 
     /**
      * Optional. Content of the message to be sent instead of the video
      *
      * @var InputMessageContent
      */
-    private $input_message_content;
+    protected $input_message_content;
 
     /**
      * @return string

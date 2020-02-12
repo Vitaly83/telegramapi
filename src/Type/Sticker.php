@@ -41,7 +41,7 @@ class Sticker extends Generic
      *
      * @var string
      */
-    private $file_id;
+    protected $file_id;
 
     /**
      * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
@@ -49,21 +49,21 @@ class Sticker extends Generic
      *
      * @var string
      */
-    private $file_unique_id;
+    protected $file_unique_id;
 
     /**
      * Sticker width
      *
      * @var integer
      */
-    private $width;
+    protected $width;
 
     /**
      * Sticker height
      *
      * @var integer
      */
-    private $height;
+    protected $height;
 
     /**
      * True, if the sticker is animated
@@ -72,42 +72,42 @@ class Sticker extends Generic
      *
      * @var boolean
      */
-    private $is_animated;
+    protected $is_animated;
 
     /**
      * Optional. Sticker thumbnail in the .webp or .jpg format
      *
      * @var PhotoSize
      */
-    private $thumb;
+    protected $thumb;
 
     /**
      * Optional. Emoji associated with the sticker
      *
      * @var string
      */
-    private $emoji;
+    protected $emoji;
 
     /**
      * Optional. Name of the sticker set to which the sticker belongs
      *
      * @var string
      */
-    private $set_name;
+    protected $set_name;
 
     /**
      * Optional. For mask stickers, the position where the mask should be placed
      *
      * @var MaskPosition
      */
-    private $mask_position;
+    protected $mask_position;
 
     /**
      * Optional. File size
      *
      * @var integer
      */
-    private $file_size;
+    protected $file_size;
 
     /**
      * @return string

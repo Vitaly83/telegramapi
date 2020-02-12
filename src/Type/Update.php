@@ -45,42 +45,42 @@ class Update extends Generic
      *
      * @var integer
      */
-    private $update_id;
+    protected $update_id;
 
     /**
      * Optional. New incoming message of any kind — text, photo, sticker, etc.
      *
      * @var Message
      */
-    private $message;
+    protected $message;
 
     /**
      * Optional. New version of a message that is known to the bot and was edited
      *
      * @var Message
      */
-    private $edited_message;
+    protected $edited_message;
 
     /**
      * Optional. New incoming channel post of any kind — text, photo, sticker, etc.
      *
      * @var Message
      */
-    private $channel_post;
+    protected $channel_post;
 
     /**
      * Optional. New version of a channel post that is known to the bot and was edited
      *
      * @var Message
      */
-    private $edited_channel_post;
+    protected $edited_channel_post;
 
     /**
      * Optional. New incoming inline query
      *
      * @var InlineQuery
      */
-    private $inline_query;
+    protected $inline_query;
 
     /**
      * Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our
@@ -88,35 +88,35 @@ class Update extends Generic
      *
      * @var ChosenInlineResult
      */
-    private $chosen_inline_result;
+    protected $chosen_inline_result;
 
     /**
      * Optional. New incoming callback query
      *
      * @var CallbackQuery
      */
-    private $callback_query;
+    protected $callback_query;
 
     /**
      * Optional. New incoming shipping query. Only for invoices with flexible price
      *
      * @var ShippingQuery
      */
-    private $shipping_query;
+    protected $shipping_query;
 
     /**
      * Optional. New incoming pre-checkout query. Contains full information about checkout
      *
      * @var PreCheckoutQuery
      */
-    private $pre_checkout_query;
+    protected $pre_checkout_query;
 
     /**
      * Optional. New poll state. Bots receive only updates about stopped polls and polls, which are sent by the bot
      *
      * @var Poll
      */
-    private $poll;
+    protected $poll;
 
     /**
      * Optional. A user changed their answer in a non-anonymous poll. Bots receive new votes only in polls that were
@@ -124,7 +124,7 @@ class Update extends Generic
      *
      * @var PollAnswer
      */
-    private $poll_answer;
+    protected $poll_answer;
 
     /**
      * @return int

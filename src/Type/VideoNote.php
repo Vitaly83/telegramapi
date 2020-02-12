@@ -42,7 +42,7 @@ class VideoNote extends Generic
      *
      * @var string
      */
-    private $file_id;
+    protected $file_id;
 
     /**
      * Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be
@@ -50,35 +50,35 @@ class VideoNote extends Generic
      *
      * @var string
      */
-    private $file_unique_id;
+    protected $file_unique_id;
 
     /**
      * Video width and height (diameter of the video message) as defined by sender
      *
      * @var integer
      */
-    private $length;
+    protected $length;
 
     /**
      * Duration of the video in seconds as defined by sender
      *
      * @var integer
      */
-    private $duration;
+    protected $duration;
 
     /**
      * Optional. Video thumbnail
      *
      * @var PhotoSize
      */
-    private $thumb;
+    protected $thumb;
 
     /**
      * Optional. File size
      *
      * @var integer
      */
-    private $file_size;
+    protected $file_size;
 
     /**
      * @return string

@@ -41,21 +41,21 @@ class PreCheckoutQuery extends Generic
      *
      * @var string
      */
-    private $id;
+    protected $id;
 
     /**
      * User who sent the query
      *
      * @var User
      */
-    private $from;
+    protected $from;
 
     /**
      * Three-letter ISO 4217 currency code
      *
      * @var string
      */
-    private $currency;
+    protected $currency;
 
     /**
      * Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$
@@ -64,28 +64,28 @@ class PreCheckoutQuery extends Generic
      *
      * @var integer
      */
-    private $total_amount;
+    protected $total_amount;
 
     /**
      * Bot specified invoice payload
      *
      * @var string
      */
-    private $invoice_payload;
+    protected $invoice_payload;
 
     /**
      * Optional. Identifier of the shipping option chosen by the user
      *
      * @var string
      */
-    private $shipping_option_id;
+    protected $shipping_option_id;
 
     /**
      * Optional. Order info provided by the user
      *
      * @var OrderInfo
      */
-    private $order_info;
+    protected $order_info;
 
     /**
      * @return string

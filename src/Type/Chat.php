@@ -48,56 +48,56 @@ class Chat extends Generic
      *
      * @var integer
      */
-    private $id;
+    protected $id;
 
     /**
      * Type of chat, can be either “private”, “group”, “supergroup” or “channel”
      *
      * @var string
      */
-    private $type;
+    protected $type;
 
     /**
      * Optional. Title, for supergroups, channels and group chats
      *
      * @var string
      */
-    private $title;
+    protected $title;
 
     /**
      * Optional. Username, for private chats, supergroups and channels if available
      *
      * @var string
      */
-    private $username;
+    protected $username;
 
     /**
      * Optional. First name of the other party in a private chat
      *
      * @var string
      */
-    private $first_name;
+    protected $first_name;
 
     /**
      * Optional. Last name of the other party in a private chat
      *
      * @var string
      */
-    private $last_name;
+    protected $last_name;
 
     /**
      * Optional. Chat photo. Returned only in getChat.
      *
      * @var ChatPhoto
      */
-    private $photo;
+    protected $photo;
 
     /**
      * Optional. Description, for groups, supergroups and channel chats. Returned only in getChat.
      *
      * @var string
      */
-    private $description;
+    protected $description;
 
     /**
      * Optional. Chat invite link, for groups, supergroups and channel chats. Each administrator in a chat generates
@@ -106,21 +106,21 @@ class Chat extends Generic
      *
      * @var string
      */
-    private $invite_link;
+    protected $invite_link;
 
     /**
      * Optional. Pinned message, for groups, supergroups and channels. Returned only in getChat.
      *
      * @var Message
      */
-    private $pinned_message;
+    protected $pinned_message;
 
     /**
      * Optional. Default chat member permissions, for groups and supergroups. Returned only in getChat.
      *
      * @var ChatPermissions
      */
-    private $permissions;
+    protected $permissions;
 
     /**
      * Optional. For supergroups, the minimum allowed delay between consecutive messages sent by each unpriviledged
@@ -128,21 +128,21 @@ class Chat extends Generic
      *
      * @var integer
      */
-    private $slow_mode_delay;
+    protected $slow_mode_delay;
 
     /**
      * Optional. For supergroups, name of group sticker set. Returned only in getChat.
      *
      * @var string
      */
-    private $sticker_set_name;
+    protected $sticker_set_name;
 
     /**
      * Optional. True, if the bot can change the group sticker set. Returned only in getChat.
      *
      * @var boolean
      */
-    private $can_set_sticker_set;
+    protected $can_set_sticker_set;
 
     /**
      * @return int
