@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -72,6 +72,9 @@ class API
      */
     const DEFAULT_OPTIONAL_VALUE = null;
 
+    /**
+     * Parse modes
+     */
     const PARSE_MODE_MARKDOWN = 'Markdown';
     const PARSE_MODE_HTML     = 'HTML';
 
@@ -240,6 +243,7 @@ class API
         if (!in_array($name, get_class_methods($this))) {
             throw new Exception(sprintf('Method "%s" not found', $name));
         }
+
         return call_user_func_array(array($this, $name), $arguments);
     }
 
@@ -252,7 +256,7 @@ class API
      * @return null|stdClass
      * @throws Exception
      */
-    private function request($method, array $params = array())
+    private function request($method, array $params = [])
     {
         if ($this->bot_token === null) {
             throw new Exception('Bot token is not set');
@@ -301,378 +305,21 @@ class API
     }
 
     /**
-     * @param       $method
-     * @param array $params
-     * @param array $required
-     * @param array $optional
+     * @param Method $method
+     * @param array  $params
      *
-     * @return null|stdClass
+     * @return mixed
      * @throws Exception
      */
-    private function call($method, array $params = array(), array $required = array(), array $optional = array())
+    public function call(Method $method, array $params)
     {
-        if (count($required) > 0) {
-            foreach ($required as $item) {
-                if (!array_key_exists($item, $params)) {
-                    throw new Exception(sprintf('Required param "%s" not found', $item));
-                } elseif (!is_object($params[$item]) && (string)$params[$item] === '') {
-                    throw new Exception(sprintf('Required param "%s" is empty', $item));
-                }
-            }
-        }
-        return $this->request($method, $params);
+        return $method->castResult(
+            $this->request(
+                $method,
+                $method->prepareRequestData($params)
+            )
+        );
     }
-    //
-    ///**
-    // * Use this method to receive incoming updates using long polling (wiki). An Array of Update objects is returned.
-    // *
-    // * @param array $params
-    // *                                                  - offset            Integer         Optional    Identifier of
-    // *                                                  the first update to be returned. Must be greater by one than
-    // *                                                  the highest among the identifiers of previously received
-    // *                                                  updates. By default, updates starting with the earliest
-    // *                                                  unconfirmed update are returned. An update is considered
-    // *                                                  confirmed as soon as getUpdates is called with an offset higher
-    // *                                                  than its update_id. The negative offset can be specified to
-    // *                                                  retrieve updates starting from -offset update from the end of
-    // *                                                  the updates queue. All previous updates will forgotten.
-    // *                                                  - limit             Integer         Optional    Limits the
-    // *                                                  number of updates to be retrieved. Values between 1—100 are
-    // *                                                  accepted. Defaults to 100.
-    // *                                                  - timeout           Integer         Optional    Timeout in
-    // *                                                  seconds for long polling. Defaults to 0, i.e. usual short
-    // *                                                  polling. Should be positive, short polling should be used for
-    // *                                                  testing purposes only.
-    // *                                                  - allowed_updates   Array of String Optional    List the types
-    // *                                                  of updates you want your bot to receive. For example, specify
-    // *                                                  [“message”, “edited_channel_post”, “callback_query”] to only
-    // *                                                  receive updates of these types. See Update for a complete list
-    // *                                                  of available update types. Specify an empty list to receive all
-    // *                                                  updates regardless of type (default). If not specified, the
-    // *                                                  previous setting will be used. Please note that this parameter
-    // *                                                  doesn't affect updates created before the call to the
-    // *                                                  getUpdates, so unwanted updates may be received for a short
-    // *                                                  period of time. Notes
-    // *                                                  1. This method will not work if an outgoing webhook is set up.
-    // *                                                  2. In order to avoid getting duplicate updates, recalculate
-    // *                                                  offset after each server response.
-    // *
-    // * @return Update[]
-    // * @throws Exception
-    // */
-    //public function getUpdates(array $params)
-    //{
-    //    /* @var stdClass $result */
-    //    $result = $this->call(
-    //        __FUNCTION__,
-    //        $params,
-    //        array(),
-    //        array(
-    //            'offset',
-    //            'limit',
-    //            'timeout',
-    //            'allowed_updates',
-    //        )
-    //    );
-    //    if (is_array($result)) {
-    //        foreach ($result as $key => $value) {
-    //            $result[$key] = new Update($value);
-    //        }
-    //    } else {
-    //        $result = array(new Update($result));
-    //    }
-    //    /* @var Update[] $result */
-    //    return $result;
-    //}
-    //
-    ///**
-    // * Use this method to specify a url and receive incoming updates via an outgoing webhook. Whenever there is an
-    // * update for the bot, we will send an HTTPS POST request to the specified url, containing a JSON-serialized
-    // * Update. In case of an unsuccessful request, we will give up after a reasonable amount of attempts. Returns true.
-    // * If you'd like to make sure that the Webhook request comes from Telegram, we recommend using a secret path in the
-    // * URL, e.g. https://www.example.com/<token>. Since nobody else knows your bot‘s token, you can be pretty sure it’s
-    // * us.
-    // *
-    // * @param array $params
-    // *                                                  - url               String          Required    HTTPS url to
-    // *                                                  send updates to. Use an empty string to remove webhook
-    // *                                                  integration
-    // *                                                  - certificate       InputFile       Optional    Upload your
-    // *                                                  public key certificate so that the root certificate in use can
-    // *                                                  be checked. See our self-signed guide for details.
-    // *                                                  - max_connections   Integer         Optional    Maximum allowed
-    // *                                                  number of simultaneous HTTPS connections to the webhook for
-    // *                                                  update delivery, 1-100. Defaults to 40. Use lower values to
-    // *                                                  limit the load on your bot‘s server, and higher values to
-    // *                                                  increase your bot’s throughput.
-    // *                                                  - allowed_updates   Array of String Optional    List the types
-    // *                                                  of updates you want your bot to receive. For example, specify
-    // *                                                  [“message”, “edited_channel_post”, “callback_query”] to only
-    // *                                                  receive updates of these types. See Update for a complete list
-    // *                                                  of available update types. Specify an empty list to receive all
-    // *                                                  updates regardless of type (default). If not specified, the
-    // *                                                  previous setting will be used. Please note that this parameter
-    // *                                                  doesn't affect updates created before the call to the
-    // *                                                  setWebhook, so unwanted updates may be received for a short
-    // *                                                  period of time.
-    // *
-    // * Notes
-    // * 1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.
-    // * 2. To use a self-signed certificate, you need to upload your public key certificate using certificate parameter.
-    // * Please upload as InputFile, sending a String will not work.
-    // * 3. Ports currently supported for Webhooks: 443, 80, 88, 8443.
-    // * NEW! If you're having any trouble setting up webhooks, please check out this amazing guide to Webhooks.
-    // *
-    // * @return bool
-    // * @throws Exception
-    // */
-    //public function setWebhook(array $params)
-    //{
-    //    $params = array_intersect_key($params, array(
-    //        'url'             => null,
-    //        'certificate'     => null,
-    //        'max_connections' => null,
-    //        'allowed_updates' => null,
-    //    ));
-    //    /* @var bool $result */
-    //    $result = $this->call(
-    //        __FUNCTION__,
-    //        $params,
-    //        array(
-    //            'url',
-    //        ),
-    //        array(
-    //            'certificate',
-    //            'max_connections',
-    //            'allowed_updates',
-    //        )
-    //    );
-    //    return $result;
-    //}
-    //
-    ///**
-    // * Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on
-    // * success. Requires no parameters.
-    // *
-    // * @return bool
-    // * @throws Exception
-    // */
-    //public function deleteWebhook()
-    //{
-    //    /* @var bool $result */
-    //    $result = $this->call(
-    //        __FUNCTION__
-    //    );
-    //    return $result;
-    //}
-    //
-    ///**
-    // * Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object.
-    // * If the bot is using getUpdates, will return an object with the url field empty.
-    // *
-    // * @return WebhookInfo
-    // * @throws Exception
-    // */
-    //public function getWebhookInfo()
-    //{
-    //    /* @var stdClass $result */
-    //    $result = $this->call(
-    //        __FUNCTION__
-    //    );
-    //    return new WebhookInfo($result);
-    //}
-    //
-    ///**
-    // * A simple method for testing your bot's auth token. Requires no parameters. Returns basic information about the
-    // * bot in form of a User object.
-    // *
-    // * @return User
-    // * @throws Exception
-    // */
-    //public function getMe()
-    //{
-    //    /* @var stdClass $result */
-    //    $result = $this->call(
-    //        __FUNCTION__
-    //    );
-    //    return new User($result);
-    //}
-    //
-    ///**
-    // * Use this method to send text messages. On success, the sent Message is returned.
-    // *
-    // * @param array $params
-    // *  - chat_id                   Integer|String  Required    Unique identifier for the target chat or username of
-    // *  the target channel (in the format @channelusername)
-    // *  - text                      String          Required    Text of the message to be sent
-    // *  - parse_mode                String          Optional    Send Markdown or HTML, if you want Telegram apps to
-    // *  show bold, italic, fixed-width text or inline URLs in your bot's message.
-    // *  - disable_web_page_preview  Boolean         Optional    Disables link previews for links in this message
-    // *  - disable_notification      Boolean         Optional    Sends the message silently. iOS users will not receive
-    // *  a notification, Android users will receive a notification with no sound.
-    // *  - reply_to_message_id       Integer         Optional    If the message is a reply, ID of the original message
-    // *  - reply_markup              InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional
-    // *  Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard,
-    // *  instructions to remove reply keyboard or to force a reply from the user.
-    // *
-    // * Formatting options
-    // * The Bot API supports basic formatting for messages. You can use bold and italic text, as well as inline links
-    // * and pre-formatted code in your bots' messages. Telegram clients will render them accordingly. You can use either
-    // * markdown-style or HTML-style formatting.
-    // *
-    // * Note that Telegram clients will display an alert to the user before opening an inline link (‘Open this link?’
-    // * together with the full URL).
-    // *
-    // * Markdown style
-    // * To use this mode, pass Markdown in the parse_mode field when using sendMessage. Use the following syntax in your
-    // * message:
-    // *     *bold text*
-    // *    _italic text_
-    // *    [text](http://www.example.com/)
-    // *    `inline fixed-width code`
-    // *    ```text
-    // *    pre-formatted fixed-width code block
-    // *    ```
-    // *
-    // * HTML style
-    // * To use this mode, pass HTML in the parse_mode field when using sendMessage. The following tags are currently
-    // * supported:
-    // *    <b>bold</b>, <strong>bold</strong>
-    // *    <i>italic</i>, <em>italic</em>
-    // *    <a href="http://www.example.com/">inline URL</a>
-    // *    <code>inline fixed-width code</code>
-    // *    <pre>pre-formatted fixed-width code block</pre>
-    // *
-    // * Please note:
-    // * 1. Only the tags mentioned above are currently supported.
-    // * 2. Tags must not be nested.
-    // * 3. All <, > and & symbols that are not a part of a tag or an HTML entity must be replaced with the corresponding
-    // * HTML entities (< with &lt;, > with &gt; and & with &amp;).
-    // * 4. All numerical HTML entities are supported.
-    // * 5. The API currently supports only the following named HTML entities: &lt;, &gt;, &amp; and &quot;.
-    // *
-    // * @return Message
-    // * @throws Exception
-    // */
-    //public function sendMessage(array $params)
-    //{
-    //    $params = array_intersect_key($params, array(
-    //        'chat_id'                  => null,
-    //        'text'                     => null,
-    //        'parse_mode'               => null,
-    //        'disable_web_page_preview' => null,
-    //        'disable_notification'     => null,
-    //        'reply_to_message_id'      => null,
-    //        'reply_markup'             => null,
-    //    ));
-    //    ($this->debug_id !== null) && $params['chat_id'] = $this->debug_id;
-    //    /* @var stdClass $result */
-    //    $result = $this->call(
-    //        __FUNCTION__,
-    //        $params,
-    //        array(
-    //            'chat_id',
-    //            'text',
-    //        ),
-    //        array(
-    //            'parse_mode',
-    //            'disable_web_page_preview',
-    //            'disable_notification',
-    //            'reply_to_message_id',
-    //            'reply_markup',
-    //        )
-    //    );
-    //    return new Message($result);
-    //}
-    //
-    ///**
-    // * Use this method to forward messages of any kind. On success, the sent Message is returned.
-    // *
-    // * @param array $params
-    // *  - chat_id               Integer|String  Required    Unique identifier for the target chat or username of the
-    // *  target channel (in the format @channelusername)
-    // *  - from_chat_id          Integer|String  Required    Unique identifier for the chat where the original message
-    // *  was sent (or channel username in the format @channelusername)
-    // *  - message_id            Integer         Required    Message identifier in the chat specified in from_chat_id
-    // *  - disable_notification  Boolean         Optional    Sends the message silently. iOS users will not receive a
-    // *  notification, Android users will receive a notification with no sound.
-    // *
-    // * @return Message
-    // * @throws Exception
-    // */
-    //public function forwardMessage(array $params)
-    //{
-    //    $params = array_intersect_key($params, array(
-    //        'chat_id'              => null,
-    //        'from_chat_id'         => null,
-    //        'message_id'           => null,
-    //        'disable_notification' => null,
-    //    ));
-    //    /* @var stdClass $result */
-    //    $result = $this->call(
-    //        __FUNCTION__,
-    //        $params,
-    //        array(
-    //            'chat_id',
-    //            'from_chat_id',
-    //            'message_id',
-    //        ),
-    //        array(
-    //            'disable_notification',
-    //        )
-    //    );
-    //    return new Message($result);
-    //}
-    //
-    ///**
-    // * Use this method to send photos. On success, the sent Message is returned.
-    // *
-    // * @param array $params
-    // *  - chat_id               Integer|String      Required    Unique identifier for the target chat or username of
-    // *  the target channel (in the format @channelusername)
-    // *  - photo                 InputFile|String    Required    Photo to send. Pass a file_id as String to send a photo
-    // *  that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo
-    // *  from the Internet, or upload a new photo using multipart/form-data. More info on Sending Files »
-    // *  - caption               String              Optional    Photo caption (may also be used when resending photos
-    // *  by file_id), 0-200 characters
-    // *  - disable_notification  Boolean             Optional    Sends the message silently. iOS users will not receive
-    // *  a notification, Android users will receive a notification with no sound.
-    // *  - reply_to_message_id   Integer             Optional    If the message is a reply, ID of the original message
-    // *  - reply_markup          InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply Optional
-    // *  Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard,
-    // *  instructions to remove reply keyboard or to force a reply from the user.
-    // *
-    // * @return Message
-    // * @throws Exception
-    // */
-    //public function sendPhoto(array $params)
-    //{
-    //    $params = array_intersect_key($params, array(
-    //        'chat_id'              => null,
-    //        'photo'                => null,
-    //        'caption'              => null,
-    //        'disable_notification' => null,
-    //        'reply_to_message_id'  => null,
-    //        'reply_markup'         => null,
-    //    ));
-    //    ($this->debug_id !== null) && $params['chat_id'] = $this->debug_id;
-    //    /* @var stdClass $result */
-    //    $result = $this->call(
-    //        __FUNCTION__,
-    //        $params,
-    //        array(
-    //            'chat_id',
-    //            'photo',
-    //        ),
-    //        array(
-    //            'caption',
-    //            'disable_notification',
-    //            'reply_to_message_id',
-    //            'reply_markup',
-    //        )
-    //    );
-    //    return new Message($result);
-    //}
 
     /**
      * Use this method to receive incoming updates using long polling (wiki). An Array of Update objects is returned.
@@ -706,6 +353,7 @@ class API
      *                                  short period of time.
      *
      * @return Update[]
+     * @throws Exception
      */
     public function getUpdates(
         $offset = self::DEFAULT_OPTIONAL_VALUE,
@@ -713,7 +361,10 @@ class API
         $timeout = self::DEFAULT_OPTIONAL_VALUE,
         array $allowed_updates = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return array();
+        return $this->call(
+            new Method([], ['offset', 'limit', 'timeout', 'allowed_updates'], [Update::class], true),
+            func_get_args()
+        );
     }
 
     /**
@@ -756,6 +407,7 @@ class API
      *                                   short period of time.
      *
      * @return boolean
+     * @throws Exception
      */
     public function setWebhook(
         $url,
@@ -763,7 +415,10 @@ class API
         $max_connections = self::DEFAULT_OPTIONAL_VALUE,
         array $allowed_updates = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return true;
+        return $this->call(
+            new Method(['url'], ['certificate', 'max_connections', 'allowed_updates'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -773,10 +428,14 @@ class API
      * @see https://core.telegram.org/bots/api#deletewebhook
      *
      * @return boolean
+     * @throws Exception
      */
     public function deleteWebhook()
     {
-        return true;
+        return $this->call(
+            new Method([], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -786,10 +445,14 @@ class API
      * @see https://core.telegram.org/bots/api#getwebhookinfo
      *
      * @return WebhookInfo
+     * @throws Exception
      */
     public function getWebhookInfo()
     {
-        return null;
+        return $this->call(
+            new Method([], [], [WebhookInfo::class]),
+            func_get_args()
+        );
     }
 
     /**
@@ -799,10 +462,14 @@ class API
      * @see https://core.telegram.org/bots/api#getme
      *
      * @return User
+     * @throws Exception
      */
     public function getMe()
     {
-        return null;
+        return $this->call(
+            new Method([], [], [User::class]),
+            func_get_args()
+        );
     }
 
     /**
@@ -819,7 +486,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup             Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
-     *
+     * @throws Exception
      */
     public function sendMessage(
         $chat_id,
@@ -830,7 +497,20 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'text'],
+                [
+                    'parse_mode',
+                    'disable_web_page_preview',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'reply_markup',
+                ],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -847,6 +527,7 @@ class API
      *                                             notification with no sound.
      *
      * @return Message
+     * @throws Exception
      */
     public function forwardMessage(
         $chat_id,
@@ -854,7 +535,10 @@ class API
         $message_id,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(['chat_id', 'from_chat_id', 'message_id'], ['disable_notification'], [Message::class]),
+            func_get_args()
+        );
     }
 
     /**
@@ -871,6 +555,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendPhoto(
         $chat_id,
@@ -881,7 +566,14 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'photo'],
+                ['caption', 'parse_mode', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -906,6 +598,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendAudio(
         $chat_id,
@@ -920,7 +613,24 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'audio'],
+                [
+                    'caption',
+                    'parse_mode',
+                    'duration',
+                    'performer',
+                    'title',
+                    'thumb',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'reply_markup',
+                ],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -939,6 +649,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendDocument(
         $chat_id,
@@ -950,7 +661,14 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'document'],
+                ['thumb', 'caption', 'parse_mode', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -975,6 +693,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendVideo(
         $chat_id,
@@ -990,7 +709,25 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'video'],
+                [
+                    'duration',
+                    'width',
+                    'height',
+                    'thumb',
+                    'caption',
+                    'parse_mode',
+                    'supports_streaming',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'reply_markup',
+                ],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1013,6 +750,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendAnimation(
         $chat_id,
@@ -1027,7 +765,24 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'animation'],
+                [
+                    'duration',
+                    'width',
+                    'height',
+                    'thumb',
+                    'caption',
+                    'parse_mode',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'reply_markup',
+                ],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1048,6 +803,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendVoice(
         $chat_id,
@@ -1059,7 +815,14 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'voice'],
+                ['caption', 'parse_mode', 'duration', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1079,6 +842,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendVideoNote(
         $chat_id,
@@ -1090,7 +854,14 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'video_note'],
+                ['duration', 'length', 'thumb', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1110,6 +881,7 @@ class API
      *                                                                  the original message
      *
      * @return Message[]
+     * @throws Exception
      */
     public function sendMediaGroup(
         $chat_id,
@@ -1117,7 +889,15 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return array();
+        return $this->call(
+            new Method(
+                ['chat_id', 'media'],
+                ['disable_notification', 'reply_to_message_id'],
+                [Message::class],
+                true
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1134,6 +914,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendLocation(
         $chat_id,
@@ -1144,7 +925,14 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'latitude', 'longitude'],
+                ['live_period', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1166,6 +954,7 @@ class API
      * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for a new inline keyboard.
      *
      * @return Message|true
+     * @throws Exception
      */
     public function editMessageLiveLocation(
         $latitude,
@@ -1175,7 +964,14 @@ class API
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['latitude', 'longitude'],
+                ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
+                [Message::class, Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1194,6 +990,7 @@ class API
      * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for a new inline keyboard.
      *
      * @return Message|true
+     * @throws Exception
      */
     public function stopMessageLiveLocation(
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1201,7 +998,14 @@ class API
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                [],
+                ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
+                [Message::class, Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1221,6 +1025,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendVenue(
         $chat_id,
@@ -1234,7 +1039,14 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'latitude', 'longitude', 'title', 'address'],
+                ['foursquare_id', 'foursquare_type', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1252,6 +1064,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendContact(
         $chat_id,
@@ -1263,7 +1076,14 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'phone_number', 'first_name'],
+                ['last_name', 'vcard', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1284,6 +1104,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup            Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendPoll(
         $chat_id,
@@ -1298,7 +1119,23 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'question', 'options'],
+                [
+                    'is_anonymous',
+                    'type',
+                    'allows_multiple_answers',
+                    'correct_option_id',
+                    'is_closed',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'reply_markup',
+                ],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1324,18 +1161,15 @@ class API
      *                                record_video_note or upload_video_note for video notes.
      *
      * @return boolean
+     * @throws Exception
      */
     public function sendChatAction($chat_id, $action)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'action'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
-
-    /**
-     * Use this method to get a list of profile pictures for a user. Returns a UserProfilePhotos object.
-     * @see https://core.telegram.org/bots/api#getuserprofilephotos
-     *
-     * @return UserProfilePhotos
-     */
 
     /**
      * Use this method to get a list of profile pictures for a user. Returns a UserProfilePhotos object.
@@ -1348,11 +1182,18 @@ class API
      * @param integer        $limit   Limits the number of photos to be retrieved. Values between 1—100 are accepted.
      *                                Defaults to 100.
      *
-     * @return null
+     * @return UserProfilePhotos
+     * @throws Exception
      */
-    public function getUserProfilePhotos($user_id, $offset = 0, $limit = 100)
-    {
-        return null;
+    public function getUserProfilePhotos(
+        $user_id,
+        $offset = self::DEFAULT_OPTIONAL_VALUE,
+        $limit = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            new Method(['user_id'], ['offset', 'limit'], [UserProfilePhotos::class]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1367,10 +1208,14 @@ class API
      * @param string $file_id File identifier to get info about
      *
      * @return File
+     * @throws Exception
      */
     public function getFile($file_id)
     {
-        return null;
+        return $this->call(
+            new Method(['file_id'], [], [File::class]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1389,10 +1234,14 @@ class API
      *                                   considered to be banned forever
      *
      * @return bool
+     * @throws Exception
      */
     public function kickChatMember($chat_id, $user_id, $until_date = self::DEFAULT_OPTIONAL_VALUE)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'user_id'], ['until_date'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1407,10 +1256,14 @@ class API
      * @param integer        $user_id Unique identifier of the target user
      *
      * @return bool
+     * @throws Exception
      */
     public function unbanChatMember($chat_id, $user_id)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'user_id'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1429,6 +1282,7 @@ class API
      *                                     current time, they are considered to be restricted forever
      *
      * @return bool
+     * @throws Exception
      */
     public function restrictChatMember(
         $chat_id,
@@ -1436,7 +1290,10 @@ class API
         ChatPermissions $permissions,
         $until_date = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'user_id', 'permissions'], ['until_date'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1469,6 +1326,7 @@ class API
      *                                             that were appointed by him)
      *
      * @return bool
+     * @throws Exception
      */
     public function promoteChatMember(
         $chat_id,
@@ -1482,7 +1340,23 @@ class API
         $can_pin_messages = self::DEFAULT_OPTIONAL_VALUE,
         $can_promote_members = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return true;
+        return $this->call(
+            new Method(
+                ['chat_id', 'user_id'],
+                [
+                    'can_change_info',
+                    'can_post_messages',
+                    'can_edit_messages',
+                    'can_delete_messages',
+                    'can_invite_users',
+                    'can_restrict_members',
+                    'can_pin_messages',
+                    'can_promote_members',
+                ],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1498,10 +1372,14 @@ class API
      *                                     allowed
      *
      * @return bool
+     * @throws Exception
      */
     public function setChatAdministratorCustomTitle($chat_id, $user_id, $custom_title)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'user_id', 'custom_title'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1515,10 +1393,14 @@ class API
      * @param ChatPermissions $permissions New default chat permissions
      *
      * @return bool
+     * @throws Exception
      */
     public function setChatPermissions($chat_id, ChatPermissions $permissions)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'permissions'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1537,10 +1419,14 @@ class API
      *                                format @channelusername)
      *
      * @return string
+     * @throws Exception
      */
     public function exportChatInviteLink($chat_id)
     {
-        return '';
+        return $this->call(
+            new Method(['chat_id'], [], [Method::TYPE_STRING]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1555,10 +1441,14 @@ class API
      * @param InputFile      $photo   New chat photo, uploaded using multipart/form-data
      *
      * @return bool
+     * @throws Exception
      */
     public function setChatPhoto($chat_id, InputFile $photo)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'photo'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1571,10 +1461,14 @@ class API
      *                                format @channelusername)
      *
      * @return bool
+     * @throws Exception
      */
     public function deleteChatPhoto($chat_id)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1588,10 +1482,14 @@ class API
      * @param string         $title   New chat title, 1-255 characters
      *
      * @return bool
+     * @throws Exception
      */
     public function setChatTitle($chat_id, $title)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'title'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1605,10 +1503,14 @@ class API
      * @param string         $description Optional. New chat description, 0-255 characters
      *
      * @return bool
+     * @throws Exception
      */
     public function setChatDescription($chat_id, $description = self::DEFAULT_OPTIONAL_VALUE)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id'], ['description'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1626,10 +1528,14 @@ class API
      *                                             always disabled in channels.
      *
      * @return bool
+     * @throws Exception
      */
     public function pinChatMessage($chat_id, $message_id, $disable_notification = self::DEFAULT_OPTIONAL_VALUE)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'message_id'], ['disable_notification'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1643,10 +1549,14 @@ class API
      *                                format @channelusername)
      *
      * @return bool
+     * @throws Exception
      */
     public function unpinChatMessage($chat_id)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1658,10 +1568,14 @@ class API
      *                                channel (in the format @channelusername)
      *
      * @return bool
+     * @throws Exception
      */
     public function leaveChat($chat_id)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1674,10 +1588,14 @@ class API
      *                                channel (in the format @channelusername)
      *
      * @return Chat
+     * @throws Exception
      */
     public function getChat($chat_id)
     {
-        return null;
+        return $this->call(
+            new Method(['chat_id'], [], [Chat::class]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1691,10 +1609,14 @@ class API
      *                                channel (in the format @channelusername)
      *
      * @return ChatMember[]
+     * @throws Exception
      */
     public function getChatAdministrators($chat_id)
     {
-        return array();
+        return $this->call(
+            new Method(['chat_id'], [], [ChatMember::class], true),
+            func_get_args()
+        );
     }
 
     /**
@@ -1706,10 +1628,14 @@ class API
      *                                channel (in the format @channelusername)
      *
      * @return integer
+     * @throws Exception
      */
     public function getChatMembersCount($chat_id)
     {
-        return 0;
+        return $this->call(
+            new Method(['chat_id'], [], [Method::TYPE_INTEGER]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1722,10 +1648,14 @@ class API
      * @param integer        $user_id Unique identifier of the target user
      *
      * @return ChatMember
+     * @throws Exception
      */
     public function getChatMember($chat_id, $user_id)
     {
-        return null;
+        return $this->call(
+            new Method(['chat_id', 'user_id'], [], [ChatMember::class]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1740,10 +1670,14 @@ class API
      * @param string         $sticker_set_name Name of the sticker set to be set as the group sticker set
      *
      * @return bool
+     * @throws Exception
      */
     public function setChatStickerSet($chat_id, $sticker_set_name)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'sticker_set_name'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1757,10 +1691,14 @@ class API
      *                                the format @supergroupusername)
      *
      * @return bool
+     * @throws Exception
      */
     public function deleteChatStickerSet($chat_id)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1788,6 +1726,7 @@ class API
      *                                   starting in version 3.14. Defaults to 0.
      *
      * @return bool
+     * @throws Exception
      */
     public function answerCallbackQuery(
         $callback_query_id,
@@ -1796,7 +1735,10 @@ class API
         $url = self::DEFAULT_OPTIONAL_VALUE,
         $cache_time = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return true;
+        return $this->call(
+            new Method(['callback_query_id'], ['text', 'show_alert', 'url', 'cache_time'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /*******************************************************************************************************************
@@ -1829,6 +1771,7 @@ class API
      * @param InlineKeyboardMarkup $reply_markup             Optional. A JSON-serialized object for an inline keyboard.
      *
      * @return Message|true
+     * @throws Exception
      */
     public function editMessageText(
         $text,
@@ -1839,7 +1782,21 @@ class API
         $disable_web_page_preview = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['text'],
+                [
+                    'chat_id',
+                    'message_id',
+                    'inline_message_id',
+                    'parse_mode',
+                    'disable_web_page_preview',
+                    'reply_markup',
+                ],
+                [Message::class, Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1862,6 +1819,7 @@ class API
      * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for an inline keyboard.
      *
      * @return Message|true
+     * @throws Exception
      */
     public function editMessageCaption(
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1871,7 +1829,14 @@ class API
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                [],
+                ['chat_id', 'message_id', 'inline_message_id', 'caption', 'parse_mode', 'reply_markup'],
+                [Message::class, Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1894,6 +1859,7 @@ class API
      * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for a new inline keyboard.
      *
      * @return Message|true
+     * @throws Exception
      */
     public function editMessageMedia(
         $media,
@@ -1902,7 +1868,14 @@ class API
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['media'],
+                ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
+                [Message::class, Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1921,6 +1894,7 @@ class API
      * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for an inline keyboard.
      *
      * @return Message|true
+     * @throws Exception
      */
     public function editMessageReplyMarkup(
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1928,7 +1902,14 @@ class API
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                [],
+                ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
+                [Message::class, Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -1943,10 +1924,14 @@ class API
      * @param InlineKeyboardMarkup $reply_markup Optional. A JSON-serialized object for a new message inline keyboard.
      *
      * @return Poll
+     * @throws Exception
      */
     public function stopPoll($chat_id, $message_id, InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE)
     {
-        return null;
+        return $this->call(
+            new Method(['chat_id, $message_id'], ['reply_markup'], [Poll::class]),
+            func_get_args()
+        );
     }
 
     /**
@@ -1966,10 +1951,14 @@ class API
      * @param integer        $message_id Identifier of the message to delete
      *
      * @return bool
+     * @throws Exception
      */
     public function deleteMessage($chat_id, $message_id)
     {
-        return true;
+        return $this->call(
+            new Method(['chat_id', 'message_id'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /*******************************************************************************************************************
@@ -1990,6 +1979,7 @@ class API
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendSticker(
         $chat_id,
@@ -1998,7 +1988,14 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'sticker'],
+                ['disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -2009,10 +2006,14 @@ class API
      * @param string $name Name of the sticker set
      *
      * @return StickerSet
+     * @throws Exception
      */
     public function getStickerSet($name)
     {
-        return null;
+        return $this->call(
+            new Method(['name'], [], [StickerSet::class]),
+            func_get_args()
+        );
     }
 
     /**
@@ -2026,10 +2027,14 @@ class API
      *                               not exceed 512px, and either width or height must be exactly 512px.
      *
      * @return File
+     * @throws Exception
      */
     public function uploadStickerFile($user_id, InputFile $png_sticker)
     {
-        return null;
+        return $this->call(
+            new Method(['user_id', 'png_sticker'], [], [File::class]),
+            func_get_args()
+        );
     }
 
     /**
@@ -2057,6 +2062,7 @@ class API
      *                                         placed on faces
      *
      * @return bool
+     * @throws Exception
      */
     public function createNewStickerSet(
         $user_id,
@@ -2067,7 +2073,14 @@ class API
         $contains_masks = self::DEFAULT_OPTIONAL_VALUE,
         MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return true;
+        return $this->call(
+            new Method(
+                ['user_id', 'name', 'title', 'png_sticker', 'emojis'],
+                ['contains_masks', 'mask_position'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -2088,6 +2101,7 @@ class API
      *                                        placed on faces
      *
      * @return bool
+     * @throws Exception
      */
     public function addStickerToSet(
         $user_id,
@@ -2096,7 +2110,10 @@ class API
         $emojis,
         MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return true;
+        return $this->call(
+            new Method(['user_id', 'name', 'png_sticker', 'emojis'], ['mask_position'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -2108,10 +2125,14 @@ class API
      * @param integer $position New sticker position in the set, zero-based
      *
      * @return bool
+     * @throws Exception
      */
     public function setStickerPositionInSet($sticker, $position)
     {
-        return true;
+        return $this->call(
+            new Method(['sticker', 'position'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -2122,10 +2143,14 @@ class API
      * @param string $sticker File identifier of the sticker
      *
      * @return bool
+     * @throws Exception
      */
     public function deleteStickerFromSet($sticker)
     {
-        return true;
+        return $this->call(
+            new Method(['sticker'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /*******************************************************************************************************************
@@ -2175,6 +2200,7 @@ class API
      *                                                 capabilities.
      *
      * @return bool
+     * @throws Exception
      */
     public function answerInlineQuery(
         $inline_query_id,
@@ -2185,7 +2211,14 @@ class API
         $switch_pm_text = self::DEFAULT_OPTIONAL_VALUE,
         $switch_pm_parameter = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return true;
+        return $this->call(
+            new Method(
+                ['inline_query_id', 'results'],
+                ['cache_time', 'is_personal', 'next_offset', 'switch_pm_text', 'switch_pm_parameter'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
     }
 
     /*******************************************************************************************************************
@@ -2250,6 +2283,7 @@ class API
      *                                                            Pay button.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendInvoice(
         $chat_id,
@@ -2276,7 +2310,39 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                [
+                    'chat_id',
+                    'title',
+                    'description',
+                    'payload',
+                    'provider_token',
+                    'start_parameter',
+                    'currency',
+                    'prices',
+                ],
+                [
+                    'provider_data',
+                    'photo_url',
+                    'photo_size',
+                    'photo_width',
+                    'photo_height',
+                    'need_name',
+                    'need_phone_number',
+                    'need_email',
+                    'need_shipping_address',
+                    'send_phone_number_to_provider',
+                    'send_email_to_provider',
+                    'is_flexible',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'reply_markup',
+                ],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -2298,6 +2364,7 @@ class API
      *                                            will display this message to the user.
      *
      * @return bool
+     * @throws Exception
      */
     public function answerShippingQuery(
         $shipping_query_id,
@@ -2305,7 +2372,10 @@ class API
         $shipping_options = self::DEFAULT_OPTIONAL_VALUE,
         $error_message = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return true;
+        return $this->call(
+            new Method(['shipping_query_id', 'ok'], ['shipping_options', 'error_message'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /**
@@ -2327,10 +2397,14 @@ class API
      *                                       color or garment!"). Telegram will display this message to the user.
      *
      * @return bool
+     * @throws Exception
      */
     public function answerPreCheckoutQuery($pre_checkout_query_id, $ok, $error_message = self::DEFAULT_OPTIONAL_VALUE)
     {
-        return true;
+        return $this->call(
+            new Method(['pre_checkout_query_id', 'ok'], ['error_message'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /*******************************************************************************************************************
@@ -2356,10 +2430,14 @@ class API
      * @param PassportElementError[] $errors  A JSON-serialized array describing the errors
      *
      * @return boolean
+     * @throws Exception
      */
     public function setPassportDataErrors($user_id, $errors)
     {
-        return true;
+        return $this->call(
+            new Method(['user_id', 'errors'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
     }
 
     /*******************************************************************************************************************
@@ -2405,6 +2483,7 @@ class API
      *                                                   empty, the first button must launch the game.
      *
      * @return Message
+     * @throws Exception
      */
     public function sendGame(
         $chat_id,
@@ -2413,7 +2492,14 @@ class API
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['chat_id', 'game_short_name'],
+                ['disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [Message::class]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -2437,6 +2523,7 @@ class API
      *                                      of the inline message
      *
      * @return Message|true
+     * @throws Exception
      */
     public function setGameScore(
         $user_id,
@@ -2447,7 +2534,14 @@ class API
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return null;
+        return $this->call(
+            new Method(
+                ['user_id', 'score'],
+                ['force', 'disable_edit_message', 'chat_id', 'message_id', 'inline_message_id'],
+                [Message::class, Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
     }
 
     /**
@@ -2469,6 +2563,7 @@ class API
      *                                   the inline message
      *
      * @return GameHighScore[]
+     * @throws Exception
      */
     public function getGameHighScores(
         $user_id,
@@ -2476,6 +2571,9 @@ class API
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        return array();
+        return $this->call(
+            new Method(['user_id'], ['chat_id', 'message_id', 'inline_message_id'], [GameHighScore::class], true),
+            func_get_args()
+        );
     }
 }
