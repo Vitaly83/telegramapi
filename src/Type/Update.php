@@ -135,11 +135,35 @@ class Update extends Generic
     }
 
     /**
+     * @param int $update_id
+     *
+     * @return $this
+     */
+    public function setUpdateId($update_id)
+    {
+        $this->update_id = $update_id;
+
+        return $this;
+    }
+
+    /**
      * @return Message
      */
     public function getMessage()
     {
         return $this->message;
+    }
+
+    /**
+     * @param Message $message
+     *
+     * @return $this
+     */
+    public function setMessage($message)
+    {
+        $this->message = $message;
+
+        return $this;
     }
 
     /**
@@ -151,11 +175,35 @@ class Update extends Generic
     }
 
     /**
+     * @param Message $edited_message
+     *
+     * @return $this
+     */
+    public function setEditedMessage($edited_message)
+    {
+        $this->edited_message = $edited_message;
+
+        return $this;
+    }
+
+    /**
      * @return Message
      */
     public function getChannelPost()
     {
         return $this->channel_post;
+    }
+
+    /**
+     * @param Message $channel_post
+     *
+     * @return $this
+     */
+    public function setChannelPost($channel_post)
+    {
+        $this->channel_post = $channel_post;
+
+        return $this;
     }
 
     /**
@@ -167,11 +215,35 @@ class Update extends Generic
     }
 
     /**
+     * @param Message $edited_channel_post
+     *
+     * @return $this
+     */
+    public function setEditedChannelPost($edited_channel_post)
+    {
+        $this->edited_channel_post = $edited_channel_post;
+
+        return $this;
+    }
+
+    /**
      * @return InlineQuery
      */
     public function getInlineQuery()
     {
         return $this->inline_query;
+    }
+
+    /**
+     * @param InlineQuery $inline_query
+     *
+     * @return $this
+     */
+    public function setInlineQuery($inline_query)
+    {
+        $this->inline_query = $inline_query;
+
+        return $this;
     }
 
     /**
@@ -183,11 +255,35 @@ class Update extends Generic
     }
 
     /**
+     * @param ChosenInlineResult $chosen_inline_result
+     *
+     * @return $this
+     */
+    public function setChosenInlineResult($chosen_inline_result)
+    {
+        $this->chosen_inline_result = $chosen_inline_result;
+
+        return $this;
+    }
+
+    /**
      * @return CallbackQuery
      */
     public function getCallbackQuery()
     {
         return $this->callback_query;
+    }
+
+    /**
+     * @param CallbackQuery $callback_query
+     *
+     * @return $this
+     */
+    public function setCallbackQuery($callback_query)
+    {
+        $this->callback_query = $callback_query;
+
+        return $this;
     }
 
     /**
@@ -199,11 +295,35 @@ class Update extends Generic
     }
 
     /**
+     * @param ShippingQuery $shipping_query
+     *
+     * @return $this
+     */
+    public function setShippingQuery($shipping_query)
+    {
+        $this->shipping_query = $shipping_query;
+
+        return $this;
+    }
+
+    /**
      * @return PreCheckoutQuery
      */
     public function getPreCheckoutQuery()
     {
         return $this->pre_checkout_query;
+    }
+
+    /**
+     * @param PreCheckoutQuery $pre_checkout_query
+     *
+     * @return $this
+     */
+    public function setPreCheckoutQuery($pre_checkout_query)
+    {
+        $this->pre_checkout_query = $pre_checkout_query;
+
+        return $this;
     }
 
     /**
@@ -215,11 +335,35 @@ class Update extends Generic
     }
 
     /**
+     * @param Poll $poll
+     *
+     * @return $this
+     */
+    public function setPoll($poll)
+    {
+        $this->poll = $poll;
+
+        return $this;
+    }
+
+    /**
      * @return PollAnswer
      */
     public function getPollAnswer()
     {
         return $this->poll_answer;
+    }
+
+    /**
+     * @param PollAnswer $poll_answer
+     *
+     * @return $this
+     */
+    public function setPollAnswer($poll_answer)
+    {
+        $this->poll_answer = $poll_answer;
+
+        return $this;
     }
 
     /**

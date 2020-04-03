@@ -54,6 +54,18 @@ class KeyboardButtonPollType extends Generic
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void

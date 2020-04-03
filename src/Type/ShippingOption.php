@@ -66,6 +66,18 @@ class ShippingOption extends Generic
     }
 
     /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getTitle()
@@ -74,11 +86,35 @@ class ShippingOption extends Generic
     }
 
     /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    /**
      * @return LabeledPrice[]
      */
     public function getPrices()
     {
         return $this->prices;
+    }
+
+    /**
+     * @param LabeledPrice[] $prices
+     *
+     * @return $this
+     */
+    public function setPrices($prices)
+    {
+        $this->prices = $prices;
+
+        return $this;
     }
 
     /**

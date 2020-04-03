@@ -75,11 +75,35 @@ class PassportFile extends Generic
     }
 
     /**
+     * @param string $file_id
+     *
+     * @return $this
+     */
+    public function setFileId($file_id)
+    {
+        $this->file_id = $file_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFileUniqueId()
     {
         return $this->file_unique_id;
+    }
+
+    /**
+     * @param string $file_unique_id
+     *
+     * @return $this
+     */
+    public function setFileUniqueId($file_unique_id)
+    {
+        $this->file_unique_id = $file_unique_id;
+
+        return $this;
     }
 
     /**
@@ -91,11 +115,35 @@ class PassportFile extends Generic
     }
 
     /**
+     * @param int $file_size
+     *
+     * @return $this
+     */
+    public function setFileSize($file_size)
+    {
+        $this->file_size = $file_size;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getFileDate()
     {
         return $this->file_date;
+    }
+
+    /**
+     * @param int $file_date
+     *
+     * @return $this
+     */
+    public function setFileDate($file_date)
+    {
+        $this->file_date = $file_date;
+
+        return $this;
     }
 
     /**

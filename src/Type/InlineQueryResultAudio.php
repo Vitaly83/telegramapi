@@ -125,11 +125,35 @@ class InlineQueryResultAudio extends InlineQueryResult
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getId()
     {
         return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
     }
 
     /**
@@ -141,11 +165,35 @@ class InlineQueryResultAudio extends InlineQueryResult
     }
 
     /**
+     * @param string $audio_url
+     *
+     * @return $this
+     */
+    public function setAudioUrl($audio_url)
+    {
+        $this->audio_url = $audio_url;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getTitle()
     {
         return $this->title;
+    }
+
+    /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
     }
 
     /**
@@ -157,11 +205,35 @@ class InlineQueryResultAudio extends InlineQueryResult
     }
 
     /**
+     * @param string $caption
+     *
+     * @return $this
+     */
+    public function setCaption($caption)
+    {
+        $this->caption = $caption;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getParseMode()
     {
         return $this->parse_mode;
+    }
+
+    /**
+     * @param string $parse_mode
+     *
+     * @return $this
+     */
+    public function setParseMode($parse_mode)
+    {
+        $this->parse_mode = $parse_mode;
+
+        return $this;
     }
 
     /**
@@ -173,11 +245,35 @@ class InlineQueryResultAudio extends InlineQueryResult
     }
 
     /**
+     * @param string $performer
+     *
+     * @return $this
+     */
+    public function setPerformer($performer)
+    {
+        $this->performer = $performer;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getAudioDuration()
     {
         return $this->audio_duration;
+    }
+
+    /**
+     * @param int $audio_duration
+     *
+     * @return $this
+     */
+    public function setAudioDuration($audio_duration)
+    {
+        $this->audio_duration = $audio_duration;
+
+        return $this;
     }
 
     /**
@@ -189,11 +285,35 @@ class InlineQueryResultAudio extends InlineQueryResult
     }
 
     /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return $this
+     */
+    public function setReplyMarkup($reply_markup)
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
+    }
+
+    /**
      * @return InputMessageContent
      */
     public function getInputMessageContent()
     {
         return $this->input_message_content;
+    }
+
+    /**
+     * @param InputMessageContent $input_message_content
+     *
+     * @return $this
+     */
+    public function setInputMessageContent($input_message_content)
+    {
+        $this->input_message_content = $input_message_content;
+
+        return $this;
     }
 
     /**

@@ -123,11 +123,35 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getMedia()
     {
         return $this->media;
+    }
+
+    /**
+     * @param string $media
+     *
+     * @return $this
+     */
+    public function setMedia($media)
+    {
+        $this->media = $media;
+
+        return $this;
     }
 
     /**
@@ -139,11 +163,35 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
+     * @param string|InputFile $thumb
+     *
+     * @return $this
+     */
+    public function setThumb($thumb)
+    {
+        $this->thumb = $thumb;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getCaption()
     {
         return $this->caption;
+    }
+
+    /**
+     * @param string $caption
+     *
+     * @return $this
+     */
+    public function setCaption($caption)
+    {
+        $this->caption = $caption;
+
+        return $this;
     }
 
     /**
@@ -155,11 +203,35 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
+     * @param string $parse_mode
+     *
+     * @return $this
+     */
+    public function setParseMode($parse_mode)
+    {
+        $this->parse_mode = $parse_mode;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getWidth()
     {
         return $this->width;
+    }
+
+    /**
+     * @param int $width
+     *
+     * @return $this
+     */
+    public function setWidth($width)
+    {
+        $this->width = $width;
+
+        return $this;
     }
 
     /**
@@ -171,6 +243,18 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
+     * @param int $height
+     *
+     * @return $this
+     */
+    public function setHeight($height)
+    {
+        $this->height = $height;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getDuration()
@@ -179,11 +263,35 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
+     * @param int $duration
+     *
+     * @return $this
+     */
+    public function setDuration($duration)
+    {
+        $this->duration = $duration;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isSupportsStreaming()
     {
         return $this->supports_streaming;
+    }
+
+    /**
+     * @param bool $supports_streaming
+     *
+     * @return $this
+     */
+    public function setSupportsStreaming($supports_streaming)
+    {
+        $this->supports_streaming = $supports_streaming;
+
+        return $this;
     }
 
     /**

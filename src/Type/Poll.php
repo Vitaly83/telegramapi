@@ -112,11 +112,35 @@ class Poll extends Generic
     }
 
     /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getQuestion()
     {
         return $this->question;
+    }
+
+    /**
+     * @param string $question
+     *
+     * @return $this
+     */
+    public function setQuestion($question)
+    {
+        $this->question = $question;
+
+        return $this;
     }
 
     /**
@@ -128,11 +152,35 @@ class Poll extends Generic
     }
 
     /**
+     * @param PollOption[] $options
+     *
+     * @return $this
+     */
+    public function setOptions($options)
+    {
+        $this->options = $options;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getTotalVoterCount()
     {
         return $this->total_voter_count;
+    }
+
+    /**
+     * @param int $total_voter_count
+     *
+     * @return $this
+     */
+    public function setTotalVoterCount($total_voter_count)
+    {
+        $this->total_voter_count = $total_voter_count;
+
+        return $this;
     }
 
     /**
@@ -144,11 +192,35 @@ class Poll extends Generic
     }
 
     /**
+     * @param bool $is_closed
+     *
+     * @return $this
+     */
+    public function setIsClosed($is_closed)
+    {
+        $this->is_closed = $is_closed;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isIsAnonymous()
     {
         return $this->is_anonymous;
+    }
+
+    /**
+     * @param bool $is_anonymous
+     *
+     * @return $this
+     */
+    public function setIsAnonymous($is_anonymous)
+    {
+        $this->is_anonymous = $is_anonymous;
+
+        return $this;
     }
 
     /**
@@ -160,6 +232,18 @@ class Poll extends Generic
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isAllowsMultipleAnswers()
@@ -168,11 +252,35 @@ class Poll extends Generic
     }
 
     /**
+     * @param bool $allows_multiple_answers
+     *
+     * @return $this
+     */
+    public function setAllowsMultipleAnswers($allows_multiple_answers)
+    {
+        $this->allows_multiple_answers = $allows_multiple_answers;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getCorrectOptionId()
     {
         return $this->correct_option_id;
+    }
+
+    /**
+     * @param int $correct_option_id
+     *
+     * @return $this
+     */
+    public function setCorrectOptionId($correct_option_id)
+    {
+        $this->correct_option_id = $correct_option_id;
+
+        return $this;
     }
 
     /**

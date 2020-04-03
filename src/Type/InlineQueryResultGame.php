@@ -79,11 +79,35 @@ class InlineQueryResultGame extends InlineQueryResult
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getId()
     {
         return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
     }
 
     /**
@@ -95,11 +119,35 @@ class InlineQueryResultGame extends InlineQueryResult
     }
 
     /**
+     * @param string $game_short_name
+     *
+     * @return $this
+     */
+    public function setGameShortName($game_short_name)
+    {
+        $this->game_short_name = $game_short_name;
+
+        return $this;
+    }
+
+    /**
      * @return InlineKeyboardMarkup
      */
     public function getReplyMarkup()
     {
         return $this->reply_markup;
+    }
+
+    /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return $this
+     */
+    public function setReplyMarkup($reply_markup)
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
     }
 
     /**

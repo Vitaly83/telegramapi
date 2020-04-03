@@ -89,11 +89,35 @@ class InlineQueryResultCachedSticker extends InlineQueryResult
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getId()
     {
         return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
     }
 
     /**
@@ -105,6 +129,18 @@ class InlineQueryResultCachedSticker extends InlineQueryResult
     }
 
     /**
+     * @param string $sticker_file_id
+     *
+     * @return $this
+     */
+    public function setStickerFileId($sticker_file_id)
+    {
+        $this->sticker_file_id = $sticker_file_id;
+
+        return $this;
+    }
+
+    /**
      * @return InlineKeyboardMarkup
      */
     public function getReplyMarkup()
@@ -113,11 +149,35 @@ class InlineQueryResultCachedSticker extends InlineQueryResult
     }
 
     /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return $this
+     */
+    public function setReplyMarkup($reply_markup)
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
+    }
+
+    /**
      * @return InputMessageContent
      */
     public function getInputMessageContent()
     {
         return $this->input_message_content;
+    }
+
+    /**
+     * @param InputMessageContent $input_message_content
+     *
+     * @return $this
+     */
+    public function setInputMessageContent($input_message_content)
+    {
+        $this->input_message_content = $input_message_content;
+
+        return $this;
     }
 
     /**

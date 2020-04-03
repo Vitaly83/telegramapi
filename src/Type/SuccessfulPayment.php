@@ -96,11 +96,35 @@ class SuccessfulPayment extends Generic
     }
 
     /**
+     * @param string $currency
+     *
+     * @return $this
+     */
+    public function setCurrency($currency)
+    {
+        $this->currency = $currency;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getTotalAmount()
     {
         return $this->total_amount;
+    }
+
+    /**
+     * @param int $total_amount
+     *
+     * @return $this
+     */
+    public function setTotalAmount($total_amount)
+    {
+        $this->total_amount = $total_amount;
+
+        return $this;
     }
 
     /**
@@ -112,11 +136,35 @@ class SuccessfulPayment extends Generic
     }
 
     /**
+     * @param string $invoice_payload
+     *
+     * @return $this
+     */
+    public function setInvoicePayload($invoice_payload)
+    {
+        $this->invoice_payload = $invoice_payload;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getShippingOptionId()
     {
         return $this->shipping_option_id;
+    }
+
+    /**
+     * @param string $shipping_option_id
+     *
+     * @return $this
+     */
+    public function setShippingOptionId($shipping_option_id)
+    {
+        $this->shipping_option_id = $shipping_option_id;
+
+        return $this;
     }
 
     /**
@@ -128,6 +176,18 @@ class SuccessfulPayment extends Generic
     }
 
     /**
+     * @param OrderInfo $order_info
+     *
+     * @return $this
+     */
+    public function setOrderInfo($order_info)
+    {
+        $this->order_info = $order_info;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getTelegramPaymentChargeId()
@@ -136,11 +196,35 @@ class SuccessfulPayment extends Generic
     }
 
     /**
+     * @param string $telegram_payment_charge_id
+     *
+     * @return $this
+     */
+    public function setTelegramPaymentChargeId($telegram_payment_charge_id)
+    {
+        $this->telegram_payment_charge_id = $telegram_payment_charge_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getProviderPaymentChargeId()
     {
         return $this->provider_payment_charge_id;
+    }
+
+    /**
+     * @param string $provider_payment_charge_id
+     *
+     * @return $this
+     */
+    public function setProviderPaymentChargeId($provider_payment_charge_id)
+    {
+        $this->provider_payment_charge_id = $provider_payment_charge_id;
+
+        return $this;
     }
 
     /**

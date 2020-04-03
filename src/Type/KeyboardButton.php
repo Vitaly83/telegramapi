@@ -85,11 +85,35 @@ class KeyboardButton extends Generic
     }
 
     /**
+     * @param string $text
+     *
+     * @return $this
+     */
+    public function setText($text)
+    {
+        $this->text = $text;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isRequestContact()
     {
         return $this->request_contact;
+    }
+
+    /**
+     * @param bool $request_contact
+     *
+     * @return $this
+     */
+    public function setRequestContact($request_contact)
+    {
+        $this->request_contact = $request_contact;
+
+        return $this;
     }
 
     /**
@@ -101,11 +125,35 @@ class KeyboardButton extends Generic
     }
 
     /**
+     * @param bool $request_location
+     *
+     * @return $this
+     */
+    public function setRequestLocation($request_location)
+    {
+        $this->request_location = $request_location;
+
+        return $this;
+    }
+
+    /**
      * @return KeyboardButtonPollType
      */
     public function getRequestPoll()
     {
         return $this->request_poll;
+    }
+
+    /**
+     * @param KeyboardButtonPollType $request_poll
+     *
+     * @return $this
+     */
+    public function setRequestPoll($request_poll)
+    {
+        $this->request_poll = $request_poll;
+
+        return $this;
     }
 
     /**

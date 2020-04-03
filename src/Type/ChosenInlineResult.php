@@ -84,11 +84,35 @@ class ChosenInlineResult extends Generic
     }
 
     /**
+     * @param string $result_id
+     *
+     * @return $this
+     */
+    public function setResultId($result_id)
+    {
+        $this->result_id = $result_id;
+
+        return $this;
+    }
+
+    /**
      * @return User
      */
     public function getFrom()
     {
         return $this->from;
+    }
+
+    /**
+     * @param User $from
+     *
+     * @return $this
+     */
+    public function setFrom($from)
+    {
+        $this->from = $from;
+
+        return $this;
     }
 
     /**
@@ -100,6 +124,18 @@ class ChosenInlineResult extends Generic
     }
 
     /**
+     * @param Location $location
+     *
+     * @return $this
+     */
+    public function setLocation($location)
+    {
+        $this->location = $location;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getInlineMessageId()
@@ -108,11 +144,35 @@ class ChosenInlineResult extends Generic
     }
 
     /**
+     * @param string $inline_message_id
+     *
+     * @return $this
+     */
+    public function setInlineMessageId($inline_message_id)
+    {
+        $this->inline_message_id = $inline_message_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getQuery()
     {
         return $this->query;
+    }
+
+    /**
+     * @param string $query
+     *
+     * @return $this
+     */
+    public function setQuery($query)
+    {
+        $this->query = $query;
+
+        return $this;
     }
 
     /**

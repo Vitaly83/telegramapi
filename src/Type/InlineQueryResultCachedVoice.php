@@ -112,11 +112,35 @@ class InlineQueryResultCachedVoice extends InlineQueryResult
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getId()
     {
         return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
     }
 
     /**
@@ -128,11 +152,35 @@ class InlineQueryResultCachedVoice extends InlineQueryResult
     }
 
     /**
+     * @param string $voice_file_id
+     *
+     * @return $this
+     */
+    public function setVoiceFileId($voice_file_id)
+    {
+        $this->voice_file_id = $voice_file_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getTitle()
     {
         return $this->title;
+    }
+
+    /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
     }
 
     /**
@@ -144,11 +192,35 @@ class InlineQueryResultCachedVoice extends InlineQueryResult
     }
 
     /**
+     * @param string $caption
+     *
+     * @return $this
+     */
+    public function setCaption($caption)
+    {
+        $this->caption = $caption;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getParseMode()
     {
         return $this->parse_mode;
+    }
+
+    /**
+     * @param string $parse_mode
+     *
+     * @return $this
+     */
+    public function setParseMode($parse_mode)
+    {
+        $this->parse_mode = $parse_mode;
+
+        return $this;
     }
 
     /**
@@ -160,11 +232,35 @@ class InlineQueryResultCachedVoice extends InlineQueryResult
     }
 
     /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return $this
+     */
+    public function setReplyMarkup($reply_markup)
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
+    }
+
+    /**
      * @return InputMessageContent
      */
     public function getInputMessageContent()
     {
         return $this->input_message_content;
+    }
+
+    /**
+     * @param InputMessageContent $input_message_content
+     *
+     * @return $this
+     */
+    public function setInputMessageContent($input_message_content)
+    {
+        $this->input_message_content = $input_message_content;
+
+        return $this;
     }
 
     /**

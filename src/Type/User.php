@@ -110,11 +110,35 @@ class User extends Generic
     }
 
     /**
+     * @param int $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isIsBot()
     {
         return $this->is_bot;
+    }
+
+    /**
+     * @param bool $is_bot
+     *
+     * @return $this
+     */
+    public function setIsBot($is_bot)
+    {
+        $this->is_bot = $is_bot;
+
+        return $this;
     }
 
     /**
@@ -126,11 +150,35 @@ class User extends Generic
     }
 
     /**
+     * @param string $first_name
+     *
+     * @return $this
+     */
+    public function setFirstName($first_name)
+    {
+        $this->first_name = $first_name;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getLastName()
     {
         return $this->last_name;
+    }
+
+    /**
+     * @param string $last_name
+     *
+     * @return $this
+     */
+    public function setLastName($last_name)
+    {
+        $this->last_name = $last_name;
+
+        return $this;
     }
 
     /**
@@ -142,11 +190,35 @@ class User extends Generic
     }
 
     /**
+     * @param string $username
+     *
+     * @return $this
+     */
+    public function setUsername($username)
+    {
+        $this->username = $username;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getLanguageCode()
     {
         return $this->language_code;
+    }
+
+    /**
+     * @param string $language_code
+     *
+     * @return $this
+     */
+    public function setLanguageCode($language_code)
+    {
+        $this->language_code = $language_code;
+
+        return $this;
     }
 
     /**
@@ -158,6 +230,18 @@ class User extends Generic
     }
 
     /**
+     * @param bool $can_join_groups
+     *
+     * @return $this
+     */
+    public function setCanJoinGroups($can_join_groups)
+    {
+        $this->can_join_groups = $can_join_groups;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanReadAllGroupMessages()
@@ -166,11 +250,35 @@ class User extends Generic
     }
 
     /**
+     * @param bool $can_read_all_group_messages
+     *
+     * @return $this
+     */
+    public function setCanReadAllGroupMessages($can_read_all_group_messages)
+    {
+        $this->can_read_all_group_messages = $can_read_all_group_messages;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isSupportsInlineQueries()
     {
         return $this->supports_inline_queries;
+    }
+
+    /**
+     * @param bool $supports_inline_queries
+     *
+     * @return $this
+     */
+    public function setSupportsInlineQueries($supports_inline_queries)
+    {
+        $this->supports_inline_queries = $supports_inline_queries;
+
+        return $this;
     }
 
     /**

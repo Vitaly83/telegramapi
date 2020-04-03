@@ -66,6 +66,18 @@ class PollAnswer extends Generic
     }
 
     /**
+     * @param string $poll_id
+     *
+     * @return $this
+     */
+    public function setPollId($poll_id)
+    {
+        $this->poll_id = $poll_id;
+
+        return $this;
+    }
+
+    /**
      * @return User
      */
     public function getUser()
@@ -74,11 +86,35 @@ class PollAnswer extends Generic
     }
 
     /**
+     * @param User $user
+     *
+     * @return $this
+     */
+    public function setUser($user)
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    /**
      * @return integer[]
      */
     public function getOptionIds()
     {
         return $this->option_ids;
+    }
+
+    /**
+     * @param integer[] $option_ids
+     *
+     * @return $this
+     */
+    public function setOptionIds($option_ids)
+    {
+        $this->option_ids = $option_ids;
+
+        return $this;
     }
 
     /**

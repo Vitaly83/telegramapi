@@ -118,11 +118,35 @@ class Sticker extends Generic
     }
 
     /**
+     * @param string $file_id
+     *
+     * @return $this
+     */
+    public function setFileId($file_id)
+    {
+        $this->file_id = $file_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFileUniqueId()
     {
         return $this->file_unique_id;
+    }
+
+    /**
+     * @param string $file_unique_id
+     *
+     * @return $this
+     */
+    public function setFileUniqueId($file_unique_id)
+    {
+        $this->file_unique_id = $file_unique_id;
+
+        return $this;
     }
 
     /**
@@ -134,11 +158,35 @@ class Sticker extends Generic
     }
 
     /**
+     * @param int $width
+     *
+     * @return $this
+     */
+    public function setWidth($width)
+    {
+        $this->width = $width;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getHeight()
     {
         return $this->height;
+    }
+
+    /**
+     * @param int $height
+     *
+     * @return $this
+     */
+    public function setHeight($height)
+    {
+        $this->height = $height;
+
+        return $this;
     }
 
     /**
@@ -150,11 +198,35 @@ class Sticker extends Generic
     }
 
     /**
+     * @param bool $is_animated
+     *
+     * @return $this
+     */
+    public function setIsAnimated($is_animated)
+    {
+        $this->is_animated = $is_animated;
+
+        return $this;
+    }
+
+    /**
      * @return PhotoSize
      */
     public function getThumb()
     {
         return $this->thumb;
+    }
+
+    /**
+     * @param PhotoSize $thumb
+     *
+     * @return $this
+     */
+    public function setThumb($thumb)
+    {
+        $this->thumb = $thumb;
+
+        return $this;
     }
 
     /**
@@ -166,11 +238,35 @@ class Sticker extends Generic
     }
 
     /**
+     * @param string $emoji
+     *
+     * @return $this
+     */
+    public function setEmoji($emoji)
+    {
+        $this->emoji = $emoji;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getSetName()
     {
         return $this->set_name;
+    }
+
+    /**
+     * @param string $set_name
+     *
+     * @return $this
+     */
+    public function setSetName($set_name)
+    {
+        $this->set_name = $set_name;
+
+        return $this;
     }
 
     /**
@@ -182,11 +278,35 @@ class Sticker extends Generic
     }
 
     /**
+     * @param MaskPosition $mask_position
+     *
+     * @return $this
+     */
+    public function setMaskPosition($mask_position)
+    {
+        $this->mask_position = $mask_position;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getFileSize()
     {
         return $this->file_size;
+    }
+
+    /**
+     * @param int $file_size
+     *
+     * @return $this
+     */
+    public function setFileSize($file_size)
+    {
+        $this->file_size = $file_size;
+
+        return $this;
     }
 
     /**

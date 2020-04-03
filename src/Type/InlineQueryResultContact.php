@@ -127,11 +127,35 @@ class InlineQueryResultContact extends InlineQueryResult
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getId()
     {
         return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
     }
 
     /**
@@ -143,11 +167,35 @@ class InlineQueryResultContact extends InlineQueryResult
     }
 
     /**
+     * @param string $phone_number
+     *
+     * @return $this
+     */
+    public function setPhoneNumber($phone_number)
+    {
+        $this->phone_number = $phone_number;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFirstName()
     {
         return $this->first_name;
+    }
+
+    /**
+     * @param string $first_name
+     *
+     * @return $this
+     */
+    public function setFirstName($first_name)
+    {
+        $this->first_name = $first_name;
+
+        return $this;
     }
 
     /**
@@ -159,11 +207,35 @@ class InlineQueryResultContact extends InlineQueryResult
     }
 
     /**
+     * @param string $last_name
+     *
+     * @return $this
+     */
+    public function setLastName($last_name)
+    {
+        $this->last_name = $last_name;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getVcard()
     {
         return $this->vcard;
+    }
+
+    /**
+     * @param string $vcard
+     *
+     * @return $this
+     */
+    public function setVcard($vcard)
+    {
+        $this->vcard = $vcard;
+
+        return $this;
     }
 
     /**
@@ -175,11 +247,35 @@ class InlineQueryResultContact extends InlineQueryResult
     }
 
     /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return $this
+     */
+    public function setReplyMarkup($reply_markup)
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
+    }
+
+    /**
      * @return InputMessageContent
      */
     public function getInputMessageContent()
     {
         return $this->input_message_content;
+    }
+
+    /**
+     * @param InputMessageContent $input_message_content
+     *
+     * @return $this
+     */
+    public function setInputMessageContent($input_message_content)
+    {
+        $this->input_message_content = $input_message_content;
+
+        return $this;
     }
 
     /**
@@ -191,6 +287,18 @@ class InlineQueryResultContact extends InlineQueryResult
     }
 
     /**
+     * @param string $thumb_url
+     *
+     * @return $this
+     */
+    public function setThumbUrl($thumb_url)
+    {
+        $this->thumb_url = $thumb_url;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getThumbWidth()
@@ -199,11 +307,35 @@ class InlineQueryResultContact extends InlineQueryResult
     }
 
     /**
+     * @param int $thumb_width
+     *
+     * @return $this
+     */
+    public function setThumbWidth($thumb_width)
+    {
+        $this->thumb_width = $thumb_width;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getThumbHeight()
     {
         return $this->thumb_height;
+    }
+
+    /**
+     * @param int $thumb_height
+     *
+     * @return $this
+     */
+    public function setThumbHeight($thumb_height)
+    {
+        $this->thumb_height = $thumb_height;
+
+        return $this;
     }
 
     /**

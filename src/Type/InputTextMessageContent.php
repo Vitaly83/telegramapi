@@ -72,6 +72,18 @@ class InputTextMessageContent extends InputMessageContent
     }
 
     /**
+     * @param string $message_text
+     *
+     * @return $this
+     */
+    public function setMessageText($message_text)
+    {
+        $this->message_text = $message_text;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getParseMode()
@@ -80,11 +92,35 @@ class InputTextMessageContent extends InputMessageContent
     }
 
     /**
+     * @param string $parse_mode
+     *
+     * @return $this
+     */
+    public function setParseMode($parse_mode)
+    {
+        $this->parse_mode = $parse_mode;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isDisableWebPagePreview()
     {
         return $this->disable_web_page_preview;
+    }
+
+    /**
+     * @param bool $disable_web_page_preview
+     *
+     * @return $this
+     */
+    public function setDisableWebPagePreview($disable_web_page_preview)
+    {
+        $this->disable_web_page_preview = $disable_web_page_preview;
+
+        return $this;
     }
 
     /**

@@ -74,11 +74,35 @@ class InputContactMessageContent extends InputMessageContent
     }
 
     /**
+     * @param string $phone_number
+     *
+     * @return $this
+     */
+    public function setPhoneNumber($phone_number)
+    {
+        $this->phone_number = $phone_number;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFirstName()
     {
         return $this->first_name;
+    }
+
+    /**
+     * @param string $first_name
+     *
+     * @return $this
+     */
+    public function setFirstName($first_name)
+    {
+        $this->first_name = $first_name;
+
+        return $this;
     }
 
     /**
@@ -90,11 +114,35 @@ class InputContactMessageContent extends InputMessageContent
     }
 
     /**
+     * @param string $last_name
+     *
+     * @return $this
+     */
+    public function setLastName($last_name)
+    {
+        $this->last_name = $last_name;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getVcard()
     {
         return $this->vcard;
+    }
+
+    /**
+     * @param string $vcard
+     *
+     * @return $this
+     */
+    public function setVcard($vcard)
+    {
+        $this->vcard = $vcard;
+
+        return $this;
     }
 
     /**

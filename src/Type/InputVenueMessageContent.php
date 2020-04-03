@@ -89,11 +89,35 @@ class InputVenueMessageContent extends InputMessageContent
     }
 
     /**
+     * @param float $latitude
+     *
+     * @return $this
+     */
+    public function setLatitude($latitude)
+    {
+        $this->latitude = $latitude;
+
+        return $this;
+    }
+
+    /**
      * @return float
      */
     public function getLongitude()
     {
         return $this->longitude;
+    }
+
+    /**
+     * @param float $longitude
+     *
+     * @return $this
+     */
+    public function setLongitude($longitude)
+    {
+        $this->longitude = $longitude;
+
+        return $this;
     }
 
     /**
@@ -105,11 +129,35 @@ class InputVenueMessageContent extends InputMessageContent
     }
 
     /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getAddress()
     {
         return $this->address;
+    }
+
+    /**
+     * @param string $address
+     *
+     * @return $this
+     */
+    public function setAddress($address)
+    {
+        $this->address = $address;
+
+        return $this;
     }
 
     /**
@@ -121,11 +169,35 @@ class InputVenueMessageContent extends InputMessageContent
     }
 
     /**
+     * @param string $foursquare_id
+     *
+     * @return $this
+     */
+    public function setFoursquareId($foursquare_id)
+    {
+        $this->foursquare_id = $foursquare_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFoursquareType()
     {
         return $this->foursquare_type;
+    }
+
+    /**
+     * @param string $foursquare_type
+     *
+     * @return $this
+     */
+    public function setFoursquareType($foursquare_type)
+    {
+        $this->foursquare_type = $foursquare_type;
+
+        return $this;
     }
 
     /**

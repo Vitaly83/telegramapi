@@ -80,11 +80,35 @@ class MaskPosition extends Generic
     }
 
     /**
+     * @param string $point
+     *
+     * @return $this
+     */
+    public function setPoint($point)
+    {
+        $this->point = $point;
+
+        return $this;
+    }
+
+    /**
      * @return float
      */
     public function getXShift()
     {
         return $this->x_shift;
+    }
+
+    /**
+     * @param float $x_shift
+     *
+     * @return $this
+     */
+    public function setXShift($x_shift)
+    {
+        $this->x_shift = $x_shift;
+
+        return $this;
     }
 
     /**
@@ -96,11 +120,35 @@ class MaskPosition extends Generic
     }
 
     /**
+     * @param float $y_shift
+     *
+     * @return $this
+     */
+    public function setYShift($y_shift)
+    {
+        $this->y_shift = $y_shift;
+
+        return $this;
+    }
+
+    /**
      * @return float
      */
     public function getScale()
     {
         return $this->scale;
+    }
+
+    /**
+     * @param float $scale
+     *
+     * @return $this
+     */
+    public function setScale($scale)
+    {
+        $this->scale = $scale;
+
+        return $this;
     }
 
     /**

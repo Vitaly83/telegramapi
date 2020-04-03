@@ -102,11 +102,35 @@ class Audio extends Generic
     }
 
     /**
+     * @param string $file_id
+     *
+     * @return $this
+     */
+    public function setFileId($file_id)
+    {
+        $this->file_id = $file_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFileUniqueId()
     {
         return $this->file_unique_id;
+    }
+
+    /**
+     * @param string $file_unique_id
+     *
+     * @return $this
+     */
+    public function setFileUniqueId($file_unique_id)
+    {
+        $this->file_unique_id = $file_unique_id;
+
+        return $this;
     }
 
     /**
@@ -118,11 +142,35 @@ class Audio extends Generic
     }
 
     /**
+     * @param int $duration
+     *
+     * @return $this
+     */
+    public function setDuration($duration)
+    {
+        $this->duration = $duration;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getPerformer()
     {
         return $this->performer;
+    }
+
+    /**
+     * @param string $performer
+     *
+     * @return $this
+     */
+    public function setPerformer($performer)
+    {
+        $this->performer = $performer;
+
+        return $this;
     }
 
     /**
@@ -134,11 +182,35 @@ class Audio extends Generic
     }
 
     /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getMimeType()
     {
         return $this->mime_type;
+    }
+
+    /**
+     * @param string $mime_type
+     *
+     * @return $this
+     */
+    public function setMimeType($mime_type)
+    {
+        $this->mime_type = $mime_type;
+
+        return $this;
     }
 
     /**
@@ -150,11 +222,35 @@ class Audio extends Generic
     }
 
     /**
+     * @param int $file_size
+     *
+     * @return $this
+     */
+    public function setFileSize($file_size)
+    {
+        $this->file_size = $file_size;
+
+        return $this;
+    }
+
+    /**
      * @return PhotoSize
      */
     public function getThumb()
     {
         return $this->thumb;
+    }
+
+    /**
+     * @param PhotoSize $thumb
+     *
+     * @return $this
+     */
+    public function setThumb($thumb)
+    {
+        $this->thumb = $thumb;
+
+        return $this;
     }
 
     /**

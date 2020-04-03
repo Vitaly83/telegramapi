@@ -77,11 +77,35 @@ class ChatPhoto extends Generic
     }
 
     /**
+     * @param string $small_file_id
+     *
+     * @return $this
+     */
+    public function setSmallFileId($small_file_id)
+    {
+        $this->small_file_id = $small_file_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getSmallFileUniqueId()
     {
         return $this->small_file_unique_id;
+    }
+
+    /**
+     * @param string $small_file_unique_id
+     *
+     * @return $this
+     */
+    public function setSmallFileUniqueId($small_file_unique_id)
+    {
+        $this->small_file_unique_id = $small_file_unique_id;
+
+        return $this;
     }
 
     /**
@@ -93,11 +117,35 @@ class ChatPhoto extends Generic
     }
 
     /**
+     * @param string $big_file_id
+     *
+     * @return $this
+     */
+    public function setBigFileId($big_file_id)
+    {
+        $this->big_file_id = $big_file_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getBigFileUniqueId()
     {
         return $this->big_file_unique_id;
+    }
+
+    /**
+     * @param string $big_file_unique_id
+     *
+     * @return $this
+     */
+    public function setBigFileUniqueId($big_file_unique_id)
+    {
+        $this->big_file_unique_id = $big_file_unique_id;
+
+        return $this;
     }
 
     /**

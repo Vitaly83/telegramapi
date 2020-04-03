@@ -87,11 +87,35 @@ class ShippingAddress extends Generic
     }
 
     /**
+     * @param string $country_code
+     *
+     * @return $this
+     */
+    public function setCountryCode($country_code)
+    {
+        $this->country_code = $country_code;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getState()
     {
         return $this->state;
+    }
+
+    /**
+     * @param string $state
+     *
+     * @return $this
+     */
+    public function setState($state)
+    {
+        $this->state = $state;
+
+        return $this;
     }
 
     /**
@@ -103,11 +127,35 @@ class ShippingAddress extends Generic
     }
 
     /**
+     * @param string $city
+     *
+     * @return $this
+     */
+    public function setCity($city)
+    {
+        $this->city = $city;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getStreetLine1()
     {
         return $this->street_line1;
+    }
+
+    /**
+     * @param string $street_line1
+     *
+     * @return $this
+     */
+    public function setStreetLine1($street_line1)
+    {
+        $this->street_line1 = $street_line1;
+
+        return $this;
     }
 
     /**
@@ -119,11 +167,35 @@ class ShippingAddress extends Generic
     }
 
     /**
+     * @param string $street_line2
+     *
+     * @return $this
+     */
+    public function setStreetLine2($street_line2)
+    {
+        $this->street_line2 = $street_line2;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getPostCode()
     {
         return $this->post_code;
+    }
+
+    /**
+     * @param string $post_code
+     *
+     * @return $this
+     */
+    public function setPostCode($post_code)
+    {
+        $this->post_code = $post_code;
+
+        return $this;
     }
 
     /**

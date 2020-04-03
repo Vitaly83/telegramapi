@@ -106,11 +106,35 @@ class CallbackQuery extends Generic
     }
 
     /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
      * @return User
      */
     public function getFrom()
     {
         return $this->from;
+    }
+
+    /**
+     * @param User $from
+     *
+     * @return $this
+     */
+    public function setFrom($from)
+    {
+        $this->from = $from;
+
+        return $this;
     }
 
     /**
@@ -122,11 +146,35 @@ class CallbackQuery extends Generic
     }
 
     /**
+     * @param Message $message
+     *
+     * @return $this
+     */
+    public function setMessage($message)
+    {
+        $this->message = $message;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getInlineMessageId()
     {
         return $this->inline_message_id;
+    }
+
+    /**
+     * @param string $inline_message_id
+     *
+     * @return $this
+     */
+    public function setInlineMessageId($inline_message_id)
+    {
+        $this->inline_message_id = $inline_message_id;
+
+        return $this;
     }
 
     /**
@@ -138,6 +186,18 @@ class CallbackQuery extends Generic
     }
 
     /**
+     * @param string $chat_instance
+     *
+     * @return $this
+     */
+    public function setChatInstance($chat_instance)
+    {
+        $this->chat_instance = $chat_instance;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getData()
@@ -146,11 +206,35 @@ class CallbackQuery extends Generic
     }
 
     /**
+     * @param string $data
+     *
+     * @return $this
+     */
+    public function setData($data)
+    {
+        $this->data = $data;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getGameShortName()
     {
         return $this->game_short_name;
+    }
+
+    /**
+     * @param string $game_short_name
+     *
+     * @return $this
+     */
+    public function setGameShortName($game_short_name)
+    {
+        $this->game_short_name = $game_short_name;
+
+        return $this;
     }
 
     /**

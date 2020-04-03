@@ -112,11 +112,35 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult
     }
 
     /**
+     * @param string $type
+     *
+     * @return InlineQueryResultCachedMpeg4Gif
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getId()
     {
         return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return InlineQueryResultCachedMpeg4Gif
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
     }
 
     /**
@@ -128,11 +152,35 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult
     }
 
     /**
+     * @param string $mpeg4_file_id
+     *
+     * @return InlineQueryResultCachedMpeg4Gif
+     */
+    public function setMpeg4FileId($mpeg4_file_id)
+    {
+        $this->mpeg4_file_id = $mpeg4_file_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getTitle()
     {
         return $this->title;
+    }
+
+    /**
+     * @param string $title
+     *
+     * @return InlineQueryResultCachedMpeg4Gif
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
     }
 
     /**
@@ -144,11 +192,35 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult
     }
 
     /**
+     * @param string $caption
+     *
+     * @return InlineQueryResultCachedMpeg4Gif
+     */
+    public function setCaption($caption)
+    {
+        $this->caption = $caption;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getParseMode()
     {
         return $this->parse_mode;
+    }
+
+    /**
+     * @param string $parse_mode
+     *
+     * @return InlineQueryResultCachedMpeg4Gif
+     */
+    public function setParseMode($parse_mode)
+    {
+        $this->parse_mode = $parse_mode;
+
+        return $this;
     }
 
     /**
@@ -160,11 +232,35 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult
     }
 
     /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return InlineQueryResultCachedMpeg4Gif
+     */
+    public function setReplyMarkup($reply_markup)
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
+    }
+
+    /**
      * @return InputMessageContent
      */
     public function getInputMessageContent()
     {
         return $this->input_message_content;
+    }
+
+    /**
+     * @param InputMessageContent $input_message_content
+     *
+     * @return InlineQueryResultCachedMpeg4Gif
+     */
+    public function setInputMessageContent($input_message_content)
+    {
+        $this->input_message_content = $input_message_content;
+
+        return $this;
     }
 
     /**

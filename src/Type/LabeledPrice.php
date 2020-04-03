@@ -61,11 +61,35 @@ class LabeledPrice extends Generic
     }
 
     /**
+     * @param string $label
+     *
+     * @return $this
+     */
+    public function setLabel($label)
+    {
+        $this->label = $label;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getAmount()
     {
         return $this->amount;
+    }
+
+    /**
+     * @param int $amount
+     *
+     * @return $this
+     */
+    public function setAmount($amount)
+    {
+        $this->amount = $amount;
+
+        return $this;
     }
 
     /**

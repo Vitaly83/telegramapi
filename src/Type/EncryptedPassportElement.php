@@ -144,11 +144,35 @@ class EncryptedPassportElement extends Generic
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getData()
     {
         return $this->data;
+    }
+
+    /**
+     * @param string $data
+     *
+     * @return $this
+     */
+    public function setData($data)
+    {
+        $this->data = $data;
+
+        return $this;
     }
 
     /**
@@ -160,11 +184,35 @@ class EncryptedPassportElement extends Generic
     }
 
     /**
+     * @param string $phone_number
+     *
+     * @return $this
+     */
+    public function setPhoneNumber($phone_number)
+    {
+        $this->phone_number = $phone_number;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getEmail()
     {
         return $this->email;
+    }
+
+    /**
+     * @param string $email
+     *
+     * @return $this
+     */
+    public function setEmail($email)
+    {
+        $this->email = $email;
+
+        return $this;
     }
 
     /**
@@ -176,11 +224,35 @@ class EncryptedPassportElement extends Generic
     }
 
     /**
+     * @param PassportFile[] $files
+     *
+     * @return $this
+     */
+    public function setFiles($files)
+    {
+        $this->files = $files;
+
+        return $this;
+    }
+
+    /**
      * @return PassportFile
      */
     public function getFrontSide()
     {
         return $this->front_side;
+    }
+
+    /**
+     * @param PassportFile $front_side
+     *
+     * @return $this
+     */
+    public function setFrontSide($front_side)
+    {
+        $this->front_side = $front_side;
+
+        return $this;
     }
 
     /**
@@ -192,11 +264,35 @@ class EncryptedPassportElement extends Generic
     }
 
     /**
+     * @param PassportFile $reverse_side
+     *
+     * @return $this
+     */
+    public function setReverseSide($reverse_side)
+    {
+        $this->reverse_side = $reverse_side;
+
+        return $this;
+    }
+
+    /**
      * @return PassportFile
      */
     public function getSelfie()
     {
         return $this->selfie;
+    }
+
+    /**
+     * @param PassportFile $selfie
+     *
+     * @return $this
+     */
+    public function setSelfie($selfie)
+    {
+        $this->selfie = $selfie;
+
+        return $this;
     }
 
     /**
@@ -208,11 +304,35 @@ class EncryptedPassportElement extends Generic
     }
 
     /**
+     * @param PassportFile[] $translation
+     *
+     * @return $this
+     */
+    public function setTranslation($translation)
+    {
+        $this->translation = $translation;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getHash()
     {
         return $this->hash;
+    }
+
+    /**
+     * @param string $hash
+     *
+     * @return $this
+     */
+    public function setHash($hash)
+    {
+        $this->hash = $hash;
+
+        return $this;
     }
 
     /**

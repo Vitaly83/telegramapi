@@ -91,11 +91,35 @@ class File extends Generic
     }
 
     /**
+     * @param string $file_id
+     *
+     * @return $this
+     */
+    public function setFileId($file_id)
+    {
+        $this->file_id = $file_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFileUniqueId()
     {
         return $this->file_unique_id;
+    }
+
+    /**
+     * @param string $file_unique_id
+     *
+     * @return $this
+     */
+    public function setFileUniqueId($file_unique_id)
+    {
+        $this->file_unique_id = $file_unique_id;
+
+        return $this;
     }
 
     /**
@@ -107,11 +131,35 @@ class File extends Generic
     }
 
     /**
+     * @param int $file_size
+     *
+     * @return $this
+     */
+    public function setFileSize($file_size)
+    {
+        $this->file_size = $file_size;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFilePath()
     {
         return $this->file_path;
+    }
+
+    /**
+     * @param string $file_path
+     *
+     * @return $this
+     */
+    public function setFilePath($file_path)
+    {
+        $this->file_path = $file_path;
+
+        return $this;
     }
 
     /**

@@ -105,11 +105,35 @@ class ChatPermissions extends Generic
     }
 
     /**
+     * @param bool $can_send_messages
+     *
+     * @return $this
+     */
+    public function setCanSendMessages($can_send_messages)
+    {
+        $this->can_send_messages = $can_send_messages;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanSendMediaMessages()
     {
         return $this->can_send_media_messages;
+    }
+
+    /**
+     * @param bool $can_send_media_messages
+     *
+     * @return $this
+     */
+    public function setCanSendMediaMessages($can_send_media_messages)
+    {
+        $this->can_send_media_messages = $can_send_media_messages;
+
+        return $this;
     }
 
     /**
@@ -121,11 +145,35 @@ class ChatPermissions extends Generic
     }
 
     /**
+     * @param bool $can_send_polls
+     *
+     * @return $this
+     */
+    public function setCanSendPolls($can_send_polls)
+    {
+        $this->can_send_polls = $can_send_polls;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanSendOtherMessages()
     {
         return $this->can_send_other_messages;
+    }
+
+    /**
+     * @param bool $can_send_other_messages
+     *
+     * @return $this
+     */
+    public function setCanSendOtherMessages($can_send_other_messages)
+    {
+        $this->can_send_other_messages = $can_send_other_messages;
+
+        return $this;
     }
 
     /**
@@ -137,11 +185,35 @@ class ChatPermissions extends Generic
     }
 
     /**
+     * @param bool $can_add_web_page_previews
+     *
+     * @return $this
+     */
+    public function setCanAddWebPagePreviews($can_add_web_page_previews)
+    {
+        $this->can_add_web_page_previews = $can_add_web_page_previews;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanChangeInfo()
     {
         return $this->can_change_info;
+    }
+
+    /**
+     * @param bool $can_change_info
+     *
+     * @return $this
+     */
+    public function setCanChangeInfo($can_change_info)
+    {
+        $this->can_change_info = $can_change_info;
+
+        return $this;
     }
 
     /**
@@ -153,11 +225,35 @@ class ChatPermissions extends Generic
     }
 
     /**
+     * @param bool $can_invite_users
+     *
+     * @return $this
+     */
+    public function setCanInviteUsers($can_invite_users)
+    {
+        $this->can_invite_users = $can_invite_users;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanPinMessages()
     {
         return $this->can_pin_messages;
+    }
+
+    /**
+     * @param bool $can_pin_messages
+     *
+     * @return $this
+     */
+    public function setCanPinMessages($can_pin_messages)
+    {
+        $this->can_pin_messages = $can_pin_messages;
+
+        return $this;
     }
 
     /**

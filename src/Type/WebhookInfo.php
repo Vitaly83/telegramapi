@@ -95,11 +95,35 @@ class WebhookInfo extends Generic
     }
 
     /**
+     * @param string $url
+     *
+     * @return $this
+     */
+    public function setUrl($url)
+    {
+        $this->url = $url;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isHasCustomCertificate()
     {
         return $this->has_custom_certificate;
+    }
+
+    /**
+     * @param bool $has_custom_certificate
+     *
+     * @return $this
+     */
+    public function setHasCustomCertificate($has_custom_certificate)
+    {
+        $this->has_custom_certificate = $has_custom_certificate;
+
+        return $this;
     }
 
     /**
@@ -111,11 +135,35 @@ class WebhookInfo extends Generic
     }
 
     /**
+     * @param int $pending_update_count
+     *
+     * @return $this
+     */
+    public function setPendingUpdateCount($pending_update_count)
+    {
+        $this->pending_update_count = $pending_update_count;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getLastErrorDate()
     {
         return $this->last_error_date;
+    }
+
+    /**
+     * @param int $last_error_date
+     *
+     * @return $this
+     */
+    public function setLastErrorDate($last_error_date)
+    {
+        $this->last_error_date = $last_error_date;
+
+        return $this;
     }
 
     /**
@@ -127,6 +175,18 @@ class WebhookInfo extends Generic
     }
 
     /**
+     * @param string $last_error_message
+     *
+     * @return $this
+     */
+    public function setLastErrorMessage($last_error_message)
+    {
+        $this->last_error_message = $last_error_message;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getMaxConnections()
@@ -135,11 +195,35 @@ class WebhookInfo extends Generic
     }
 
     /**
+     * @param int $max_connections
+     *
+     * @return $this
+     */
+    public function setMaxConnections($max_connections)
+    {
+        $this->max_connections = $max_connections;
+
+        return $this;
+    }
+
+    /**
      * @return string[]
      */
     public function getAllowedUpdates()
     {
         return $this->allowed_updates;
+    }
+
+    /**
+     * @param string[] $allowed_updates
+     *
+     * @return $this
+     */
+    public function setAllowedUpdates($allowed_updates)
+    {
+        $this->allowed_updates = $allowed_updates;
+
+        return $this;
     }
 
     /**

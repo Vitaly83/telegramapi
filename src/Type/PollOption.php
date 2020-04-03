@@ -59,11 +59,35 @@ class PollOption extends Generic
     }
 
     /**
+     * @param string $text
+     *
+     * @return $this
+     */
+    public function setText($text)
+    {
+        $this->text = $text;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getVoterCount()
     {
         return $this->voter_count;
+    }
+
+    /**
+     * @param int $voter_count
+     *
+     * @return $this
+     */
+    public function setVoterCount($voter_count)
+    {
+        $this->voter_count = $voter_count;
+
+        return $this;
     }
 
     /**

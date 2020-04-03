@@ -84,11 +84,35 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
+     * @param KeyboardButton[][] $keyboard
+     *
+     * @return $this
+     */
+    public function setKeyboard($keyboard)
+    {
+        $this->keyboard = $keyboard;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isResizeKeyboard()
     {
         return $this->resize_keyboard;
+    }
+
+    /**
+     * @param bool $resize_keyboard
+     *
+     * @return $this
+     */
+    public function setResizeKeyboard($resize_keyboard)
+    {
+        $this->resize_keyboard = $resize_keyboard;
+
+        return $this;
     }
 
     /**
@@ -100,11 +124,35 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
+     * @param bool $one_time_keyboard
+     *
+     * @return $this
+     */
+    public function setOneTimeKeyboard($one_time_keyboard)
+    {
+        $this->one_time_keyboard = $one_time_keyboard;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isSelective()
     {
         return $this->selective;
+    }
+
+    /**
+     * @param bool $selective
+     *
+     * @return $this
+     */
+    public function setSelective($selective)
+    {
+        $this->selective = $selective;
+
+        return $this;
     }
 
     /**

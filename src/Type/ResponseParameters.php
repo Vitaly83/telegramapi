@@ -63,11 +63,35 @@ class ResponseParameters extends Generic
     }
 
     /**
+     * @param int $migrate_to_chat_id
+     *
+     * @return $this
+     */
+    public function setMigrateToChatId($migrate_to_chat_id)
+    {
+        $this->migrate_to_chat_id = $migrate_to_chat_id;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getRetryAfter()
     {
         return $this->retry_after;
+    }
+
+    /**
+     * @param int $retry_after
+     *
+     * @return $this
+     */
+    public function setRetryAfter($retry_after)
+    {
+        $this->retry_after = $retry_after;
+
+        return $this;
     }
 
     /**

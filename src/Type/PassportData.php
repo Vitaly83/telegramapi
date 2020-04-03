@@ -59,11 +59,35 @@ class PassportData extends Generic
     }
 
     /**
+     * @param EncryptedPassportElement[] $data
+     *
+     * @return $this
+     */
+    public function setData($data)
+    {
+        $this->data = $data;
+
+        return $this;
+    }
+
+    /**
      * @return EncryptedCredentials
      */
     public function getCredentials()
     {
         return $this->credentials;
+    }
+
+    /**
+     * @param EncryptedCredentials $credentials
+     *
+     * @return $this
+     */
+    public function setCredentials($credentials)
+    {
+        $this->credentials = $credentials;
+
+        return $this;
     }
 
     /**

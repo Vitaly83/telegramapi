@@ -69,6 +69,18 @@ class EncryptedCredentials extends Generic
     }
 
     /**
+     * @param string $data
+     *
+     * @return $this
+     */
+    public function setData($data)
+    {
+        $this->data = $data;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getHash()
@@ -77,11 +89,35 @@ class EncryptedCredentials extends Generic
     }
 
     /**
+     * @param string $hash
+     *
+     * @return $this
+     */
+    public function setHash($hash)
+    {
+        $this->hash = $hash;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getSecret()
     {
         return $this->secret;
+    }
+
+    /**
+     * @param string $secret
+     *
+     * @return $this
+     */
+    public function setSecret($secret)
+    {
+        $this->secret = $secret;
+
+        return $this;
     }
 
     /**

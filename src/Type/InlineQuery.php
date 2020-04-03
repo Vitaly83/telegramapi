@@ -81,11 +81,35 @@ class InlineQuery extends Generic
     }
 
     /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
      * @return User
      */
     public function getFrom()
     {
         return $this->from;
+    }
+
+    /**
+     * @param User $from
+     *
+     * @return $this
+     */
+    public function setFrom($from)
+    {
+        $this->from = $from;
+
+        return $this;
     }
 
     /**
@@ -97,6 +121,18 @@ class InlineQuery extends Generic
     }
 
     /**
+     * @param Location $location
+     *
+     * @return $this
+     */
+    public function setLocation($location)
+    {
+        $this->location = $location;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getQuery()
@@ -105,11 +141,35 @@ class InlineQuery extends Generic
     }
 
     /**
+     * @param string $query
+     *
+     * @return $this
+     */
+    public function setQuery($query)
+    {
+        $this->query = $query;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getOffset()
     {
         return $this->offset;
+    }
+
+    /**
+     * @param string $offset
+     *
+     * @return $this
+     */
+    public function setOffset($offset)
+    {
+        $this->offset = $offset;
+
+        return $this;
     }
 
     /**

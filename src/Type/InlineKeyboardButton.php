@@ -116,11 +116,35 @@ class InlineKeyboardButton extends Generic
     }
 
     /**
+     * @param string $text
+     *
+     * @return $this
+     */
+    public function setText($text)
+    {
+        $this->text = $text;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getUrl()
     {
         return $this->url;
+    }
+
+    /**
+     * @param string $url
+     *
+     * @return $this
+     */
+    public function setUrl($url)
+    {
+        $this->url = $url;
+
+        return $this;
     }
 
     /**
@@ -132,11 +156,35 @@ class InlineKeyboardButton extends Generic
     }
 
     /**
+     * @param LoginUrl $login_url
+     *
+     * @return $this
+     */
+    public function setLoginUrl($login_url)
+    {
+        $this->login_url = $login_url;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getCallbackData()
     {
         return $this->callback_data;
+    }
+
+    /**
+     * @param string $callback_data
+     *
+     * @return $this
+     */
+    public function setCallbackData($callback_data)
+    {
+        $this->callback_data = $callback_data;
+
+        return $this;
     }
 
     /**
@@ -148,11 +196,35 @@ class InlineKeyboardButton extends Generic
     }
 
     /**
+     * @param string $switch_inline_query
+     *
+     * @return $this
+     */
+    public function setSwitchInlineQuery($switch_inline_query)
+    {
+        $this->switch_inline_query = $switch_inline_query;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getSwitchInlineQueryCurrentChat()
     {
         return $this->switch_inline_query_current_chat;
+    }
+
+    /**
+     * @param string $switch_inline_query_current_chat
+     *
+     * @return $this
+     */
+    public function setSwitchInlineQueryCurrentChat($switch_inline_query_current_chat)
+    {
+        $this->switch_inline_query_current_chat = $switch_inline_query_current_chat;
+
+        return $this;
     }
 
     /**
@@ -164,11 +236,35 @@ class InlineKeyboardButton extends Generic
     }
 
     /**
+     * @param CallbackGame $callback_game
+     *
+     * @return $this
+     */
+    public function setCallbackGame($callback_game)
+    {
+        $this->callback_game = $callback_game;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isPay()
     {
         return $this->pay;
+    }
+
+    /**
+     * @param bool $pay
+     *
+     * @return $this
+     */
+    public function setPay($pay)
+    {
+        $this->pay = $pay;
+
+        return $this;
     }
 
     /**

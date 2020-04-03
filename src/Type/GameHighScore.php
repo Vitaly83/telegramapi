@@ -66,6 +66,18 @@ class GameHighScore extends Generic
     }
 
     /**
+     * @param int $position
+     *
+     * @return $this
+     */
+    public function setPosition($position)
+    {
+        $this->position = $position;
+
+        return $this;
+    }
+
+    /**
      * @return User
      */
     public function getUser()
@@ -74,11 +86,35 @@ class GameHighScore extends Generic
     }
 
     /**
+     * @param User $user
+     *
+     * @return $this
+     */
+    public function setUser($user)
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getScore()
     {
         return $this->score;
+    }
+
+    /**
+     * @param int $score
+     *
+     * @return $this
+     */
+    public function setScore($score)
+    {
+        $this->score = $score;
+
+        return $this;
     }
 
     /**

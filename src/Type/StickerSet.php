@@ -82,11 +82,35 @@ class StickerSet extends Generic
     }
 
     /**
+     * @param string $name
+     *
+     * @return $this
+     */
+    public function setName($name)
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getTitle()
     {
         return $this->title;
+    }
+
+    /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
     }
 
     /**
@@ -98,6 +122,18 @@ class StickerSet extends Generic
     }
 
     /**
+     * @param bool $is_animated
+     *
+     * @return $this
+     */
+    public function setIsAnimated($is_animated)
+    {
+        $this->is_animated = $is_animated;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isContainsMasks()
@@ -106,11 +142,35 @@ class StickerSet extends Generic
     }
 
     /**
+     * @param bool $contains_masks
+     *
+     * @return $this
+     */
+    public function setContainsMasks($contains_masks)
+    {
+        $this->contains_masks = $contains_masks;
+
+        return $this;
+    }
+
+    /**
      * @return Sticker[]
      */
     public function getStickers()
     {
         return $this->stickers;
+    }
+
+    /**
+     * @param Sticker[] $stickers
+     *
+     * @return $this
+     */
+    public function setStickers($stickers)
+    {
+        $this->stickers = $stickers;
+
+        return $this;
     }
 
     /**

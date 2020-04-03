@@ -81,11 +81,35 @@ class Venue extends Generic
     }
 
     /**
+     * @param Location $location
+     *
+     * @return $this
+     */
+    public function setLocation($location)
+    {
+        $this->location = $location;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getTitle()
     {
         return $this->title;
+    }
+
+    /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
     }
 
     /**
@@ -97,6 +121,18 @@ class Venue extends Generic
     }
 
     /**
+     * @param string $address
+     *
+     * @return $this
+     */
+    public function setAddress($address)
+    {
+        $this->address = $address;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFoursquareId()
@@ -105,11 +141,35 @@ class Venue extends Generic
     }
 
     /**
+     * @param string $foursquare_id
+     *
+     * @return $this
+     */
+    public function setFoursquareId($foursquare_id)
+    {
+        $this->foursquare_id = $foursquare_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFoursquareType()
     {
         return $this->foursquare_type;
+    }
+
+    /**
+     * @param string $foursquare_type
+     *
+     * @return $this
+     */
+    public function setFoursquareType($foursquare_type)
+    {
+        $this->foursquare_type = $foursquare_type;
+
+        return $this;
     }
 
     /**

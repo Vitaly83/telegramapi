@@ -69,11 +69,35 @@ class ReplyKeyboardRemove extends Generic
     }
 
     /**
+     * @param bool $remove_keyboard
+     *
+     * @return $this
+     */
+    public function setRemoveKeyboard($remove_keyboard)
+    {
+        $this->remove_keyboard = $remove_keyboard;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isSelective()
     {
         return $this->selective;
+    }
+
+    /**
+     * @param bool $selective
+     *
+     * @return $this
+     */
+    public function setSelective($selective)
+    {
+        $this->selective = $selective;
+
+        return $this;
     }
 
     /**

@@ -59,11 +59,35 @@ class UserProfilePhotos extends Generic
     }
 
     /**
+     * @param int $total_count
+     *
+     * @return $this
+     */
+    public function setTotalCount($total_count)
+    {
+        $this->total_count = $total_count;
+
+        return $this;
+    }
+
+    /**
      * @return PhotoSize[][]
      */
     public function getPhotos()
     {
         return $this->photos;
+    }
+
+    /**
+     * @param PhotoSize[][] $photos
+     *
+     * @return $this
+     */
+    public function setPhotos($photos)
+    {
+        $this->photos = $photos;
+
+        return $this;
     }
 
     /**

@@ -75,11 +75,35 @@ class ForceReply extends Generic
     }
 
     /**
+     * @param bool $force_reply
+     *
+     * @return $this
+     */
+    public function setForceReply($force_reply)
+    {
+        $this->force_reply = $force_reply;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isSelective()
     {
         return $this->selective;
+    }
+
+    /**
+     * @param bool $selective
+     *
+     * @return $this
+     */
+    public function setSelective($selective)
+    {
+        $this->selective = $selective;
+
+        return $this;
     }
 
     /**

@@ -94,11 +94,35 @@ class LoginUrl extends Generic
     }
 
     /**
+     * @param string $url
+     *
+     * @return $this
+     */
+    public function setUrl($url)
+    {
+        $this->url = $url;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getForwardText()
     {
         return $this->forward_text;
+    }
+
+    /**
+     * @param string $forward_text
+     *
+     * @return $this
+     */
+    public function setForwardText($forward_text)
+    {
+        $this->forward_text = $forward_text;
+
+        return $this;
     }
 
     /**
@@ -110,11 +134,35 @@ class LoginUrl extends Generic
     }
 
     /**
+     * @param string $bot_username
+     *
+     * @return $this
+     */
+    public function setBotUsername($bot_username)
+    {
+        $this->bot_username = $bot_username;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isRequestWriteAccess()
     {
         return $this->request_write_access;
+    }
+
+    /**
+     * @param bool $request_write_access
+     *
+     * @return $this
+     */
+    public function setRequestWriteAccess($request_write_access)
+    {
+        $this->request_write_access = $request_write_access;
+
+        return $this;
     }
 
     /**

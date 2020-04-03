@@ -90,11 +90,33 @@ class Game extends Generic
     }
 
     /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getDescription()
     {
         return $this->description;
+    }
+
+    /**
+     * @param string $description
+     *
+     * @return $this
+     */
+    public function setDescription($description)
+    {
+        $this->description = $description;
+        return $this;
     }
 
     /**
@@ -106,11 +128,35 @@ class Game extends Generic
     }
 
     /**
+     * @param PhotoSize[] $photo
+     *
+     * @return $this
+     */
+    public function setPhoto($photo)
+    {
+        $this->photo = $photo;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getText()
     {
         return $this->text;
+    }
+
+    /**
+     * @param string $text
+     *
+     * @return $this
+     */
+    public function setText($text)
+    {
+        $this->text = $text;
+
+        return $this;
     }
 
     /**
@@ -122,11 +168,35 @@ class Game extends Generic
     }
 
     /**
+     * @param MessageEntity[] $text_entities
+     *
+     * @return $this
+     */
+    public function setTextEntities($text_entities)
+    {
+        $this->text_entities = $text_entities;
+
+        return $this;
+    }
+
+    /**
      * @return Animation
      */
     public function getAnimation()
     {
         return $this->animation;
+    }
+
+    /**
+     * @param Animation $animation
+     *
+     * @return $this
+     */
+    public function setAnimation($animation)
+    {
+        $this->animation = $animation;
+
+        return $this;
     }
 
     /**

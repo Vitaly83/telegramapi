@@ -73,11 +73,35 @@ class ShippingQuery extends Generic
     }
 
     /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
      * @return User
      */
     public function getFrom()
     {
         return $this->from;
+    }
+
+    /**
+     * @param User $from
+     *
+     * @return $this
+     */
+    public function setFrom($from)
+    {
+        $this->from = $from;
+
+        return $this;
     }
 
     /**
@@ -89,11 +113,35 @@ class ShippingQuery extends Generic
     }
 
     /**
+     * @param string $invoice_payload
+     *
+     * @return $this
+     */
+    public function setInvoicePayload($invoice_payload)
+    {
+        $this->invoice_payload = $invoice_payload;
+
+        return $this;
+    }
+
+    /**
      * @return ShippingAddress
      */
     public function getShippingAddress()
     {
         return $this->shipping_address;
+    }
+
+    /**
+     * @param ShippingAddress $shipping_address
+     *
+     * @return $this
+     */
+    public function setShippingAddress($shipping_address)
+    {
+        $this->shipping_address = $shipping_address;
+
+        return $this;
     }
 
     /**

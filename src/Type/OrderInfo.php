@@ -73,11 +73,35 @@ class OrderInfo extends Generic
     }
 
     /**
+     * @param string $name
+     *
+     * @return $this
+     */
+    public function setName($name)
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getPhoneNumber()
     {
         return $this->phone_number;
+    }
+
+    /**
+     * @param string $phone_number
+     *
+     * @return $this
+     */
+    public function setPhoneNumber($phone_number)
+    {
+        $this->phone_number = $phone_number;
+
+        return $this;
     }
 
     /**
@@ -89,11 +113,35 @@ class OrderInfo extends Generic
     }
 
     /**
+     * @param string $email
+     *
+     * @return $this
+     */
+    public function setEmail($email)
+    {
+        $this->email = $email;
+
+        return $this;
+    }
+
+    /**
      * @return ShippingAddress
      */
     public function getShippingAddress()
     {
         return $this->shipping_address;
+    }
+
+    /**
+     * @param ShippingAddress $shipping_address
+     *
+     * @return $this
+     */
+    public function setShippingAddress($shipping_address)
+    {
+        $this->shipping_address = $shipping_address;
+
+        return $this;
     }
 
     /**

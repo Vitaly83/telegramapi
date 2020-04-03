@@ -83,11 +83,35 @@ class Invoice extends Generic
     }
 
     /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getDescription()
     {
         return $this->description;
+    }
+
+    /**
+     * @param string $description
+     *
+     * @return $this
+     */
+    public function setDescription($description)
+    {
+        $this->description = $description;
+
+        return $this;
     }
 
     /**
@@ -99,6 +123,18 @@ class Invoice extends Generic
     }
 
     /**
+     * @param string $start_parameter
+     *
+     * @return $this
+     */
+    public function setStartParameter($start_parameter)
+    {
+        $this->start_parameter = $start_parameter;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getCurrency()
@@ -107,11 +143,35 @@ class Invoice extends Generic
     }
 
     /**
+     * @param string $currency
+     *
+     * @return $this
+     */
+    public function setCurrency($currency)
+    {
+        $this->currency = $currency;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getTotalAmount()
     {
         return $this->total_amount;
+    }
+
+    /**
+     * @param int $total_amount
+     *
+     * @return $this
+     */
+    public function setTotalAmount($total_amount)
+    {
+        $this->total_amount = $total_amount;
+
+        return $this;
     }
 
     /**

@@ -121,11 +121,35 @@ class InlineQueryResultCachedDocument extends InlineQueryResult
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getId()
     {
         return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
     }
 
     /**
@@ -137,11 +161,35 @@ class InlineQueryResultCachedDocument extends InlineQueryResult
     }
 
     /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getDocumentFileId()
     {
         return $this->document_file_id;
+    }
+
+    /**
+     * @param string $document_file_id
+     *
+     * @return $this
+     */
+    public function setDocumentFileId($document_file_id)
+    {
+        $this->document_file_id = $document_file_id;
+
+        return $this;
     }
 
     /**
@@ -153,11 +201,35 @@ class InlineQueryResultCachedDocument extends InlineQueryResult
     }
 
     /**
+     * @param string $description
+     *
+     * @return $this
+     */
+    public function setDescription($description)
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getCaption()
     {
         return $this->caption;
+    }
+
+    /**
+     * @param string $caption
+     *
+     * @return $this
+     */
+    public function setCaption($caption)
+    {
+        $this->caption = $caption;
+
+        return $this;
     }
 
     /**
@@ -169,6 +241,18 @@ class InlineQueryResultCachedDocument extends InlineQueryResult
     }
 
     /**
+     * @param string $parse_mode
+     *
+     * @return $this
+     */
+    public function setParseMode($parse_mode)
+    {
+        $this->parse_mode = $parse_mode;
+
+        return $this;
+    }
+
+    /**
      * @return InlineKeyboardMarkup
      */
     public function getReplyMarkup()
@@ -177,11 +261,35 @@ class InlineQueryResultCachedDocument extends InlineQueryResult
     }
 
     /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return $this
+     */
+    public function setReplyMarkup($reply_markup)
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
+    }
+
+    /**
      * @return InputMessageContent
      */
     public function getInputMessageContent()
     {
         return $this->input_message_content;
+    }
+
+    /**
+     * @param InputMessageContent $input_message_content
+     *
+     * @return $this
+     */
+    public function setInputMessageContent($input_message_content)
+    {
+        $this->input_message_content = $input_message_content;
+
+        return $this;
     }
 
     /**

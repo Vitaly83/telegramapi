@@ -153,11 +153,35 @@ class Chat extends Generic
     }
 
     /**
+     * @param int $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getType()
     {
         return $this->type;
+    }
+
+    /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
     }
 
     /**
@@ -169,11 +193,35 @@ class Chat extends Generic
     }
 
     /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getUsername()
     {
         return $this->username;
+    }
+
+    /**
+     * @param string $username
+     *
+     * @return $this
+     */
+    public function setUsername($username)
+    {
+        $this->username = $username;
+
+        return $this;
     }
 
     /**
@@ -185,11 +233,35 @@ class Chat extends Generic
     }
 
     /**
+     * @param string $first_name
+     *
+     * @return $this
+     */
+    public function setFirstName($first_name)
+    {
+        $this->first_name = $first_name;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getLastName()
     {
         return $this->last_name;
+    }
+
+    /**
+     * @param string $last_name
+     *
+     * @return $this
+     */
+    public function setLastName($last_name)
+    {
+        $this->last_name = $last_name;
+
+        return $this;
     }
 
     /**
@@ -201,11 +273,35 @@ class Chat extends Generic
     }
 
     /**
+     * @param ChatPhoto $photo
+     *
+     * @return $this
+     */
+    public function setPhoto($photo)
+    {
+        $this->photo = $photo;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getDescription()
     {
         return $this->description;
+    }
+
+    /**
+     * @param string $description
+     *
+     * @return $this
+     */
+    public function setDescription($description)
+    {
+        $this->description = $description;
+
+        return $this;
     }
 
     /**
@@ -217,11 +313,35 @@ class Chat extends Generic
     }
 
     /**
+     * @param string $invite_link
+     *
+     * @return $this
+     */
+    public function setInviteLink($invite_link)
+    {
+        $this->invite_link = $invite_link;
+
+        return $this;
+    }
+
+    /**
      * @return Message
      */
     public function getPinnedMessage()
     {
         return $this->pinned_message;
+    }
+
+    /**
+     * @param Message $pinned_message
+     *
+     * @return $this
+     */
+    public function setPinnedMessage($pinned_message)
+    {
+        $this->pinned_message = $pinned_message;
+
+        return $this;
     }
 
     /**
@@ -233,11 +353,35 @@ class Chat extends Generic
     }
 
     /**
+     * @param ChatPermissions $permissions
+     *
+     * @return $this
+     */
+    public function setPermissions($permissions)
+    {
+        $this->permissions = $permissions;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getSlowModeDelay()
     {
         return $this->slow_mode_delay;
+    }
+
+    /**
+     * @param int $slow_mode_delay
+     *
+     * @return $this
+     */
+    public function setSlowModeDelay($slow_mode_delay)
+    {
+        $this->slow_mode_delay = $slow_mode_delay;
+
+        return $this;
     }
 
     /**
@@ -249,11 +393,35 @@ class Chat extends Generic
     }
 
     /**
+     * @param string $sticker_set_name
+     *
+     * @return $this
+     */
+    public function setStickerSetName($sticker_set_name)
+    {
+        $this->sticker_set_name = $sticker_set_name;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanSetStickerSet()
     {
         return $this->can_set_sticker_set;
+    }
+
+    /**
+     * @param bool $can_set_sticker_set
+     *
+     * @return $this
+     */
+    public function setCanSetStickerSet($can_set_sticker_set)
+    {
+        $this->can_set_sticker_set = $can_set_sticker_set;
+
+        return $this;
     }
 
     /**

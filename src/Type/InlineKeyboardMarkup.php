@@ -56,6 +56,18 @@ class InlineKeyboardMarkup extends Generic
     }
 
     /**
+     * @param InlineKeyboardButton[][] $inline_keyboard
+     *
+     * @return $this
+     */
+    public function setInlineKeyboard($inline_keyboard)
+    {
+        $this->inline_keyboard = $inline_keyboard;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void

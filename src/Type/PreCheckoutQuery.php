@@ -96,11 +96,35 @@ class PreCheckoutQuery extends Generic
     }
 
     /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
      * @return User
      */
     public function getFrom()
     {
         return $this->from;
+    }
+
+    /**
+     * @param User $from
+     *
+     * @return $this
+     */
+    public function setFrom($from)
+    {
+        $this->from = $from;
+
+        return $this;
     }
 
     /**
@@ -112,11 +136,35 @@ class PreCheckoutQuery extends Generic
     }
 
     /**
+     * @param string $currency
+     *
+     * @return $this
+     */
+    public function setCurrency($currency)
+    {
+        $this->currency = $currency;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getTotalAmount()
     {
         return $this->total_amount;
+    }
+
+    /**
+     * @param int $total_amount
+     *
+     * @return $this
+     */
+    public function setTotalAmount($total_amount)
+    {
+        $this->total_amount = $total_amount;
+
+        return $this;
     }
 
     /**
@@ -128,6 +176,18 @@ class PreCheckoutQuery extends Generic
     }
 
     /**
+     * @param string $invoice_payload
+     *
+     * @return $this
+     */
+    public function setInvoicePayload($invoice_payload)
+    {
+        $this->invoice_payload = $invoice_payload;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getShippingOptionId()
@@ -136,11 +196,35 @@ class PreCheckoutQuery extends Generic
     }
 
     /**
+     * @param string $shipping_option_id
+     *
+     * @return $this
+     */
+    public function setShippingOptionId($shipping_option_id)
+    {
+        $this->shipping_option_id = $shipping_option_id;
+
+        return $this;
+    }
+
+    /**
      * @return OrderInfo
      */
     public function getOrderInfo()
     {
         return $this->order_info;
+    }
+
+    /**
+     * @param OrderInfo $order_info
+     *
+     * @return $this
+     */
+    public function setOrderInfo($order_info)
+    {
+        $this->order_info = $order_info;
+
+        return $this;
     }
 
     /**

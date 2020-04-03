@@ -191,11 +191,35 @@ class ChatMember extends Generic
     }
 
     /**
+     * @param User $user
+     *
+     * @return $this
+     */
+    public function setUser($user)
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getStatus()
     {
         return $this->status;
+    }
+
+    /**
+     * @param string $status
+     *
+     * @return $this
+     */
+    public function setStatus($status)
+    {
+        $this->status = $status;
+
+        return $this;
     }
 
     /**
@@ -207,11 +231,35 @@ class ChatMember extends Generic
     }
 
     /**
+     * @param string $custom_title
+     *
+     * @return $this
+     */
+    public function setCustomTitle($custom_title)
+    {
+        $this->custom_title = $custom_title;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getUntilDate()
     {
         return $this->until_date;
+    }
+
+    /**
+     * @param int $until_date
+     *
+     * @return $this
+     */
+    public function setUntilDate($until_date)
+    {
+        $this->until_date = $until_date;
+
+        return $this;
     }
 
     /**
@@ -223,11 +271,35 @@ class ChatMember extends Generic
     }
 
     /**
+     * @param bool $can_be_edited
+     *
+     * @return $this
+     */
+    public function setCanBeEdited($can_be_edited)
+    {
+        $this->can_be_edited = $can_be_edited;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanPostMessages()
     {
         return $this->can_post_messages;
+    }
+
+    /**
+     * @param bool $can_post_messages
+     *
+     * @return $this
+     */
+    public function setCanPostMessages($can_post_messages)
+    {
+        $this->can_post_messages = $can_post_messages;
+
+        return $this;
     }
 
     /**
@@ -239,11 +311,35 @@ class ChatMember extends Generic
     }
 
     /**
+     * @param bool $can_edit_messages
+     *
+     * @return $this
+     */
+    public function setCanEditMessages($can_edit_messages)
+    {
+        $this->can_edit_messages = $can_edit_messages;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanDeleteMessages()
     {
         return $this->can_delete_messages;
+    }
+
+    /**
+     * @param bool $can_delete_messages
+     *
+     * @return $this
+     */
+    public function setCanDeleteMessages($can_delete_messages)
+    {
+        $this->can_delete_messages = $can_delete_messages;
+
+        return $this;
     }
 
     /**
@@ -255,11 +351,35 @@ class ChatMember extends Generic
     }
 
     /**
+     * @param bool $can_restrict_members
+     *
+     * @return $this
+     */
+    public function setCanRestrictMembers($can_restrict_members)
+    {
+        $this->can_restrict_members = $can_restrict_members;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanPromoteMembers()
     {
         return $this->can_promote_members;
+    }
+
+    /**
+     * @param bool $can_promote_members
+     *
+     * @return $this
+     */
+    public function setCanPromoteMembers($can_promote_members)
+    {
+        $this->can_promote_members = $can_promote_members;
+
+        return $this;
     }
 
     /**
@@ -271,11 +391,35 @@ class ChatMember extends Generic
     }
 
     /**
+     * @param bool $can_change_info
+     *
+     * @return $this
+     */
+    public function setCanChangeInfo($can_change_info)
+    {
+        $this->can_change_info = $can_change_info;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanInviteUsers()
     {
         return $this->can_invite_users;
+    }
+
+    /**
+     * @param bool $can_invite_users
+     *
+     * @return $this
+     */
+    public function setCanInviteUsers($can_invite_users)
+    {
+        $this->can_invite_users = $can_invite_users;
+
+        return $this;
     }
 
     /**
@@ -287,11 +431,35 @@ class ChatMember extends Generic
     }
 
     /**
+     * @param bool $can_pin_messages
+     *
+     * @return $this
+     */
+    public function setCanPinMessages($can_pin_messages)
+    {
+        $this->can_pin_messages = $can_pin_messages;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isIsMember()
     {
         return $this->is_member;
+    }
+
+    /**
+     * @param bool $is_member
+     *
+     * @return $this
+     */
+    public function setIsMember($is_member)
+    {
+        $this->is_member = $is_member;
+
+        return $this;
     }
 
     /**
@@ -303,11 +471,35 @@ class ChatMember extends Generic
     }
 
     /**
+     * @param bool $can_send_messages
+     *
+     * @return $this
+     */
+    public function setCanSendMessages($can_send_messages)
+    {
+        $this->can_send_messages = $can_send_messages;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanSendMediaMessages()
     {
         return $this->can_send_media_messages;
+    }
+
+    /**
+     * @param bool $can_send_media_messages
+     *
+     * @return $this
+     */
+    public function setCanSendMediaMessages($can_send_media_messages)
+    {
+        $this->can_send_media_messages = $can_send_media_messages;
+
+        return $this;
     }
 
     /**
@@ -319,6 +511,18 @@ class ChatMember extends Generic
     }
 
     /**
+     * @param bool $can_send_polls
+     *
+     * @return $this
+     */
+    public function setCanSendPolls($can_send_polls)
+    {
+        $this->can_send_polls = $can_send_polls;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanSendOtherMessages()
@@ -327,11 +531,35 @@ class ChatMember extends Generic
     }
 
     /**
+     * @param bool $can_send_other_messages
+     *
+     * @return $this
+     */
+    public function setCanSendOtherMessages($can_send_other_messages)
+    {
+        $this->can_send_other_messages = $can_send_other_messages;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isCanAddWebPagePreviews()
     {
         return $this->can_add_web_page_previews;
+    }
+
+    /**
+     * @param bool $can_add_web_page_previews
+     *
+     * @return $this
+     */
+    public function setCanAddWebPagePreviews($can_add_web_page_previews)
+    {
+        $this->can_add_web_page_previews = $can_add_web_page_previews;
+
+        return $this;
     }
 
     /**

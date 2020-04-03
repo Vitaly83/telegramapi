@@ -76,11 +76,35 @@ class PassportElementErrorTranslationFiles extends PassportElementError
     }
 
     /**
+     * @param string $source
+     *
+     * @return $this
+     */
+    public function setSource($source)
+    {
+        $this->source = $source;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getType()
     {
         return $this->type;
+    }
+
+    /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
     }
 
     /**
@@ -92,11 +116,35 @@ class PassportElementErrorTranslationFiles extends PassportElementError
     }
 
     /**
+     * @param string[] $file_hashes
+     *
+     * @return $this
+     */
+    public function setFileHashes($file_hashes)
+    {
+        $this->file_hashes = $file_hashes;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getMessage()
     {
         return $this->message;
+    }
+
+    /**
+     * @param string $message
+     *
+     * @return $this
+     */
+    public function setMessage($message)
+    {
+        $this->message = $message;
+
+        return $this;
     }
 
     /**

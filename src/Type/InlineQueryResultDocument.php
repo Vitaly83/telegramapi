@@ -150,11 +150,35 @@ class InlineQueryResultDocument extends InlineQueryResult
     }
 
     /**
+     * @param mixed $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getId()
     {
         return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
     }
 
     /**
@@ -166,11 +190,35 @@ class InlineQueryResultDocument extends InlineQueryResult
     }
 
     /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getCaption()
     {
         return $this->caption;
+    }
+
+    /**
+     * @param string $caption
+     *
+     * @return $this
+     */
+    public function setCaption($caption)
+    {
+        $this->caption = $caption;
+
+        return $this;
     }
 
     /**
@@ -182,11 +230,35 @@ class InlineQueryResultDocument extends InlineQueryResult
     }
 
     /**
+     * @param string $parse_mode
+     *
+     * @return $this
+     */
+    public function setParseMode($parse_mode)
+    {
+        $this->parse_mode = $parse_mode;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getDocumentUrl()
     {
         return $this->document_url;
+    }
+
+    /**
+     * @param string $document_url
+     *
+     * @return $this
+     */
+    public function setDocumentUrl($document_url)
+    {
+        $this->document_url = $document_url;
+
+        return $this;
     }
 
     /**
@@ -198,11 +270,35 @@ class InlineQueryResultDocument extends InlineQueryResult
     }
 
     /**
+     * @param string $mime_type
+     *
+     * @return $this
+     */
+    public function setMimeType($mime_type)
+    {
+        $this->mime_type = $mime_type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getDescription()
     {
         return $this->description;
+    }
+
+    /**
+     * @param string $description
+     *
+     * @return $this
+     */
+    public function setDescription($description)
+    {
+        $this->description = $description;
+
+        return $this;
     }
 
     /**
@@ -214,11 +310,35 @@ class InlineQueryResultDocument extends InlineQueryResult
     }
 
     /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return $this
+     */
+    public function setReplyMarkup($reply_markup)
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
+    }
+
+    /**
      * @return InputMessageContent
      */
     public function getInputMessageContent()
     {
         return $this->input_message_content;
+    }
+
+    /**
+     * @param InputMessageContent $input_message_content
+     *
+     * @return $this
+     */
+    public function setInputMessageContent($input_message_content)
+    {
+        $this->input_message_content = $input_message_content;
+
+        return $this;
     }
 
     /**
@@ -230,6 +350,18 @@ class InlineQueryResultDocument extends InlineQueryResult
     }
 
     /**
+     * @param string $thumb_url
+     *
+     * @return $this
+     */
+    public function setThumbUrl($thumb_url)
+    {
+        $this->thumb_url = $thumb_url;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getThumbWidth()
@@ -238,11 +370,35 @@ class InlineQueryResultDocument extends InlineQueryResult
     }
 
     /**
+     * @param int $thumb_width
+     *
+     * @return $this
+     */
+    public function setThumbWidth($thumb_width)
+    {
+        $this->thumb_width = $thumb_width;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getThumbHeight()
     {
         return $this->thumb_height;
+    }
+
+    /**
+     * @param int $thumb_height
+     *
+     * @return $this
+     */
+    public function setThumbHeight($thumb_height)
+    {
+        $this->thumb_height = $thumb_height;
+
+        return $this;
     }
 
     /**

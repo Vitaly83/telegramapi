@@ -398,11 +398,35 @@ class Message extends Generic
     }
 
     /**
+     * @param int $message_id
+     *
+     * @return $this
+     */
+    public function setMessageId($message_id)
+    {
+        $this->message_id = $message_id;
+
+        return $this;
+    }
+
+    /**
      * @return User
      */
     public function getFrom()
     {
         return $this->from;
+    }
+
+    /**
+     * @param User $from
+     *
+     * @return $this
+     */
+    public function setFrom($from)
+    {
+        $this->from = $from;
+
+        return $this;
     }
 
     /**
@@ -414,11 +438,35 @@ class Message extends Generic
     }
 
     /**
+     * @param int $date
+     *
+     * @return $this
+     */
+    public function setDate($date)
+    {
+        $this->date = $date;
+
+        return $this;
+    }
+
+    /**
      * @return Chat
      */
     public function getChat()
     {
         return $this->chat;
+    }
+
+    /**
+     * @param Chat $chat
+     *
+     * @return $this
+     */
+    public function setChat($chat)
+    {
+        $this->chat = $chat;
+
+        return $this;
     }
 
     /**
@@ -430,11 +478,35 @@ class Message extends Generic
     }
 
     /**
+     * @param User $forward_from
+     *
+     * @return $this
+     */
+    public function setForwardFrom($forward_from)
+    {
+        $this->forward_from = $forward_from;
+
+        return $this;
+    }
+
+    /**
      * @return Chat
      */
     public function getForwardFromChat()
     {
         return $this->forward_from_chat;
+    }
+
+    /**
+     * @param Chat $forward_from_chat
+     *
+     * @return $this
+     */
+    public function setForwardFromChat($forward_from_chat)
+    {
+        $this->forward_from_chat = $forward_from_chat;
+
+        return $this;
     }
 
     /**
@@ -446,11 +518,35 @@ class Message extends Generic
     }
 
     /**
+     * @param int $forward_from_message_id
+     *
+     * @return $this
+     */
+    public function setForwardFromMessageId($forward_from_message_id)
+    {
+        $this->forward_from_message_id = $forward_from_message_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getForwardSignature()
     {
         return $this->forward_signature;
+    }
+
+    /**
+     * @param string $forward_signature
+     *
+     * @return $this
+     */
+    public function setForwardSignature($forward_signature)
+    {
+        $this->forward_signature = $forward_signature;
+
+        return $this;
     }
 
     /**
@@ -462,11 +558,35 @@ class Message extends Generic
     }
 
     /**
+     * @param string $forward_sender_name
+     *
+     * @return $this
+     */
+    public function setForwardSenderName($forward_sender_name)
+    {
+        $this->forward_sender_name = $forward_sender_name;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getForwardDate()
     {
         return $this->forward_date;
+    }
+
+    /**
+     * @param int $forward_date
+     *
+     * @return $this
+     */
+    public function setForwardDate($forward_date)
+    {
+        $this->forward_date = $forward_date;
+
+        return $this;
     }
 
     /**
@@ -478,11 +598,35 @@ class Message extends Generic
     }
 
     /**
+     * @param Message $reply_to_message
+     *
+     * @return $this
+     */
+    public function setReplyToMessage($reply_to_message)
+    {
+        $this->reply_to_message = $reply_to_message;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getEditDate()
     {
         return $this->edit_date;
+    }
+
+    /**
+     * @param int $edit_date
+     *
+     * @return $this
+     */
+    public function setEditDate($edit_date)
+    {
+        $this->edit_date = $edit_date;
+
+        return $this;
     }
 
     /**
@@ -494,11 +638,35 @@ class Message extends Generic
     }
 
     /**
+     * @param string $media_group_id
+     *
+     * @return $this
+     */
+    public function setMediaGroupId($media_group_id)
+    {
+        $this->media_group_id = $media_group_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getAuthorSignature()
     {
         return $this->author_signature;
+    }
+
+    /**
+     * @param string $author_signature
+     *
+     * @return $this
+     */
+    public function setAuthorSignature($author_signature)
+    {
+        $this->author_signature = $author_signature;
+
+        return $this;
     }
 
     /**
@@ -510,11 +678,35 @@ class Message extends Generic
     }
 
     /**
+     * @param string $text
+     *
+     * @return $this
+     */
+    public function setText($text)
+    {
+        $this->text = $text;
+
+        return $this;
+    }
+
+    /**
      * @return MessageEntity[]
      */
     public function getEntities()
     {
         return $this->entities;
+    }
+
+    /**
+     * @param MessageEntity[] $entities
+     *
+     * @return $this
+     */
+    public function setEntities($entities)
+    {
+        $this->entities = $entities;
+
+        return $this;
     }
 
     /**
@@ -526,11 +718,35 @@ class Message extends Generic
     }
 
     /**
+     * @param MessageEntity[] $caption_entities
+     *
+     * @return $this
+     */
+    public function setCaptionEntities($caption_entities)
+    {
+        $this->caption_entities = $caption_entities;
+
+        return $this;
+    }
+
+    /**
      * @return Audio
      */
     public function getAudio()
     {
         return $this->audio;
+    }
+
+    /**
+     * @param Audio $audio
+     *
+     * @return $this
+     */
+    public function setAudio($audio)
+    {
+        $this->audio = $audio;
+
+        return $this;
     }
 
     /**
@@ -542,11 +758,35 @@ class Message extends Generic
     }
 
     /**
+     * @param Document $document
+     *
+     * @return $this
+     */
+    public function setDocument($document)
+    {
+        $this->document = $document;
+
+        return $this;
+    }
+
+    /**
      * @return Animation
      */
     public function getAnimation()
     {
         return $this->animation;
+    }
+
+    /**
+     * @param Animation $animation
+     *
+     * @return $this
+     */
+    public function setAnimation($animation)
+    {
+        $this->animation = $animation;
+
+        return $this;
     }
 
     /**
@@ -558,11 +798,35 @@ class Message extends Generic
     }
 
     /**
+     * @param Game $game
+     *
+     * @return $this
+     */
+    public function setGame($game)
+    {
+        $this->game = $game;
+
+        return $this;
+    }
+
+    /**
      * @return PhotoSize[]
      */
     public function getPhoto()
     {
         return $this->photo;
+    }
+
+    /**
+     * @param PhotoSize[] $photo
+     *
+     * @return $this
+     */
+    public function setPhoto($photo)
+    {
+        $this->photo = $photo;
+
+        return $this;
     }
 
     /**
@@ -574,11 +838,35 @@ class Message extends Generic
     }
 
     /**
+     * @param Sticker $sticker
+     *
+     * @return $this
+     */
+    public function setSticker($sticker)
+    {
+        $this->sticker = $sticker;
+
+        return $this;
+    }
+
+    /**
      * @return Video
      */
     public function getVideo()
     {
         return $this->video;
+    }
+
+    /**
+     * @param Video $video
+     *
+     * @return $this
+     */
+    public function setVideo($video)
+    {
+        $this->video = $video;
+
+        return $this;
     }
 
     /**
@@ -590,11 +878,35 @@ class Message extends Generic
     }
 
     /**
+     * @param Voice $voice
+     *
+     * @return $this
+     */
+    public function setVoice($voice)
+    {
+        $this->voice = $voice;
+
+        return $this;
+    }
+
+    /**
      * @return VideoNote
      */
     public function getVideoNote()
     {
         return $this->video_note;
+    }
+
+    /**
+     * @param VideoNote $video_note
+     *
+     * @return $this
+     */
+    public function setVideoNote($video_note)
+    {
+        $this->video_note = $video_note;
+
+        return $this;
     }
 
     /**
@@ -606,11 +918,35 @@ class Message extends Generic
     }
 
     /**
+     * @param string $caption
+     *
+     * @return $this
+     */
+    public function setCaption($caption)
+    {
+        $this->caption = $caption;
+
+        return $this;
+    }
+
+    /**
      * @return Contact
      */
     public function getContact()
     {
         return $this->contact;
+    }
+
+    /**
+     * @param Contact $contact
+     *
+     * @return $this
+     */
+    public function setContact($contact)
+    {
+        $this->contact = $contact;
+
+        return $this;
     }
 
     /**
@@ -622,11 +958,35 @@ class Message extends Generic
     }
 
     /**
+     * @param Location $location
+     *
+     * @return $this
+     */
+    public function setLocation($location)
+    {
+        $this->location = $location;
+
+        return $this;
+    }
+
+    /**
      * @return Venue
      */
     public function getVenue()
     {
         return $this->venue;
+    }
+
+    /**
+     * @param Venue $venue
+     *
+     * @return $this
+     */
+    public function setVenue($venue)
+    {
+        $this->venue = $venue;
+
+        return $this;
     }
 
     /**
@@ -638,11 +998,35 @@ class Message extends Generic
     }
 
     /**
+     * @param Poll $poll
+     *
+     * @return $this
+     */
+    public function setPoll($poll)
+    {
+        $this->poll = $poll;
+
+        return $this;
+    }
+
+    /**
      * @return User[]
      */
     public function getNewChatMembers()
     {
         return $this->new_chat_members;
+    }
+
+    /**
+     * @param User[] $new_chat_members
+     *
+     * @return $this
+     */
+    public function setNewChatMembers($new_chat_members)
+    {
+        $this->new_chat_members = $new_chat_members;
+
+        return $this;
     }
 
     /**
@@ -654,11 +1038,35 @@ class Message extends Generic
     }
 
     /**
+     * @param User $left_chat_member
+     *
+     * @return $this
+     */
+    public function setLeftChatMember($left_chat_member)
+    {
+        $this->left_chat_member = $left_chat_member;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getNewChatTitle()
     {
         return $this->new_chat_title;
+    }
+
+    /**
+     * @param string $new_chat_title
+     *
+     * @return $this
+     */
+    public function setNewChatTitle($new_chat_title)
+    {
+        $this->new_chat_title = $new_chat_title;
+
+        return $this;
     }
 
     /**
@@ -670,11 +1078,35 @@ class Message extends Generic
     }
 
     /**
+     * @param PhotoSize[] $new_chat_photo
+     *
+     * @return $this
+     */
+    public function setNewChatPhoto($new_chat_photo)
+    {
+        $this->new_chat_photo = $new_chat_photo;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isDeleteChatPhoto()
     {
         return $this->delete_chat_photo;
+    }
+
+    /**
+     * @param bool $delete_chat_photo
+     *
+     * @return $this
+     */
+    public function setDeleteChatPhoto($delete_chat_photo)
+    {
+        $this->delete_chat_photo = $delete_chat_photo;
+
+        return $this;
     }
 
     /**
@@ -686,11 +1118,35 @@ class Message extends Generic
     }
 
     /**
+     * @param bool $group_chat_created
+     *
+     * @return $this
+     */
+    public function setGroupChatCreated($group_chat_created)
+    {
+        $this->group_chat_created = $group_chat_created;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isSupergroupChatCreated()
     {
         return $this->supergroup_chat_created;
+    }
+
+    /**
+     * @param bool $supergroup_chat_created
+     *
+     * @return $this
+     */
+    public function setSupergroupChatCreated($supergroup_chat_created)
+    {
+        $this->supergroup_chat_created = $supergroup_chat_created;
+
+        return $this;
     }
 
     /**
@@ -702,11 +1158,35 @@ class Message extends Generic
     }
 
     /**
+     * @param bool $channel_chat_created
+     *
+     * @return $this
+     */
+    public function setChannelChatCreated($channel_chat_created)
+    {
+        $this->channel_chat_created = $channel_chat_created;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getMigrateToChatId()
     {
         return $this->migrate_to_chat_id;
+    }
+
+    /**
+     * @param int $migrate_to_chat_id
+     *
+     * @return $this
+     */
+    public function setMigrateToChatId($migrate_to_chat_id)
+    {
+        $this->migrate_to_chat_id = $migrate_to_chat_id;
+
+        return $this;
     }
 
     /**
@@ -718,11 +1198,35 @@ class Message extends Generic
     }
 
     /**
+     * @param int $migrate_from_chat_id
+     *
+     * @return $this
+     */
+    public function setMigrateFromChatId($migrate_from_chat_id)
+    {
+        $this->migrate_from_chat_id = $migrate_from_chat_id;
+
+        return $this;
+    }
+
+    /**
      * @return Message
      */
     public function getPinnedMessage()
     {
         return $this->pinned_message;
+    }
+
+    /**
+     * @param Message $pinned_message
+     *
+     * @return $this
+     */
+    public function setPinnedMessage($pinned_message)
+    {
+        $this->pinned_message = $pinned_message;
+
+        return $this;
     }
 
     /**
@@ -734,11 +1238,35 @@ class Message extends Generic
     }
 
     /**
+     * @param Invoice $invoice
+     *
+     * @return $this
+     */
+    public function setInvoice($invoice)
+    {
+        $this->invoice = $invoice;
+
+        return $this;
+    }
+
+    /**
      * @return SuccessfulPayment
      */
     public function getSuccessfulPayment()
     {
         return $this->successful_payment;
+    }
+
+    /**
+     * @param SuccessfulPayment $successful_payment
+     *
+     * @return $this
+     */
+    public function setSuccessfulPayment($successful_payment)
+    {
+        $this->successful_payment = $successful_payment;
+
+        return $this;
     }
 
     /**
@@ -750,6 +1278,18 @@ class Message extends Generic
     }
 
     /**
+     * @param string $connected_website
+     *
+     * @return $this
+     */
+    public function setConnectedWebsite($connected_website)
+    {
+        $this->connected_website = $connected_website;
+
+        return $this;
+    }
+
+    /**
      * @return PassportData
      */
     public function getPassportData()
@@ -758,11 +1298,35 @@ class Message extends Generic
     }
 
     /**
+     * @param PassportData $passport_data
+     *
+     * @return $this
+     */
+    public function setPassportData($passport_data)
+    {
+        $this->passport_data = $passport_data;
+
+        return $this;
+    }
+
+    /**
      * @return InlineKeyboardMarkup
      */
     public function getReplyMarkup()
     {
         return $this->reply_markup;
+    }
+
+    /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return $this
+     */
+    public function setReplyMarkup($reply_markup)
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
     }
 
     /**

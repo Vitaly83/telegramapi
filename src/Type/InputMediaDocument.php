@@ -95,11 +95,35 @@ class InputMediaDocument extends InputMedia
     }
 
     /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getMedia()
     {
         return $this->media;
+    }
+
+    /**
+     * @param string $media
+     *
+     * @return $this
+     */
+    public function setMedia($media)
+    {
+        $this->media = $media;
+
+        return $this;
     }
 
     /**
@@ -111,6 +135,18 @@ class InputMediaDocument extends InputMedia
     }
 
     /**
+     * @param string|InputFile $thumb
+     *
+     * @return $this
+     */
+    public function setThumb($thumb)
+    {
+        $this->thumb = $thumb;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getCaption()
@@ -119,11 +155,35 @@ class InputMediaDocument extends InputMedia
     }
 
     /**
+     * @param string $caption
+     *
+     * @return $this
+     */
+    public function setCaption($caption)
+    {
+        $this->caption = $caption;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getParseMode()
     {
         return $this->parse_mode;
+    }
+
+    /**
+     * @param string $parse_mode
+     *
+     * @return $this
+     */
+    public function setParseMode($parse_mode)
+    {
+        $this->parse_mode = $parse_mode;
+
+        return $this;
     }
 
     /**

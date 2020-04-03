@@ -67,6 +67,18 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
+     * @param float $latitude
+     *
+     * @return $this
+     */
+    public function setLatitude($latitude)
+    {
+        $this->latitude = $latitude;
+
+        return $this;
+    }
+
+    /**
      * @return float
      */
     public function getLongitude()
@@ -75,11 +87,35 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
+     * @param float $longitude
+     *
+     * @return $this
+     */
+    public function setLongitude($longitude)
+    {
+        $this->longitude = $longitude;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getLivePeriod()
     {
         return $this->live_period;
+    }
+
+    /**
+     * @param int $live_period
+     *
+     * @return $this
+     */
+    public function setLivePeriod($live_period)
+    {
+        $this->live_period = $live_period;
+
+        return $this;
     }
 
     /**

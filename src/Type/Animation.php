@@ -109,11 +109,35 @@ class Animation extends Generic
     }
 
     /**
+     * @param string $file_id
+     *
+     * @return $this
+     */
+    public function setFileId($file_id)
+    {
+        $this->file_id = $file_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFileUniqueId()
     {
         return $this->file_unique_id;
+    }
+
+    /**
+     * @param string $file_unique_id
+     *
+     * @return $this
+     */
+    public function setFileUniqueId($file_unique_id)
+    {
+        $this->file_unique_id = $file_unique_id;
+
+        return $this;
     }
 
     /**
@@ -125,11 +149,35 @@ class Animation extends Generic
     }
 
     /**
+     * @param int $width
+     *
+     * @return $this
+     */
+    public function setWidth($width)
+    {
+        $this->width = $width;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getHeight()
     {
         return $this->height;
+    }
+
+    /**
+     * @param int $height
+     *
+     * @return $this
+     */
+    public function setHeight($height)
+    {
+        $this->height = $height;
+
+        return $this;
     }
 
     /**
@@ -141,11 +189,35 @@ class Animation extends Generic
     }
 
     /**
+     * @param int $duration
+     *
+     * @return $this
+     */
+    public function setDuration($duration)
+    {
+        $this->duration = $duration;
+
+        return $this;
+    }
+
+    /**
      * @return PhotoSize
      */
     public function getThumb()
     {
         return $this->thumb;
+    }
+
+    /**
+     * @param PhotoSize $thumb
+     *
+     * @return $this
+     */
+    public function setThumb($thumb)
+    {
+        $this->thumb = $thumb;
+
+        return $this;
     }
 
     /**
@@ -157,6 +229,18 @@ class Animation extends Generic
     }
 
     /**
+     * @param string $file_name
+     *
+     * @return $this
+     */
+    public function setFileName($file_name)
+    {
+        $this->file_name = $file_name;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getMimeType()
@@ -165,11 +249,35 @@ class Animation extends Generic
     }
 
     /**
+     * @param string $mime_type
+     *
+     * @return $this
+     */
+    public function setMimeType($mime_type)
+    {
+        $this->mime_type = $mime_type;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getFileSize()
     {
         return $this->file_size;
+    }
+
+    /**
+     * @param int $file_size
+     *
+     * @return $this
+     */
+    public function setFileSize($file_size)
+    {
+        $this->file_size = $file_size;
+
+        return $this;
     }
 
     /**
