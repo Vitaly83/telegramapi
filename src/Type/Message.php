@@ -258,6 +258,13 @@ class Message extends Generic
     protected $poll;
 
     /**
+     * Optional. Message is a dice with random value from 1 to 6
+     *
+     * @var Dice
+     */
+    protected $dice;
+
+    /**
      * Optional. New members that were added to the group or supergroup and information about them (the bot itself may
      * be one of these members)
      *
@@ -1010,6 +1017,26 @@ class Message extends Generic
     }
 
     /**
+     * @return Dice
+     */
+    public function getDice()
+    {
+        return $this->dice;
+    }
+
+    /**
+     * @param Dice $dice
+     *
+     * @return $this
+     */
+    public function setDice($dice)
+    {
+        $this->dice = $dice;
+
+        return $this;
+    }
+
+    /**
      * @return User[]
      */
     public function getNewChatMembers()
@@ -1369,6 +1396,7 @@ class Message extends Generic
         $this->checkVarAndSet('location', true, Location::class);
         $this->checkVarAndSet('venue', true, Venue::class);
         $this->checkVarAndSet('poll', true, Poll::class);
+        $this->checkVarAndSet('dice', true, Dice::class);
         $this->checkVarArrayAndSet('new_chat_members', true, User::class);
         $this->checkVarAndSet('left_chat_member', true, User::class);
         $this->checkVarAndSet('new_chat_title', true);

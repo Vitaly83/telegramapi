@@ -74,6 +74,13 @@ class StickerSet extends Generic
     protected $stickers;
 
     /**
+     * Optional. Sticker set thumbnail in the .WEBP or .TGS format
+     *
+     * @var PhotoSize
+     */
+    protected $thumb;
+
+    /**
      * @return string
      */
     public function getName()
@@ -174,6 +181,26 @@ class StickerSet extends Generic
     }
 
     /**
+     * @return PhotoSize
+     */
+    public function getThumb()
+    {
+        return $this->thumb;
+    }
+
+    /**
+     * @param PhotoSize $thumb
+     *
+     * @return $this
+     */
+    public function setThumb($thumb)
+    {
+        $this->thumb = $thumb;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -186,5 +213,7 @@ class StickerSet extends Generic
         $this->checkVarAndSet('is_animated');
         $this->checkVarAndSet('contains_masks');
         $this->checkVarArrayAndSet('stickers', false, Sticker::class);
+
+        $this->checkVarAndSet('thumb', true, PhotoSize::class);
     }
 }
