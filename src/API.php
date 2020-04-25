@@ -1122,6 +1122,10 @@ class API
      * @param string                                                                  $type                    Optional. Poll type, “quiz” or “regular”, defaults to “regular”
      * @param boolean                                                                 $allows_multiple_answers Optional. True, if the poll allows multiple answers, ignored for polls in quiz mode, defaults to False
      * @param integer                                                                 $correct_option_id       Optional. 0-based identifier of the correct answer option, required for polls in quiz mode
+     * @param string                                                                  $explanation             Optional. Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters with at most 2 line feeds after entities parsing
+     * @param string                                                                  $explanation_parse_mode  Optional. Mode for parsing entities in the explanation. See formatting options for more details.
+     * @param integer                                                                 $open_period             Optional. Amount of time in seconds the poll will be active after creation, 5-600. Can't be used together with close_date.
+     * @param integer                                                                 $close_date              Optional. Point in time (Unix timestamp) when the poll will be automatically closed. Must be at least 5 and no more than 600 seconds in the future. Can't be used together with open_period.
      * @param boolean                                                                 $is_closed               Optional. Pass True, if the poll needs to be immediately closed. This can be useful for poll preview.
      * @param boolean                                                                 $disable_notification    Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param integer                                                                 $reply_to_message_id     Optional. If the message is a reply, ID of the original message
@@ -1138,6 +1142,10 @@ class API
         $type = self::DEFAULT_OPTIONAL_VALUE,
         $allows_multiple_answers = self::DEFAULT_OPTIONAL_VALUE,
         $correct_option_id = self::DEFAULT_OPTIONAL_VALUE,
+        $explanation = self::DEFAULT_OPTIONAL_VALUE,
+        $explanation_parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $open_period = self::DEFAULT_OPTIONAL_VALUE,
+        $close_date = self::DEFAULT_OPTIONAL_VALUE,
         $is_closed = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1152,6 +1160,10 @@ class API
                     'type',
                     'allows_multiple_answers',
                     'correct_option_id',
+                    'explanation',
+                    'explanation_parse_mode',
+                    'open_period',
+                    'close_date',
                     'is_closed',
                     'disable_notification',
                     'reply_to_message_id',
@@ -1171,15 +1183,17 @@ class API
      * @see https://core.telegram.org/bots/api#senddice
      *
      * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param boolean                                                                 $disable_notification Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param string                                                                  $emoji                Optional. Emoji on which the dice throw animation is based. Currently, must be one of “🎲” or “🎯”. Defauts to “🎲”
+     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
      */
     public function sendDice(
         $chat_id,
+        $emoji = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1187,8 +1201,8 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method(
-                ['$chat_id'],
-                ['disable_notification', 'reply_to_message_id', 'reply_markup'],
+                ['chat_id'],
+                ['emoji', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
                 [Message::class]
             ),
             func_get_args()

@@ -104,6 +104,35 @@ class Poll extends Generic
     protected $correct_option_id;
 
     /**
+     * Optional. Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style
+     * poll, 0-200 characters
+     *
+     * @var string
+     */
+    protected $explanation;
+
+    /**
+     * Optional. Special entities like usernames, URLs, bot commands, etc. that appear in the explanation
+     *
+     * @var MessageEntity[]
+     */
+    protected $explanation_entities;
+
+    /**
+     * Optional. Amount of time in seconds the poll will be active after creation
+     *
+     * @var integer
+     */
+    protected $open_period;
+
+    /**
+     * Optional. Point in time (Unix timestamp) when the poll will be automatically closed
+     *
+     * @var integer
+     */
+    protected $close_date;
+
+    /**
      * @return string
      */
     public function getId()
@@ -284,6 +313,86 @@ class Poll extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getExplanation()
+    {
+        return $this->explanation;
+    }
+
+    /**
+     * @param string $explanation
+     *
+     * @return $this
+     */
+    public function setExplanation($explanation)
+    {
+        $this->explanation = $explanation;
+
+        return $this;
+    }
+
+    /**
+     * @return MessageEntity[]
+     */
+    public function getExplanationEntities()
+    {
+        return $this->explanation_entities;
+    }
+
+    /**
+     * @param MessageEntity[] $explanation_entities
+     *
+     * @return $this
+     */
+    public function setExplanationEntities($explanation_entities)
+    {
+        $this->explanation_entities = $explanation_entities;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getOpenPeriod()
+    {
+        return $this->open_period;
+    }
+
+    /**
+     * @param int $open_period
+     *
+     * @return $this
+     */
+    public function setOpenPeriod($open_period)
+    {
+        $this->open_period = $open_period;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getCloseDate()
+    {
+        return $this->close_date;
+    }
+
+    /**
+     * @param int $close_date
+     *
+     * @return $this
+     */
+    public function setCloseDate($close_date)
+    {
+        $this->close_date = $close_date;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -301,5 +410,9 @@ class Poll extends Generic
         $this->checkVarAndSet('allows_multiple_answers');
 
         $this->checkVarAndSet('correct_option_id', true);
+        $this->checkVarAndSet('explanation', true);
+        $this->checkVarArrayAndSet('explanation_entities', true, MessageEntity::class);
+        $this->checkVarArrayAndSet('open_period', true);
+        $this->checkVarArrayAndSet('close_date', true);
     }
 }
