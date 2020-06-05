@@ -114,6 +114,13 @@ class Message extends Generic
     protected $reply_to_message;
 
     /**
+     * Optional. Bot through which the message was sent
+     *
+     * @var User
+     */
+    protected $via_bot;
+
+    /**
      * Optional. Date the message was last edited in Unix time
      *
      * @var integer
@@ -612,6 +619,26 @@ class Message extends Generic
     public function setReplyToMessage($reply_to_message)
     {
         $this->reply_to_message = $reply_to_message;
+
+        return $this;
+    }
+
+    /**
+     * @return User
+     */
+    public function getViaBot()
+    {
+        return $this->via_bot;
+    }
+
+    /**
+     * @param User $via_bot
+     *
+     * @return $this
+     */
+    public function setViaBot($via_bot)
+    {
+        $this->via_bot = $via_bot;
 
         return $this;
     }
@@ -1376,6 +1403,7 @@ class Message extends Generic
         $this->checkVarAndSet('forward_sender_name', true);
         $this->checkVarAndSet('forward_date', true);
         $this->checkVarAndSet('reply_to_message', true, Message::class);
+        $this->checkVarAndSet('via_bot', true, User::class);
         $this->checkVarAndSet('edit_date', true);
         $this->checkVarAndSet('media_group_id', true);
         $this->checkVarAndSet('author_signature', true);

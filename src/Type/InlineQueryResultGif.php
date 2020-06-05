@@ -88,6 +88,13 @@ class InlineQueryResultGif extends InlineQueryResult
     protected $thumb_url;
 
     /**
+     * Optional. MIME type of the thumbnail, must be one of “image/jpeg”, “image/gif”, or “video/mp4”. Defaults to “image/jpeg”
+     *
+     * @var string
+     */
+    protected $thumb_mime_type;
+
+    /**
      * Optional. Title for the result
      *
      * @var string
@@ -102,11 +109,8 @@ class InlineQueryResultGif extends InlineQueryResult
     protected $caption;
 
     /**
-     * Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs
-     * in the media caption.
+     * Optional. Mode for parsing entities in the caption. See formatting options for more details.
      *
-     * @see https://core.telegram.org/bots/api#markdown-style
-     * @see https://core.telegram.org/bots/api#html-style
      * @see https://core.telegram.org/bots/api#formatting-options
      *
      * @var string
@@ -272,6 +276,26 @@ class InlineQueryResultGif extends InlineQueryResult
     /**
      * @return string
      */
+    public function getThumbMimeType()
+    {
+        return $this->thumb_mime_type;
+    }
+
+    /**
+     * @param string $thumb_mime_type
+     *
+     * @return $this
+     */
+    public function setThumbMimeType($thumb_mime_type)
+    {
+        $this->thumb_mime_type = $thumb_mime_type;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
     public function getTitle()
     {
         return $this->title;
@@ -380,11 +404,12 @@ class InlineQueryResultGif extends InlineQueryResult
         $this->checkVarAndSet('type');
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('gif_url');
+        $this->checkVarAndSet('thumb_url', true);
 
         $this->checkVarAndSet('gif_width', true);
         $this->checkVarAndSet('gif_height', true);
         $this->checkVarAndSet('gif_duration', true);
-        $this->checkVarAndSet('thumb_url', true);
+        $this->checkVarAndSet('thumb_mime_type', true);
         $this->checkVarAndSet('title', true);
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);

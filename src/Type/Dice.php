@@ -45,7 +45,7 @@ class Dice extends Generic
     protected $emoji;
 
     /**
-     * Value of the dice, 1-6 for currently supported base emoji
+     * Value of the dice, 1-6 for “🎲dice” and “🎯darts” base emoji, 1-5 for “basketball🏀” base emoji
      *
      * @var integer
      */

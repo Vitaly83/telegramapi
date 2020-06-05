@@ -1176,14 +1176,13 @@ class API
     }
 
     /**
-     * Use this method to send a dice, which will have a random value from 1 to 6. On success, the sent Message is
-     * returned. (Yes, we're aware of the “proper” singular of die. But it's awkward, and we decided to help it change.
-     * One dice at a time!)
+     * Use this method to send an animated emoji that will display a random value. On success, the sent Message is
+     * returned.
      *
      * @see https://core.telegram.org/bots/api#senddice
      *
      * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param string                                                                  $emoji                Optional. Emoji on which the dice throw animation is based. Currently, must be one of “🎲” or “🎯”. Defauts to “🎲”
+     * @param string                                                                  $emoji                Emoji on which the dice throw animation is based. Currently, must be one of “🎲dice”, “🎯darts”, or “🏀basketball”. Dice can have values 1-6 for “dice🎲” and “darts🎯”, and values 1-5 for “🏀basketball”. Defauts to “🎲dice”
      * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
