@@ -87,6 +87,21 @@ class InputMediaDocument extends InputMedia
     protected $parse_mode;
 
     /**
+     * Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+     *
+     * @var MessageEntity[]
+     */
+    protected $caption_entities;
+
+    /**
+     * Optional. Disables automatic server-side content type detection for files uploaded using multipart/form-data.
+     * Always true, if the document is sent as part of an album.
+     *
+     * @var boolean
+     */
+    protected $disable_content_type_detection;
+
+    /**
      * @return string
      */
     public function getType()
@@ -187,6 +202,46 @@ class InputMediaDocument extends InputMedia
     }
 
     /**
+     * @return MessageEntity[]
+     */
+    public function getCaptionEntities()
+    {
+        return $this->caption_entities;
+    }
+
+    /**
+     * @param MessageEntity[] $caption_entities
+     *
+     * @return $this
+     */
+    public function setCaptionEntities($caption_entities)
+    {
+        $this->caption_entities = $caption_entities;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isDisableContentTypeDetection()
+    {
+        return $this->disable_content_type_detection;
+    }
+
+    /**
+     * @param bool $disable_content_type_detection
+     *
+     * @return $this
+     */
+    public function setDisableContentTypeDetection($disable_content_type_detection)
+    {
+        $this->disable_content_type_detection = $disable_content_type_detection;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -206,5 +261,7 @@ class InputMediaDocument extends InputMedia
         });
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);
+        $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
+        $this->checkVarAndSet('disable_content_type_detection', true);
     }
 }

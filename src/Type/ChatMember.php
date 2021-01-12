@@ -65,11 +65,11 @@ class ChatMember extends Generic
     protected $custom_title;
 
     /**
-     * Optional. Restricted and kicked only. Date when restrictions will be lifted for this user; unix time
+     * Optional. Owner and administrators only. True, if the user's presence in the chat is hidden
      *
-     * @var integer
+     * @var boolean
      */
-    protected $until_date;
+    protected $is_anonymous;
 
     /**
      * Optional. Administrators only. True, if the bot is allowed to edit administrator privileges of that user
@@ -183,6 +183,13 @@ class ChatMember extends Generic
     protected $can_add_web_page_previews;
 
     /**
+     * Optional. Restricted and kicked only. Date when restrictions will be lifted for this user; unix time
+     *
+     * @var integer
+     */
+    protected $until_date;
+
+    /**
      * @return User
      */
     public function getUser()
@@ -243,21 +250,21 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return int
+     * @return bool
      */
-    public function getUntilDate()
+    public function isIsAnonymous()
     {
-        return $this->until_date;
+        return $this->is_anonymous;
     }
 
     /**
-     * @param int $until_date
+     * @param bool $is_anonymous
      *
      * @return $this
      */
-    public function setUntilDate($until_date)
+    public function setIsAnonymous($is_anonymous)
     {
-        $this->until_date = $until_date;
+        $this->is_anonymous = $is_anonymous;
 
         return $this;
     }
@@ -563,6 +570,26 @@ class ChatMember extends Generic
     }
 
     /**
+     * @return int
+     */
+    public function getUntilDate()
+    {
+        return $this->until_date;
+    }
+
+    /**
+     * @param int $until_date
+     *
+     * @return $this
+     */
+    public function setUntilDate($until_date)
+    {
+        $this->until_date = $until_date;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -574,7 +601,7 @@ class ChatMember extends Generic
         $this->checkVarAndSet('status');
 
         $this->checkVarAndSet('custom_title', true);
-        $this->checkVarAndSet('until_date', true);
+        $this->checkVarAndSet('is_anonymous', true);
         $this->checkVarAndSet('can_be_edited', true);
         $this->checkVarAndSet('can_post_messages', true);
         $this->checkVarAndSet('can_edit_messages', true);
@@ -590,5 +617,6 @@ class ChatMember extends Generic
         $this->checkVarAndSet('can_send_polls', true);
         $this->checkVarAndSet('can_send_other_messages', true);
         $this->checkVarAndSet('can_add_web_page_previews', true);
+        $this->checkVarAndSet('until_date', true);
     }
 }

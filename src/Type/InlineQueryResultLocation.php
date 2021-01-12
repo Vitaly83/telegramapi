@@ -75,11 +75,34 @@ class InlineQueryResultLocation extends InlineQueryResult
     protected $title;
 
     /**
+     * Optional. The radius of uncertainty for the location, measured in meters; 0-1500
+     *
+     * @var float
+     */
+    protected $horizontal_accuracy;
+
+    /**
      * Optional. Period in seconds for which the location can be updated, should be between 60 and 86400.
      *
      * @var integer
      */
     protected $live_period;
+
+    /**
+     * Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if
+     * specified.
+     *
+     * @var integer
+     */
+    protected $heading;
+
+    /**
+     * Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in
+     * meters. Must be between 1 and 100000 if specified.
+     *
+     * @var integer
+     */
+    protected $proximity_alert_radius;
 
     /**
      * Optional. Inline keyboard attached to the message
@@ -219,6 +242,26 @@ class InlineQueryResultLocation extends InlineQueryResult
     }
 
     /**
+     * @return float
+     */
+    public function getHorizontalAccuracy()
+    {
+        return $this->horizontal_accuracy;
+    }
+
+    /**
+     * @param float $horizontal_accuracy
+     *
+     * @return $this
+     */
+    public function setHorizontalAccuracy($horizontal_accuracy)
+    {
+        $this->horizontal_accuracy = $horizontal_accuracy;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getLivePeriod()
@@ -234,6 +277,46 @@ class InlineQueryResultLocation extends InlineQueryResult
     public function setLivePeriod($live_period)
     {
         $this->live_period = $live_period;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getHeading()
+    {
+        return $this->heading;
+    }
+
+    /**
+     * @param int $heading
+     *
+     * @return $this
+     */
+    public function setHeading($heading)
+    {
+        $this->heading = $heading;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getProximityAlertRadius()
+    {
+        return $this->proximity_alert_radius;
+    }
+
+    /**
+     * @param int $proximity_alert_radius
+     *
+     * @return $this
+     */
+    public function setProximityAlertRadius($proximity_alert_radius)
+    {
+        $this->proximity_alert_radius = $proximity_alert_radius;
 
         return $this;
     }
@@ -352,7 +435,10 @@ class InlineQueryResultLocation extends InlineQueryResult
         $this->checkVarAndSet('longitude');
         $this->checkVarAndSet('title');
 
-        $this->checkVarAndSet('live_period');
+        $this->checkVarAndSet('horizontal_accuracy', true);
+        $this->checkVarAndSet('live_period', true);
+        $this->checkVarAndSet('heading', true);
+        $this->checkVarAndSet('proximity_alert_radius', true);
         $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
         $this->checkVarAndSet('input_message_content', true, InputMessageContent::class);
         $this->checkVarAndSet('thumb_url', true);

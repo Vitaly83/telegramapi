@@ -57,6 +57,13 @@ class InputTextMessageContent extends InputMessageContent
     protected $parse_mode;
 
     /**
+     * Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+     *
+     * @var MessageEntity[]
+     */
+    protected $caption_entities;
+
+    /**
      * Optional. Disables link previews for links in the sent message
      *
      * @var boolean
@@ -104,6 +111,26 @@ class InputTextMessageContent extends InputMessageContent
     }
 
     /**
+     * @return MessageEntity[]
+     */
+    public function getCaptionEntities()
+    {
+        return $this->caption_entities;
+    }
+
+    /**
+     * @param MessageEntity[] $caption_entities
+     *
+     * @return $this
+     */
+    public function setCaptionEntities($caption_entities)
+    {
+        $this->caption_entities = $caption_entities;
+
+        return $this;
+    }
+
+    /**
      * @return bool
      */
     public function isDisableWebPagePreview()
@@ -134,6 +161,7 @@ class InputTextMessageContent extends InputMessageContent
         $this->checkVarAndSet('message_text');
 
         $this->checkVarAndSet('parse_mode', true);
+        $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
         $this->checkVarAndSet('disable_web_page_preview', true);
     }
 }

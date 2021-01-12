@@ -38,11 +38,15 @@ use Telegram\Type\InlineKeyboardMarkup;
 use Telegram\Type\InlineQueryResult;
 use Telegram\Type\InputFile;
 use Telegram\Type\InputMedia;
+use Telegram\Type\InputMediaAudio;
+use Telegram\Type\InputMediaDocument;
 use Telegram\Type\InputMediaPhoto;
 use Telegram\Type\InputMediaVideo;
 use Telegram\Type\LabeledPrice;
 use Telegram\Type\MaskPosition;
 use Telegram\Type\Message;
+use Telegram\Type\MessageEntity;
+use Telegram\Type\MessageId;
 use Telegram\Type\PassportElementError;
 use Telegram\Type\Poll;
 use Telegram\Type\ReplyKeyboardMarkup;
@@ -394,22 +398,25 @@ class API
      * @see https://core.telegram.org/bots/self-signed
      * @see https://core.telegram.org/bots/webhooks
      *
-     * @param string    $url             HTTPS url to send updates to. Use an empty string to remove webhook
-     *                                   integration
-     * @param InputFile $certificate     Optional. Upload your public key certificate so that the root certificate in
-     *                                   use can be checked. See our self-signed guide for details.
-     * @param integer   $max_connections Optional. Maximum allowed number of simultaneous HTTPS connections to the
-     *                                   webhook for update delivery, 1-100. Defaults to 40. Use lower values to limit
-     *                                   the load on your bot‘s server, and higher values to increase your bot’s
-     *                                   throughput.
-     * @param string[]  $allowed_updates Optional. A JSON-serialized list of the update types you want your bot to
-     *                                   receive. For example, specify [“message”, “edited_channel_post”,
-     *                                   “callback_query”] to only receive updates of these types. See Update for a
-     *                                   complete list of available update types. Specify an empty list to receive all
-     *                                   updates regardless of type (default). If not specified, the previous setting
-     *                                   will be used. Please note that this parameter doesn't affect updates created
-     *                                   before the call to the setWebhook, so unwanted updates may be received for a
-     *                                   short period of time.
+     * @param string    $url                  HTTPS url to send updates to. Use an empty string to remove webhook
+     *                                        integration
+     * @param InputFile $certificate          Optional. Upload your public key certificate so that the root certificate
+     *                                        in use can be checked. See our self-signed guide for details.
+     * @param string    $ip_address           Optional. The fixed IP address which will be used to send webhook
+     *                                        requests instead of the IP address resolved through DNS
+     * @param integer   $max_connections      Optional. Maximum allowed number of simultaneous HTTPS connections to the
+     *                                        webhook for update delivery, 1-100. Defaults to 40. Use lower values to
+     *                                        limit the load on your bot‘s server, and higher values to increase your
+     *                                        bot’s throughput.
+     * @param string[]  $allowed_updates      Optional. A JSON-serialized list of the update types you want your bot to
+     *                                        receive. For example, specify [“message”, “edited_channel_post”,
+     *                                        “callback_query”] to only receive updates of these types. See Update for
+     *                                        a complete list of available update types. Specify an empty list to
+     *                                        receive all updates regardless of type (default). If not specified, the
+     *                                        previous setting will be used. Please note that this parameter doesn't
+     *                                        affect updates created before the call to the setWebhook, so unwanted
+     *                                        updates may be received for a short period of time.
+     * @param boolean   $drop_pending_updates Optional. Pass True to drop all pending updates
      *
      * @return boolean
      * @throws Exception
@@ -417,30 +424,38 @@ class API
     public function setWebhook(
         $url,
         InputFile $certificate = self::DEFAULT_OPTIONAL_VALUE,
+        $ip_address = self::DEFAULT_OPTIONAL_VALUE,
         $max_connections = self::DEFAULT_OPTIONAL_VALUE,
-        array $allowed_updates = self::DEFAULT_OPTIONAL_VALUE
+        array $allowed_updates = self::DEFAULT_OPTIONAL_VALUE,
+        $drop_pending_updates = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['url'], ['certificate', 'max_connections', 'allowed_updates'], [Method::TYPE_BOOLEAN]),
+            new Method(
+                ['url'],
+                ['certificate', 'ip_address', 'max_connections', 'allowed_updates'],
+                [Method::TYPE_BOOLEAN]
+            ),
             func_get_args()
         );
     }
 
     /**
      * Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on
-     * success. Requires no parameters.
+     * success.
      *
      * @see https://core.telegram.org/bots/api#deletewebhook
+     *
+     * @param boolean $drop_pending_updates Optional. Pass True to drop all pending updates
      *
      * @return boolean
      * @throws Exception
      */
-    public function deleteWebhook()
+    public function deleteWebhook($drop_pending_updates = self::DEFAULT_OPTIONAL_VALUE)
     {
         return $this->call(
             __FUNCTION__,
-            new Method([], [], [Method::TYPE_BOOLEAN]),
+            new Method([], ['drop_pending_updates'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }
@@ -485,14 +500,18 @@ class API
      * Use this method to send text messages. On success, the sent Message is returned.
      *
      * @see https://core.telegram.org/bots/api#sendmessage
+     * @see https://core.telegram.org/bots/api#formatting-options
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id                  Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param string                                                                  $text                     Text of the message to be sent
-     * @param string                                                                  $parse_mode               Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in your bot's message.
-     * @param boolean                                                                 $disable_web_page_preview Optional. Disables link previews for links in this message
-     * @param boolean                                                                 $disable_notification     Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id      Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup             Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param string                                                                  $text                        Text of the message to be sent
+     * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $entities                    Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
+     * @param boolean                                                                 $disable_web_page_preview    Optional. Disables link previews for links in this message
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -501,9 +520,11 @@ class API
         $chat_id,
         $text,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_web_page_preview = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -512,9 +533,11 @@ class API
                 ['chat_id', 'text'],
                 [
                     'parse_mode',
+                    'entities',
                     'disable_web_page_preview',
                     'disable_notification',
                     'reply_to_message_id',
+                    'allow_sending_without_reply',
                     'reply_markup',
                 ],
                 [Message::class]
@@ -553,17 +576,66 @@ class API
     }
 
     /**
+     * Use this method to copy messages of any kind. The method is analogous to the method forwardMessages, but the
+     * copied message doesn't have a link to the original message. Returns the MessageId of the sent message on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#copymessage
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
+     *
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param integer|string                                                          $from_chat_id                Unique identifier for the chat where the original message was sent (or channel username in the format @channelusername)
+     * @param integer                                                                 $message_id                  Message identifier in the chat specified in from_chat_id
+     * @param string                                                                  $caption                     Optional. New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept
+     * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the new caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in the new caption, which can be specified instead of parse_mode
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     *
+     * @return MessageId
+     * @throws Exception
+     */
+    public function copyMessage(
+        $chat_id,
+        $from_chat_id,
+        $message_id,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'from_chat_id', 'message_id'],
+                ['caption', 'parse_mode', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [Message::class]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
      * Use this method to send photos. On success, the sent Message is returned.
      *
      * @see https://core.telegram.org/bots/api#sendphoto
+     * @see https://core.telegram.org/bots/api#formatting-options
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param InputFile|string                                                        $photo                Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data.
-     * @param string                                                                  $caption              Optional. Photo caption (may also be used when resending photos by file_id), 0-1024 characters
-     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $photo                       Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data.
+     * @param string                                                                  $caption                     Optional. Photo caption (may also be used when resending photos by file_id), 0-1024 characters
+     * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -573,15 +645,25 @@ class API
         $photo,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'photo'],
-                ['caption', 'parse_mode', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [
+                    'caption',
+                    'parse_mode',
+                    'caption_entities',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                    'reply_markup'
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -596,18 +678,22 @@ class API
      * For sending voice messages, use the sendVoice method instead.
      *
      * @see https://core.telegram.org/bots/api#sendaudio
+     * @see https://core.telegram.org/bots/api#formatting-options
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param InputFile|string                                                        $audio                Audio file to send. Pass a file_id as String to send an audio file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an audio file from the Internet, or upload a new one using multipart/form-data.
-     * @param string                                                                  $caption              Optional. Audio caption, 0-1024 characters
-     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
-     * @param integer                                                                 $duration             Optional. Duration of the audio in seconds
-     * @param string                                                                  $performer            Optional. Performer
-     * @param string                                                                  $title                Optional. Track name
-     * @param InputFile|string                                                        $thumb                Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $audio                       Audio file to send. Pass a file_id as String to send an audio file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an audio file from the Internet, or upload a new one using multipart/form-data.
+     * @param string                                                                  $caption                     Optional. Audio caption, 0-1024 characters
+     * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
+     * @param integer                                                                 $duration                    Optional. Duration of the audio in seconds
+     * @param string                                                                  $performer                   Optional. Performer
+     * @param string                                                                  $title                       Optional. Track name
+     * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -617,12 +703,14 @@ class API
         $audio,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $performer = self::DEFAULT_OPTIONAL_VALUE,
         $title = self::DEFAULT_OPTIONAL_VALUE,
         $thumb = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -632,12 +720,14 @@ class API
                 [
                     'caption',
                     'parse_mode',
+                    'caption_entities',
                     'duration',
                     'performer',
                     'title',
                     'thumb',
                     'disable_notification',
                     'reply_to_message_id',
+                    'allow_sending_without_reply',
                     'reply_markup',
                 ],
                 [Message::class]
@@ -651,15 +741,20 @@ class API
      * of any type of up to 50 MB in size, this limit may be changed in the future.
      *
      * @see https://core.telegram.org/bots/api#senddocument
+     * @see https://core.telegram.org/bots/api#formatting-options
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param InputFile|string                                                        $document             File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
-     * @param InputFile|string                                                        $thumb                Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
-     * @param string                                                                  $caption              Optional. Document caption (may also be used when resending documents by file_id), 0-1024 characters
-     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                        Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $document                       File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
+     * @param InputFile|string                                                        $thumb                          Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param string                                                                  $caption                        Optional. Document caption (may also be used when resending documents by file_id), 0-1024 characters
+     * @param string                                                                  $parse_mode                     Optional. Mode for parsing entities in the message caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities               Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+     * @param boolean                                                                 $disable_content_type_detection Optional. Disables automatic server-side content type detection for files uploaded using multipart/form-data
+     * @param boolean                                                                 $disable_notification           Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id            Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply    Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                   Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -670,15 +765,28 @@ class API
         $thumb = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_content_type_detection = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'document'],
-                ['thumb', 'caption', 'parse_mode', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [
+                    'thumb',
+                    'caption',
+                    'parse_mode',
+                    'caption_entities',
+                    'disable_content_type_detection',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                    'reply_markup'
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -691,20 +799,23 @@ class API
      * this limit may be changed in the future.
      *
      * @see https://core.telegram.org/bots/api#sendvideo
+     * @see https://core.telegram.org/bots/api#formatting-options
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param InputFile|string                                                        $video                Video to send. Pass a file_id as String to send a video that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a video from the Internet, or upload a new video using multipart/form-data.
-     * @param integer                                                                 $duration             Optional. Duration of sent video in seconds
-     * @param integer                                                                 $width                Optional. Video width
-     * @param integer                                                                 $height               Optional. Video height
-     * @param InputFile|string                                                        $thumb                Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
-     * @param string                                                                  $caption              Optional. Video caption (may also be used when resending videos by file_id), 0-1024 characters
-     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
-     * @param boolean                                                                 $supports_streaming   Optional. Pass True, if the uploaded video is suitable for streaming
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $video                       Video to send. Pass a file_id as String to send a video that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a video from the Internet, or upload a new video using multipart/form-data.
+     * @param integer                                                                 $duration                    Optional. Duration of sent video in seconds
+     * @param integer                                                                 $width                       Optional. Video width
+     * @param integer                                                                 $height                      Optional. Video height
+     * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param string                                                                  $caption                     Optional. Video caption (may also be used when resending videos by file_id), 0-1024 characters
+     * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
+     * @param boolean                                                                 $supports_streaming          Optional. Pass True, if the uploaded video is suitable for streaming
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -718,9 +829,11 @@ class API
         $thumb = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $supports_streaming = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -734,9 +847,11 @@ class API
                     'thumb',
                     'caption',
                     'parse_mode',
+                    'caption_entities',
                     'supports_streaming',
                     'disable_notification',
                     'reply_to_message_id',
+                    'allow_sending_without_reply',
                     'reply_markup',
                 ],
                 [Message::class]
@@ -751,18 +866,22 @@ class API
      * in the future.
      *
      * @see https://core.telegram.org/bots/api#sendanimation
+     * @see https://core.telegram.org/bots/api#formatting-options
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param InputFile|string                                                        $animation            Animation to send. Pass a file_id as String to send an animation that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an animation from the Internet, or upload a new animation using multipart/form-data.
-     * @param integer                                                                 $duration             Optional. Duration of sent animation in seconds
-     * @param integer                                                                 $width                Optional. Animation width
-     * @param integer                                                                 $height               Optional. Animation height
-     * @param InputFile|string                                                        $thumb                Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
-     * @param string                                                                  $caption              Optional. Animation caption (may also be used when resending animation by file_id), 0-1024 characters
-     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $animation                   Animation to send. Pass a file_id as String to send an animation that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an animation from the Internet, or upload a new animation using multipart/form-data.
+     * @param integer                                                                 $duration                    Optional. Duration of sent animation in seconds
+     * @param integer                                                                 $width                       Optional. Animation width
+     * @param integer                                                                 $height                      Optional. Animation height
+     * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param string                                                                  $caption                     Optional. Animation caption (may also be used when resending animation by file_id), 0-1024 characters
+     * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -776,8 +895,10 @@ class API
         $thumb = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -791,8 +912,10 @@ class API
                     'thumb',
                     'caption',
                     'parse_mode',
+                    'caption_entities',
                     'disable_notification',
                     'reply_to_message_id',
+                    'allow_sending_without_reply',
                     'reply_markup',
                 ],
                 [Message::class]
@@ -808,15 +931,19 @@ class API
      * MB in size, this limit may be changed in the future.
      *
      * @see https://core.telegram.org/bots/api#sendvoice
+     * @see https://core.telegram.org/bots/api#formatting-options
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param InputFile|string                                                        $voice                Audio file to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
-     * @param string                                                                  $caption              Optional. Voice message caption, 0-1024 characters
-     * @param string                                                                  $parse_mode           Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in the media caption.
-     * @param integer                                                                 $duration             Optional. Duration of the voice message in seconds
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $voice                       Audio file to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
+     * @param string                                                                  $caption                     Optional. Voice message caption, 0-1024 characters
+     * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
+     * @param integer                                                                 $duration                    Optional. Duration of the voice message in seconds
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -826,16 +953,27 @@ class API
         $voice,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'voice'],
-                ['caption', 'parse_mode', 'duration', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [
+                    'caption',
+                    'parse_mode',
+                    'caption_entities',
+                    'duration',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                    'reply_markup'
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -848,15 +986,17 @@ class API
      *
      * @see https://core.telegram.org/bots/api#sendvideonote
      * @see https://telegram.org/blog/video-messages-and-telescope
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param InputFile|string                                                        $video_note           Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. Sending video notes by a URL is currently unsupported
-     * @param integer                                                                 $duration             Optional. Duration of sent video in seconds
-     * @param integer                                                                 $length               Optional. Video width and height, i.e. diameter of the video message
-     * @param InputFile|string                                                        $thumb                Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $video_note                  Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. Sending video notes by a URL is currently unsupported
+     * @param integer                                                                 $duration                    Optional. Duration of sent video in seconds
+     * @param integer                                                                 $length                      Optional. Video width and height, i.e. diameter of the video message
+     * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -869,13 +1009,22 @@ class API
         $thumb = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'video_note'],
-                ['duration', 'length', 'thumb', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [
+                    'duration',
+                    'length',
+                    'thumb',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                    'reply_markup'
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -883,20 +1032,18 @@ class API
     }
 
     /**
-     * Use this method to send a group of photos or videos as an album. On success, an array of the sent Messages is
+     * Use this method to send a group of photos, videos, documents or audios as an album. Documents and audio files
+     * can be only group in an album with messages of the same type. On success, an array of Messages that were sent is
      * returned.
      *
      * @see https://core.telegram.org/bots/api#sendmediagroup
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                      $chat_id              Unique identifier for the target chat or
-     *                                                                  username of the target channel (in the format
-     *                                                                  @channelusername)
-     * @param InputMediaPhoto[]|InputMediaVideo[] $media                A JSON-serialized array describing photos and
-     *                                                                  videos to be sent, must include 2–10 items
-     * @param boolean                             $disable_notification Optional. Sends the messages silently. Users
-     *                                                                  will receive a notification with no sound.
-     * @param integer                             $reply_to_message_id  Optional. If the messages are a reply, ID of
-     *                                                                  the original message
+     * @param integer|string                                                             $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputMediaAudio[]|InputMediaDocument[]|InputMediaPhoto[]|InputMediaVideo[] $media                       A JSON-serialized array describing messages to be sent, must include 2-10 items
+     * @param boolean                                                                    $disable_notification        Optional. Sends the messages silently. Users will receive a notification with no sound.
+     * @param integer                                                                    $reply_to_message_id         Optional. If the messages are a reply, ID of the original message
+     * @param boolean                                                                    $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      *
      * @return Message[]
      * @throws Exception
@@ -905,13 +1052,14 @@ class API
         $chat_id,
         $media,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
-        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE
+        $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'media'],
-                ['disable_notification', 'reply_to_message_id'],
+                ['disable_notification', 'reply_to_message_id', 'allow_sending_without_reply'],
                 [Message::class],
                 true
             ),
@@ -923,14 +1071,19 @@ class API
      * Use this method to send point on the map. On success, the sent Message is returned.
      *
      * @see https://core.telegram.org/bots/api#sendlocation
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param float                                                                   $latitude             Latitude of the location
-     * @param float                                                                   $longitude            Longitude of the location
-     * @param integer                                                                 $live_period          Optional. Period in seconds for which the location will be updated (see Live Locations, should be between 60 and 86400.
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param float                                                                   $latitude                    Latitude of the location
+     * @param float                                                                   $longitude                   Longitude of the location
+     * @param float                                                                   $horizontal_accuracy	       Optional. The radius of uncertainty for the location, measured in meters; 0-1500
+     * @param integer                                                                 $live_period                 Optional. Period in seconds for which the location will be updated (see Live Locations, should be between 60 and 86400.
+     * @param integer                                                                 $heading                     Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
+     * @param integer                                                                 $proximity_alert_radius      Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -939,16 +1092,29 @@ class API
         $chat_id,
         $latitude,
         $longitude,
+        $horizontal_accuracy = self::DEFAULT_OPTIONAL_VALUE,
         $live_period = self::DEFAULT_OPTIONAL_VALUE,
+        $heading = self::DEFAULT_OPTIONAL_VALUE,
+        $proximity_alert_radius = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'latitude', 'longitude'],
-                ['live_period', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [
+                    'horizontal_accuracy',
+                    'live_period',
+                    'heading',
+                    'proximity_alert_radius',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                    'reply_markup'
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -957,21 +1123,30 @@ class API
 
     /**
      * Use this method to edit live location messages. A location can be edited until its live_period expires or
-     * editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message was sent
-     * by the bot, the edited Message is returned, otherwise True is returned.
+     * editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an
+     * inline message, the edited Message is returned, otherwise True is returned.
      *
      * @see https://core.telegram.org/bots/api#editmessagelivelocation
      *
-     * @param float                $latitude          Latitude of new location
-     * @param float                $longitude         Longitude of new location
-     * @param integer|string       $chat_id           Optional. Required if inline_message_id is not specified. Unique
-     *                                                identifier for the target chat or username of the target channel
-     *                                                (in the format @channelusername)
-     * @param integer              $message_id        Optional. Required if inline_message_id is not specified.
-     *                                                Identifier of the message to edit
-     * @param string               $inline_message_id Optional. Required if chat_id and message_id are not specified.
-     *                                                Identifier of the inline message
-     * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for a new inline keyboard.
+     * @param float                $latitude               Latitude of new location
+     * @param float                $longitude              Longitude of new location
+     * @param integer|string       $chat_id                Optional. Required if inline_message_id is not specified.
+     *                                                     Unique identifier for the target chat or username of the
+     *                                                     target channel
+     *                                                     (in the format @channelusername)
+     * @param integer              $message_id             Optional. Required if inline_message_id is not specified.
+     *                                                     Identifier of the message to edit
+     * @param string               $inline_message_id      Optional. Required if chat_id and message_id are not
+     *                                                     specified. Identifier of the inline message
+     * @param float                $horizontal_accuracy    Optional. The radius of uncertainty for the location,
+     *                                                     measured in meters; 0-1500
+     * @param integer              $heading                Optional. Direction in which the user is moving, in degrees.
+     *                                                     Must be between 1 and 360 if specified.
+     * @param integer              $proximity_alert_radius Optional. Maximum distance for proximity alerts about
+     *                                                     approaching another chat member, in meters. Must be between
+     *                                                     1 and 100000 if specified.
+     * @param InlineKeyboardMarkup $reply_markup           Optional. A JSON-serialized object for a new inline
+     *                                                     keyboard.
      *
      * @return Message|true
      * @throws Exception
@@ -982,13 +1157,24 @@ class API
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $horizontal_accuracy = self::DEFAULT_OPTIONAL_VALUE,
+        $heading = self::DEFAULT_OPTIONAL_VALUE,
+        $proximity_alert_radius = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['latitude', 'longitude'],
-                ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
+                [
+                    'chat_id',
+                    'message_id',
+                    'inline_message_id',
+                    'horizontal_accuracy',
+                    'heading',
+                    'proximity_alert_radius',
+                    'reply_markup'
+                ],
                 [Message::class, Method::TYPE_BOOLEAN]
             ),
             func_get_args()
@@ -1034,17 +1220,21 @@ class API
      * Use this method to send information about a venue. On success, the sent Message is returned.
      *
      * @see https://core.telegram.org/bots/api#sendvenue
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param float                                                                   $latitude             Latitude of the venue
-     * @param float                                                                   $longitude            Longitude of the venue
-     * @param string                                                                  $title                Name of the venue
-     * @param string                                                                  $address              Address of the venue
-     * @param string                                                                  $foursquare_id        Optional. Foursquare identifier of the venue
-     * @param string                                                                  $foursquare_type      Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param float                                                                   $latitude                    Latitude of the venue
+     * @param float                                                                   $longitude                   Longitude of the venue
+     * @param string                                                                  $title                       Name of the venue
+     * @param string                                                                  $address                     Address of the venue
+     * @param string                                                                  $foursquare_id               Optional. Foursquare identifier of the venue
+     * @param string                                                                  $foursquare_type             Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
+     * @param string                                                                  $google_place_id             Optional. Google Places identifier of the venue
+     * @param string                                                                  $google_place_type           Optional. Google Places type of the venue. (See supported types.)
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -1057,15 +1247,27 @@ class API
         $address,
         $foursquare_id = self::DEFAULT_OPTIONAL_VALUE,
         $foursquare_type = self::DEFAULT_OPTIONAL_VALUE,
+        $google_place_id = self::DEFAULT_OPTIONAL_VALUE,
+        $google_place_type = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'latitude', 'longitude', 'title', 'address'],
-                ['foursquare_id', 'foursquare_type', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [
+                    'foursquare_id',
+                    'foursquare_type',
+                    'google_place_id',
+                    'google_place_type',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                    'reply_markup'
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -1076,15 +1278,17 @@ class API
      * Use this method to send phone contacts. On success, the sent Message is returned.
      *
      * @see https://core.telegram.org/bots/api#sendcontact
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param string                                                                  $phone_number         Contact's phone number
-     * @param string                                                                  $first_name           Contact's first name
-     * @param string                                                                  $last_name            Optional. Contact's last name
-     * @param string                                                                  $vcard                Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param string                                                                  $phone_number                Contact's phone number
+     * @param string                                                                  $first_name                  Contact's first name
+     * @param string                                                                  $last_name                   Optional. Contact's last name
+     * @param string                                                                  $vcard                       Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -1097,13 +1301,21 @@ class API
         $vcard = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'phone_number', 'first_name'],
-                ['last_name', 'vcard', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [
+                    'last_name',
+                    'vcard',
+                    'disable_notification',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                    'reply_markup'
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -1114,22 +1326,26 @@ class API
      * Use this method to send a native poll. On success, the sent Message is returned.
      *
      * @see https://core.telegram.org/bots/api#sendpoll
+     * @see https://core.telegram.org/bots/api#formatting-options
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer                                                                 $chat_id                 Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param string                                                                  $question                Poll question, 1-255 characters
-     * @param string[]                                                                $options                 A JSON-serialized list of answer options, 2-10 strings 1-100 characters each
-     * @param boolean                                                                 $is_anonymous            Optional. True, if the poll needs to be anonymous, defaults to True
-     * @param string                                                                  $type                    Optional. Poll type, “quiz” or “regular”, defaults to “regular”
-     * @param boolean                                                                 $allows_multiple_answers Optional. True, if the poll allows multiple answers, ignored for polls in quiz mode, defaults to False
-     * @param integer                                                                 $correct_option_id       Optional. 0-based identifier of the correct answer option, required for polls in quiz mode
-     * @param string                                                                  $explanation             Optional. Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters with at most 2 line feeds after entities parsing
-     * @param string                                                                  $explanation_parse_mode  Optional. Mode for parsing entities in the explanation. See formatting options for more details.
-     * @param integer                                                                 $open_period             Optional. Amount of time in seconds the poll will be active after creation, 5-600. Can't be used together with close_date.
-     * @param integer                                                                 $close_date              Optional. Point in time (Unix timestamp) when the poll will be automatically closed. Must be at least 5 and no more than 600 seconds in the future. Can't be used together with open_period.
-     * @param boolean                                                                 $is_closed               Optional. Pass True, if the poll needs to be immediately closed. This can be useful for poll preview.
-     * @param boolean                                                                 $disable_notification    Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id     Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup            Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer                                                                 $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param string                                                                  $question                    Poll question, 1-300 characters
+     * @param string[]                                                                $options                     A JSON-serialized list of answer options, 2-10 strings 1-100 characters each
+     * @param boolean                                                                 $is_anonymous                Optional. True, if the poll needs to be anonymous, defaults to True
+     * @param string                                                                  $type                        Optional. Poll type, “quiz” or “regular”, defaults to “regular”
+     * @param boolean                                                                 $allows_multiple_answers     Optional. True, if the poll allows multiple answers, ignored for polls in quiz mode, defaults to False
+     * @param integer                                                                 $correct_option_id           Optional. 0-based identifier of the correct answer option, required for polls in quiz mode
+     * @param string                                                                  $explanation                 Optional. Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters with at most 2 line feeds after entities parsing
+     * @param string                                                                  $explanation_parse_mode      Optional. Mode for parsing entities in the message caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $explanation_entities        Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
+     * @param integer                                                                 $open_period                 Optional. Amount of time in seconds the poll will be active after creation, 5-600. Can't be used together with close_date.
+     * @param integer                                                                 $close_date                  Optional. Point in time (Unix timestamp) when the poll will be automatically closed. Must be at least 5 and no more than 600 seconds in the future. Can't be used together with open_period.
+     * @param boolean                                                                 $is_closed                   Optional. Pass True, if the poll needs to be immediately closed. This can be useful for poll preview.
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -1144,11 +1360,13 @@ class API
         $correct_option_id = self::DEFAULT_OPTIONAL_VALUE,
         $explanation = self::DEFAULT_OPTIONAL_VALUE,
         $explanation_parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $explanation_entities = self::DEFAULT_OPTIONAL_VALUE,
         $open_period = self::DEFAULT_OPTIONAL_VALUE,
         $close_date = self::DEFAULT_OPTIONAL_VALUE,
         $is_closed = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1162,11 +1380,13 @@ class API
                     'correct_option_id',
                     'explanation',
                     'explanation_parse_mode',
+                    'explanation_entities',
                     'open_period',
                     'close_date',
                     'is_closed',
                     'disable_notification',
                     'reply_to_message_id',
+                    'allow_sending_without_reply',
                     'reply_markup',
                 ],
                 [Message::class]
@@ -1180,12 +1400,14 @@ class API
      * returned.
      *
      * @see https://core.telegram.org/bots/api#senddice
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param string                                                                  $emoji                Emoji on which the dice throw animation is based. Currently, must be one of “🎲dice”, “🎯darts”, or “🏀basketball”. Dice can have values 1-6 for “dice🎲” and “darts🎯”, and values 1-5 for “🏀basketball”. Defauts to “🎲dice”
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id  Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param string                                                                  $emoji                       Emoji on which the dice throw animation is based. Currently, must be one of “🎲”, “🎯”, “🏀”, “⚽”, or “🎰”. Dice can have values 1-6 for “🎲” and “🎯”, values 1-5 for “🏀” and “⚽”, and values 1-64 for “🎰”. Defaults to “🎲”
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -1195,13 +1417,14 @@ class API
         $emoji = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id'],
-                ['emoji', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                ['emoji', 'disable_notification', 'reply_to_message_id', 'allow_sending_without_reply', 'reply_markup'],
                 [Message::class]
             ),
             func_get_args()
@@ -1321,22 +1544,25 @@ class API
     /**
      * Use this method to unban a previously kicked user in a supergroup or channel. The user will not return to the
      * group or channel automatically, but will be able to join via link, etc. The bot must be an administrator for
-     * this to work. Returns True on success.
+     * this to work. By default, this method guarantees that after the call the user is not a member of the chat, but
+     * will be able to join it. So if the user is a member of the chat they will also be removed from the chat. If you
+     * don't want this, use the parameter only_if_banned. Returns True on success.
      *
      * @see https://core.telegram.org/bots/api#unbanchatmember
      *
-     * @param integer|string $chat_id Unique identifier for the target group or username of the target supergroup or
-     *                                channel (in the format @username)
-     * @param integer        $user_id Unique identifier of the target user
+     * @param integer|string $chat_id        Unique identifier for the target group or username of the target
+     *                                       supergroup or channel (in the format @username)
+     * @param integer        $user_id        Unique identifier of the target user
+     * @param boolean        $only_if_banned Optional. Do nothing if the user is not banned
      *
      * @return bool
      * @throws Exception
      */
-    public function unbanChatMember($chat_id, $user_id)
+    public function unbanChatMember($chat_id, $user_id, $only_if_banned = self::DEFAULT_OPTIONAL_VALUE)
     {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id', 'user_id'], [], [Method::TYPE_BOOLEAN]),
+            new Method(['chat_id', 'user_id'], ['only_if_banned'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }
@@ -1382,6 +1608,8 @@ class API
      * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
      *                                             channel (in the format @channelusername)
      * @param integer        $user_id              Unique identifier of the target user
+     * @param boolean        $is_anonymous         Optional. Pass True, if the administrator's presence in the chat is
+     *                                             hidden
      * @param boolean        $can_change_info      Optional. Pass True, if the administrator can change chat title,
      *                                             photo and other settings
      * @param boolean        $can_post_messages    Optional. Pass True, if the administrator can create channel posts,
@@ -1407,6 +1635,7 @@ class API
     public function promoteChatMember(
         $chat_id,
         $user_id,
+        $is_anonymous = self::DEFAULT_OPTIONAL_VALUE,
         $can_change_info = self::DEFAULT_OPTIONAL_VALUE,
         $can_post_messages = self::DEFAULT_OPTIONAL_VALUE,
         $can_edit_messages = self::DEFAULT_OPTIONAL_VALUE,
@@ -1421,6 +1650,7 @@ class API
             new Method(
                 ['chat_id', 'user_id'],
                 [
+                    'is_anonymous',
                     'can_change_info',
                     'can_post_messages',
                     'can_edit_messages',
@@ -1624,11 +1854,35 @@ class API
     }
 
     /**
-     * Use this method to unpin a message in a group, a supergroup, or a channel. The bot must be an administrator in
-     * the chat for this to work and must have the ‘can_pin_messages’ admin right in the supergroup or
-     * ‘can_edit_messages’ admin right in the channel. Returns True on success.
+     * Use this method to remove a message from the list of pinned messages in a chat. If the chat is not a private
+     * chat, the bot must be an administrator in the chat for this to work and must have the 'can_pin_messages' admin
+     * right in a supergroup or 'can_edit_messages' admin right in a channel. Returns True on success.
      *
      * @see https://core.telegram.org/bots/api#unpinchatmessage
+     *
+     * @param integer|string $chat_id    Unique identifier for the target chat or username of the target channel (in
+     *                                   the format @channelusername)
+     * @param integer        $message_id Optional. Identifier of a message to unpin. If not specified, the most recent
+     *                                   pinned message (by sending date) will be unpinned.
+     *
+     * @return bool
+     * @throws Exception
+     */
+    public function unpinChatMessage($chat_id, $message_id = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['chat_id'], ['message_id'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to clear the list of pinned messages in a chat. If the chat is not a private chat, the bot must
+     * be an administrator in the chat for this to work and must have the 'can_pin_messages' admin right in a
+     * supergroup or 'can_edit_messages' admin right in a channel. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#unpinallchatmessages
      *
      * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
      *                                format @channelusername)
@@ -1636,8 +1890,7 @@ class API
      * @return bool
      * @throws Exception
      */
-    public function unpinChatMessage($chat_id)
-    {
+    public function unpinAllChatMessages($chat_id) {
         return $this->call(
             __FUNCTION__,
             new Method(['chat_id'], [], [Method::TYPE_BOOLEAN]),
@@ -1887,8 +2140,10 @@ class API
      * Message is returned, otherwise True is returned.
      *
      * @see https://core.telegram.org/bots/api#editmessagetext
+     * @see https://core.telegram.org/bots/api#formatting-options
      *
-     * @param string               $text                     New text of the message
+     * @param string               $text                     New text of the message, 1-4096 characters after entities
+     *                                                       parsing
      * @param integer|string       $chat_id                  Optional. Required if inline_message_id is not specified.
      *                                                       Unique identifier for the target chat or username of the
      *                                                       target channel (in the format @channelusername)
@@ -1896,9 +2151,10 @@ class API
      *                                                       Identifier of the message to edit
      * @param string               $inline_message_id        Optional. Required if chat_id and message_id are not
      *                                                       specified. Identifier of the inline message
-     * @param string               $parse_mode               Optional. Send Markdown or HTML, if you want Telegram apps
-     *                                                       to show bold, italic, fixed-width text or inline URLs in
-     *                                                       your bot's message.
+     * @param string               $parse_mode               Optional. Mode for parsing entities in the message text. See
+     *                                                       formatting options for more details.
+     * @param MessageEntity[]      $entities                 Optional. List of special entities that appear in message
+     *                                                       text, which can be specified instead of parse_mode
      * @param boolean              $disable_web_page_preview Optional. Disables link previews for links in this message
      * @param InlineKeyboardMarkup $reply_markup             Optional. A JSON-serialized object for an inline keyboard.
      *
@@ -1911,6 +2167,7 @@ class API
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_web_page_preview = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1923,6 +2180,7 @@ class API
                     'message_id',
                     'inline_message_id',
                     'parse_mode',
+                    'entities',
                     'disable_web_page_preview',
                     'reply_markup',
                 ],
@@ -1937,6 +2195,7 @@ class API
      * Message is returned, otherwise True is returned.
      *
      * @see https://core.telegram.org/bots/api#editmessagecaption
+     * @see https://core.telegram.org/bots/api#formatting-options
      *
      * @param integer|string       $chat_id           Optional. Required if inline_message_id is not specified. Unique
      *                                                identifier for the target chat or username of the target channel
@@ -1946,9 +2205,10 @@ class API
      * @param string               $inline_message_id Optional. Required if chat_id and message_id are not specified.
      *                                                Identifier of the inline message
      * @param string               $caption           Optional. New caption of the message
-     * @param string               $parse_mode        Optional. Send Markdown or HTML, if you want Telegram apps to
-     *                                                show bold, italic, fixed-width text or inline URLs in the media
-     *                                                caption.
+     * @param string               $parse_mode        Optional. Mode for parsing entities in the message caption. See
+     *                                                formatting options for more details.
+     * @param MessageEntity[]      $caption_entities  Optional. List of special entities that appear in message text,
+     *                                                which can be specified instead of parse_mode
      * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for an inline keyboard.
      *
      * @return Message|true
@@ -1960,13 +2220,22 @@ class API
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 [],
-                ['chat_id', 'message_id', 'inline_message_id', 'caption', 'parse_mode', 'reply_markup'],
+                [
+                    'chat_id',
+                    'message_id',
+                    'inline_message_id',
+                    'caption',
+                    'parse_mode',
+                    'caption_entities',
+                    'reply_markup'
+                ],
                 [Message::class, Method::TYPE_BOOLEAN]
             ),
             func_get_args()
@@ -2109,12 +2378,14 @@ class API
      * Use this method to send static .WEBP or animated .TGS stickers. On success, the sent Message is returned.
      *
      * @see https://core.telegram.org/bots/api#sendsticker
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id              Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param InputFile|string                                                        $sticker              Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .webp file from the Internet, or upload a new one using multipart/form-data.
-     * @param boolean                                                                 $disable_notification Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param integer                                                                 $reply_to_message_id 	Optional. If the message is a reply, ID of the original message
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup         Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $sticker                     Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .webp file from the Internet, or upload a new one using multipart/form-data.
+     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param integer                                                                 $reply_to_message_id 	       Optional. If the message is a reply, ID of the original message
+     * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -2124,13 +2395,14 @@ class API
         $sticker,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'sticker'],
-                ['disable_notification', 'reply_to_message_id', 'reply_markup'],
+                ['disable_notification', 'reply_to_message_id', 'allow_sending_without_reply', 'reply_markup'],
                 [Message::class]
             ),
             func_get_args()
@@ -2434,6 +2706,7 @@ class API
      * Use this method to send invoices. On success, the sent Message is returned.
      *
      * @see https://core.telegram.org/bots/api#sendinvoice
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
      * @param integer              $chat_id                       Unique identifier for the target private chat
      * @param string               $title                         Product name, 1-32 characters
@@ -2478,6 +2751,8 @@ class API
      *                                                            receive a notification with no sound.
      * @param integer              $reply_to_message_id           Optional. If the message is a reply, ID of the
      *                                                            original message
+     * @param boolean              $allow_sending_without_reply   Optional. Pass True, if the message should be sent
+     *                                                            even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup $reply_markup                  Optional. A JSON-serialized object for an inline
      *                                                            keyboard. If empty, one 'Pay total price' button will
      *                                                            be shown. If not empty, the first button must be a
@@ -2509,6 +2784,7 @@ class API
         $is_flexible = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -2539,6 +2815,7 @@ class API
                     'is_flexible',
                     'disable_notification',
                     'reply_to_message_id',
+                    'allow_sending_without_reply',
                     'reply_markup',
                 ],
                 [Message::class]
@@ -2675,17 +2952,21 @@ class API
      * Use this method to send a game. On success, the sent Message is returned.
      *
      * @see https://core.telegram.org/bots/api#sendgame
+     * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer              $chat_id              Unique identifier for the target chat
-     * @param string               $game_short_name      Short name of the game, serves as the unique identifier for
-     *                                                   the game. Set up your games via Botfather.
-     * @param boolean              $disable_notification Optional. Sends the message silently. Users will receive a
-     *                                                   notification with no sound.
-     * @param integer              $reply_to_message_id  Optional. If the message is a reply, ID of the original
-     *                                                   message
-     * @param InlineKeyboardMarkup $reply_markup         Optional. A JSON-serialized object for an inline keyboard. If
-     *                                                   empty, one ‘Play game_title’ button will be shown. If not
-     *                                                   empty, the first button must launch the game.
+     * @param integer              $chat_id                     Unique identifier for the target chat
+     * @param string               $game_short_name             Short name of the game, serves as the unique identifier
+     *                                                          for the game. Set up your games via Botfather.
+     * @param boolean              $disable_notification        Optional. Sends the message silently. Users will
+     *                                                          receive a notification with no sound.
+     * @param integer              $reply_to_message_id         Optional. If the message is a reply, ID of the original
+     *                                                          message
+     * @param boolean              $allow_sending_without_reply Optional. Pass True, if the message should be sent even
+     *                                                          if the specified replied-to message is not found
+     * @param InlineKeyboardMarkup $reply_markup                Optional. A JSON-serialized object for an inline
+     *                                                          keyboard. If empty, one ‘Play game_title’ button will
+     *                                                          be shown. If not empty, the first button must launch
+     *                                                          the game.
      *
      * @return Message
      * @throws Exception
@@ -2695,13 +2976,14 @@ class API
         $game_short_name,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'game_short_name'],
-                ['disable_notification', 'reply_to_message_id', 'reply_markup'],
+                ['disable_notification', 'reply_to_message_id', 'allow_sending_without_reply', 'reply_markup'],
                 [Message::class]
             ),
             func_get_args()

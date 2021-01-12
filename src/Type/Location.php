@@ -51,6 +51,36 @@ class Location extends Generic
     protected $latitude;
 
     /**
+     * Optional. The radius of uncertainty for the location, measured in meters; 0-1500
+     *
+     * @var float
+     */
+    protected $horizontal_accuracy;
+
+    /**
+     * Optional. Time relative to the message sending date, during which the location can be updated, in seconds. For
+     * active live locations only.
+     *
+     * @var integer
+     */
+    protected $live_period;
+
+    /**
+     * Optional. The direction in which user is moving, in degrees; 1-360. For active live locations only.
+     *
+     * @var integer
+     */
+    protected $heading;
+
+    /**
+     * Optional. Maximum distance for proximity alerts about approaching another chat member, in meters. For sent live
+     * locations only.
+     *
+     * @var integer
+     */
+    protected $proximity_alert_radius;
+
+    /**
      * @return float
      */
     public function getLongitude()
@@ -91,6 +121,86 @@ class Location extends Generic
     }
 
     /**
+     * @return float
+     */
+    public function getHorizontalAccuracy()
+    {
+        return $this->horizontal_accuracy;
+    }
+
+    /**
+     * @param float $horizontal_accuracy
+     *
+     * @return $this
+     */
+    public function setHorizontalAccuracy($horizontal_accuracy)
+    {
+        $this->horizontal_accuracy = $horizontal_accuracy;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getLivePeriod()
+    {
+        return $this->live_period;
+    }
+
+    /**
+     * @param int $live_period
+     *
+     * @return $this
+     */
+    public function setLivePeriod($live_period)
+    {
+        $this->live_period = $live_period;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getHeading()
+    {
+        return $this->heading;
+    }
+
+    /**
+     * @param int $heading
+     *
+     * @return $this
+     */
+    public function setHeading($heading)
+    {
+        $this->heading = $heading;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getProximityAlertRadius()
+    {
+        return $this->proximity_alert_radius;
+    }
+
+    /**
+     * @param int $proximity_alert_radius
+     *
+     * @return $this
+     */
+    public function setProximityAlertRadius($proximity_alert_radius)
+    {
+        $this->proximity_alert_radius = $proximity_alert_radius;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -100,5 +210,10 @@ class Location extends Generic
     {
         $this->checkVarAndSet('longitude');
         $this->checkVarAndSet('latitude');
+
+        $this->checkVarAndSet('horizontal_accuracy', true);
+        $this->checkVarAndSet('live_period', true);
+        $this->checkVarAndSet('heading', true);
+        $this->checkVarAndSet('proximity_alert_radius', true);
     }
 }

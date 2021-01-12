@@ -74,6 +74,13 @@ class InputMediaPhoto extends InputMedia
     protected $parse_mode;
 
     /**
+     * Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+     *
+     * @var MessageEntity[]
+     */
+    protected $caption_entities;
+
+    /**
      * @return string
      */
     public function getType()
@@ -154,6 +161,26 @@ class InputMediaPhoto extends InputMedia
     }
 
     /**
+     * @return MessageEntity[]
+     */
+    public function getCaptionEntities()
+    {
+        return $this->caption_entities;
+    }
+
+    /**
+     * @param MessageEntity[] $caption_entities
+     *
+     * @return $this
+     */
+    public function setCaptionEntities($caption_entities)
+    {
+        $this->caption_entities = $caption_entities;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -166,5 +193,6 @@ class InputMediaPhoto extends InputMedia
 
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);
+        $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
     }
 }

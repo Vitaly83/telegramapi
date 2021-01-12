@@ -87,6 +87,13 @@ class InputMediaAnimation extends InputMedia
     protected $parse_mode;
 
     /**
+     * Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+     *
+     * @var MessageEntity[]
+     */
+    protected $caption_entities;
+
+    /**
      * Optional. Animation width
      *
      * @var integer
@@ -196,6 +203,26 @@ class InputMediaAnimation extends InputMedia
     }
 
     /**
+     * @return MessageEntity[]
+     */
+    public function getCaptionEntities()
+    {
+        return $this->caption_entities;
+    }
+
+    /**
+     * @param MessageEntity[] $caption_entities
+     *
+     * @return $this
+     */
+    public function setCaptionEntities($caption_entities)
+    {
+        $this->caption_entities = $caption_entities;
+
+        return $this;
+    }
+
+    /**
      * @param string $parse_mode
      *
      * @return $this
@@ -287,6 +314,7 @@ class InputMediaAnimation extends InputMedia
         });
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);
+        $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
         $this->checkVarAndSet('width', true);
         $this->checkVarAndSet('height', true);
         $this->checkVarAndSet('duration', true);

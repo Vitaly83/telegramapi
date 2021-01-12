@@ -81,6 +81,22 @@ class InputVenueMessageContent extends InputMessageContent
     protected $foursquare_type;
 
     /**
+     * Optional. Google Places identifier of the venue
+     *
+     * @var string
+     */
+    protected $google_place_id;
+
+    /**
+     * Optional. Google Places type of the venue. (See supported types.)
+     *
+     * @see https://developers.google.com/places/web-service/supported_types
+     *
+     * @var string
+     */
+    protected $google_place_type;
+
+    /**
      * @return float
      */
     public function getLatitude()
@@ -201,6 +217,46 @@ class InputVenueMessageContent extends InputMessageContent
     }
 
     /**
+     * @return string
+     */
+    public function getGooglePlaceId()
+    {
+        return $this->google_place_id;
+    }
+
+    /**
+     * @param string $google_place_id
+     *
+     * @return $this
+     */
+    public function setGooglePlaceId($google_place_id)
+    {
+        $this->google_place_id = $google_place_id;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getGooglePlaceType()
+    {
+        return $this->google_place_type;
+    }
+
+    /**
+     * @param string $google_place_type
+     *
+     * @return $this
+     */
+    public function setGooglePlaceType($google_place_type)
+    {
+        $this->google_place_type = $google_place_type;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -215,5 +271,7 @@ class InputVenueMessageContent extends InputMessageContent
 
         $this->checkVarAndSet('foursquare_id', true);
         $this->checkVarAndSet('foursquare_type', true);
+        $this->checkVarAndSet('google_place_id', true);
+        $this->checkVarAndSet('google_place_type', true);
     }
 }

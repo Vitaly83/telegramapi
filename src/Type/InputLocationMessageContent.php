@@ -52,11 +52,34 @@ class InputLocationMessageContent extends InputMessageContent
     protected $longitude;
 
     /**
+     * Optional. The radius of uncertainty for the location, measured in meters; 0-1500
+     *
+     * @var float
+     */
+    protected $horizontal_accuracy;
+
+    /**
      * Optional. Period in seconds for which the location can be updated, should be between 60 and 86400.
      *
      * @var integer
      */
     protected $live_period;
+
+    /**
+     * Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if
+     * specified.
+     *
+     * @var integer
+     */
+    protected $heading;
+
+    /**
+     * Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in
+     * meters. Must be between 1 and 100000 if specified.
+     *
+     * @var integer
+     */
+    protected $proximity_alert_radius;
 
     /**
      * @return float
@@ -99,6 +122,26 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
+     * @return float
+     */
+    public function getHorizontalAccuracy()
+    {
+        return $this->horizontal_accuracy;
+    }
+
+    /**
+     * @param float $horizontal_accuracy
+     *
+     * @return $this
+     */
+    public function setHorizontalAccuracy($horizontal_accuracy)
+    {
+        $this->horizontal_accuracy = $horizontal_accuracy;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getLivePeriod()
@@ -119,6 +162,46 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
+     * @return int
+     */
+    public function getHeading()
+    {
+        return $this->heading;
+    }
+
+    /**
+     * @param int $heading
+     *
+     * @return $this
+     */
+    public function setHeading($heading)
+    {
+        $this->heading = $heading;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getProximityAlertRadius()
+    {
+        return $this->proximity_alert_radius;
+    }
+
+    /**
+     * @param int $proximity_alert_radius
+     *
+     * @return $this
+     */
+    public function setProximityAlertRadius($proximity_alert_radius)
+    {
+        $this->proximity_alert_radius = $proximity_alert_radius;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -129,6 +212,9 @@ class InputLocationMessageContent extends InputMessageContent
         $this->checkVarAndSet('latitude');
         $this->checkVarAndSet('longitude');
 
+        $this->checkVarAndSet('horizontal_accuracy', true);
         $this->checkVarAndSet('live_period', true);
+        $this->checkVarAndSet('heading', true);
+        $this->checkVarAndSet('proximity_alert_radius', true);
     }
 }

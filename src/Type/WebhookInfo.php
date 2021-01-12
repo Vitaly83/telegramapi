@@ -58,6 +58,13 @@ class WebhookInfo extends Generic
     protected $pending_update_count;
 
     /**
+     * Optional. Currently used webhook IP address
+     *
+     * @var string
+     */
+    protected $ip_address;
+
+    /**
      * Optional. Unix time for the most recent error that happened when trying to deliver an update via webhook
      *
      * @var integer
@@ -142,6 +149,26 @@ class WebhookInfo extends Generic
     public function setPendingUpdateCount($pending_update_count)
     {
         $this->pending_update_count = $pending_update_count;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getIpAddress()
+    {
+        return $this->ip_address;
+    }
+
+    /**
+     * @param string $ip_address
+     *
+     * @return $this
+     */
+    public function setIpAddress($ip_address)
+    {
+        $this->ip_address = $ip_address;
 
         return $this;
     }

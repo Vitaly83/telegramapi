@@ -73,6 +73,13 @@ class Audio extends Generic
     protected $title;
 
     /**
+     * Optional. Original filename as defined by sender
+     *
+     * @var string
+     */
+    protected $file_name;
+
+    /**
      * Optional. MIME type of the file as defined by sender
      *
      * @var string
@@ -196,6 +203,26 @@ class Audio extends Generic
     /**
      * @return string
      */
+    public function getFileName()
+    {
+        return $this->file_name;
+    }
+
+    /**
+     * @param string $file_name
+     *
+     * @return $this
+     */
+    public function setFileName($file_name)
+    {
+        $this->file_name = $file_name;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
     public function getMimeType()
     {
         return $this->mime_type;
@@ -267,6 +294,7 @@ class Audio extends Generic
 
         $this->checkVarAndSet('performer', true);
         $this->checkVarAndSet('title', true);
+        $this->checkVarAndSet('file_name', true);
         $this->checkVarAndSet('mime_type', true);
         $this->checkVarAndSet('file_size', true);
         $this->checkVarAndSet('thumb', true, PhotoSize::class);

@@ -86,6 +86,13 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult
     protected $parse_mode;
 
     /**
+     * Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+     *
+     * @var MessageEntity[]
+     */
+    protected $caption_entities;
+
+    /**
      * Optional. Inline keyboard attached to the message
      *
      * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
@@ -224,6 +231,26 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult
     }
 
     /**
+     * @return MessageEntity[]
+     */
+    public function getCaptionEntities()
+    {
+        return $this->caption_entities;
+    }
+
+    /**
+     * @param MessageEntity[] $caption_entities
+     *
+     * @return $this
+     */
+    public function setCaptionEntities($caption_entities)
+    {
+        $this->caption_entities = $caption_entities;
+
+        return $this;
+    }
+
+    /**
      * @return InlineKeyboardMarkup
      */
     public function getReplyMarkup()
@@ -278,6 +305,7 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult
         $this->checkVarAndSet('title', true);
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);
+        $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
         $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
         $this->checkVarAndSet('input_message_content', true, InputMessageContent::class);
     }

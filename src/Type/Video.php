@@ -25,6 +25,7 @@
 
 namespace Telegram\Type;
 
+use stdClass;
 use Telegram\Exception;
 
 /**
@@ -78,6 +79,13 @@ class Video extends Generic
      * @var PhotoSize
      */
     protected $thumb;
+
+    /**
+     * Optional. Original filename as defined by sender
+     *
+     * @var string
+     */
+    protected $file_name;
 
     /**
      * Optional. Mime type of a file as defined by sender
@@ -214,6 +222,26 @@ class Video extends Generic
     }
 
     /**
+     * @return stdClass
+     */
+    public function getData()
+    {
+        return $this->_data;
+    }
+
+    /**
+     * @param stdClass $data
+     *
+     * @return $this
+     */
+    public function setData($data)
+    {
+        $this->_data = $data;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getMimeType()
@@ -268,6 +296,7 @@ class Video extends Generic
         $this->checkVarAndSet('duration');
 
         $this->checkVarAndSet('thumb', true, PhotoSize::class);
+        $this->checkVarAndSet('file_name', true);
         $this->checkVarAndSet('mime_type', true);
         $this->checkVarAndSet('file_size', true);
     }

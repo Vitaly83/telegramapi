@@ -87,6 +87,13 @@ class InputMediaAudio extends InputMedia
     protected $parse_mode;
 
     /**
+     * Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+     *
+     * @var MessageEntity[]
+     */
+    protected $caption_entities;
+
+    /**
      * Optional. Duration of the audio in seconds
      *
      * @var integer
@@ -208,6 +215,26 @@ class InputMediaAudio extends InputMedia
     }
 
     /**
+     * @return MessageEntity[]
+     */
+    public function getCaptionEntities()
+    {
+        return $this->caption_entities;
+    }
+
+    /**
+     * @param MessageEntity[] $caption_entities
+     *
+     * @return $this
+     */
+    public function setCaptionEntities($caption_entities)
+    {
+        $this->caption_entities = $caption_entities;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getDuration()
@@ -287,6 +314,7 @@ class InputMediaAudio extends InputMedia
         });
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);
+        $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
         $this->checkVarAndSet('duration', true);
         $this->checkVarAndSet('performer', true);
         $this->checkVarAndSet('title', true);

@@ -49,6 +49,15 @@ class Message extends Generic
     protected $from;
 
     /**
+     * Optional. Sender of the message, sent on behalf of a chat. The channel itself for channel messages. The
+     * supergroup itself for messages from anonymous group administrators. The linked channel for messages
+     * automatically forwarded to the discussion group
+     *
+     * @var Chat
+     */
+    protected $sender_chat;
+
+    /**
      * Date the message was sent in Unix time
      *
      * @var integer
@@ -156,12 +165,12 @@ class Message extends Generic
     protected $entities;
 
     /**
-     * Optional. For messages with a caption, special entities like usernames, URLs, bot commands, etc. that appear in
-     * the caption
+     * Optional. Message is an animation, information about the animation. For backward compatibility, when this field
+     * is set, the document field will also be set
      *
-     * @var MessageEntity[]
+     * @var Animation
      */
-    protected $caption_entities;
+    protected $animation;
 
     /**
      * Optional. Message is an audio file, information about the file
@@ -176,23 +185,6 @@ class Message extends Generic
      * @var Document
      */
     protected $document;
-
-    /**
-     * Optional. Message is an animation, information about the animation. For backward compatibility, when this field
-     * is set, the document field will also be set
-     *
-     * @var Animation
-     */
-    protected $animation;
-
-    /**
-     * Optional. Message is a game, information about the game.
-     *
-     * @see https://core.telegram.org/bots/api#games
-     *
-     * @var Game
-     */
-    protected $game;
 
     /**
      * Optional. Message is a photo, available sizes of the photo
@@ -216,18 +208,18 @@ class Message extends Generic
     protected $video;
 
     /**
-     * Optional. Message is a voice message, information about the file
-     *
-     * @var Voice
-     */
-    protected $voice;
-
-    /**
      * Optional. Message is a video note, information about the video message
      *
      * @var VideoNote
      */
     protected $video_note;
+
+    /**
+     * Optional. Message is a voice message, information about the file
+     *
+     * @var Voice
+     */
+    protected $voice;
 
     /**
      * Optional. Caption for the animation, audio, document, photo, video or voice, 0-1024 characters
@@ -237,6 +229,14 @@ class Message extends Generic
     protected $caption;
 
     /**
+     * Optional. For messages with a caption, special entities like usernames, URLs, bot commands, etc. that appear in
+     * the caption
+     *
+     * @var MessageEntity[]
+     */
+    protected $caption_entities;
+
+    /**
      * Optional. Message is a shared contact, information about the contact
      *
      * @var Contact
@@ -244,18 +244,20 @@ class Message extends Generic
     protected $contact;
 
     /**
-     * Optional. Message is a shared location, information about the location
+     * Optional. Message is a dice with random value from 1 to 6
      *
-     * @var Location
+     * @var Dice
      */
-    protected $location;
+    protected $dice;
 
     /**
-     * Optional. Message is a venue, information about the venue
+     * Optional. Message is a game, information about the game.
      *
-     * @var Venue
+     * @see https://core.telegram.org/bots/api#games
+     *
+     * @var Game
      */
-    protected $venue;
+    protected $game;
 
     /**
      * Optional. Message is a native poll, information about the poll
@@ -265,11 +267,18 @@ class Message extends Generic
     protected $poll;
 
     /**
-     * Optional. Message is a dice with random value from 1 to 6
+     * Optional. Message is a venue, information about the venue
      *
-     * @var Dice
+     * @var Venue
      */
-    protected $dice;
+    protected $venue;
+
+    /**
+     * Optional. Message is a shared location, information about the location
+     *
+     * @var Location
+     */
+    protected $location;
 
     /**
      * Optional. New members that were added to the group or supergroup and information about them (the bot itself may
@@ -395,6 +404,14 @@ class Message extends Generic
     protected $passport_data;
 
     /**
+     * Optional. Service message. A user in the chat triggered another user's proximity alert while sharing Live
+     * Location.
+     *
+     * @var ProximityAlertTriggered
+     */
+    protected $proximity_alert_triggered;
+
+    /**
      * Optional. Inline keyboard attached to the message. "login_url" buttons are represented as ordinary "url" buttons.
      *
      * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
@@ -439,6 +456,26 @@ class Message extends Generic
     public function setFrom($from)
     {
         $this->from = $from;
+
+        return $this;
+    }
+
+    /**
+     * @return Chat
+     */
+    public function getSenderChat()
+    {
+        return $this->sender_chat;
+    }
+
+    /**
+     * @param Chat $sender_chat
+     *
+     * @return $this
+     */
+    public function setSenderChat($sender_chat)
+    {
+        $this->sender_chat = $sender_chat;
 
         return $this;
     }
@@ -604,7 +641,7 @@ class Message extends Generic
     }
 
     /**
-     * @return Message
+     * @return $this
      */
     public function getReplyToMessage()
     {
@@ -724,7 +761,7 @@ class Message extends Generic
     }
 
     /**
-     * @return MessageEntity[]
+     * @return $thisEntity[]
      */
     public function getEntities()
     {
@@ -744,21 +781,21 @@ class Message extends Generic
     }
 
     /**
-     * @return MessageEntity[]
+     * @return Animation
      */
-    public function getCaptionEntities()
+    public function getAnimation()
     {
-        return $this->caption_entities;
+        return $this->animation;
     }
 
     /**
-     * @param MessageEntity[] $caption_entities
+     * @param Animation $animation
      *
      * @return $this
      */
-    public function setCaptionEntities($caption_entities)
+    public function setAnimation($animation)
     {
-        $this->caption_entities = $caption_entities;
+        $this->animation = $animation;
 
         return $this;
     }
@@ -799,46 +836,6 @@ class Message extends Generic
     public function setDocument($document)
     {
         $this->document = $document;
-
-        return $this;
-    }
-
-    /**
-     * @return Animation
-     */
-    public function getAnimation()
-    {
-        return $this->animation;
-    }
-
-    /**
-     * @param Animation $animation
-     *
-     * @return $this
-     */
-    public function setAnimation($animation)
-    {
-        $this->animation = $animation;
-
-        return $this;
-    }
-
-    /**
-     * @return Game
-     */
-    public function getGame()
-    {
-        return $this->game;
-    }
-
-    /**
-     * @param Game $game
-     *
-     * @return $this
-     */
-    public function setGame($game)
-    {
-        $this->game = $game;
 
         return $this;
     }
@@ -904,26 +901,6 @@ class Message extends Generic
     }
 
     /**
-     * @return Voice
-     */
-    public function getVoice()
-    {
-        return $this->voice;
-    }
-
-    /**
-     * @param Voice $voice
-     *
-     * @return $this
-     */
-    public function setVoice($voice)
-    {
-        $this->voice = $voice;
-
-        return $this;
-    }
-
-    /**
      * @return VideoNote
      */
     public function getVideoNote()
@@ -939,6 +916,26 @@ class Message extends Generic
     public function setVideoNote($video_note)
     {
         $this->video_note = $video_note;
+
+        return $this;
+    }
+
+    /**
+     * @return Voice
+     */
+    public function getVoice()
+    {
+        return $this->voice;
+    }
+
+    /**
+     * @param Voice $voice
+     *
+     * @return $this
+     */
+    public function setVoice($voice)
+    {
+        $this->voice = $voice;
 
         return $this;
     }
@@ -964,6 +961,26 @@ class Message extends Generic
     }
 
     /**
+     * @return $thisEntity[]
+     */
+    public function getCaptionEntities()
+    {
+        return $this->caption_entities;
+    }
+
+    /**
+     * @param MessageEntity[] $caption_entities
+     *
+     * @return $this
+     */
+    public function setCaptionEntities($caption_entities)
+    {
+        $this->caption_entities = $caption_entities;
+
+        return $this;
+    }
+
+    /**
      * @return Contact
      */
     public function getContact()
@@ -984,41 +1001,41 @@ class Message extends Generic
     }
 
     /**
-     * @return Location
+     * @return Dice
      */
-    public function getLocation()
+    public function getDice()
     {
-        return $this->location;
+        return $this->dice;
     }
 
     /**
-     * @param Location $location
+     * @param Dice $dice
      *
      * @return $this
      */
-    public function setLocation($location)
+    public function setDice($dice)
     {
-        $this->location = $location;
+        $this->dice = $dice;
 
         return $this;
     }
 
     /**
-     * @return Venue
+     * @return Game
      */
-    public function getVenue()
+    public function getGame()
     {
-        return $this->venue;
+        return $this->game;
     }
 
     /**
-     * @param Venue $venue
+     * @param Game $game
      *
      * @return $this
      */
-    public function setVenue($venue)
+    public function setGame($game)
     {
-        $this->venue = $venue;
+        $this->game = $game;
 
         return $this;
     }
@@ -1044,21 +1061,41 @@ class Message extends Generic
     }
 
     /**
-     * @return Dice
+     * @return Venue
      */
-    public function getDice()
+    public function getVenue()
     {
-        return $this->dice;
+        return $this->venue;
     }
 
     /**
-     * @param Dice $dice
+     * @param Venue $venue
      *
      * @return $this
      */
-    public function setDice($dice)
+    public function setVenue($venue)
     {
-        $this->dice = $dice;
+        $this->venue = $venue;
+
+        return $this;
+    }
+
+    /**
+     * @return Location
+     */
+    public function getLocation()
+    {
+        return $this->location;
+    }
+
+    /**
+     * @param Location $location
+     *
+     * @return $this
+     */
+    public function setLocation($location)
+    {
+        $this->location = $location;
 
         return $this;
     }
@@ -1264,7 +1301,7 @@ class Message extends Generic
     }
 
     /**
-     * @return Message
+     * @return $this
      */
     public function getPinnedMessage()
     {
@@ -1364,6 +1401,26 @@ class Message extends Generic
     }
 
     /**
+     * @return ProximityAlertTriggered
+     */
+    public function getProximityAlertTriggered()
+    {
+        return $this->proximity_alert_triggered;
+    }
+
+    /**
+     * @param ProximityAlertTriggered $proximity_alert_triggered
+     *
+     * @return $this
+     */
+    public function setProximityAlertTriggered($proximity_alert_triggered)
+    {
+        $this->proximity_alert_triggered = $proximity_alert_triggered;
+
+        return $this;
+    }
+
+    /**
      * @return InlineKeyboardMarkup
      */
     public function getReplyMarkup()
@@ -1396,6 +1453,7 @@ class Message extends Generic
         $this->checkVarAndSet('chat', false, Chat::class);
 
         $this->checkVarAndSet('from', true, User::class);
+        $this->checkVarAndSet('sender_chat', true, Chat::class);
         $this->checkVarAndSet('forward_from', true, User::class);
         $this->checkVarAndSet('forward_from_chat', true, Chat::class);
         $this->checkVarAndSet('forward_from_message_id', true);
@@ -1409,22 +1467,22 @@ class Message extends Generic
         $this->checkVarAndSet('author_signature', true);
         $this->checkVarAndSet('text', true);
         $this->checkVarArrayAndSet('entities', true, MessageEntity::class);
-        $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
+        $this->checkVarAndSet('animation', true, Animation::class);
         $this->checkVarAndSet('audio', true, Audio::class);
         $this->checkVarAndSet('document', true, Document::class);
-        $this->checkVarAndSet('animation', true, Animation::class);
-        $this->checkVarAndSet('game', true, Game::class);
         $this->checkVarArrayAndSet('photo', true, PhotoSize::class);
         $this->checkVarAndSet('sticker', true, Sticker::class);
         $this->checkVarAndSet('video', true, Video::class);
-        $this->checkVarAndSet('voice', true, Voice::class);
         $this->checkVarAndSet('video_note', true, VideoNote::class);
+        $this->checkVarAndSet('voice', true, Voice::class);
         $this->checkVarAndSet('caption', true);
+        $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
         $this->checkVarAndSet('contact', true, Contact::class);
-        $this->checkVarAndSet('location', true, Location::class);
-        $this->checkVarAndSet('venue', true, Venue::class);
-        $this->checkVarAndSet('poll', true, Poll::class);
         $this->checkVarAndSet('dice', true, Dice::class);
+        $this->checkVarAndSet('game', true, Game::class);
+        $this->checkVarAndSet('poll', true, Poll::class);
+        $this->checkVarAndSet('venue', true, Venue::class);
+        $this->checkVarAndSet('location', true, Location::class);
         $this->checkVarArrayAndSet('new_chat_members', true, User::class);
         $this->checkVarAndSet('left_chat_member', true, User::class);
         $this->checkVarAndSet('new_chat_title', true);
@@ -1440,6 +1498,7 @@ class Message extends Generic
         $this->checkVarAndSet('successful_payment', true, SuccessfulPayment::class);
         $this->checkVarAndSet('connected_website', true);
         $this->checkVarAndSet('passport_data', true, PassportData::class);
+        $this->checkVarAndSet('proximity_alert_triggered', true, ProximityAlertTriggered::class);
         $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
     }
 
@@ -1452,6 +1511,7 @@ class Message extends Generic
     {
         $textCommand = trim($this->text);
         (($at = strpos($textCommand, '@')) !== false) && ($textCommand = substr($textCommand, 0, $at));
+
         return ('/' . $command) === $textCommand;
     }
 }
