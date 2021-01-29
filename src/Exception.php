@@ -33,6 +33,49 @@ namespace Telegram;
 class Exception extends \Exception
 {
     /**
+     * @var array
+     */
+    private $request = null;
+
+    /**
+     * @var array
+     */
+    private $response = null;
+
+    /**
+     * Exception constructor.
+     *
+     * @param string          $message
+     * @param int             $code
+     * @param \stdClass|array $request
+     * @param \stdClass|array $response
+     * @param \Exception      $previous
+     */
+    public function __construct($message = '', $code = 0, $request = null, $response = null, \Exception $previous = null)
+    {
+        parent::__construct($message, $code, $previous);
+
+        $this->request = (array)$request;
+        $this->response = (array)$response;
+    }
+
+    /**
+     * @return array
+     */
+    public function getRequest()
+    {
+        return $this->request;
+    }
+
+    /**
+     * @return array
+     */
+    public function getResponse()
+    {
+        return $this->response;
+    }
+
+    /**
      * @return string
      */
     public function __toString()

@@ -293,18 +293,25 @@ class API
         if (empty($json) || $json->ok !== true || !isset($json->result)) {
             if (isset($json->description)) {
                 throw new Exception(sprintf(
-                    "[Code %d]: %s\nRequest: %s\nResponse: %s",
+                    '[Code %d]: %s\nRequest: %s\nResponse: %s',
                     $json->error_code,
                     $json->description,
                     json_encode($params),
                     $this->raw_response
-                ));
+                ), $json->error_code, $params, $json);
+            }
+            if (is_object($json)) {
+                $code = $json->error_code;
+                $response = $json;
+            } else {
+                $code = $info->http_code;
+                $response = $info;
             }
             throw new Exception(sprintf(
-                "Unexpected response: %s\ncURL info: %s",
+                'Unexpected response: %s\ncURL info: %s',
                 $this->raw_response,
                 json_encode($info)
-            ));
+            ), $code, $params, $response);
         }
         return $json->result;
     }
