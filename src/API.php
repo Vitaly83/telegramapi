@@ -287,7 +287,11 @@ class API
             }
         }
         $this->raw_response = curl_exec($ch);
-        $info = curl_getinfo($ch);
+        if (($info = curl_getinfo($ch)) === false) {
+            $info = new stdClass();
+            $info->http_code = curl_errno($ch);
+            $info->error = curl_error($ch);
+        }
         curl_close($ch);
         $json = @json_decode($this->raw_response);
         if (empty($json) || $json->ok !== true || !isset($json->result)) {

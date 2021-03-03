@@ -1503,15 +1503,22 @@ class Message extends Generic
     }
 
     /**
+     * @return false|string
+     */
+    public function getCommand() {
+        $textCommand = trim($this->text);
+        (($at = strpos($textCommand, '@')) !== false) && ($textCommand = substr($textCommand, 0, $at));
+
+        return $textCommand[0] === '/' ? @substr($textCommand, 1) : false;
+    }
+
+    /**
      * @param $command
      *
      * @return bool
      */
     public function isCommand($command)
     {
-        $textCommand = trim($this->text);
-        (($at = strpos($textCommand, '@')) !== false) && ($textCommand = substr($textCommand, 0, $at));
-
-        return ('/' . $command) === $textCommand;
+        return ('/' . $command) === $this->getCommand();
     }
 }
