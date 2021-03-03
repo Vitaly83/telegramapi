@@ -1519,6 +1519,6 @@ class Message extends Generic
      */
     public function isCommand($command)
     {
-        return ('/' . $command) === $this->getCommand();
+        return $command === $this->getCommand();
     }
 }
