@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -131,7 +131,7 @@ class InputTextMessageContent extends InputMessageContent
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isDisableWebPagePreview()
     {
@@ -139,7 +139,7 @@ class InputTextMessageContent extends InputMessageContent
     }
 
     /**
-     * @param bool $disable_web_page_preview
+     * @param boolean $disable_web_page_preview
      *
      * @return $this
      */

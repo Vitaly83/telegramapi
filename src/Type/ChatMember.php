@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -79,6 +79,15 @@ class ChatMember extends Generic
     protected $can_be_edited;
 
     /**
+     * Optional. Administrators only. True, if the administrator can access the chat event log, chat statistics,
+     * message statistics in channels, see channel members, see anonymous administrators in supergoups and ignore slow
+     * mode. Implied by any other administrator privilege
+     *
+     * @var boolean
+     */
+    protected $can_manage_chat;
+
+    /**
      * Optional. Administrators only. True, if the administrator can post in the channel; channels only
      *
      * @var boolean
@@ -99,6 +108,13 @@ class ChatMember extends Generic
      * @var boolean
      */
     protected $can_delete_messages;
+
+    /**
+     * Optional. Administrators only. True, if the administrator can manage voice chats
+     *
+     * @var boolean
+     */
+    protected $can_manage_voice_chats;
 
     /**
      * Optional. Administrators only. True, if the administrator can restrict, ban or unban chat members
@@ -250,7 +266,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsAnonymous()
     {
@@ -258,7 +274,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $is_anonymous
+     * @param boolean $is_anonymous
      *
      * @return $this
      */
@@ -270,7 +286,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanBeEdited()
     {
@@ -278,7 +294,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_be_edited
+     * @param boolean $can_be_edited
      *
      * @return $this
      */
@@ -290,7 +306,27 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
+     */
+    public function isCanManageChat()
+    {
+        return $this->can_manage_chat;
+    }
+
+    /**
+     * @param boolean $can_manage_chat
+     *
+     * @return $this
+     */
+    public function setCanManageChat($can_manage_chat)
+    {
+        $this->can_manage_chat = $can_manage_chat;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
      */
     public function isCanPostMessages()
     {
@@ -298,7 +334,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_post_messages
+     * @param boolean $can_post_messages
      *
      * @return $this
      */
@@ -310,7 +346,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanEditMessages()
     {
@@ -318,7 +354,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_edit_messages
+     * @param boolean $can_edit_messages
      *
      * @return $this
      */
@@ -330,7 +366,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanDeleteMessages()
     {
@@ -338,7 +374,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_delete_messages
+     * @param boolean $can_delete_messages
      *
      * @return $this
      */
@@ -350,7 +386,27 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
+     */
+    public function isCanManageVoiceChats()
+    {
+        return $this->can_manage_voice_chats;
+    }
+
+    /**
+     * @param boolean $can_manage_voice_chats
+     *
+     * @return $this
+     */
+    public function setCanManageVoiceChats($can_manage_voice_chats)
+    {
+        $this->can_manage_voice_chats = $can_manage_voice_chats;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
      */
     public function isCanRestrictMembers()
     {
@@ -358,7 +414,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_restrict_members
+     * @param boolean $can_restrict_members
      *
      * @return $this
      */
@@ -370,7 +426,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanPromoteMembers()
     {
@@ -378,7 +434,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_promote_members
+     * @param boolean $can_promote_members
      *
      * @return $this
      */
@@ -390,7 +446,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanChangeInfo()
     {
@@ -398,7 +454,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_change_info
+     * @param boolean $can_change_info
      *
      * @return $this
      */
@@ -410,7 +466,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanInviteUsers()
     {
@@ -418,7 +474,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_invite_users
+     * @param boolean $can_invite_users
      *
      * @return $this
      */
@@ -430,7 +486,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanPinMessages()
     {
@@ -438,7 +494,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_pin_messages
+     * @param boolean $can_pin_messages
      *
      * @return $this
      */
@@ -450,7 +506,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsMember()
     {
@@ -458,7 +514,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $is_member
+     * @param boolean $is_member
      *
      * @return $this
      */
@@ -470,7 +526,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanSendMessages()
     {
@@ -478,7 +534,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_send_messages
+     * @param boolean $can_send_messages
      *
      * @return $this
      */
@@ -490,7 +546,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanSendMediaMessages()
     {
@@ -498,7 +554,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_send_media_messages
+     * @param boolean $can_send_media_messages
      *
      * @return $this
      */
@@ -510,7 +566,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanSendPolls()
     {
@@ -518,7 +574,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_send_polls
+     * @param boolean $can_send_polls
      *
      * @return $this
      */
@@ -530,7 +586,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanSendOtherMessages()
     {
@@ -538,7 +594,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_send_other_messages
+     * @param boolean $can_send_other_messages
      *
      * @return $this
      */
@@ -550,7 +606,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanAddWebPagePreviews()
     {
@@ -558,7 +614,7 @@ class ChatMember extends Generic
     }
 
     /**
-     * @param bool $can_add_web_page_previews
+     * @param boolean $can_add_web_page_previews
      *
      * @return $this
      */
@@ -603,9 +659,11 @@ class ChatMember extends Generic
         $this->checkVarAndSet('custom_title', true);
         $this->checkVarAndSet('is_anonymous', true);
         $this->checkVarAndSet('can_be_edited', true);
+        $this->checkVarAndSet('can_manage_chat', true);
         $this->checkVarAndSet('can_post_messages', true);
         $this->checkVarAndSet('can_edit_messages', true);
         $this->checkVarAndSet('can_delete_messages', true);
+        $this->checkVarAndSet('can_manage_voice_chats', true);
         $this->checkVarAndSet('can_restrict_members', true);
         $this->checkVarAndSet('can_promote_members', true);
         $this->checkVarAndSet('can_change_info', true);

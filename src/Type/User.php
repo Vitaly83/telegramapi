@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -122,7 +122,7 @@ class User extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsBot()
     {
@@ -130,7 +130,7 @@ class User extends Generic
     }
 
     /**
-     * @param bool $is_bot
+     * @param boolean $is_bot
      *
      * @return $this
      */
@@ -222,7 +222,7 @@ class User extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanJoinGroups()
     {
@@ -230,7 +230,7 @@ class User extends Generic
     }
 
     /**
-     * @param bool $can_join_groups
+     * @param boolean $can_join_groups
      *
      * @return $this
      */
@@ -242,7 +242,7 @@ class User extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanReadAllGroupMessages()
     {
@@ -250,7 +250,7 @@ class User extends Generic
     }
 
     /**
-     * @param bool $can_read_all_group_messages
+     * @param boolean $can_read_all_group_messages
      *
      * @return $this
      */
@@ -262,7 +262,7 @@ class User extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isSupportsInlineQueries()
     {
@@ -270,7 +270,7 @@ class User extends Generic
     }
 
     /**
-     * @param bool $supports_inline_queries
+     * @param boolean $supports_inline_queries
      *
      * @return $this
      */

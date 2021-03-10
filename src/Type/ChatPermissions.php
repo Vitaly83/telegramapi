@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -97,7 +97,7 @@ class ChatPermissions extends Generic
     protected $can_pin_messages;
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanSendMessages()
     {
@@ -105,7 +105,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param bool $can_send_messages
+     * @param boolean $can_send_messages
      *
      * @return $this
      */
@@ -117,7 +117,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanSendMediaMessages()
     {
@@ -125,7 +125,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param bool $can_send_media_messages
+     * @param boolean $can_send_media_messages
      *
      * @return $this
      */
@@ -137,7 +137,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanSendPolls()
     {
@@ -145,7 +145,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param bool $can_send_polls
+     * @param boolean $can_send_polls
      *
      * @return $this
      */
@@ -157,7 +157,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanSendOtherMessages()
     {
@@ -165,7 +165,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param bool $can_send_other_messages
+     * @param boolean $can_send_other_messages
      *
      * @return $this
      */
@@ -177,7 +177,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanAddWebPagePreviews()
     {
@@ -185,7 +185,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param bool $can_add_web_page_previews
+     * @param boolean $can_add_web_page_previews
      *
      * @return $this
      */
@@ -197,7 +197,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanChangeInfo()
     {
@@ -205,7 +205,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param bool $can_change_info
+     * @param boolean $can_change_info
      *
      * @return $this
      */
@@ -217,7 +217,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanInviteUsers()
     {
@@ -225,7 +225,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param bool $can_invite_users
+     * @param boolean $can_invite_users
      *
      * @return $this
      */
@@ -237,7 +237,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanPinMessages()
     {
@@ -245,7 +245,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param bool $can_pin_messages
+     * @param boolean $can_pin_messages
      *
      * @return $this
      */

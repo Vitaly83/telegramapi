@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -96,7 +96,7 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isResizeKeyboard()
     {
@@ -104,7 +104,7 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
-     * @param bool $resize_keyboard
+     * @param boolean $resize_keyboard
      *
      * @return $this
      */
@@ -116,7 +116,7 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isOneTimeKeyboard()
     {
@@ -124,7 +124,7 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
-     * @param bool $one_time_keyboard
+     * @param boolean $one_time_keyboard
      *
      * @return $this
      */
@@ -136,7 +136,7 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isSelective()
     {
@@ -144,7 +144,7 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
-     * @param bool $selective
+     * @param boolean $selective
      *
      * @return $this
      */

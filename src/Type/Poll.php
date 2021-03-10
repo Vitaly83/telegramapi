@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -213,7 +213,7 @@ class Poll extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsClosed()
     {
@@ -221,7 +221,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param bool $is_closed
+     * @param boolean $is_closed
      *
      * @return $this
      */
@@ -233,7 +233,7 @@ class Poll extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsAnonymous()
     {
@@ -241,7 +241,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param bool $is_anonymous
+     * @param boolean $is_anonymous
      *
      * @return $this
      */
@@ -273,7 +273,7 @@ class Poll extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isAllowsMultipleAnswers()
     {
@@ -281,7 +281,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param bool $allows_multiple_answers
+     * @param boolean $allows_multiple_answers
      *
      * @return $this
      */

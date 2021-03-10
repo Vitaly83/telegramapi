@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -342,6 +342,13 @@ class Message extends Generic
     protected $channel_chat_created = true;
 
     /**
+     * Optional. Service message: auto-delete timer settings changed in the chat
+     *
+     * @var MessageAutoDeleteTimerChanged
+     */
+    protected $message_auto_delete_timer_changed;
+
+    /**
      * Optional. The group has been migrated to a supergroup with the specified identifier. This number may be greater
      * than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is
      * smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this
@@ -410,6 +417,27 @@ class Message extends Generic
      * @var ProximityAlertTriggered
      */
     protected $proximity_alert_triggered;
+
+    /**
+     * Optional. Service message: voice chat started
+     *
+     * @var VoiceChatEnded
+     */
+    protected $voice_chat_started;
+
+    /**
+     * Optional. Service message: voice chat ended
+     *
+     * @var VoiceChatEnded
+     */
+    protected $voice_chat_ended;
+
+    /**
+     * Optional. Service message: new participants invited to a voice chat
+     *
+     * @var VoiceChatParticipantsInvited
+     */
+    protected $voice_chat_participants_invited;
 
     /**
      * Optional. Inline keyboard attached to the message. "login_url" buttons are represented as ordinary "url" buttons.
@@ -1181,7 +1209,7 @@ class Message extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isDeleteChatPhoto()
     {
@@ -1189,7 +1217,7 @@ class Message extends Generic
     }
 
     /**
-     * @param bool $delete_chat_photo
+     * @param boolean $delete_chat_photo
      *
      * @return $this
      */
@@ -1201,7 +1229,7 @@ class Message extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isGroupChatCreated()
     {
@@ -1209,7 +1237,7 @@ class Message extends Generic
     }
 
     /**
-     * @param bool $group_chat_created
+     * @param boolean $group_chat_created
      *
      * @return $this
      */
@@ -1221,7 +1249,7 @@ class Message extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isSupergroupChatCreated()
     {
@@ -1229,7 +1257,7 @@ class Message extends Generic
     }
 
     /**
-     * @param bool $supergroup_chat_created
+     * @param boolean $supergroup_chat_created
      *
      * @return $this
      */
@@ -1241,7 +1269,7 @@ class Message extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isChannelChatCreated()
     {
@@ -1249,13 +1277,33 @@ class Message extends Generic
     }
 
     /**
-     * @param bool $channel_chat_created
+     * @param boolean $channel_chat_created
      *
      * @return $this
      */
     public function setChannelChatCreated($channel_chat_created)
     {
         $this->channel_chat_created = $channel_chat_created;
+
+        return $this;
+    }
+
+    /**
+     * @return MessageAutoDeleteTimerChanged
+     */
+    public function getMessageAutoDeleteTimerChanged()
+    {
+        return $this->message_auto_delete_timer_changed;
+    }
+
+    /**
+     * @param MessageAutoDeleteTimerChanged $message_auto_delete_timer_changed
+     *
+     * @return $this
+     */
+    public function setMessageAutoDeleteTimerChanged($message_auto_delete_timer_changed)
+    {
+        $this->message_auto_delete_timer_changed = $message_auto_delete_timer_changed;
 
         return $this;
     }
@@ -1421,6 +1469,66 @@ class Message extends Generic
     }
 
     /**
+     * @return VoiceChatEnded
+     */
+    public function getVoiceChatStarted()
+    {
+        return $this->voice_chat_started;
+    }
+
+    /**
+     * @param VoiceChatEnded $voice_chat_started
+     *
+     * @return $this
+     */
+    public function setVoiceChatStarted($voice_chat_started)
+    {
+        $this->voice_chat_started = $voice_chat_started;
+
+        return $this;
+    }
+
+    /**
+     * @return VoiceChatEnded
+     */
+    public function getVoiceChatEnded()
+    {
+        return $this->voice_chat_ended;
+    }
+
+    /**
+     * @param VoiceChatEnded $voice_chat_ended
+     *
+     * @return $this
+     */
+    public function setVoiceChatEnded($voice_chat_ended)
+    {
+        $this->voice_chat_ended = $voice_chat_ended;
+
+        return $this;
+    }
+
+    /**
+     * @return VoiceChatParticipantsInvited
+     */
+    public function getVoiceChatParticipantsInvited()
+    {
+        return $this->voice_chat_participants_invited;
+    }
+
+    /**
+     * @param VoiceChatParticipantsInvited $voice_chat_participants_invited
+     *
+     * @return $this
+     */
+    public function setVoiceChatParticipantsInvited($voice_chat_participants_invited)
+    {
+        $this->voice_chat_participants_invited = $voice_chat_participants_invited;
+
+        return $this;
+    }
+
+    /**
      * @return InlineKeyboardMarkup
      */
     public function getReplyMarkup()
@@ -1491,6 +1599,7 @@ class Message extends Generic
         $this->checkVarAndSet('group_chat_created', true);
         $this->checkVarAndSet('supergroup_chat_created', true);
         $this->checkVarAndSet('channel_chat_created', true);
+        $this->checkVarAndSet('message_auto_delete_timer_changed', true, MessageAutoDeleteTimerChanged::class);
         $this->checkVarAndSet('migrate_to_chat_id', true);
         $this->checkVarAndSet('migrate_from_chat_id', true);
         $this->checkVarAndSet('pinned_message', true, Message::class);
@@ -1499,6 +1608,9 @@ class Message extends Generic
         $this->checkVarAndSet('connected_website', true);
         $this->checkVarAndSet('passport_data', true, PassportData::class);
         $this->checkVarAndSet('proximity_alert_triggered', true, ProximityAlertTriggered::class);
+        $this->checkVarAndSet('voice_chat_started', true, VoiceChatStarted::class);
+        $this->checkVarAndSet('voice_chat_ended', true, VoiceChatEnded::class);
+        $this->checkVarAndSet('voice_chat_participants_invited', true, VoiceChatParticipantsInvited::class);
         $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
     }
 
@@ -1515,7 +1627,7 @@ class Message extends Generic
     /**
      * @param $command
      *
-     * @return bool
+     * @return boolean
      */
     public function isCommand($command)
     {

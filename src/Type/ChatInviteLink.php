@@ -1,0 +1,219 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * Represents an invite link for a chat.
+ *
+ * @see     https://core.telegram.org/bots/api#chatinvitelink
+ *
+ * @package Telegram\Type
+ */
+class ChatInviteLink extends Generic
+{
+    /**
+     * The invite link. If the link was created by another chat administrator, then the second part of the link will be
+     * replaced with “…”.
+     *
+     * @var string
+     */
+    protected $invite_link;
+
+    /**
+     * Creator of the link
+     *
+     * @var User
+     */
+    protected $creator;
+
+    /**
+     * True, if the link is primary
+     *
+     * @var boolean
+     */
+    protected $is_primary;
+
+    /**
+     * True, if the link is revoked
+     *
+     * @var boolean
+     */
+    protected $is_revoked;
+
+    /**
+     * Optional. Point in time (Unix timestamp) when the link will expire or has been expired
+     *
+     * @var integer
+     */
+    protected $expire_date;
+
+    /**
+     * Optional. Maximum number of users that can be members of the chat simultaneously after joining the chat via this
+     * invite link; 1-99999
+     *
+     * @var integer
+     */
+    protected $member_limit;
+
+    /**
+     * @return string
+     */
+    public function getInviteLink()
+    {
+        return $this->invite_link;
+    }
+
+    /**
+     * @param string $invite_link
+     *
+     * @return $this
+     */
+    public function setInviteLink($invite_link)
+    {
+        $this->invite_link = $invite_link;
+
+        return $this;
+    }
+
+    /**
+     * @return User
+     */
+    public function getCreator()
+    {
+        return $this->creator;
+    }
+
+    /**
+     * @param User $creator
+     *
+     * @return $this
+     */
+    public function setCreator($creator)
+    {
+        $this->creator = $creator;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isIsPrimary()
+    {
+        return $this->is_primary;
+    }
+
+    /**
+     * @param boolean $is_primary
+     *
+     * @return $this
+     */
+    public function setIsPrimary($is_primary)
+    {
+        $this->is_primary = $is_primary;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isIsRevoked()
+    {
+        return $this->is_revoked;
+    }
+
+    /**
+     * @param boolean $is_revoked
+     *
+     * @return $this
+     */
+    public function setIsRevoked($is_revoked)
+    {
+        $this->is_revoked = $is_revoked;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getExpireDate()
+    {
+        return $this->expire_date;
+    }
+
+    /**
+     * @param int $expire_date
+     *
+     * @return $this
+     */
+    public function setExpireDate($expire_date)
+    {
+        $this->expire_date = $expire_date;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getMemberLimit()
+    {
+        return $this->member_limit;
+    }
+
+    /**
+     * @param int $member_limit
+     *
+     * @return $this
+     */
+    public function setMemberLimit($member_limit)
+    {
+        $this->member_limit = $member_limit;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check()
+    {
+        $this->checkVarAndSet('invite_link');
+        $this->checkVarAndSet('creator', false, User::class);
+        $this->checkVarAndSet('is_primary');
+        $this->checkVarAndSet('is_revoked');
+
+        $this->checkVarAndSet('expire_date', true);
+        $this->checkVarAndSet('member_limit', true);
+    }
+}

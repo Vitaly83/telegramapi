@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -61,10 +61,10 @@ class Method
     /**
      * Method constructor.
      *
-     * @param array $required
-     * @param array $optional
-     * @param array $type
-     * @param bool  $isArray
+     * @param array   $required
+     * @param array   $optional
+     * @param array   $type
+     * @param boolean $isArray
      */
     public function __construct(array $required, array $optional, array $type, $isArray = false)
     {

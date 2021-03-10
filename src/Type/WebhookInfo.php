@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -114,7 +114,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isHasCustomCertificate()
     {
@@ -122,7 +122,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @param bool $has_custom_certificate
+     * @param boolean $has_custom_certificate
      *
      * @return $this
      */

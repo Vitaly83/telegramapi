@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -125,6 +125,22 @@ class Update extends Generic
      * @var PollAnswer
      */
     protected $poll_answer;
+
+    /**
+     * Optional. The bot's chat member status was updated in a chat. For private chats, this update is received only
+     * when the bot is blocked or unblocked by the user.
+     *
+     * @var ChatMemberUpdated
+     */
+    protected $my_chat_member;
+
+    /**
+     * Optional. A chat member's status was updated in a chat. The bot must be an administrator in the chat and must
+     * explicitly specify “chat_member” in the list of allowed_updates to receive these updates.
+     *
+     * @var ChatMemberUpdated
+     */
+    protected $chat_member;
 
     /**
      * @return int
@@ -367,6 +383,46 @@ class Update extends Generic
     }
 
     /**
+     * @return ChatMemberUpdated
+     */
+    public function getMyChatMember()
+    {
+        return $this->my_chat_member;
+    }
+
+    /**
+     * @param ChatMemberUpdated $my_chat_member
+     *
+     * @return $this
+     */
+    public function setMyChatMember($my_chat_member)
+    {
+        $this->my_chat_member = $my_chat_member;
+
+        return $this;
+    }
+
+    /**
+     * @return ChatMemberUpdated
+     */
+    public function getChatMember()
+    {
+        return $this->chat_member;
+    }
+
+    /**
+     * @param ChatMemberUpdated $chat_member
+     *
+     * @return $this
+     */
+    public function setChatMember($chat_member)
+    {
+        $this->chat_member = $chat_member;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -387,6 +443,8 @@ class Update extends Generic
         $this->checkVarAndSet('pre_checkout_query', true, PreCheckoutQuery::class);
         $this->checkVarAndSet('poll', true, Poll::class);
         $this->checkVarAndSet('poll_answer', true, PollAnswer::class);
+        $this->checkVarAndSet('my_chat_member', true, ChatMemberUpdated::class);
+        $this->checkVarAndSet('chat_member', true, ChatMemberUpdated::class);
 
         $this->checkOneOf(array(
             'message',
@@ -400,6 +458,8 @@ class Update extends Generic
             'pre_checkout_query',
             'poll',
             'poll_answer',
+            'my_chat_member',
+            'chat_member',
         ));
     }
 }

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -29,6 +29,7 @@ use CURLFile;
 use stdClass;
 use Telegram\Type\BotCommand;
 use Telegram\Type\Chat;
+use Telegram\Type\ChatInviteLink;
 use Telegram\Type\ChatMember;
 use Telegram\Type\ChatPermissions;
 use Telegram\Type\File;
@@ -1414,7 +1415,7 @@ class API
      * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param string                                                                  $emoji                       Emoji on which the dice throw animation is based. Currently, must be one of “🎲”, “🎯”, “🏀”, “⚽”, or “🎰”. Dice can have values 1-6 for “🎲” and “🎯”, values 1-5 for “🏀” and “⚽”, and values 1-64 for “🎰”. Defaults to “🎲”
+     * @param string                                                                  $emoji                       Optional. Emoji on which the dice throw animation is based. Currently, must be one of “🎲”, “🎯”, “🏀”, “⚽”, “🎳”, or “🎰”. Dice can have values 1-6 for “🎲”, “🎯” and “🎳”, values 1-5 for “🏀” and “⚽”, and values 1-64 for “🎰”. Defaults to “🎲”
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
@@ -1532,22 +1533,31 @@ class API
      * Returns True on success.
      *
      * @see https://core.telegram.org/bots/api#kickchatmember
+     * @see https://core.telegram.org/bots/api#unbanchatmember
      *
-     * @param integer|string $chat_id    Unique identifier for the target group or username of the target supergroup or
-     *                                   channel (in the format @channelusername)
-     * @param integer        $user_id    Unique identifier of the target user
-     * @param integer        $until_date Optional. Date when the user will be unbanned, unix time. If user is banned
-     *                                   for more than 366 days or less than 30 seconds from the current time they are
-     *                                   considered to be banned forever
+     * @param integer|string $chat_id         Unique identifier for the target group or username of the target
+     *                                        supergroup or channel (in the format @channelusername)
+     * @param integer        $user_id         Unique identifier of the target user
+     * @param integer        $until_date      Optional. Date when the user will be unbanned, unix time. If user is
+     *                                        banned for more than 366 days or less than 30 seconds from the current
+     *                                        time they are considered to be banned forever
+     * @param boolean        $revoke_messages Optional. Pass True to delete all messages from the chat for the user
+     *                                        that is being removed. If False, the user will be able to see messages in
+     *                                        the group that were sent before the user was removed. Always True for
+     *                                        supergroups and channels.
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
-    public function kickChatMember($chat_id, $user_id, $until_date = self::DEFAULT_OPTIONAL_VALUE)
-    {
+    public function kickChatMember(
+        $chat_id,
+        $user_id,
+        $until_date = self::DEFAULT_OPTIONAL_VALUE,
+        $revoke_messages = self::DEFAULT_OPTIONAL_VALUE
+    ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id', 'user_id'], ['until_date'], [Method::TYPE_BOOLEAN]),
+            new Method(['chat_id', 'user_id'], ['until_date', 'revoke_messages'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }
@@ -1566,7 +1576,7 @@ class API
      * @param integer        $user_id        Unique identifier of the target user
      * @param boolean        $only_if_banned Optional. Do nothing if the user is not banned
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function unbanChatMember($chat_id, $user_id, $only_if_banned = self::DEFAULT_OPTIONAL_VALUE)
@@ -1593,7 +1603,7 @@ class API
      *                                     user is restricted for more than 366 days or less than 30 seconds from the
      *                                     current time, they are considered to be restricted forever
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function restrictChatMember(
@@ -1616,45 +1626,53 @@ class API
      *
      * @see https://core.telegram.org/bots/api#promotechatmember
      *
-     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
-     *                                             channel (in the format @channelusername)
-     * @param integer        $user_id              Unique identifier of the target user
-     * @param boolean        $is_anonymous         Optional. Pass True, if the administrator's presence in the chat is
-     *                                             hidden
-     * @param boolean        $can_change_info      Optional. Pass True, if the administrator can change chat title,
-     *                                             photo and other settings
-     * @param boolean        $can_post_messages    Optional. Pass True, if the administrator can create channel posts,
-     *                                             channels only
-     * @param boolean        $can_edit_messages    Optional. Pass True, if the administrator can edit messages of other
-     *                                             users and can pin messages, channels only
-     * @param boolean        $can_delete_messages  Optional. Pass True, if the administrator can delete messages of
-     *                                             other users
-     * @param boolean        $can_invite_users     Optional. Pass True, if the administrator can invite new users to
-     *                                             the chat
-     * @param boolean        $can_restrict_members Optional. Pass True, if the administrator can restrict, ban or unban
-     *                                             chat members
-     * @param boolean        $can_pin_messages     Optional. Pass True, if the administrator can pin messages,
-     *                                             supergroups only
-     * @param boolean        $can_promote_members  Optional. Pass True, if the administrator can add new administrators
-     *                                             with a subset of his own privileges or demote administrators that he
-     *                                             has promoted, directly or indirectly (promoted by administrators
-     *                                             that were appointed by him)
+     * @param integer|string $chat_id                Unique identifier for the target chat or username of the target
+     *                                               channel (in the format @channelusername)
+     * @param integer        $user_id                Unique identifier of the target user
+     * @param boolean        $is_anonymous           Optional. Pass True, if the administrator's presence in the chat
+     *                                               is hidden
+     * @param boolean        $can_manage_chat        Optional. Pass True, if the administrator can access the chat
+     *                                               event log, chat statistics, message statistics in channels, see
+     *                                               channel members, see anonymous administrators in supergoups and
+     *                                               ignore slow mode. Implied by any other administrator privilege
+     * @param boolean        $can_post_messages      Optional. Pass True, if the administrator can create channel
+     *                                               posts, channels only
+     * @param boolean        $can_edit_messages      Optional. Pass True, if the administrator can edit messages of
+     *                                               other users and can pin messages, channels only
+     * @param boolean        $can_delete_messages    Optional. Pass True, if the administrator can delete messages of
+     *                                               other users
+     * @param boolean        $can_manage_voice_chats Optional. Pass True, if the administrator can manage voice chats,
+     *                                               supergroups only
+     * @param boolean        $can_restrict_members   Optional. Pass True, if the administrator can restrict, ban or
+     *                                               unban chat members
+     * @param boolean        $can_promote_members    Optional. Pass True, if the administrator can add new
+     *                                               administrators with a subset of his own privileges or demote
+     *                                               administrators that he has promoted, directly or indirectly
+     *                                               (promoted by administrators that were appointed by him)
+     * @param boolean        $can_change_info        Optional. Pass True, if the administrator can change chat title,
+     *                                               photo and other settings
+     * @param boolean        $can_invite_users       Optional. Pass True, if the administrator can invite new users to
+     *                                               the chat
+     * @param boolean        $can_pin_messages       Optional. Pass True, if the administrator can pin messages,
+     *                                               supergroups only
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function promoteChatMember(
         $chat_id,
         $user_id,
         $is_anonymous = self::DEFAULT_OPTIONAL_VALUE,
-        $can_change_info = self::DEFAULT_OPTIONAL_VALUE,
+        $can_manage_chat = self::DEFAULT_OPTIONAL_VALUE,
         $can_post_messages = self::DEFAULT_OPTIONAL_VALUE,
         $can_edit_messages = self::DEFAULT_OPTIONAL_VALUE,
         $can_delete_messages = self::DEFAULT_OPTIONAL_VALUE,
-        $can_invite_users = self::DEFAULT_OPTIONAL_VALUE,
+        $can_manage_voice_chats = self::DEFAULT_OPTIONAL_VALUE,
         $can_restrict_members = self::DEFAULT_OPTIONAL_VALUE,
-        $can_pin_messages = self::DEFAULT_OPTIONAL_VALUE,
-        $can_promote_members = self::DEFAULT_OPTIONAL_VALUE
+        $can_promote_members = self::DEFAULT_OPTIONAL_VALUE,
+        $can_change_info = self::DEFAULT_OPTIONAL_VALUE,
+        $can_invite_users = self::DEFAULT_OPTIONAL_VALUE,
+        $can_pin_messages = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -1662,14 +1680,16 @@ class API
                 ['chat_id', 'user_id'],
                 [
                     'is_anonymous',
-                    'can_change_info',
+                    'can_manage_chat',
                     'can_post_messages',
                     'can_edit_messages',
                     'can_delete_messages',
-                    'can_invite_users',
+                    'can_manage_voice_chats',
                     'can_restrict_members',
-                    'can_pin_messages',
                     'can_promote_members',
+                    'can_change_info',
+                    'can_invite_users',
+                    'can_pin_messages',
                 ],
                 [Method::TYPE_BOOLEAN]
             ),
@@ -1689,7 +1709,7 @@ class API
      * @param string         $custom_title New custom title for the administrator; 0-16 characters, emoji are not
      *                                     allowed
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function setChatAdministratorCustomTitle($chat_id, $user_id, $custom_title)
@@ -1711,7 +1731,7 @@ class API
      *                                     (in the format @supergroupusername)
      * @param ChatPermissions $permissions New default chat permissions
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function setChatPermissions($chat_id, ChatPermissions $permissions)
@@ -1751,6 +1771,90 @@ class API
     }
 
     /**
+     * Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for
+     * this to work and must have the appropriate admin rights. The link can be revoked using the method
+     * revokeChatInviteLink. Returns the new invite link as ChatInviteLink object.
+     *
+     * @see https://core.telegram.org/bots/api#createchatinvitelink
+     * @see https://core.telegram.org/bots/api#chatinvitelink
+     *
+     * @param integer|string $chat_id      Unique identifier for the target chat or username of the target channel (in
+     *                                     the format @channelusername)
+     * @param integer        $expire_date  Optional. Point in time (Unix timestamp) when the link will expire
+     * @param integer        $member_limit Optional. Maximum number of users that can be members of the chat
+     *                                     simultaneously after joining the chat via this invite link; 1-99999
+     *
+     * @return ChatInviteLink
+     * @throws Exception
+     */
+    public function createChatInviteLink(
+        $chat_id,
+        $expire_date = self::DEFAULT_OPTIONAL_VALUE,
+        $member_limit = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['chat_id'], ['expire_date', 'member_limit'], [ChatInviteLink::class]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to edit a non-primary invite link created by the bot. The bot must be an administrator in the
+     * chat for this to work and must have the appropriate admin rights. Returns the edited invite link as a
+     * ChatInviteLink object.
+     *
+     * @see https://core.telegram.org/bots/api#editchatinvitelink
+     * @see https://core.telegram.org/bots/api#chatinvitelink
+     *
+     * @param integer|string $chat_id      Unique identifier for the target chat or username of the target channel (in
+     *                                     the format @channelusername)
+     * @param string         $invite_link  The invite link to edit
+     * @param integer        $expire_date  Optional. Point in time (Unix timestamp) when the link will expire
+     * @param integer        $member_limit Optional. Maximum number of users that can be members of the chat
+     *                                     simultaneously after joining the chat via this invite link; 1-99999
+     *
+     * @return ChatInviteLink
+     * @throws Exception
+     */
+    public function editChatInviteLink(
+        $chat_id,
+        $invite_link,
+        $expire_date = self::DEFAULT_OPTIONAL_VALUE,
+        $member_limit = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['chat_id', 'invite_link'], ['expire_date', 'member_limit'], [ChatInviteLink::class]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is
+     * automatically generated. The bot must be an administrator in the chat for this to work and must have the
+     * appropriate admin rights. Returns the revoked invite link as ChatInviteLink object.
+     *
+     * @see https://core.telegram.org/bots/api#revokechatinvitelink
+     * @see https://core.telegram.org/bots/api#chatinvitelink
+     *
+     * @param integer|string $chat_id      Unique identifier for the target chat or username of the target channel (in
+     *                                     the format @channelusername)
+     * @param string         $invite_link  The invite link to revoke
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function revokeChatInviteLink($chat_id, $invite_link)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['chat_id', 'invite_link'], [], [ChatInviteLink::class]),
+            func_get_args()
+        );
+    }
+
+    /**
      * Use this method to set a new profile photo for the chat. Photos can't be changed for private chats. The bot must
      * be an administrator in the chat for this to work and must have the appropriate admin rights. Returns True on
      * success.
@@ -1761,7 +1865,7 @@ class API
      *                                format @channelusername)
      * @param InputFile      $photo   New chat photo, uploaded using multipart/form-data
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function setChatPhoto($chat_id, InputFile $photo)
@@ -1782,7 +1886,7 @@ class API
      * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
      *                                format @channelusername)
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function deleteChatPhoto($chat_id)
@@ -1804,7 +1908,7 @@ class API
      *                                format @channelusername)
      * @param string         $title   New chat title, 1-255 characters
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function setChatTitle($chat_id, $title)
@@ -1826,7 +1930,7 @@ class API
      *                                    the format @channelusername)
      * @param string         $description Optional. New chat description, 0-255 characters
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function setChatDescription($chat_id, $description = self::DEFAULT_OPTIONAL_VALUE)
@@ -1852,7 +1956,7 @@ class API
      *                                             to all chat members about the new pinned message. Notifications are
      *                                             always disabled in channels.
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function pinChatMessage($chat_id, $message_id, $disable_notification = self::DEFAULT_OPTIONAL_VALUE)
@@ -1876,7 +1980,7 @@ class API
      * @param integer        $message_id Optional. Identifier of a message to unpin. If not specified, the most recent
      *                                   pinned message (by sending date) will be unpinned.
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function unpinChatMessage($chat_id, $message_id = self::DEFAULT_OPTIONAL_VALUE)
@@ -1898,7 +2002,7 @@ class API
      * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
      *                                format @channelusername)
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function unpinAllChatMessages($chat_id) {
@@ -1917,7 +2021,7 @@ class API
      * @param integer|string $chat_id Unique identifier for the target chat or username of the target supergroup or
      *                                channel (in the format @channelusername)
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function leaveChat($chat_id)
@@ -2024,7 +2128,7 @@ class API
      *                                         supergroup (in the format @supergroupusername)
      * @param string         $sticker_set_name Name of the sticker set to be set as the group sticker set
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function setChatStickerSet($chat_id, $sticker_set_name)
@@ -2046,7 +2150,7 @@ class API
      * @param integer|string $chat_id Unique identifier for the target chat or username of the target supergroup (in
      *                                the format @supergroupusername)
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function deleteChatStickerSet($chat_id)
@@ -2082,7 +2186,7 @@ class API
      *                                   callback query may be cached client-side. Telegram apps will support caching
      *                                   starting in version 3.14. Defaults to 0.
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function answerCallbackQuery(
@@ -2367,7 +2471,7 @@ class API
      *                                   the format @channelusername)
      * @param integer        $message_id Identifier of the message to delete
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function deleteMessage($chat_id, $message_id)
@@ -2489,7 +2593,7 @@ class API
      * @param MaskPosition     $mask_position  Optional. A JSON-serialized object for position where the mask should be
      *                                         placed on faces
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function createNewStickerSet(
@@ -2541,7 +2645,7 @@ class API
      * @param MaskPosition     $mask_position Optional. A JSON-serialized object for position where the mask should be
      *                                        placed on faces
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function addStickerToSet(
@@ -2575,7 +2679,7 @@ class API
      * @param string  $sticker  File identifier of the sticker
      * @param integer $position New sticker position in the set, zero-based
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function setStickerPositionInSet($sticker, $position)
@@ -2594,7 +2698,7 @@ class API
      *
      * @param string $sticker File identifier of the sticker
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function deleteStickerFromSet($sticker)
@@ -2624,7 +2728,7 @@ class API
      *                                  multipart/form-data. Animated sticker set thumbnail can't be uploaded via HTTP
      *                                  URL.
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function setStickerSetThumb($name, $user_id, $thumb)
@@ -2682,7 +2786,7 @@ class API
      *                                                 return to the chat where they wanted to use the bot's inline
      *                                                 capabilities.
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function answerInlineQuery(
@@ -2853,7 +2957,7 @@ class API
      *                                            "Sorry, delivery to your desired address is unavailable'). Telegram
      *                                            will display this message to the user.
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function answerShippingQuery(
@@ -2887,7 +2991,7 @@ class API
      *                                       you were busy filling out your payment details. Please choose a different
      *                                       color or garment!"). Telegram will display this message to the user.
      *
-     * @return bool
+     * @return boolean
      * @throws Exception
      */
     public function answerPreCheckoutQuery($pre_checkout_query_id, $ok, $error_message = self::DEFAULT_OPTIONAL_VALUE)

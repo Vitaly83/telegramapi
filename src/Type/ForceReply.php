@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -67,7 +67,7 @@ class ForceReply extends Generic
     protected $selective;
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isForceReply()
     {
@@ -75,7 +75,7 @@ class ForceReply extends Generic
     }
 
     /**
-     * @param bool $force_reply
+     * @param boolean $force_reply
      *
      * @return $this
      */
@@ -87,7 +87,7 @@ class ForceReply extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isSelective()
     {
@@ -95,7 +95,7 @@ class ForceReply extends Generic
     }
 
     /**
-     * @param bool $selective
+     * @param boolean $selective
      *
      * @return $this
      */

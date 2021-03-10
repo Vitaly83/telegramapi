@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -121,7 +121,7 @@ class StickerSet extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsAnimated()
     {
@@ -129,7 +129,7 @@ class StickerSet extends Generic
     }
 
     /**
-     * @param bool $is_animated
+     * @param boolean $is_animated
      *
      * @return $this
      */
@@ -141,7 +141,7 @@ class StickerSet extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isContainsMasks()
     {
@@ -149,7 +149,7 @@ class StickerSet extends Generic
     }
 
     /**
-     * @param bool $contains_masks
+     * @param boolean $contains_masks
      *
      * @return $this
      */

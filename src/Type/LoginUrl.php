@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -146,7 +146,7 @@ class LoginUrl extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isRequestWriteAccess()
     {
@@ -154,7 +154,7 @@ class LoginUrl extends Generic
     }
 
     /**
-     * @param bool $request_write_access
+     * @param boolean $request_write_access
      *
      * @return $this
      */

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -97,7 +97,7 @@ class KeyboardButton extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isRequestContact()
     {
@@ -105,7 +105,7 @@ class KeyboardButton extends Generic
     }
 
     /**
-     * @param bool $request_contact
+     * @param boolean $request_contact
      *
      * @return $this
      */
@@ -117,7 +117,7 @@ class KeyboardButton extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isRequestLocation()
     {
@@ -125,7 +125,7 @@ class KeyboardButton extends Generic
     }
 
     /**
-     * @param bool $request_location
+     * @param boolean $request_location
      *
      * @return $this
      */

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2020 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -67,7 +67,7 @@ abstract class Generic
      * @param string $name
      * @param array  $arguments
      *
-     * @return $this|array|bool
+     * @return $this|array|boolean
      * @throws Exception
      */
     public function __call($name, array $arguments)
@@ -107,7 +107,7 @@ abstract class Generic
     }
 
     /**
-     * @param bool $all
+     * @param boolean $all
      *
      * @return array
      */
@@ -135,7 +135,7 @@ abstract class Generic
 
     /**
      * @param             $var
-     * @param bool        $optional
+     * @param boolean     $optional
      * @param string|null $className
      *
      * @throws Exception
@@ -159,7 +159,7 @@ abstract class Generic
 
     /**
      * @param               $var
-     * @param bool          $optional
+     * @param boolean       $optional
      * @param callable|null $callback
      *
      * @throws Exception
@@ -190,7 +190,7 @@ abstract class Generic
 
     /**
      * @param             $var
-     * @param bool        $optional
+     * @param boolean     $optional
      * @param string|null $className
      *
      * @throws Exception
