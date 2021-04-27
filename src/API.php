@@ -1461,7 +1461,7 @@ class API
      *                                format @channelusername)
      * @param string         $action  Type of action to broadcast. Choose one, depending on what the user is about to
      *                                receive: typing for text messages, upload_photo for photos, record_video or
-     *                                upload_video for videos, record_audio or upload_audio for audio files,
+     *                                upload_video for videos, record_voice or upload_voice for voice notes,
      *                                upload_document for general files, find_location for location data,
      *                                record_video_note or upload_video_note for video notes.
      *
@@ -2830,13 +2830,32 @@ class API
      *                                                            not be displayed to the user, use for your internal
      *                                                            processes.
      * @param string               $provider_token                Payments provider token, obtained via Botfather
-     * @param string               $start_parameter               Unique deep-linking parameter that can be used to
-     *                                                            generate this invoice when used as a start parameter
      * @param string               $currency                      Three-letter ISO 4217 currency code, see more on
      *                                                            currencies
      * @param LabeledPrice[]       $prices                        Price breakdown, a JSON-serialized list of components
      *                                                            (e.g. product price, tax, discount, delivery cost,
      *                                                            delivery tax, bonus, etc.)
+     * @param integer              $max_tip_amount                Optional. The maximum accepted amount for tips in the
+     *                                                            smallest units of the currency (integer, not
+     *                                                            float/double). For example, for a maximum tip of US$
+     *                                                            1.45 pass max_tip_amount = 145. See the exp parameter
+     *                                                            in currencies.json, it shows the number of digits
+     *                                                            past the decimal point for each currency (2 for the
+     *                                                            majority of currencies). Defaults to 0
+     * @param integer[]            $suggested_tip_amounts         Optional. A JSON-serialized array of suggested
+     *                                                            amounts of tips in the smallest units of the currency
+     *                                                            (integer, not float/double). At most 4 suggested tip
+     *                                                            amounts can be specified. The suggested tip amounts
+     *                                                            must be positive, passed in a strictly increased
+     *                                                            order and must not exceed max_tip_amount.
+     * @param string               $start_parameter               Optional. Unique deep-linking parameter. If left
+     *                                                            empty, forwarded copies of the sent message will have
+     *                                                            a Pay button, allowing multiple users to pay directly
+     *                                                            from the forwarded message, using the same invoice.
+     *                                                            If non-empty, forwarded copies of the sent message
+     *                                                            will have a URL button with a deep link to the bot
+     *                                                            (instead of a Pay button), with the value used as the
+     *                                                            start parameter
      * @param string               $provider_data                 Optional. JSON-encoded data about the invoice, which
      *                                                            will be shared with the payment provider. A detailed
      *                                                            description of required fields should be provided by
@@ -2882,9 +2901,11 @@ class API
         $description,
         $payload,
         $provider_token,
-        $start_parameter,
         $currency,
         $prices,
+        $max_tip_amount = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_tip_amounts = self::DEFAULT_OPTIONAL_VALUE,
+        $start_parameter = self::DEFAULT_OPTIONAL_VALUE,
         $provider_data = self::DEFAULT_OPTIONAL_VALUE,
         $photo_url = self::DEFAULT_OPTIONAL_VALUE,
         $photo_size = self::DEFAULT_OPTIONAL_VALUE,
@@ -2911,11 +2932,13 @@ class API
                     'description',
                     'payload',
                     'provider_token',
-                    'start_parameter',
                     'currency',
                     'prices',
                 ],
                 [
+                    'max_tip_amount',
+                    'suggested_tip_amounts',
+                    'start_parameter',
                     'provider_data',
                     'photo_url',
                     'photo_size',

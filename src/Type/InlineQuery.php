@@ -52,13 +52,6 @@ class InlineQuery extends Generic
     protected $from;
 
     /**
-     * Optional. Sender location, only for bots that request user location
-     *
-     * @var Location
-     */
-    protected $location;
-
-    /**
      * Text of the query (up to 512 characters)
      *
      * @var string
@@ -71,6 +64,20 @@ class InlineQuery extends Generic
      * @var string
      */
     protected $offset;
+
+    /**
+     * Optional. Type of the chat, from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should be always known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat
+     *
+     * @var string
+     */
+    protected $chat_type;
+
+    /**
+     * Optional. Sender location, only for bots that request user location
+     *
+     * @var Location
+     */
+    protected $location;
 
     /**
      * @return string
@@ -108,26 +115,6 @@ class InlineQuery extends Generic
     public function setFrom($from)
     {
         $this->from = $from;
-
-        return $this;
-    }
-
-    /**
-     * @return Location
-     */
-    public function getLocation()
-    {
-        return $this->location;
-    }
-
-    /**
-     * @param Location $location
-     *
-     * @return $this
-     */
-    public function setLocation($location)
-    {
-        $this->location = $location;
 
         return $this;
     }
@@ -173,6 +160,46 @@ class InlineQuery extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getChatType()
+    {
+        return $this->chat_type;
+    }
+
+    /**
+     * @param string $chat_type
+     *
+     * @return $this
+     */
+    public function setChatType($chat_type)
+    {
+        $this->chat_type = $chat_type;
+
+        return $this;
+    }
+
+    /**
+     * @return Location
+     */
+    public function getLocation()
+    {
+        return $this->location;
+    }
+
+    /**
+     * @param Location $location
+     *
+     * @return $this
+     */
+    public function setLocation($location)
+    {
+        $this->location = $location;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -185,6 +212,7 @@ class InlineQuery extends Generic
         $this->checkVarAndSet('query');
         $this->checkVarAndSet('offset');
 
+        $this->checkVarAndSet('chat_type', true);
         $this->checkVarAndSet('location', true, Location::class);
     }
 }

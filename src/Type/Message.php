@@ -419,6 +419,13 @@ class Message extends Generic
     protected $proximity_alert_triggered;
 
     /**
+     * Optional. Service message: voice chat scheduled
+     *
+     * @var VoiceChatScheduled
+     */
+    protected $voice_chat_scheduled;
+
+    /**
      * Optional. Service message: voice chat started
      *
      * @var VoiceChatEnded
@@ -1469,6 +1476,26 @@ class Message extends Generic
     }
 
     /**
+     * @return VoiceChatScheduled
+     */
+    public function getVoiceChatScheduled()
+    {
+        return $this->voice_chat_scheduled;
+    }
+
+    /**
+     * @param VoiceChatScheduled $voice_chat_scheduled
+     *
+     * @return $this
+     */
+    public function setVoiceChatScheduled($voice_chat_scheduled)
+    {
+        $this->voice_chat_scheduled = $voice_chat_scheduled;
+
+        return $this;
+    }
+
+    /**
      * @return VoiceChatEnded
      */
     public function getVoiceChatStarted()
@@ -1608,6 +1635,7 @@ class Message extends Generic
         $this->checkVarAndSet('connected_website', true);
         $this->checkVarAndSet('passport_data', true, PassportData::class);
         $this->checkVarAndSet('proximity_alert_triggered', true, ProximityAlertTriggered::class);
+        $this->checkVarAndSet('voice_chat_scheduled', true, VoiceChatScheduled::class);
         $this->checkVarAndSet('voice_chat_started', true, VoiceChatStarted::class);
         $this->checkVarAndSet('voice_chat_ended', true, VoiceChatEnded::class);
         $this->checkVarAndSet('voice_chat_participants_invited', true, VoiceChatParticipantsInvited::class);
