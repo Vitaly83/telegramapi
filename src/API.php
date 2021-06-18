@@ -289,9 +289,10 @@ class API
         }
         $this->raw_response = curl_exec($ch);
         if (($info = curl_getinfo($ch)) === false) {
-            $info = new stdClass();
-            $info->http_code = curl_errno($ch);
-            $info->error = curl_error($ch);
+            $info = [
+                'http_code' => curl_errno($ch),
+                'error'     => curl_error($ch),
+            ];
         }
         curl_close($ch);
         $json = @json_decode($this->raw_response);
@@ -309,7 +310,7 @@ class API
                 $code = $json->error_code;
                 $response = $json;
             } else {
-                $code = $info->http_code;
+                $code = $info['http_code'];
                 $response = $info;
             }
             throw new Exception(sprintf(
