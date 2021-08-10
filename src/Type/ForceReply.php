@@ -57,6 +57,13 @@ class ForceReply extends Generic
     protected $force_reply = true;
 
     /**
+     * Optional. The placeholder to be shown in the input field when the reply is active; 1-64 characters
+     *
+     * @var string
+     */
+    protected $input_field_placeholder;
+
+    /**
      * Optional. Use this parameter if you want to force reply from specific users only.
      * Targets:
      * 1) users that are @mentioned in the text of the Message object;
@@ -82,6 +89,26 @@ class ForceReply extends Generic
     public function setForceReply($force_reply)
     {
         $this->force_reply = $force_reply;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getInputFieldPlaceholder()
+    {
+        return $this->input_field_placeholder;
+    }
+
+    /**
+     * @param string $input_field_placeholder
+     *
+     * @return $this
+     */
+    public function setInputFieldPlaceholder($input_field_placeholder)
+    {
+        $this->input_field_placeholder = $input_field_placeholder;
 
         return $this;
     }
@@ -116,6 +143,7 @@ class ForceReply extends Generic
     {
         $this->checkVarAndSet('force_reply');
 
+        $this->checkVarAndSet('input_field_placeholder', true);
         $this->checkVarAndSet('selective', true);
     }
 }

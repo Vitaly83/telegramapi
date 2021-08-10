@@ -28,6 +28,7 @@ namespace Telegram;
 use CURLFile;
 use stdClass;
 use Telegram\Type\BotCommand;
+use Telegram\Type\BotCommandScope;
 use Telegram\Type\Chat;
 use Telegram\Type\ChatInviteLink;
 use Telegram\Type\ChatMember;
@@ -83,6 +84,16 @@ class API
      */
     const PARSE_MODE_MARKDOWN = 'Markdown';
     const PARSE_MODE_HTML     = 'HTML';
+
+    /**
+     * Method aliases
+     *
+     * @var string[]
+     */
+    private static $aliases = [
+        'kickChatMember'      => 'banChatMember',
+        'getChatMembersCount' => 'getChatMemberCount',
+    ];
 
     /**
      * @var API
@@ -246,7 +257,9 @@ class API
      */
     public function __call($name, array $arguments)
     {
-        if (!in_array($name, get_class_methods($this))) {
+        if (array_key_exists($name, self::$aliases)) {
+            $name = self::$aliases[$name];
+        } elseif (!in_array($name, get_class_methods($this))) {
             throw new Exception(sprintf('Method "%s" not found', $name));
         }
 
@@ -1550,7 +1563,7 @@ class API
      * @return boolean
      * @throws Exception
      */
-    public function kickChatMember(
+    public function banChatMember(
         $chat_id,
         $user_id,
         $until_date = self::DEFAULT_OPTIONAL_VALUE,
@@ -2088,7 +2101,7 @@ class API
      * @return integer
      * @throws Exception
      */
-    public function getChatMembersCount($chat_id)
+    public function getChatMemberCount($chat_id)
     {
         return $this->call(
             __FUNCTION__,
@@ -2209,35 +2222,76 @@ class API
      *
      * @see https://core.telegram.org/bots/api#setmycommands
      *
-     * @param BotCommand[] $commands A JSON-serialized list of bot commands to be set as the list of the bot's
-     *                               commands. At most 100 commands can be specified.
+     * @param BotCommand[]    $commands      A JSON-serialized list of bot commands to be set as the list of the bot's
+     *                                       commands. At most 100 commands can be specified.
+     * @param BotCommandScope $scope         Optional. A JSON-serialized object, describing scope of users for which
+     *                                       the commands are relevant. Defaults to BotCommandScopeDefault.
+     * @param string          $language_code Optional. A two-letter ISO 639-1 language code. If empty, commands will be
+     *                                       applied to all users from the given scope, for whose language there are no
+     *                                       dedicated commands
      *
      * @return boolean
      * @throws Exception
      */
-    public function setMyCommands(array $commands)
-    {
+    public function setMyCommands(
+        array $commands,
+        BotCommandScope $scope = self::DEFAULT_OPTIONAL_VALUE,
+        $language_code = self::DEFAULT_OPTIONAL_VALUE
+    ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['commands'], [], [Method::TYPE_BOOLEAN]),
+            new Method(['commands'], ['scope', 'language_code'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }
 
     /**
-     * Use this method to get the current list of the bot's commands. Requires no parameters. Returns Array of
-     * BotCommand on success.
+     * Use this method to delete the list of the bot's commands for the given scope and user language. After deletion,
+     * higher level commands will be shown to affected users. Returns True on success.
      *
-     * @see https://core.telegram.org/bots/api#getmycommands
+     * @see https://core.telegram.org/bots/api#deletemycommands
+     * @see https://core.telegram.org/bots/api#determining-list-of-commands
+     *
+     * @param BotCommandScope $scope         Optional. A JSON-serialized object, describing scope of users. Defaults to
+     *                                       BotCommandScopeDefault.
+     * @param string          $language_code A two-letter ISO 639-1 language code. If empty, commands will be applied
+     *                                       to all users from the given scope, for whose language there are no
+     *                                       dedicated commands
      *
      * @return BotCommand[]
      * @throws Exception
      */
-    public function getMyCommands()
-    {
+    public function deleteMyCommands(
+        BotCommandScope $scope = self::DEFAULT_OPTIONAL_VALUE,
+        $language_code = self::DEFAULT_OPTIONAL_VALUE
+    ) {
         return $this->call(
             __FUNCTION__,
-            new Method([], [], [BotCommand::class], true),
+            new Method([], ['scope', 'language_code'], [BotCommand::class], true),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to get the current list of the bot's commands for the given scope and user language. Returns
+     * Array of BotCommand on success. If commands aren't set, an empty list is returned.
+     *
+     * @see https://core.telegram.org/bots/api#getmycommands
+     *
+     * @param BotCommandScope $scope         Optional. A JSON-serialized object, describing scope of users. Defaults to
+     *                                       BotCommandScopeDefault.
+     * @param string          $language_code Optional. A two-letter ISO 639-1 language code or an empty string
+     *
+     * @return BotCommand[]
+     * @throws Exception
+     */
+    public function getMyCommands(
+        BotCommandScope $scope = self::DEFAULT_OPTIONAL_VALUE,
+        $language_code = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['scope', 'language_code'], [BotCommand::class], true),
             func_get_args()
         );
     }

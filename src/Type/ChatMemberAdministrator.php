@@ -1,0 +1,461 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * Represents a chat member that has some additional privileges.
+ *
+ * @see     https://core.telegram.org/bots/api#chatmemberadministrator
+ *
+ * @package Telegram\Type
+ */
+class ChatMemberAdministrator extends ChatMember
+{
+    /**
+     * The member's status in the chat, always “administrator”
+     *
+     * @var string
+     */
+    protected $status = self::STATUS_ADMINISTRATOR;
+
+    /**
+     * Information about the user
+     *
+     * @var User
+     */
+    protected $user;
+
+    /**
+     * True, if the bot is allowed to edit administrator privileges of that user
+     *
+     * @var boolean
+     */
+    protected $can_be_edited;
+
+    /**
+     * True, if the user's presence in the chat is hidden
+     *
+     * @var boolean
+     */
+    protected $is_anonymous;
+
+    /**
+     * True, if the administrator can access the chat event log, chat statistics, message statistics in channels, see
+     * channel members, see anonymous administrators in supergroups and ignore slow mode. Implied by any other
+     * administrator privilege
+     *
+     * @var boolean
+     */
+    protected $can_manage_chat;
+
+    /**
+     * True, if the administrator can delete messages of other users
+     *
+     * @var boolean
+     */
+    protected $can_delete_messages;
+
+    /**
+     * True, if the administrator can manage voice chats
+     *
+     * @var boolean
+     */
+    protected $can_manage_voice_chats;
+
+    /**
+     * True, if the administrator can restrict, ban or unban chat members
+     *
+     * @var boolean
+     */
+    protected $can_restrict_members;
+
+    /**
+     * True, if the administrator can add new administrators with a subset of their own privileges or demote
+     * administrators that he has promoted, directly or indirectly (promoted by administrators that were appointed by
+     * the user)
+     *
+     * @var boolean
+     */
+    protected $can_promote_members;
+
+    /**
+     * True, if the user is allowed to change the chat title, photo and other settings
+     *
+     * @var boolean
+     */
+    protected $can_change_info;
+
+    /**
+     * True, if the user is allowed to invite new users to the chat
+     *
+     * @var boolean
+     */
+    protected $can_invite_users;
+
+    /**
+     * Optional. True, if the administrator can post in the channel; channels only
+     *
+     * @var boolean
+     */
+    protected $can_post_messages;
+
+    /**
+     * Optional. True, if the administrator can edit messages of other users and can pin messages; channels only
+     *
+     * @var boolean
+     */
+    protected $can_edit_messages;
+
+    /**
+     * Optional. True, if the user is allowed to pin messages; groups and supergroups only
+     *
+     * @var boolean
+     */
+    protected $can_pin_messages;
+
+    /**
+     * Optional. Custom title for this user
+     *
+     * @var string
+     */
+    protected $custom_title;
+
+    /**
+     * @return string
+     */
+    public function getStatus()
+    {
+        return $this->status;
+    }
+
+    /**
+     * @return User
+     */
+    public function getUser()
+    {
+        return $this->user;
+    }
+
+    /**
+     * @param User $user
+     *
+     * @return $this
+     */
+    public function setUser($user)
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanBeEdited()
+    {
+        return $this->can_be_edited;
+    }
+
+    /**
+     * @param bool $can_be_edited
+     *
+     * @return $this
+     */
+    public function setCanBeEdited($can_be_edited)
+    {
+        $this->can_be_edited = $can_be_edited;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsAnonymous()
+    {
+        return $this->is_anonymous;
+    }
+
+    /**
+     * @param bool $is_anonymous
+     *
+     * @return $this
+     */
+    public function setIsAnonymous($is_anonymous)
+    {
+        $this->is_anonymous = $is_anonymous;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanManageChat()
+    {
+        return $this->can_manage_chat;
+    }
+
+    /**
+     * @param bool $can_manage_chat
+     *
+     * @return $this
+     */
+    public function setCanManageChat($can_manage_chat)
+    {
+        $this->can_manage_chat = $can_manage_chat;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanDeleteMessages()
+    {
+        return $this->can_delete_messages;
+    }
+
+    /**
+     * @param bool $can_delete_messages
+     *
+     * @return $this
+     */
+    public function setCanDeleteMessages($can_delete_messages)
+    {
+        $this->can_delete_messages = $can_delete_messages;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanManageVoiceChats()
+    {
+        return $this->can_manage_voice_chats;
+    }
+
+    /**
+     * @param bool $can_manage_voice_chats
+     *
+     * @return $this
+     */
+    public function setCanManageVoiceChats($can_manage_voice_chats)
+    {
+        $this->can_manage_voice_chats = $can_manage_voice_chats;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanRestrictMembers()
+    {
+        return $this->can_restrict_members;
+    }
+
+    /**
+     * @param bool $can_restrict_members
+     *
+     * @return $this
+     */
+    public function setCanRestrictMembers($can_restrict_members)
+    {
+        $this->can_restrict_members = $can_restrict_members;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanPromoteMembers()
+    {
+        return $this->can_promote_members;
+    }
+
+    /**
+     * @param bool $can_promote_members
+     *
+     * @return $this
+     */
+    public function setCanPromoteMembers($can_promote_members)
+    {
+        $this->can_promote_members = $can_promote_members;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanChangeInfo()
+    {
+        return $this->can_change_info;
+    }
+
+    /**
+     * @param bool $can_change_info
+     *
+     * @return $this
+     */
+    public function setCanChangeInfo($can_change_info)
+    {
+        $this->can_change_info = $can_change_info;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanInviteUsers()
+    {
+        return $this->can_invite_users;
+    }
+
+    /**
+     * @param bool $can_invite_users
+     *
+     * @return $this
+     */
+    public function setCanInviteUsers($can_invite_users)
+    {
+        $this->can_invite_users = $can_invite_users;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanPostMessages()
+    {
+        return $this->can_post_messages;
+    }
+
+    /**
+     * @param bool $can_post_messages
+     *
+     * @return $this
+     */
+    public function setCanPostMessages($can_post_messages)
+    {
+        $this->can_post_messages = $can_post_messages;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanEditMessages()
+    {
+        return $this->can_edit_messages;
+    }
+
+    /**
+     * @param bool $can_edit_messages
+     *
+     * @return $this
+     */
+    public function setCanEditMessages($can_edit_messages)
+    {
+        $this->can_edit_messages = $can_edit_messages;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanPinMessages()
+    {
+        return $this->can_pin_messages;
+    }
+
+    /**
+     * @param bool $can_pin_messages
+     *
+     * @return $this
+     */
+    public function setCanPinMessages($can_pin_messages)
+    {
+        $this->can_pin_messages = $can_pin_messages;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCustomTitle()
+    {
+        return $this->custom_title;
+    }
+
+    /**
+     * @param string $custom_title
+     *
+     * @return $this
+     */
+    public function setCustomTitle($custom_title)
+    {
+        $this->custom_title = $custom_title;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    public function _check()
+    {
+        //$this->checkVarAndSet('status');
+        $this->checkVarAndSet('user', false, User::class);
+        $this->checkVarAndSet('can_be_edited');
+        $this->checkVarAndSet('is_anonymous');
+        $this->checkVarAndSet('can_manage_chat');
+        $this->checkVarAndSet('can_delete_messages');
+        $this->checkVarAndSet('can_manage_voice_chats');
+        $this->checkVarAndSet('can_restrict_members');
+        $this->checkVarAndSet('can_promote_members');
+        $this->checkVarAndSet('can_change_info');
+        $this->checkVarAndSet('can_invite_users');
+
+        $this->checkVarAndSet('can_post_messages', true);
+        $this->checkVarAndSet('can_edit_messages', true);
+        $this->checkVarAndSet('can_pin_messages', true);
+        $this->checkVarAndSet('custom_title', true);
+    }
+}

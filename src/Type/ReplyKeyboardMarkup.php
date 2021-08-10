@@ -63,6 +63,13 @@ class ReplyKeyboardMarkup extends Generic
     protected $one_time_keyboard;
 
     /**
+     * Optional. The placeholder to be shown in the input field when the keyboard is active; 1-64 characters
+     *
+     * @var string
+     */
+    protected $input_field_placeholder;
+
+    /**
      * Optional. Use this parameter if you want to show the keyboard to specific users only.
      * Targets:
      * 1) users that are @mentioned in the text of the Message object;
@@ -136,6 +143,26 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getInputFieldPlaceholder()
+    {
+        return $this->input_field_placeholder;
+    }
+
+    /**
+     * @param string $input_field_placeholder
+     *
+     * @return $this
+     */
+    public function setInputFieldPlaceholder($input_field_placeholder)
+    {
+        $this->input_field_placeholder = $input_field_placeholder;
+
+        return $this;
+    }
+
+    /**
      * @return boolean
      */
     public function isSelective()
@@ -173,6 +200,7 @@ class ReplyKeyboardMarkup extends Generic
 
         $this->checkVarAndSet('resize_keyboard', true);
         $this->checkVarAndSet('one_time_keyboard', true);
+        $this->checkVarAndSet('input_field_placeholder', true);
         $this->checkVarAndSet('selective', true);
     }
 }
