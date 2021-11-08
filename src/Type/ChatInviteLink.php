@@ -52,6 +52,13 @@ class ChatInviteLink extends Generic
     protected $creator;
 
     /**
+     * True, if users joining the chat via the link need to be approved by chat administrators
+     *
+     * @var boolean
+     */
+    protected $creates_join_request;
+
+    /**
      * True, if the link is primary
      *
      * @var boolean
@@ -64,6 +71,13 @@ class ChatInviteLink extends Generic
      * @var boolean
      */
     protected $is_revoked;
+
+    /**
+     * Optional. Invite link name
+     *
+     * @var string
+     */
+    protected $name;
 
     /**
      * Optional. Point in time (Unix timestamp) when the link will expire or has been expired
@@ -79,6 +93,13 @@ class ChatInviteLink extends Generic
      * @var integer
      */
     protected $member_limit;
+
+    /**
+     * Optional. Number of pending join requests created using this link
+     *
+     * @var integer
+     */
+    protected $pending_join_request_count;
 
     /**
      * @return string
@@ -116,6 +137,26 @@ class ChatInviteLink extends Generic
     public function setCreator($creator)
     {
         $this->creator = $creator;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCreatesJoinRequest()
+    {
+        return $this->creates_join_request;
+    }
+
+    /**
+     * @param bool $creates_join_request
+     *
+     * @return $this
+     */
+    public function setCreatesJoinRequest($creates_join_request)
+    {
+        $this->creates_join_request = $creates_join_request;
 
         return $this;
     }
@@ -161,6 +202,26 @@ class ChatInviteLink extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getName()
+    {
+        return $this->name;
+    }
+
+    /**
+     * @param string $name
+     *
+     * @return $this
+     */
+    public function setName($name)
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getExpireDate()
@@ -201,6 +262,26 @@ class ChatInviteLink extends Generic
     }
 
     /**
+     * @return int
+     */
+    public function getPendingJoinRequestCount()
+    {
+        return $this->pending_join_request_count;
+    }
+
+    /**
+     * @param int $pending_join_request_count
+     *
+     * @return $this
+     */
+    public function setPendingJoinRequestCount($pending_join_request_count)
+    {
+        $this->pending_join_request_count = $pending_join_request_count;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -210,10 +291,13 @@ class ChatInviteLink extends Generic
     {
         $this->checkVarAndSet('invite_link');
         $this->checkVarAndSet('creator', false, User::class);
+        $this->checkVarAndSet('creates_join_request');
         $this->checkVarAndSet('is_primary');
         $this->checkVarAndSet('is_revoked');
 
+        $this->checkVarAndSet('name', true);
         $this->checkVarAndSet('expire_date', true);
         $this->checkVarAndSet('member_limit', true);
+        $this->checkVarAndSet('pending_join_request_count', true);
     }
 }

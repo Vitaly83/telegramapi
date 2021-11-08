@@ -1466,7 +1466,7 @@ class API
      * message along the lines of “Retrieving image, please wait…”, the bot may use sendChatAction with action =
      * upload_photo. The user will see a “sending photo” status for the bot.
      *
-     * We only recommend using this method when a response from the bot will take a noticeable amount of time to
+     * We only recommend using this method when a response from the bot will take a <b>noticeable</b> amount of time to
      * arrive.
      *
      * @see https://core.telegram.org/bots/api#sendchataction
@@ -1476,8 +1476,8 @@ class API
      * @param string         $action  Type of action to broadcast. Choose one, depending on what the user is about to
      *                                receive: typing for text messages, upload_photo for photos, record_video or
      *                                upload_video for videos, record_voice or upload_voice for voice notes,
-     *                                upload_document for general files, find_location for location data,
-     *                                record_video_note or upload_video_note for video notes.
+     *                                upload_document for general files, choose_sticker for stickers, find_location for
+     *                                location data, record_video_note or upload_video_note for video notes.
      *
      * @return boolean
      * @throws Exception
@@ -1792,23 +1792,33 @@ class API
      * @see https://core.telegram.org/bots/api#createchatinvitelink
      * @see https://core.telegram.org/bots/api#chatinvitelink
      *
-     * @param integer|string $chat_id      Unique identifier for the target chat or username of the target channel (in
-     *                                     the format @channelusername)
-     * @param integer        $expire_date  Optional. Point in time (Unix timestamp) when the link will expire
-     * @param integer        $member_limit Optional. Maximum number of users that can be members of the chat
-     *                                     simultaneously after joining the chat via this invite link; 1-99999
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             channel (in the format @channelusername)
+     * @param string         $name                 Optional. Invite link name; 0-32 characters
+     * @param integer        $expire_date          Optional. Point in time (Unix timestamp) when the link will expire
+     * @param integer        $member_limit         Optional. Maximum number of users that can be members of the chat
+     *                                             simultaneously after joining the chat via this invite link; 1-99999
+     * @param boolean        $creates_join_request Optional. True, if users joining the chat via the link need to be
+     *                                             approved by chat administrators. If True, member_limit can't be
+     *                                             specified
      *
      * @return ChatInviteLink
      * @throws Exception
      */
     public function createChatInviteLink(
         $chat_id,
+        $name = self::DEFAULT_OPTIONAL_VALUE,
         $expire_date = self::DEFAULT_OPTIONAL_VALUE,
-        $member_limit = self::DEFAULT_OPTIONAL_VALUE
+        $member_limit = self::DEFAULT_OPTIONAL_VALUE,
+        $creates_join_request = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id'], ['expire_date', 'member_limit'], [ChatInviteLink::class]),
+            new Method(
+                ['chat_id'],
+                ['name', 'expire_date', 'member_limit', 'creates_join_request'],
+                [ChatInviteLink::class]
+            ),
             func_get_args()
         );
     }
@@ -1821,12 +1831,16 @@ class API
      * @see https://core.telegram.org/bots/api#editchatinvitelink
      * @see https://core.telegram.org/bots/api#chatinvitelink
      *
-     * @param integer|string $chat_id      Unique identifier for the target chat or username of the target channel (in
-     *                                     the format @channelusername)
-     * @param string         $invite_link  The invite link to edit
-     * @param integer        $expire_date  Optional. Point in time (Unix timestamp) when the link will expire
-     * @param integer        $member_limit Optional. Maximum number of users that can be members of the chat
-     *                                     simultaneously after joining the chat via this invite link; 1-99999
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             channel (in the format @channelusername)
+     * @param string         $invite_link          The invite link to edit
+     * @param string         $name                 Optional. Invite link name; 0-32 characters
+     * @param integer        $expire_date          Optional. Point in time (Unix timestamp) when the link will expire
+     * @param integer        $member_limit         Optional. Maximum number of users that can be members of the chat
+     *                                             simultaneously after joining the chat via this invite link; 1-99999
+     * @param boolean        $creates_join_request Optional. True, if users joining the chat via the link need to be
+     *                                             approved by chat administrators. If True, member_limit can't be
+     *                                             specified
      *
      * @return ChatInviteLink
      * @throws Exception
@@ -1834,12 +1848,18 @@ class API
     public function editChatInviteLink(
         $chat_id,
         $invite_link,
+        $name = self::DEFAULT_OPTIONAL_VALUE,
         $expire_date = self::DEFAULT_OPTIONAL_VALUE,
-        $member_limit = self::DEFAULT_OPTIONAL_VALUE
+        $member_limit = self::DEFAULT_OPTIONAL_VALUE,
+        $creates_join_request = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id', 'invite_link'], ['expire_date', 'member_limit'], [ChatInviteLink::class]),
+            new Method(
+                ['chat_id', 'invite_link'],
+                ['name', 'expire_date', 'member_limit', 'creates_join_request'],
+                [ChatInviteLink::class]
+            ),
             func_get_args()
         );
     }
@@ -1864,6 +1884,50 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method(['chat_id', 'invite_link'], [], [ChatInviteLink::class]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to approve a chat join request. The bot must be an administrator in the chat for this to work
+     * and must have the can_invite_users administrator right. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#approvechatjoinrequest
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
+     *                                format @channelusername)
+     * @param integer        $user_id Unique identifier of the target user
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function approveChatJoinRequest($chat_id, $user_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['chat_id', 'user_id'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to decline a chat join request. The bot must be an administrator in the chat for this to work
+     * and must have the can_invite_users administrator right. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#declinechatjoinrequest
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
+     *                                format @channelusername)
+     * @param integer        $user_id Unique identifier of the target user
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function declineChatJoinRequest($chat_id, $user_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['chat_id', 'user_id'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }

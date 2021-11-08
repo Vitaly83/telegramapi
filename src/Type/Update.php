@@ -143,6 +143,14 @@ class Update extends Generic
     protected $chat_member;
 
     /**
+     * Optional. A request to join the chat has been sent. The bot must have the can_invite_users administrator right
+     * in the chat to receive these updates.
+     *
+     * @var ChatJoinRequest
+     */
+    protected $chat_join_request;
+
+    /**
      * @return int
      */
     public function getUpdateId()
@@ -423,6 +431,26 @@ class Update extends Generic
     }
 
     /**
+     * @return ChatJoinRequest
+     */
+    public function getChatJoinRequest()
+    {
+        return $this->chat_join_request;
+    }
+
+    /**
+     * @param ChatJoinRequest $chat_join_request
+     *
+     * @return $this
+     */
+    public function setChatJoinRequest($chat_join_request)
+    {
+        $this->chat_join_request = $chat_join_request;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -445,6 +473,7 @@ class Update extends Generic
         $this->checkVarAndSet('poll_answer', true, PollAnswer::class);
         $this->checkVarAndSet('my_chat_member', true, ChatMemberUpdated::class);
         $this->checkVarAndSet('chat_member', true, ChatMemberUpdated::class);
+        $this->checkVarAndSet('chat_join_request', true, ChatJoinRequest::class);
 
         $this->checkOneOf(array(
             'message',
@@ -460,6 +489,7 @@ class Update extends Generic
             'poll_answer',
             'my_chat_member',
             'chat_member',
+            'chat_join_request',
         ));
     }
 }
