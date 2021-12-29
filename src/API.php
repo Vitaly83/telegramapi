@@ -1736,6 +1736,52 @@ class API
     }
 
     /**
+     * Use this method to ban a channel chat in a supergroup or a channel. Until the chat is unbanned, the owner of the
+     * banned chat won't be able to send messages on behalf **of any of their channels**. The bot must be an
+     * administrator in the supergroup or channel for this to work and must have the appropriate administrator rights.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#banchatsenderchat
+     *
+     * @param integer|string $chat_id        Unique identifier for the target chat or username of the target channel
+     *                                       (in the format @channelusername)
+     * @param integer        $sender_chat_id Unique identifier of the target sender chat
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function banChatSenderChat($chat_id, $sender_chat_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['chat_id', 'sender_chat_id'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to unban a previously banned channel chat in a supergroup or channel. The bot must be an
+     * administrator for this to work and must have the appropriate administrator rights. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#banchatsenderchat
+     *
+     * @param integer|string $chat_id        Unique identifier for the target chat or username of the target channel
+     *                                       (in the format @channelusername)
+     * @param integer        $sender_chat_id Unique identifier of the target sender chat
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function unbanChatSenderChat($chat_id, $sender_chat_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['chat_id', 'sender_chat_id'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
      * Use this method to set default chat permissions for all members. The bot must be an administrator in the group
      * or a supergroup for this to work and must have the can_restrict_members admin rights. Returns True on success.
      *

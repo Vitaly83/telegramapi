@@ -115,6 +115,14 @@ class Message extends Generic
     protected $forward_date;
 
     /**
+     * Optional. True, if the message is a channel post that was automatically forwarded to the connected discussion
+     * group
+     *
+     * @var boolean
+     */
+    protected $is_automatic_forward;
+
+    /**
      * Optional. For replies, the original message. Note that the Message object in this field will not contain further
      * reply_to_message fields even if it itself is a reply.
      *
@@ -135,6 +143,13 @@ class Message extends Generic
      * @var integer
      */
     protected $edit_date;
+
+    /**
+     * Optional. True, if the message can't be forwarded
+     *
+     * @var boolean
+     */
+    protected $has_protected_content;
 
     /**
      * Optional. The unique identifier of a media message group this message belongs to
@@ -676,6 +691,26 @@ class Message extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isIsAutomaticForward()
+    {
+        return $this->is_automatic_forward;
+    }
+
+    /**
+     * @param bool $is_automatic_forward
+     *
+     * @return $this
+     */
+    public function setIsAutomaticForward($is_automatic_forward)
+    {
+        $this->is_automatic_forward = $is_automatic_forward;
+
+        return $this;
+    }
+
+    /**
      * @return $this
      */
     public function getReplyToMessage()
@@ -731,6 +766,26 @@ class Message extends Generic
     public function setEditDate($edit_date)
     {
         $this->edit_date = $edit_date;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isHasProtectedContent()
+    {
+        return $this->has_protected_content;
+    }
+
+    /**
+     * @param bool $has_protected_content
+     *
+     * @return $this
+     */
+    public function setHasProtectedContent($has_protected_content)
+    {
+        $this->has_protected_content = $has_protected_content;
 
         return $this;
     }
@@ -1595,9 +1650,11 @@ class Message extends Generic
         $this->checkVarAndSet('forward_signature', true);
         $this->checkVarAndSet('forward_sender_name', true);
         $this->checkVarAndSet('forward_date', true);
+        $this->checkVarAndSet('is_automatic_forward', true);
         $this->checkVarAndSet('reply_to_message', true, Message::class);
         $this->checkVarAndSet('via_bot', true, User::class);
         $this->checkVarAndSet('edit_date', true);
+        $this->checkVarAndSet('has_protected_content', true);
         $this->checkVarAndSet('media_group_id', true);
         $this->checkVarAndSet('author_signature', true);
         $this->checkVarAndSet('text', true);
