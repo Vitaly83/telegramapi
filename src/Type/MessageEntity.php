@@ -93,6 +93,11 @@ class MessageEntity extends Generic
     const TYPE_STRIKETHROUGH = 'strikethrough';
 
     /**
+     * Example: spoiler message
+     */
+    const TYPE_SPOILER = 'spoiler';
+
+    /**
      * Example: monowidth string
      */
     const TYPE_CODE = 'code';
@@ -115,11 +120,11 @@ class MessageEntity extends Generic
     const TYPE_TEXT_MENTION = 'text_mention';
 
     /**
-     * Type of the entity. Can be “mention” (@username), “hashtag” (#hashtag), “cashtag” ($USD), “bot_command”
-     * (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org), “phone_number”
-     * (+1-212-555-0123), “bold” (bold text), “italic” (italic text), “underline” (underlined text), “strikethrough”
-     * (strikethrough text), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs),
-     * “text_mention” (for users without usernames)
+     * Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag), “cashtag” ($USD),
+     * “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org),
+     * “phone_number” (+1-212-555-0123), “bold” (bold text), “italic” (italic text), “underline” (underlined text),
+     * “strikethrough” (strikethrough text), “spoiler” (spoiler message), “code” (monowidth string), “pre” (monowidth
+     * block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames)
      *
      * @var string
      */

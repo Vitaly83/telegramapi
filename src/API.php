@@ -535,6 +535,7 @@ class API
      * @param MessageEntity[]                                                         $entities                    Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
      * @param boolean                                                                 $disable_web_page_preview    Optional. Disables link previews for links in this message
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -549,6 +550,7 @@ class API
         $entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_web_page_preview = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -562,6 +564,7 @@ class API
                     'entities',
                     'disable_web_page_preview',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
                     'reply_markup',
@@ -584,6 +587,8 @@ class API
      * @param integer        $message_id           Message identifier in the chat specified in from_chat_id
      * @param boolean        $disable_notification Optional. Sends the message silently. Users will receive a
      *                                             notification with no sound.
+     * @param boolean        $protect_content      Optional. Protects the contents of the sent message from forwarding
+     *                                             and saving
      *
      * @return Message
      * @throws Exception
@@ -592,11 +597,16 @@ class API
         $chat_id,
         $from_chat_id,
         $message_id,
-        $disable_notification = self::DEFAULT_OPTIONAL_VALUE
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id', 'from_chat_id', 'message_id'], ['disable_notification'], [Message::class]),
+            new Method(
+                ['chat_id', 'from_chat_id', 'message_id'],
+                ['disable_notification', 'protect_content'],
+                [Message::class]
+            ),
             func_get_args()
         );
     }
@@ -616,6 +626,7 @@ class API
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the new caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in the new caption, which can be specified instead of parse_mode
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -631,6 +642,7 @@ class API
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -639,7 +651,14 @@ class API
             __FUNCTION__,
             new Method(
                 ['chat_id', 'from_chat_id', 'message_id'],
-                ['caption', 'parse_mode', 'disable_notification', 'reply_to_message_id', 'reply_markup'],
+                [
+                    'caption',
+                    'parse_mode',
+                    'disable_notification',
+                    'protect_content',
+                    'reply_to_message_id',
+                    'reply_markup',
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -659,6 +678,7 @@ class API
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -673,6 +693,7 @@ class API
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -686,9 +707,10 @@ class API
                     'parse_mode',
                     'caption_entities',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
-                    'reply_markup'
+                    'reply_markup',
                 ],
                 [Message::class]
             ),
@@ -717,6 +739,7 @@ class API
      * @param string                                                                  $title                       Optional. Track name
      * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -735,6 +758,7 @@ class API
         $title = self::DEFAULT_OPTIONAL_VALUE,
         $thumb = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -752,6 +776,7 @@ class API
                     'title',
                     'thumb',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
                     'reply_markup',
@@ -778,6 +803,7 @@ class API
      * @param MessageEntity[]                                                         $caption_entities               Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
      * @param boolean                                                                 $disable_content_type_detection Optional. Disables automatic server-side content type detection for files uploaded using multipart/form-data
      * @param boolean                                                                 $disable_notification           Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id            Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply    Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                   Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -794,6 +820,7 @@ class API
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_content_type_detection = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -809,9 +836,10 @@ class API
                     'caption_entities',
                     'disable_content_type_detection',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
-                    'reply_markup'
+                    'reply_markup',
                 ],
                 [Message::class]
             ),
@@ -839,6 +867,7 @@ class API
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
      * @param boolean                                                                 $supports_streaming          Optional. Pass True, if the uploaded video is suitable for streaming
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -858,6 +887,7 @@ class API
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $supports_streaming = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -876,6 +906,7 @@ class API
                     'caption_entities',
                     'supports_streaming',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
                     'reply_markup',
@@ -905,6 +936,7 @@ class API
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -923,6 +955,7 @@ class API
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -940,6 +973,7 @@ class API
                     'parse_mode',
                     'caption_entities',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
                     'reply_markup',
@@ -967,6 +1001,7 @@ class API
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
      * @param integer                                                                 $duration                    Optional. Duration of the voice message in seconds
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -982,6 +1017,7 @@ class API
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -996,9 +1032,10 @@ class API
                     'caption_entities',
                     'duration',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
-                    'reply_markup'
+                    'reply_markup',
                 ],
                 [Message::class]
             ),
@@ -1020,6 +1057,7 @@ class API
      * @param integer                                                                 $length                      Optional. Video width and height, i.e. diameter of the video message
      * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1034,6 +1072,7 @@ class API
         $length = self::DEFAULT_OPTIONAL_VALUE,
         $thumb = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1047,9 +1086,10 @@ class API
                     'length',
                     'thumb',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
-                    'reply_markup'
+                    'reply_markup',
                 ],
                 [Message::class]
             ),
@@ -1068,6 +1108,7 @@ class API
      * @param integer|string                                                             $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputMediaAudio[]|InputMediaDocument[]|InputMediaPhoto[]|InputMediaVideo[] $media                       A JSON-serialized array describing messages to be sent, must include 2-10 items
      * @param boolean                                                                    $disable_notification        Optional. Sends the messages silently. Users will receive a notification with no sound.
+     * @param boolean                                                                    $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                    $reply_to_message_id         Optional. If the messages are a reply, ID of the original message
      * @param boolean                                                                    $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      *
@@ -1078,6 +1119,7 @@ class API
         $chat_id,
         $media,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1085,7 +1127,12 @@ class API
             __FUNCTION__,
             new Method(
                 ['chat_id', 'media'],
-                ['disable_notification', 'reply_to_message_id', 'allow_sending_without_reply'],
+                [
+                    'disable_notification',
+                    'protect_content',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                ],
                 [Message::class],
                 true
             ),
@@ -1107,6 +1154,7 @@ class API
      * @param integer                                                                 $heading                     Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
      * @param integer                                                                 $proximity_alert_radius      Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1123,6 +1171,7 @@ class API
         $heading = self::DEFAULT_OPTIONAL_VALUE,
         $proximity_alert_radius = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1137,9 +1186,10 @@ class API
                     'heading',
                     'proximity_alert_radius',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
-                    'reply_markup'
+                    'reply_markup',
                 ],
                 [Message::class]
             ),
@@ -1199,7 +1249,7 @@ class API
                     'horizontal_accuracy',
                     'heading',
                     'proximity_alert_radius',
-                    'reply_markup'
+                    'reply_markup',
                 ],
                 [Message::class, Method::TYPE_BOOLEAN]
             ),
@@ -1258,6 +1308,7 @@ class API
      * @param string                                                                  $google_place_id             Optional. Google Places identifier of the venue
      * @param string                                                                  $google_place_type           Optional. Google Places type of the venue. (See supported types.)
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1276,6 +1327,7 @@ class API
         $google_place_id = self::DEFAULT_OPTIONAL_VALUE,
         $google_place_type = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1290,9 +1342,10 @@ class API
                     'google_place_id',
                     'google_place_type',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
-                    'reply_markup'
+                    'reply_markup',
                 ],
                 [Message::class]
             ),
@@ -1312,6 +1365,7 @@ class API
      * @param string                                                                  $last_name                   Optional. Contact's last name
      * @param string                                                                  $vcard                       Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove keyboard or to force a reply from the user.
@@ -1326,6 +1380,7 @@ class API
         $last_name = self::DEFAULT_OPTIONAL_VALUE,
         $vcard = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1338,9 +1393,10 @@ class API
                     'last_name',
                     'vcard',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
-                    'reply_markup'
+                    'reply_markup',
                 ],
                 [Message::class]
             ),
@@ -1369,6 +1425,7 @@ class API
      * @param integer                                                                 $close_date                  Optional. Point in time (Unix timestamp) when the poll will be automatically closed. Must be at least 5 and no more than 600 seconds in the future. Can't be used together with open_period.
      * @param boolean                                                                 $is_closed                   Optional. Pass True, if the poll needs to be immediately closed. This can be useful for poll preview.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1391,6 +1448,7 @@ class API
         $close_date = self::DEFAULT_OPTIONAL_VALUE,
         $is_closed = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1411,6 +1469,7 @@ class API
                     'close_date',
                     'is_closed',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
                     'reply_markup',
@@ -1431,6 +1490,7 @@ class API
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param string                                                                  $emoji                       Optional. Emoji on which the dice throw animation is based. Currently, must be one of “🎲”, “🎯”, “🏀”, “⚽”, “🎳”, or “🎰”. Dice can have values 1-6 for “🎲”, “🎯” and “🎳”, values 1-5 for “🏀” and “⚽”, and values 1-64 for “🎰”. Defaults to “🎲”
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1442,6 +1502,7 @@ class API
         $chat_id,
         $emoji = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1450,7 +1511,14 @@ class API
             __FUNCTION__,
             new Method(
                 ['chat_id'],
-                ['emoji', 'disable_notification', 'reply_to_message_id', 'allow_sending_without_reply', 'reply_markup'],
+                [
+                    'emoji',
+                    'disable_notification',
+                    'protect_content',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                    'reply_markup',
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -2514,7 +2582,7 @@ class API
                     'caption',
                     'parse_mode',
                     'caption_entities',
-                    'reply_markup'
+                    'reply_markup',
                 ],
                 [Message::class, Method::TYPE_BOOLEAN]
             ),
@@ -2663,6 +2731,7 @@ class API
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $sticker                     Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .webp file from the Internet, or upload a new one using multipart/form-data.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id 	       Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -2674,6 +2743,7 @@ class API
         $chat_id,
         $sticker,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -2682,7 +2752,13 @@ class API
             __FUNCTION__,
             new Method(
                 ['chat_id', 'sticker'],
-                ['disable_notification', 'reply_to_message_id', 'allow_sending_without_reply', 'reply_markup'],
+                [
+                    'disable_notification',
+                    'protect_content',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                    'reply_markup',
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -3048,6 +3124,8 @@ class API
      *                                                            the shipping method
      * @param boolean              $disable_notification          Optional. Sends the message silently. Users will
      *                                                            receive a notification with no sound.
+     * @param boolean              $protect_content               Optional. Protects the contents of the sent message
+     *                                                            from forwarding and saving
      * @param integer              $reply_to_message_id           Optional. If the message is a reply, ID of the
      *                                                            original message
      * @param boolean              $allow_sending_without_reply   Optional. Pass True, if the message should be sent
@@ -3084,6 +3162,7 @@ class API
         $send_email_to_provider = self::DEFAULT_OPTIONAL_VALUE,
         $is_flexible = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -3117,6 +3196,7 @@ class API
                     'send_email_to_provider',
                     'is_flexible',
                     'disable_notification',
+                    'protect_content',
                     'reply_to_message_id',
                     'allow_sending_without_reply',
                     'reply_markup',
@@ -3262,6 +3342,8 @@ class API
      *                                                          for the game. Set up your games via Botfather.
      * @param boolean              $disable_notification        Optional. Sends the message silently. Users will
      *                                                          receive a notification with no sound.
+     * @param boolean              $protect_content             Optional. Protects the contents of the sent message
+     *                                                          from forwarding and saving
      * @param integer              $reply_to_message_id         Optional. If the message is a reply, ID of the original
      *                                                          message
      * @param boolean              $allow_sending_without_reply Optional. Pass True, if the message should be sent even
@@ -3278,6 +3360,7 @@ class API
         $chat_id,
         $game_short_name,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $allow_sending_without_reply = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -3286,7 +3369,13 @@ class API
             __FUNCTION__,
             new Method(
                 ['chat_id', 'game_short_name'],
-                ['disable_notification', 'reply_to_message_id', 'allow_sending_without_reply', 'reply_markup'],
+                [
+                    'disable_notification',
+                    'protect_content',
+                    'reply_to_message_id',
+                    'allow_sending_without_reply',
+                    'reply_markup',
+                ],
                 [Message::class]
             ),
             func_get_args()
