@@ -2830,6 +2830,10 @@ class API
      *                                         multipart/form-data. See
      *                                         https://core.telegram.org/animated_stickers#technical-requirements for
      *                                         technical requirements
+     * @param InputFile        $webm_sticker   Optional. WEBM video with the sticker, uploaded using
+     *                                         multipart/form-data. See
+     *                                         https://core.telegram.org/stickers#video-sticker-requirements for
+     *                                         technical requirements
      * @param boolean          $contains_masks Optional. Pass True, if a set of mask stickers should be created
      * @param MaskPosition     $mask_position  Optional. A JSON-serialized object for position where the mask should be
      *                                         placed on faces
@@ -2844,6 +2848,7 @@ class API
         $emojis,
         $png_sticker = self::DEFAULT_OPTIONAL_VALUE,
         InputFile $tgs_sticker = self::DEFAULT_OPTIONAL_VALUE,
+        InputFile $webm_sticker = self::DEFAULT_OPTIONAL_VALUE,
         $contains_masks = self::DEFAULT_OPTIONAL_VALUE,
         MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -2855,7 +2860,7 @@ class API
             __FUNCTION__,
             new Method(
                 ['user_id', 'name', 'title', 'emojis'],
-                ['png_sticker', 'tgs_sticker', 'contains_masks', 'mask_position'],
+                ['png_sticker', 'tgs_sticker', 'webm_sticker', 'contains_masks', 'mask_position'],
                 [Method::TYPE_BOOLEAN]
             ),
             func_get_args()
@@ -2883,6 +2888,10 @@ class API
      *                                        multipart/form-data. See
      *                                        https://core.telegram.org/animated_stickers#technical-requirements for
      *                                        technical requirements
+     * @param InputFile        $webm_sticker  Optional. WEBM video with the sticker, uploaded using
+     *                                        multipart/form-data. See
+     *                                        https://core.telegram.org/stickers#video-sticker-requirements for
+     *                                        technical requirements
      * @param MaskPosition     $mask_position Optional. A JSON-serialized object for position where the mask should be
      *                                        placed on faces
      *
@@ -2895,6 +2904,7 @@ class API
         $emojis,
         $png_sticker = self::DEFAULT_OPTIONAL_VALUE,
         InputFile $tgs_sticker = self::DEFAULT_OPTIONAL_VALUE,
+        InputFile $webm_sticker = self::DEFAULT_OPTIONAL_VALUE,
         MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
     ) {
         if ($png_sticker === self::DEFAULT_OPTIONAL_VALUE && $tgs_sticker === self::DEFAULT_OPTIONAL_VALUE) {
@@ -2905,7 +2915,7 @@ class API
             __FUNCTION__,
             new Method(
                 ['user_id', 'name', 'emojis'],
-                ['png_sticker', 'tgs_sticker', 'mask_position'],
+                ['png_sticker', 'tgs_sticker', 'webm_sticker', 'mask_position'],
                 [Method::TYPE_BOOLEAN]
             ),
             func_get_args()

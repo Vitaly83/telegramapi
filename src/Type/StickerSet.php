@@ -60,6 +60,13 @@ class StickerSet extends Generic
     protected $is_animated;
 
     /**
+     * True, if the sticker set contains video stickers
+     *
+     * @var boolean
+     */
+    protected $is_video;
+
+    /**
      * True, if the sticker set contains masks
      *
      * @var boolean
@@ -141,6 +148,26 @@ class StickerSet extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isIsVideo()
+    {
+        return $this->is_video;
+    }
+
+    /**
+     * @param bool $is_video
+     *
+     * @return $this
+     */
+    public function setIsVideo($is_video)
+    {
+        $this->is_video = $is_video;
+
+        return $this;
+    }
+
+    /**
      * @return boolean
      */
     public function isContainsMasks()
@@ -211,6 +238,7 @@ class StickerSet extends Generic
         $this->checkVarAndSet('name');
         $this->checkVarAndSet('title');
         $this->checkVarAndSet('is_animated');
+        $this->checkVarAndSet('is_video');
         $this->checkVarAndSet('contains_masks');
         $this->checkVarArrayAndSet('stickers', false, Sticker::class);
 

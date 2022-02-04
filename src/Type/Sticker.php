@@ -75,7 +75,16 @@ class Sticker extends Generic
     protected $is_animated;
 
     /**
-     * Optional. Sticker thumbnail in the .webp or .jpg format
+     * True, if the sticker is a video sticker
+     *
+     * @see https://telegram.org/blog/video-stickers-better-reactions
+     *
+     * @var boolean
+     */
+    protected $is_video;
+
+    /**
+     * Optional. Sticker thumbnail in the .WEBP or .JPG format
      *
      * @var PhotoSize
      */
@@ -210,6 +219,26 @@ class Sticker extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isIsVideo()
+    {
+        return $this->is_video;
+    }
+
+    /**
+     * @param bool $is_video
+     *
+     * @return $this
+     */
+    public function setIsVideo($is_video)
+    {
+        $this->is_video = $is_video;
+
+        return $this;
+    }
+
+    /**
      * @return PhotoSize
      */
     public function getThumb()
@@ -322,6 +351,7 @@ class Sticker extends Generic
         $this->checkVarAndSet('width');
         $this->checkVarAndSet('height');
         $this->checkVarAndSet('is_animated');
+        $this->checkVarAndSet('is_video');
 
         $this->checkVarAndSet('thumb', true, PhotoSize::class);
         $this->checkVarAndSet('emoji', true);
