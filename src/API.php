@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -30,6 +30,7 @@ use stdClass;
 use Telegram\Type\BotCommand;
 use Telegram\Type\BotCommandScope;
 use Telegram\Type\Chat;
+use Telegram\Type\ChatAdministratorRights;
 use Telegram\Type\ChatInviteLink;
 use Telegram\Type\ChatMember;
 use Telegram\Type\ChatPermissions;
@@ -46,6 +47,7 @@ use Telegram\Type\InputMediaPhoto;
 use Telegram\Type\InputMediaVideo;
 use Telegram\Type\LabeledPrice;
 use Telegram\Type\MaskPosition;
+use Telegram\Type\MenuButton;
 use Telegram\Type\Message;
 use Telegram\Type\MessageEntity;
 use Telegram\Type\MessageId;
@@ -53,6 +55,7 @@ use Telegram\Type\PassportElementError;
 use Telegram\Type\Poll;
 use Telegram\Type\ReplyKeyboardMarkup;
 use Telegram\Type\ReplyKeyboardRemove;
+use Telegram\Type\SentWebAppMessage;
 use Telegram\Type\ShippingOption;
 use Telegram\Type\StickerSet;
 use Telegram\Type\Update;
@@ -1723,8 +1726,7 @@ class API
      *                                               other users and can pin messages, channels only
      * @param boolean        $can_delete_messages    Optional. Pass True, if the administrator can delete messages of
      *                                               other users
-     * @param boolean        $can_manage_voice_chats Optional. Pass True, if the administrator can manage voice chats,
-     *                                               supergroups only
+     * @param boolean        $can_manage_video_chats Optional. Pass True, if the administrator can manage video chats
      * @param boolean        $can_restrict_members   Optional. Pass True, if the administrator can restrict, ban or
      *                                               unban chat members
      * @param boolean        $can_promote_members    Optional. Pass True, if the administrator can add new
@@ -1749,7 +1751,7 @@ class API
         $can_post_messages = self::DEFAULT_OPTIONAL_VALUE,
         $can_edit_messages = self::DEFAULT_OPTIONAL_VALUE,
         $can_delete_messages = self::DEFAULT_OPTIONAL_VALUE,
-        $can_manage_voice_chats = self::DEFAULT_OPTIONAL_VALUE,
+        $can_manage_video_chats = self::DEFAULT_OPTIONAL_VALUE,
         $can_restrict_members = self::DEFAULT_OPTIONAL_VALUE,
         $can_promote_members = self::DEFAULT_OPTIONAL_VALUE,
         $can_change_info = self::DEFAULT_OPTIONAL_VALUE,
@@ -1766,7 +1768,7 @@ class API
                     'can_post_messages',
                     'can_edit_messages',
                     'can_delete_messages',
-                    'can_manage_voice_chats',
+                    'can_manage_video_chats',
                     'can_restrict_members',
                     'can_promote_members',
                     'can_change_info',
@@ -2474,6 +2476,103 @@ class API
         );
     }
 
+    /**
+     * Use this method to change the bot's menu button in a private chat, or the default menu button. Returns True on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#setchatmenubutton
+     *
+     * @param integer    $chat_id     Optional. Unique identifier for the target private chat. If not specified,
+     *                                default bot's menu button will be changed
+     * @param MenuButton $menu_button Optional. A JSON-serialized object for the new bot's menu button. Defaults to
+     *                                MenuButtonDefault
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setChatMenuButton(
+        $chat_id = self::DEFAULT_OPTIONAL_VALUE,
+        MenuButton $menu_button = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['chat_id', 'menu_button'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to get the current value of the bot's menu button in a private chat, or the default menu button.
+     * Returns MenuButton on success.
+     *
+     * @see https://core.telegram.org/bots/api#getchatmenubutton
+     * @see https://core.telegram.org/bots/api#menubutton
+     *
+     * @param integer $chat_id Optional. Unique identifier for the target private chat. If not specified, default bot's
+     *                         menu button will be returned
+     *
+     * @return MenuButton
+     * @throws Exception
+     */
+    public function getChatMenuButton($chat_id = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['chat_id'], [MenuButton::class]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to change the default administrator rights requested by the bot when it's added as an
+     * administrator to groups or channels. These rights will be suggested to users, but they are are free to modify
+     * the list before adding the bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setmydefaultadministratorrights
+     *
+     * @param ChatAdministratorRights $rights       Optional. A JSON-serialized object describing new default
+     *                                              administrator rights. If not specified, the default administrator
+     *                                              rights will be cleared.
+     * @param boolean                 $for_channels Optional. Pass True to change the default administrator rights of
+     *                                              the bot in channels. Otherwise, the default administrator rights of
+     *                                              the bot for groups and supergroups will be changed.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setMyDefaultAdministratorRights(
+        ChatAdministratorRights $rights = self::DEFAULT_OPTIONAL_VALUE,
+        $for_channels = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['rights', 'for_channels'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to get the current default administrator rights of the bot. Returns ChatAdministratorRights on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#getmydefaultadministratorrights
+     *
+     * @param boolean $for_channels Pass True to get default administrator rights of the bot in channels. Otherwise,
+     *                              default administrator rights of the bot for groups and supergroups will be
+     *                              returned.
+     *
+     * @return ChatAdministratorRights
+     * @throws Exception
+     */
+    public function getMyDefaultAdministratorRights($for_channels = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['for_channels'], [ChatAdministratorRights::class]),
+            func_get_args()
+        );
+    }
+
     /*******************************************************************************************************************
      * Updating messages
      *
@@ -3056,6 +3155,28 @@ class API
                 ['cache_time', 'is_personal', 'next_offset', 'switch_pm_text', 'switch_pm_parameter'],
                 [Method::TYPE_BOOLEAN]
             ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to set the result of an interaction with a Web App and send a corresponding message on behalf of
+     * the user to the chat from which the query originated. On success, a SentWebAppMessage object is returned.
+     *
+     * @see https://core.telegram.org/bots/webapps
+     * @see https://core.telegram.org/bots/api#sentwebappmessage
+     *
+     * @param string            $web_app_query_id
+     * @param InlineQueryResult $result
+     *
+     * @return SentWebAppMessage
+     * @throws Exception
+     */
+    public function answerWebAppQuery($web_app_query_id, InlineQueryResult $result)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['web_app_query_id', 'result'], [], [SentWebAppMessage::class]),
             func_get_args()
         );
     }

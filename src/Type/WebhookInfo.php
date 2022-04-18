@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -78,6 +78,14 @@ class WebhookInfo extends Generic
      * @var string
      */
     protected $last_error_message;
+
+    /**
+     * Optional. Unix time of the most recent error that happened when trying to synchronize available updates with
+     * Telegram datacenters
+     *
+     * @var integer
+     */
+    protected $last_synchronization_error_date;
 
     /**
      * Optional. Maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery
@@ -216,6 +224,26 @@ class WebhookInfo extends Generic
     /**
      * @return int
      */
+    public function getLastSynchronizationErrorDate()
+    {
+        return $this->last_synchronization_error_date;
+    }
+
+    /**
+     * @param int $last_synchronization_error_date
+     *
+     * @return $this
+     */
+    public function setLastSynchronizationErrorDate($last_synchronization_error_date)
+    {
+        $this->last_synchronization_error_date = $last_synchronization_error_date;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
     public function getMaxConnections()
     {
         return $this->max_connections;
@@ -267,6 +295,7 @@ class WebhookInfo extends Generic
 
         $this->checkVarAndSet('last_error_date', true);
         $this->checkVarAndSet('last_error_message', true);
+        $this->checkVarAndSet('last_synchronization_error_date', true);
         $this->checkVarAndSet('max_connections', true);
         $this->checkVarAndSet('allowed_updates', true);
     }

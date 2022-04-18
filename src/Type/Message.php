@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -436,30 +436,37 @@ class Message extends Generic
     /**
      * Optional. Service message: voice chat scheduled
      *
-     * @var VoiceChatScheduled
+     * @var VideoChatScheduled
      */
-    protected $voice_chat_scheduled;
+    protected $video_chat_scheduled;
 
     /**
      * Optional. Service message: voice chat started
      *
-     * @var VoiceChatEnded
+     * @var VideoChatEnded
      */
-    protected $voice_chat_started;
+    protected $video_chat_started;
 
     /**
      * Optional. Service message: voice chat ended
      *
-     * @var VoiceChatEnded
+     * @var VideoChatEnded
      */
-    protected $voice_chat_ended;
+    protected $video_chat_ended;
 
     /**
      * Optional. Service message: new participants invited to a voice chat
      *
-     * @var VoiceChatParticipantsInvited
+     * @var VideoChatParticipantsInvited
      */
-    protected $voice_chat_participants_invited;
+    protected $video_chat_participants_invited;
+
+    /**
+     * Optional. Service message: data sent by a Web App
+     *
+     * @var WebAppData
+     */
+    protected $web_app_data;
 
     /**
      * Optional. Inline keyboard attached to the message. "login_url" buttons are represented as ordinary "url" buttons.
@@ -1531,81 +1538,81 @@ class Message extends Generic
     }
 
     /**
-     * @return VoiceChatScheduled
+     * @return VideoChatScheduled
      */
-    public function getVoiceChatScheduled()
+    public function getVideoChatScheduled()
     {
-        return $this->voice_chat_scheduled;
+        return $this->video_chat_scheduled;
     }
 
     /**
-     * @param VoiceChatScheduled $voice_chat_scheduled
+     * @param VideoChatScheduled $video_chat_scheduled
      *
      * @return $this
      */
-    public function setVoiceChatScheduled($voice_chat_scheduled)
+    public function setVideoChatScheduled($video_chat_scheduled)
     {
-        $this->voice_chat_scheduled = $voice_chat_scheduled;
+        $this->video_chat_scheduled = $video_chat_scheduled;
 
         return $this;
     }
 
     /**
-     * @return VoiceChatEnded
+     * @return VideoChatEnded
      */
-    public function getVoiceChatStarted()
+    public function getVideoChatStarted()
     {
-        return $this->voice_chat_started;
+        return $this->video_chat_started;
     }
 
     /**
-     * @param VoiceChatEnded $voice_chat_started
+     * @param VideoChatEnded $video_chat_started
      *
      * @return $this
      */
-    public function setVoiceChatStarted($voice_chat_started)
+    public function setVideoChatStarted($video_chat_started)
     {
-        $this->voice_chat_started = $voice_chat_started;
+        $this->video_chat_started = $video_chat_started;
 
         return $this;
     }
 
     /**
-     * @return VoiceChatEnded
+     * @return VideoChatEnded
      */
-    public function getVoiceChatEnded()
+    public function getVideoChatEnded()
     {
-        return $this->voice_chat_ended;
+        return $this->video_chat_ended;
     }
 
     /**
-     * @param VoiceChatEnded $voice_chat_ended
+     * @param VideoChatEnded $video_chat_ended
      *
      * @return $this
      */
-    public function setVoiceChatEnded($voice_chat_ended)
+    public function setVideoChatEnded($video_chat_ended)
     {
-        $this->voice_chat_ended = $voice_chat_ended;
+        $this->video_chat_ended = $video_chat_ended;
 
         return $this;
     }
 
     /**
-     * @return VoiceChatParticipantsInvited
+     * @return VideoChatParticipantsInvited
      */
-    public function getVoiceChatParticipantsInvited()
+    public function getVideoChatParticipantsInvited()
     {
-        return $this->voice_chat_participants_invited;
+        return $this->video_chat_participants_invited;
     }
 
     /**
-     * @param VoiceChatParticipantsInvited $voice_chat_participants_invited
+     * @param VideoChatParticipantsInvited $video_chat_participants_invited
      *
      * @return $this
      */
-    public function setVoiceChatParticipantsInvited($voice_chat_participants_invited)
+    public function setVideoChatParticipantsInvited($video_chat_participants_invited)
     {
-        $this->voice_chat_participants_invited = $voice_chat_participants_invited;
+        $this->video_chat_participants_invited = $video_chat_participants_invited;
 
         return $this;
     }
@@ -1692,10 +1699,11 @@ class Message extends Generic
         $this->checkVarAndSet('connected_website', true);
         $this->checkVarAndSet('passport_data', true, PassportData::class);
         $this->checkVarAndSet('proximity_alert_triggered', true, ProximityAlertTriggered::class);
-        $this->checkVarAndSet('voice_chat_scheduled', true, VoiceChatScheduled::class);
-        $this->checkVarAndSet('voice_chat_started', true, VoiceChatStarted::class);
-        $this->checkVarAndSet('voice_chat_ended', true, VoiceChatEnded::class);
-        $this->checkVarAndSet('voice_chat_participants_invited', true, VoiceChatParticipantsInvited::class);
+        $this->checkVarAndSet('video_chat_scheduled', true, VideoChatScheduled::class);
+        $this->checkVarAndSet('video_chat_started', true, VideoChatStarted::class);
+        $this->checkVarAndSet('video_chat_ended', true, VideoChatEnded::class);
+        $this->checkVarAndSet('video_chat_participants_invited', true, VideoChatParticipantsInvited::class);
+        $this->checkVarAndSet('web_app_data', true, WebAppData::class);
         $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
     }
 

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,23 +25,52 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
- * This object represents a service message about a voice chat started in the chat. Currently holds no information.
+ * Represents a menu button, which opens the bot's list of commands.
  *
- * @see     https://core.telegram.org/bots/api#voicechatstarted
+ * @see     https://core.telegram.org/bots/api#menubuttoncommands
  *
  * @package Telegram\Type
  */
-class VoiceChatStarted extends Generic
+class MenuButtonCommands extends MenuButton
 {
+    /**
+     * Type of the button, must be commands
+     *
+     * @var string
+     */
+    protected $type;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
 
     /**
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     protected function _check()
     {
-
+        $this->checkVarAndSet('type');
     }
 }

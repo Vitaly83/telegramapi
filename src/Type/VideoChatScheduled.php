@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,16 +28,16 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * This object represents a service message about a voice chat scheduled in the chat.
+ * This object represents a service message about a video chat scheduled in the chat.
  *
- * @see     https://core.telegram.org/bots/api#voicechatscheduled
+ * @see     https://core.telegram.org/bots/api#videochatscheduled
  *
  * @package Telegram\Type
  */
-class VoiceChatScheduled extends Generic
+class VideoChatScheduled extends Generic
 {
     /**
-     * Point in time (Unix timestamp) when the voice chat is supposed to be started by a chat administrator
+     * Point in time (Unix timestamp) when the video chat is supposed to be started by a chat administrator
      *
      * @var integer
      */

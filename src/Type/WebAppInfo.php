@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,37 +28,40 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * This object represents a service message about a voice chat ended in the chat.
+ * Contains information about a Web App.
  *
- * @see     https://core.telegram.org/bots/api#voicechatended
+ * @see     https://core.telegram.org/bots/api#webappinfo
+ * @see     https://core.telegram.org/bots/webapps
  *
  * @package Telegram\Type
  */
-class VoiceChatEnded extends Generic
+class WebAppInfo extends Generic
 {
     /**
-     * Voice chat duration; in seconds
+     * An HTTPS URL of a Web App to be opened with additional data as specified in Initializing Web Apps
      *
-     * @var integer
+     * @see https://core.telegram.org/bots/webapps#initializing-web-apps
+     *
+     * @var string
      */
-    protected $duration;
+    protected $url;
 
     /**
-     * @return int
+     * @return string
      */
-    public function getDuration()
+    public function getUrl()
     {
-        return $this->duration;
+        return $this->url;
     }
 
     /**
-     * @param int $duration
+     * @param string $url
      *
      * @return $this
      */
-    public function setDuration($duration)
+    public function setUrl($url)
     {
-        $this->duration = $duration;
+        $this->url = $url;
 
         return $this;
     }
@@ -71,6 +74,6 @@ class VoiceChatEnded extends Generic
      */
     protected function _check()
     {
-        $this->checkVarAndSet('duration');
+        $this->checkVarAndSet('url');
     }
 }

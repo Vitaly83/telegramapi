@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -37,6 +37,9 @@ use Telegram\Exception;
  *
  * Note: request_poll option will only work in Telegram versions released after 23 January, 2020. Older clients will
  * display unsupported message.
+ *
+ * Note: web_app option will only work in Telegram versions released after 16 April, 2022. Older clients will display
+ * unsupported message.
  *
  * @see     https://core.telegram.org/bots/api#keyboardbutton
  *
@@ -75,6 +78,16 @@ class KeyboardButton extends Generic
      * @var KeyboardButtonPollType
      */
     protected $request_poll;
+
+    /**
+     * Optional. If specified, the described Web App will be launched when the button is pressed. The Web App will be
+     * able to send a “web_app_data” service message. Available in private chats only.
+     *
+     * @see https://core.telegram.org/bots/webapps
+     *
+     * @var WebAppInfo
+     */
+    protected $web_app;
 
     /**
      * @return string
@@ -157,6 +170,26 @@ class KeyboardButton extends Generic
     }
 
     /**
+     * @return WebAppInfo
+     */
+    public function getWebApp()
+    {
+        return $this->web_app;
+    }
+
+    /**
+     * @param WebAppInfo $web_app
+     *
+     * @return $this
+     */
+    public function setWebApp($web_app)
+    {
+        $this->web_app = $web_app;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -168,6 +201,7 @@ class KeyboardButton extends Generic
 
         $this->checkVarAndSet('request_contact', true);
         $this->checkVarAndSet('request_location', true);
-        $this->checkVarAndSet('request_location', true, KeyboardButtonPollType::class);
+        $this->checkVarAndSet('request_poll', true, KeyboardButtonPollType::class);
+        $this->checkVarAndSet('web_app', true, WebAppInfo::class);
     }
 }

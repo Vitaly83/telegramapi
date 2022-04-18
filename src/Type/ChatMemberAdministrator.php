@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -85,7 +85,7 @@ class ChatMemberAdministrator extends ChatMember
      *
      * @var boolean
      */
-    protected $can_manage_voice_chats;
+    protected $can_manage_video_chats;
 
     /**
      * True, if the administrator can restrict, ban or unban chat members
@@ -256,19 +256,19 @@ class ChatMemberAdministrator extends ChatMember
     /**
      * @return bool
      */
-    public function isCanManageVoiceChats()
+    public function isCanManageVideoChats()
     {
-        return $this->can_manage_voice_chats;
+        return $this->can_manage_video_chats;
     }
 
     /**
-     * @param bool $can_manage_voice_chats
+     * @param bool $can_manage_video_chats
      *
      * @return $this
      */
-    public function setCanManageVoiceChats($can_manage_voice_chats)
+    public function setCanManageVideoChats($can_manage_video_chats)
     {
-        $this->can_manage_voice_chats = $can_manage_voice_chats;
+        $this->can_manage_video_chats = $can_manage_video_chats;
 
         return $this;
     }
@@ -447,7 +447,7 @@ class ChatMemberAdministrator extends ChatMember
         $this->checkVarAndSet('is_anonymous');
         $this->checkVarAndSet('can_manage_chat');
         $this->checkVarAndSet('can_delete_messages');
-        $this->checkVarAndSet('can_manage_voice_chats');
+        $this->checkVarAndSet('can_manage_video_chats');
         $this->checkVarAndSet('can_restrict_members');
         $this->checkVarAndSet('can_promote_members');
         $this->checkVarAndSet('can_change_info');

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,37 +28,66 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * Class VoiceChatParticipantsInvited
+ * Contains data sent from a Web App to the bot.
  *
- * @see     https://core.telegram.org/bots/api#voicechatparticipantsinvited
+ * @see     https://core.telegram.org/bots/api#webappdata
+ * @see     https://core.telegram.org/bots/webapps
  *
  * @package Telegram\Type
  */
-class VoiceChatParticipantsInvited extends Generic
+class WebAppData extends Generic
 {
     /**
-     * Optional. New members that were invited to the voice chat
+     * The data. Be aware that a bad client can send arbitrary data in this field.
      *
-     * @var User[]
+     * @var string
      */
-    protected $users;
+    protected $data;
 
     /**
-     * @return User[]
+     * Text of the web_app keyboard button, from which the Web App was opened. Be aware that a bad client can send
+     * arbitrary data in this field.
+     *
+     * @var string
      */
-    public function getUsers()
+    protected $button_text;
+
+    /**
+     * @return string
+     */
+    public function getData()
     {
-        return $this->users;
+        return $this->data;
     }
 
     /**
-     * @param User[] $users
+     * @param string $data
      *
      * @return $this
      */
-    public function setUsers($users)
+    public function setData($data)
     {
-        $this->users = $users;
+        $this->data = $data;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getButtonText()
+    {
+        return $this->button_text;
+    }
+
+    /**
+     * @param string $button_text
+     *
+     * @return $this
+     */
+    public function setButtonText($button_text)
+    {
+        $this->button_text = $button_text;
 
         return $this;
     }
@@ -71,6 +100,7 @@ class VoiceChatParticipantsInvited extends Generic
      */
     protected function _check()
     {
-        $this->checkVarArrayAndSet('users', false, User::class);
+        $this->checkVarAndSet('data');
+        $this->checkVarAndSet('button_text');
     }
 }

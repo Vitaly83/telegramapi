@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2021 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -51,19 +51,29 @@ class InlineKeyboardButton extends Generic
     protected $url;
 
     /**
-     * Optional. An HTTP URL used to automatically authorize the user. Can be used as a replacement for the Telegram
-     * Login Widget.
-     *
-     * @var LoginUrl
-     */
-    protected $login_url;
-
-    /**
      * Optional. Data to be sent in a callback query to the bot when button is pressed, 1-64 bytes
      *
      * @var string
      */
     protected $callback_data;
+
+    /**
+     * Optional. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot.
+     * @see https://core.telegram.org/bots/webapps
+     * @see https://core.telegram.org/bots/api#answerwebappquery
+     *
+     * @var WebAppInfo
+     */
+    protected $web_app;
+
+    /**
+     * Optional. An HTTP URL used to automatically authorize the user. Can be used as a replacement for the Telegram
+     * Login Widget.
+     * @see https://core.telegram.org/widgets/login
+     *
+     * @var LoginUrl
+     */
+    protected $login_url;
 
     /**
      * Optional. If set, pressing the button will prompt the user to select one of their chats, open that chat and
@@ -136,6 +146,46 @@ class InlineKeyboardButton extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getCallbackData()
+    {
+        return $this->callback_data;
+    }
+
+    /**
+     * @param string $callback_data
+     *
+     * @return $this
+     */
+    public function setCallbackData($callback_data)
+    {
+        $this->callback_data = $callback_data;
+
+        return $this;
+    }
+
+    /**
+     * @return WebAppInfo
+     */
+    public function getWebApp()
+    {
+        return $this->web_app;
+    }
+
+    /**
+     * @param WebAppInfo $web_app
+     *
+     * @return $this
+     */
+    public function setWebApp($web_app)
+    {
+        $this->web_app = $web_app;
+
+        return $this;
+    }
+
+    /**
      * @param string $url
      *
      * @return $this
@@ -163,26 +213,6 @@ class InlineKeyboardButton extends Generic
     public function setLoginUrl($login_url)
     {
         $this->login_url = $login_url;
-
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getCallbackData()
-    {
-        return $this->callback_data;
-    }
-
-    /**
-     * @param string $callback_data
-     *
-     * @return $this
-     */
-    public function setCallbackData($callback_data)
-    {
-        $this->callback_data = $callback_data;
 
         return $this;
     }
@@ -279,6 +309,8 @@ class InlineKeyboardButton extends Generic
 
         $this->checkVarAndSet('url', true);
         $this->checkVarAndSet('callback_data', true);
+        $this->checkVarAndSet('login_url', true, LoginUrl::class);
+        $this->checkVarAndSet('web_app', true, WebAppInfo::class);
         $this->checkVarAndSet('switch_inline_query', true);
         $this->checkVarAndSet('switch_inline_query_current_chat', true);
         $this->checkVarAndSet('callback_game', true, CallbackGame::class);
@@ -287,6 +319,8 @@ class InlineKeyboardButton extends Generic
         $this->checkOneOf(array(
             'url',
             'callback_data',
+            'web_app',
+            'login_url',
             'switch_inline_query',
             'switch_inline_query_current_chat',
             'callback_game',
