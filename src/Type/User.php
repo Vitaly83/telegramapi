@@ -37,7 +37,9 @@ use Telegram\Exception;
 class User extends Generic
 {
     /**
-     * Unique identifier for this user or bot
+     * Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming
+     * languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a
+     * 64-bit integer or double-precision float type are safe for storing this identifier.
      *
      * @var integer
      */
@@ -79,6 +81,20 @@ class User extends Generic
      * @var string
      */
     protected $language_code;
+
+    /**
+     * Optional. True, if this user is a Telegram Premium user
+     *
+     * @var boolean
+     */
+    protected $is_premium;
+
+    /**
+     * Optional. True, if this user added the bot to the attachment menu
+     *
+     * @var boolean
+     */
+    protected $added_to_attachment_menu;
 
     /**
      * Optional. True, if the bot can be invited to groups. Returned only in getMe.
@@ -222,6 +238,46 @@ class User extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isIsPremium()
+    {
+        return $this->is_premium;
+    }
+
+    /**
+     * @param bool $is_premium
+     *
+     * @return $this
+     */
+    public function setIsPremium($is_premium)
+    {
+        $this->is_premium = $is_premium;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isAddedToAttachmentMenu()
+    {
+        return $this->added_to_attachment_menu;
+    }
+
+    /**
+     * @param bool $added_to_attachment_menu
+     *
+     * @return $this
+     */
+    public function setAddedToAttachmentMenu($added_to_attachment_menu)
+    {
+        $this->added_to_attachment_menu = $added_to_attachment_menu;
+
+        return $this;
+    }
+
+    /**
      * @return boolean
      */
     public function isCanJoinGroups()
@@ -296,6 +352,8 @@ class User extends Generic
         $this->checkVarAndSet('last_name', true);
         $this->checkVarAndSet('username', true);
         $this->checkVarAndSet('language_code', true);
+        $this->checkVarAndSet('is_premium', true);
+        $this->checkVarAndSet('added_to_attachment_menu', true);
         $this->checkVarAndSet('can_join_groups', true);
         $this->checkVarAndSet('can_read_all_group_messages', true);
         $this->checkVarAndSet('supports_inline_queries', true);

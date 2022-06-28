@@ -95,7 +95,9 @@ class Video extends Generic
     protected $mime_type;
 
     /**
-     * Optional. File size
+     * Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have
+     * difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer
+     * or double-precision float type are safe for storing this value.
      *
      * @var integer
      */
@@ -222,21 +224,21 @@ class Video extends Generic
     }
 
     /**
-     * @return stdClass
+     * @return string
      */
-    public function getData()
+    public function getFileName()
     {
-        return $this->_data;
+        return $this->file_name;
     }
 
     /**
-     * @param stdClass $data
+     * @param string $file_name
      *
      * @return $this
      */
-    public function setData($data)
+    public function setFileName($file_name)
     {
-        $this->_data = $data;
+        $this->file_name = $file_name;
 
         return $this;
     }

@@ -105,6 +105,13 @@ class Sticker extends Generic
     protected $set_name;
 
     /**
+     * Optional. Premium animation for the sticker, if the sticker is premium
+     *
+     * @var File
+     */
+    protected $premium_animation;
+
+    /**
      * Optional. For mask stickers, the position where the mask should be placed
      *
      * @var MaskPosition
@@ -299,6 +306,26 @@ class Sticker extends Generic
     }
 
     /**
+     * @return File
+     */
+    public function getPremiumAnimation()
+    {
+        return $this->premium_animation;
+    }
+
+    /**
+     * @param File $premium_animation
+     *
+     * @return $this
+     */
+    public function setPremiumAnimation($premium_animation)
+    {
+        $this->premium_animation = $premium_animation;
+
+        return $this;
+    }
+
+    /**
      * @return MaskPosition
      */
     public function getMaskPosition()
@@ -356,6 +383,7 @@ class Sticker extends Generic
         $this->checkVarAndSet('thumb', true, PhotoSize::class);
         $this->checkVarAndSet('emoji', true);
         $this->checkVarAndSet('set_name', true);
+        $this->checkVarAndSet('premium_animation', true, File::class);
         $this->checkVarAndSet('mask_position', true, MaskPosition::class);
         $this->checkVarAndSet('file_size', true);
     }

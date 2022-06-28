@@ -406,14 +406,14 @@ class API
     }
 
     /**
-     * Use this method to specify a url and receive incoming updates via an outgoing webhook. Whenever there is an
-     * update for the bot, we will send an HTTPS POST request to the specified url, containing a JSON-serialized
+     * Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an
+     * update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized
      * Update. In case of an unsuccessful request, we will give up after a reasonable amount of attempts. Returns True
      * on success.
      *
-     * If you'd like to make sure that the Webhook request comes from Telegram, we recommend using a secret path in the
-     * URL, e.g. https://www.example.com/<token>. Since nobody else knows your bot‘s token, you can be pretty sure it’s
-     * us.
+     * If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter
+     * secret_token. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret
+     * token as content.
      *
      * Notes
      * 1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.
@@ -446,6 +446,11 @@ class API
      *                                        affect updates created before the call to the setWebhook, so unwanted
      *                                        updates may be received for a short period of time.
      * @param boolean   $drop_pending_updates Optional. Pass True to drop all pending updates
+     * @param string    $secret_token         Optional. A secret token to be sent in a header
+     *                                        “X-Telegram-Bot-Api-Secret-Token” in every webhook request, 1-256
+     *                                        characters. Only characters A-Z, a-z, 0-9, _ and - are allowed. The
+     *                                        header is useful to ensure that the request comes from a webhook set by
+     *                                        you.
      *
      * @return boolean
      * @throws Exception
@@ -456,13 +461,21 @@ class API
         $ip_address = self::DEFAULT_OPTIONAL_VALUE,
         $max_connections = self::DEFAULT_OPTIONAL_VALUE,
         array $allowed_updates = self::DEFAULT_OPTIONAL_VALUE,
-        $drop_pending_updates = self::DEFAULT_OPTIONAL_VALUE
+        $drop_pending_updates = self::DEFAULT_OPTIONAL_VALUE,
+        $secret_token = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['url'],
-                ['certificate', 'ip_address', 'max_connections', 'allowed_updates'],
+                [
+                    'certificate',
+                    'ip_address',
+                    'max_connections',
+                    'allowed_updates',
+                    'drop_pending_updates',
+                    'secret_token'
+                ],
                 [Method::TYPE_BOOLEAN]
             ),
             func_get_args()
@@ -3333,6 +3346,114 @@ class API
                     'reply_markup',
                 ],
                 [Message::class]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to create a link for an invoice. Returns the created invoice link as String on success.
+     *
+     * @see https://core.telegram.org/bots/api#createinvoicelink
+     *
+     * @param string         $title                         Product name, 1-32 characters
+     * @param string         $description                   Product description, 1-255 characters
+     * @param string         $payload                       Bot-defined invoice payload, 1-128 bytes. This will not be
+     *                                                      displayed to the user, use for your internal processes.
+     * @param string         $provider_token                Payment provider token, obtained via BotFather
+     * @param string         $currency                      Three-letter ISO 4217 currency code, see more on currencies
+     * @param LabeledPrice[] $prices                        Price breakdown, a JSON-serialized list of components (e.g.
+     *                                                      product price, tax, discount, delivery cost, delivery tax,
+     *                                                      bonus, etc.)
+     * @param integer        $max_tip_amount                Optional. The maximum accepted amount for tips in the
+     *                                                      smallest units of the currency (integer, not float/double).
+     *                                                      For example, for a maximum tip of US$ 1.45 pass
+     *                                                      max_tip_amount = 145. See the exp parameter in
+     *                                                      currencies.json, it shows the number of digits past the
+     *                                                      decimal point for each currency (2 for the majority of
+     *                                                      currencies). Defaults to 0
+     * @param integer[]      $suggested_tip_amounts         Optional. A JSON-serialized array of suggested amounts of
+     *                                                      tips in the smallest units of the currency (integer, not
+     *                                                      float/double). At most 4 suggested tip amounts can be
+     *                                                      specified. The suggested tip amounts must be positive,
+     *                                                      passed in a strictly increased order and must not exceed
+     *                                                      max_tip_amount.
+     * @param string         $provider_data                 Optional. JSON-serialized data about the invoice, which
+     *                                                      will be shared with the payment provider. A detailed
+     *                                                      description of required fields should be provided by the
+     *                                                      payment provider.
+     * @param string         $photo_url                     Optional. URL of the product photo for the invoice. Can be
+     *                                                      a photo of the goods or a marketing image for a service.
+     * @param integer        $photo_size                    Optional. Photo size in bytes
+     * @param integer        $photo_width                   Optional. Photo width
+     * @param integer        $photo_height                  Optional. Photo height
+     * @param boolean        $need_name                     Optional. Pass True, if you require the user's full name to
+     *                                                      complete the order
+     * @param boolean        $need_phone_number             Optional. Pass True, if you require the user's phone number
+     *                                                      to complete the order
+     * @param boolean        $need_email                    Optional. Pass True, if you require the user's email
+     *                                                      address to complete the order
+     * @param boolean        $need_shipping_address         Optional. Pass True, if you require the user's shipping
+     *                                                      address to complete the order
+     * @param boolean        $send_phone_number_to_provider Optional. Pass True, if the user's phone number should be
+     *                                                      sent to the provider
+     * @param boolean        $send_email_to_provider        Optional. Pass True, if the user's email address should be
+     *                                                      sent to the provider
+     * @param boolean        $is_flexible                   Optional. Pass True, if the final price depends on the
+     *                                                      shipping method
+     *
+     * @return string
+     */
+    function createInvoiceLink(
+        $title,
+        $description,
+        $payload,
+        $provider_token,
+        $currency,
+        $prices,
+        $max_tip_amount = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_tip_amounts = self::DEFAULT_OPTIONAL_VALUE,
+        $provider_data = self::DEFAULT_OPTIONAL_VALUE,
+        $photo_url = self::DEFAULT_OPTIONAL_VALUE,
+        $photo_size = self::DEFAULT_OPTIONAL_VALUE,
+        $photo_width = self::DEFAULT_OPTIONAL_VALUE,
+        $photo_height = self::DEFAULT_OPTIONAL_VALUE,
+        $need_name = self::DEFAULT_OPTIONAL_VALUE,
+        $need_phone_number = self::DEFAULT_OPTIONAL_VALUE,
+        $need_email = self::DEFAULT_OPTIONAL_VALUE,
+        $need_shipping_address = self::DEFAULT_OPTIONAL_VALUE,
+        $send_phone_number_to_provider = self::DEFAULT_OPTIONAL_VALUE,
+        $send_email_to_provider = self::DEFAULT_OPTIONAL_VALUE,
+        $is_flexible = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                [
+                    'title',
+                    'description',
+                    'payload',
+                    'provider_token',
+                    'currency',
+                    'prices',
+                ],
+                [
+                    'max_tip_amount',
+                    'suggested_tip_amounts',
+                    'provider_data',
+                    'photo_url',
+                    'photo_size',
+                    'photo_width',
+                    'photo_height',
+                    'need_name',
+                    'need_phone_number',
+                    'need_email',
+                    'need_shipping_address',
+                    'send_phone_number_to_provider',
+                    'send_email_to_provider',
+                    'is_flexible',
+                ],
+                [Method::TYPE_STRING]
             ),
             func_get_args()
         );

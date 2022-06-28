@@ -108,6 +108,20 @@ class Chat extends Generic
     protected $has_private_forwards;
 
     /**
+     * Optional. True, if users need to join the supergroup before they can send messages. Returned only in getChat.
+     *
+     * @var boolean
+     */
+    protected $join_to_send_messages;
+
+    /**
+     * Optional. True, if all users directly joining the supergroup need to be approved by supergroup administrators. Returned only in getChat.
+     *
+     * @var boolean
+     */
+    protected $join_by_request;
+
+    /**
      * Optional. Description, for groups, supergroups and channel chats. Returned only in getChat.
      *
      * @var string
@@ -372,6 +386,46 @@ class Chat extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isJoinToSendMessages()
+    {
+        return $this->join_to_send_messages;
+    }
+
+    /**
+     * @param bool $join_to_send_messages
+     *
+     * @return $this
+     */
+    public function setJoinToSendMessages($join_to_send_messages)
+    {
+        $this->join_to_send_messages = $join_to_send_messages;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isJoinByRequest()
+    {
+        return $this->join_by_request;
+    }
+
+    /**
+     * @param bool $join_by_request
+     *
+     * @return $this
+     */
+    public function setJoinByRequest($join_by_request)
+    {
+        $this->join_by_request = $join_by_request;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getDescription()
@@ -609,6 +663,8 @@ class Chat extends Generic
         $this->checkVarAndSet('photo', true, ChatPhoto::class);
         $this->checkVarAndSet('bio', true);
         $this->checkVarAndSet('has_private_forwards', true);
+        $this->checkVarAndSet('join_to_send_messages', true);
+        $this->checkVarAndSet('join_by_request', true);
         $this->checkVarAndSet('description', true);
         $this->checkVarAndSet('invite_link 	String', true);
         $this->checkVarAndSet('pinned_message', true, Message::class);

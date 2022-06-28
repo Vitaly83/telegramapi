@@ -55,7 +55,9 @@ class File extends Generic
     protected $file_unique_id;
 
     /**
-     * Optional. File size, if known
+     * Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have
+     * difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer
+     * or double-precision float type are safe for storing this value.
      *
      * @var integer
      */
@@ -79,6 +81,7 @@ class File extends Generic
         if (!empty($token)) {
             throw new Exception('Bot token is not set');
         }
+
         return sprintf('https://api.telegram.org/file/bot%s/%s', $token, $this->file_path);
     }
 
