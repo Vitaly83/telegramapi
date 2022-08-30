@@ -108,6 +108,15 @@ class Chat extends Generic
     protected $has_private_forwards;
 
     /**
+     * Optional. True, if the privacy settings of the other party restrict sending voice and video note messages in the private chat. Returned only in getChat.
+     *
+     * @see https://core.telegram.org/bots/api#getchat
+     *
+     * @var boolean
+     */
+    protected $has_restricted_voice_and_video_messages;
+
+    /**
      * Optional. True, if users need to join the supergroup before they can send messages. Returned only in getChat.
      *
      * @var boolean
@@ -381,6 +390,26 @@ class Chat extends Generic
     public function setHasPrivateForwards($has_private_forwards)
     {
         $this->has_private_forwards = $has_private_forwards;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isHasRestrictedVoiceAndVideoMessages()
+    {
+        return $this->has_restricted_voice_and_video_messages;
+    }
+
+    /**
+     * @param bool $has_restricted_voice_and_video_messages
+     *
+     * @return $this
+     */
+    public function setHasRestrictedVoiceAndVideoMessages($has_restricted_voice_and_video_messages)
+    {
+        $this->has_restricted_voice_and_video_messages = $has_restricted_voice_and_video_messages;
 
         return $this;
     }
@@ -663,6 +692,7 @@ class Chat extends Generic
         $this->checkVarAndSet('photo', true, ChatPhoto::class);
         $this->checkVarAndSet('bio', true);
         $this->checkVarAndSet('has_private_forwards', true);
+        $this->checkVarAndSet('has_restricted_voice_and_video_messages', true);
         $this->checkVarAndSet('join_to_send_messages', true);
         $this->checkVarAndSet('join_by_request', true);
         $this->checkVarAndSet('description', true);

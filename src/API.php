@@ -57,6 +57,7 @@ use Telegram\Type\ReplyKeyboardMarkup;
 use Telegram\Type\ReplyKeyboardRemove;
 use Telegram\Type\SentWebAppMessage;
 use Telegram\Type\ShippingOption;
+use Telegram\Type\Sticker;
 use Telegram\Type\StickerSet;
 use Telegram\Type\Update;
 use Telegram\Type\User;
@@ -2897,6 +2898,28 @@ class API
     }
 
     /**
+     * Use this method to get information about custom emoji stickers by their identifiers. Returns an Array of Sticker
+     * objects.
+     *
+     * @see https://core.telegram.org/bots/api#getcustomemojistickers
+     * @see https://core.telegram.org/bots/api#sticker
+     *
+     * @param array $custom_emoji_ids List of custom emoji identifiers. At most 200 custom emoji identifiers can be
+     *                                specified.
+     *
+     * @return Sticker[]
+     * @throws Exception
+     */
+    public function getCustomEmojiStickers(array $custom_emoji_ids)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['custom_emoji_ids'], [], [Sticker::class], true),
+            func_get_args()
+        );
+    }
+
+    /**
      * Use this method to upload a .png file with a sticker for later use in createNewStickerSet and addStickerToSet
      * methods (can be used multiple times). Returns the uploaded File on success.
      *
@@ -2920,7 +2943,8 @@ class API
 
     /**
      * Use this method to create a new sticker set owned by a user. The bot will be able to edit the sticker set thus
-     * created. You must use exactly one of the fields png_sticker or tgs_sticker. Returns True on success.
+     * created. You must use exactly one of the fields png_sticker, tgs_sticker, or webm_sticker. Returns True on
+     * success.
      *
      * @see https://core.telegram.org/bots/api#createnewstickerset
      *
@@ -2946,7 +2970,9 @@ class API
      *                                         multipart/form-data. See
      *                                         https://core.telegram.org/stickers#video-sticker-requirements for
      *                                         technical requirements
-     * @param boolean          $contains_masks Optional. Pass True, if a set of mask stickers should be created
+     * @param string           $sticker_type   Optional. Type of stickers in the set, pass “regular” or “mask”. Custom
+     *                                         emoji sticker sets can't be created via the Bot API at the moment. By
+     *                                         default, a regular sticker set is created.
      * @param MaskPosition     $mask_position  Optional. A JSON-serialized object for position where the mask should be
      *                                         placed on faces
      *
@@ -2961,18 +2987,21 @@ class API
         $png_sticker = self::DEFAULT_OPTIONAL_VALUE,
         InputFile $tgs_sticker = self::DEFAULT_OPTIONAL_VALUE,
         InputFile $webm_sticker = self::DEFAULT_OPTIONAL_VALUE,
-        $contains_masks = self::DEFAULT_OPTIONAL_VALUE,
+        $sticker_type = self::DEFAULT_OPTIONAL_VALUE,
         MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        if ($png_sticker === self::DEFAULT_OPTIONAL_VALUE && $tgs_sticker === self::DEFAULT_OPTIONAL_VALUE) {
-            throw new Exception('You must use exactly one of the fields png_sticker or tgs_sticker');
+        if ($png_sticker === self::DEFAULT_OPTIONAL_VALUE
+            && $tgs_sticker === self::DEFAULT_OPTIONAL_VALUE
+            && $webm_sticker === self::DEFAULT_OPTIONAL_VALUE
+        ) {
+            throw new Exception('You must use exactly one of the fields png_sticker, tgs_sticker or webm_sticker');
         }
 
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['user_id', 'name', 'title', 'emojis'],
-                ['png_sticker', 'tgs_sticker', 'webm_sticker', 'contains_masks', 'mask_position'],
+                ['png_sticker', 'tgs_sticker', 'webm_sticker', 'sticker_type', 'mask_position'],
                 [Method::TYPE_BOOLEAN]
             ),
             func_get_args()

@@ -77,7 +77,7 @@ class MessageEntity extends Generic
 
     const TYPE_BOLD = 'bold';
 
-    /**
+    /**language
      * Example: italic text
      */
     const TYPE_ITALIC = 'italic';
@@ -120,11 +120,17 @@ class MessageEntity extends Generic
     const TYPE_TEXT_MENTION = 'text_mention';
 
     /**
+     * Example: for inline custom emoji stickers
+     */
+    const TYPE_CUSTOM_EMOJI = 'custom_emoji';
+
+    /**
      * Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag), “cashtag” ($USD),
      * “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org),
      * “phone_number” (+1-212-555-0123), “bold” (bold text), “italic” (italic text), “underline” (underlined text),
      * “strikethrough” (strikethrough text), “spoiler” (spoiler message), “code” (monowidth string), “pre” (monowidth
-     * block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames)
+     * block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for
+     * inline custom emoji stickers)
      *
      * @var string
      */
@@ -164,6 +170,16 @@ class MessageEntity extends Generic
      * @var string
      */
     protected $language;
+
+    /**
+     * Optional. For “custom_emoji” only, unique identifier of the custom emoji. Use getCustomEmojiStickers to get full
+     * information about the sticker
+     *
+     * @see https://core.telegram.org/bots/api#getcustomemojistickers
+     *
+     * @var string
+     */
+    protected $custom_emoji_id;
 
     /**
      * @return string
@@ -286,6 +302,26 @@ class MessageEntity extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getCustomEmojiId()
+    {
+        return $this->custom_emoji_id;
+    }
+
+    /**
+     * @param string $custom_emoji_id
+     *
+     * @return $this
+     */
+    public function setCustomEmojiId($custom_emoji_id)
+    {
+        $this->custom_emoji_id = $custom_emoji_id;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -300,5 +336,6 @@ class MessageEntity extends Generic
         $this->checkVarAndSet('url', true);
         $this->checkVarAndSet('user', true, User::class);
         $this->checkVarAndSet('language', true);
+        $this->checkVarAndSet('custom_emoji_id', true);
     }
 }

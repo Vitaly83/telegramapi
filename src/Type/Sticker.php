@@ -52,6 +52,13 @@ class Sticker extends Generic
     protected $file_unique_id;
 
     /**
+     * Type of the sticker, currently one of “regular”, “mask”, “custom_emoji”. The type of the sticker is independent from its format, which is determined by the fields is_animated and is_video.
+     *
+     * @var string
+     */
+    protected $type;
+
+    /**
      * Sticker width
      *
      * @var integer
@@ -119,6 +126,13 @@ class Sticker extends Generic
     protected $mask_position;
 
     /**
+     * Optional. For custom emoji stickers, unique identifier of the custom emoji
+     *
+     * @var string
+     */
+    protected $custom_emoji_id;
+
+    /**
      * Optional. File size
      *
      * @var integer
@@ -161,6 +175,26 @@ class Sticker extends Generic
     public function setFileUniqueId($file_unique_id)
     {
         $this->file_unique_id = $file_unique_id;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * @param string $type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
 
         return $this;
     }
@@ -346,6 +380,26 @@ class Sticker extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getCustomEmojiId()
+    {
+        return $this->custom_emoji_id;
+    }
+
+    /**
+     * @param string $custom_emoji_id
+     *
+     * @return $this
+     */
+    public function setCustomEmojiId($custom_emoji_id)
+    {
+        $this->custom_emoji_id = $custom_emoji_id;
+
+        return $this;
+    }
+
+    /**
      * @return int
      */
     public function getFileSize()
@@ -375,6 +429,7 @@ class Sticker extends Generic
     {
         $this->checkVarAndSet('file_id');
         $this->checkVarAndSet('file_unique_id');
+        $this->checkVarAndSet('type');
         $this->checkVarAndSet('width');
         $this->checkVarAndSet('height');
         $this->checkVarAndSet('is_animated');
@@ -385,6 +440,7 @@ class Sticker extends Generic
         $this->checkVarAndSet('set_name', true);
         $this->checkVarAndSet('premium_animation', true, File::class);
         $this->checkVarAndSet('mask_position', true, MaskPosition::class);
+        $this->checkVarAndSet('custom_emoji_id', true);
         $this->checkVarAndSet('file_size', true);
     }
 }

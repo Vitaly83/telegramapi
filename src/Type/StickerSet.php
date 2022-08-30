@@ -37,6 +37,21 @@ use Telegram\Exception;
 class StickerSet extends Generic
 {
     /**
+     *
+     */
+    const STICKER_TYPE_REGULAR = 'regular';
+
+    /**
+     *
+     */
+    const STICKER_TYPE_MASK = 'mask';
+
+    /**
+     *
+     */
+    const STICKER_TYPE_CUSTOM_EMOJI = 'custom_emoji';
+
+    /**
      * Sticker set name
      *
      * @var string
@@ -51,6 +66,13 @@ class StickerSet extends Generic
     protected $title;
 
     /**
+     * Type of stickers in the set, currently one of “regular”, “mask”, “custom_emoji”
+     *
+     * @var string
+     */
+    protected $sticker_type;
+
+    /**
      * True, if the sticker set contains animated stickers
      *
      * @see https://telegram.org/blog/animated-stickers
@@ -62,16 +84,11 @@ class StickerSet extends Generic
     /**
      * True, if the sticker set contains video stickers
      *
-     * @var boolean
-     */
-    protected $is_video;
-
-    /**
-     * True, if the sticker set contains masks
+     * @see https://telegram.org/blog/video-stickers-better-reactions
      *
      * @var boolean
      */
-    protected $contains_masks;
+    protected $is_video;
 
     /**
      * List of all set stickers
@@ -81,7 +98,7 @@ class StickerSet extends Generic
     protected $stickers;
 
     /**
-     * Optional. Sticker set thumbnail in the .WEBP or .TGS format
+     * Optional. Sticker set thumbnail in the .WEBP, .TGS, or .WEBM format
      *
      * @var PhotoSize
      */
@@ -128,6 +145,26 @@ class StickerSet extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getStickerType()
+    {
+        return $this->sticker_type;
+    }
+
+    /**
+     * @param string $sticker_type
+     *
+     * @return $this
+     */
+    public function setStickerType($sticker_type)
+    {
+        $this->sticker_type = $sticker_type;
+
+        return $this;
+    }
+
+    /**
      * @return boolean
      */
     public function isIsAnimated()
@@ -163,26 +200,6 @@ class StickerSet extends Generic
     public function setIsVideo($is_video)
     {
         $this->is_video = $is_video;
-
-        return $this;
-    }
-
-    /**
-     * @return boolean
-     */
-    public function isContainsMasks()
-    {
-        return $this->contains_masks;
-    }
-
-    /**
-     * @param boolean $contains_masks
-     *
-     * @return $this
-     */
-    public function setContainsMasks($contains_masks)
-    {
-        $this->contains_masks = $contains_masks;
 
         return $this;
     }
@@ -237,9 +254,9 @@ class StickerSet extends Generic
     {
         $this->checkVarAndSet('name');
         $this->checkVarAndSet('title');
+        $this->checkVarAndSet('sticker_type');
         $this->checkVarAndSet('is_animated');
         $this->checkVarAndSet('is_video');
-        $this->checkVarAndSet('contains_masks');
         $this->checkVarArrayAndSet('stickers', false, Sticker::class);
 
         $this->checkVarAndSet('thumb', true, PhotoSize::class);
