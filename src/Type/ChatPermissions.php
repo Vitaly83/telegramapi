@@ -97,6 +97,13 @@ class ChatPermissions extends Generic
     protected $can_pin_messages;
 
     /**
+     * Optional. True, if the user is allowed to create forum topics. If omitted defaults to the value of can_pin_messages
+     *
+     * @var boolean
+     */
+    protected $can_manage_topics;
+
+    /**
      * @return boolean
      */
     public function isCanSendMessages()
@@ -257,6 +264,26 @@ class ChatPermissions extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isCanManageTopics()
+    {
+        return $this->can_manage_topics;
+    }
+
+    /**
+     * @param bool $can_manage_topics
+     *
+     * @return $this
+     */
+    public function setCanManageTopics($can_manage_topics)
+    {
+        $this->can_manage_topics = $can_manage_topics;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -272,5 +299,6 @@ class ChatPermissions extends Generic
         $this->checkVarAndSet('can_change_info', true);
         $this->checkVarAndSet('can_invite_users', true);
         $this->checkVarAndSet('can_pin_messages', true);
+        $this->checkVarAndSet('can_manage_topics', true);
     }
 }

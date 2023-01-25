@@ -42,6 +42,13 @@ class Message extends Generic
     protected $message_id;
 
     /**
+     * Optional. Unique identifier of a message thread to which the message belongs; for supergroups only
+     *
+     * @var integer
+     */
+    protected $message_thread_id;
+
+    /**
      * Optional. Sender, empty for messages sent to channels
      *
      * @var User
@@ -115,12 +122,19 @@ class Message extends Generic
     protected $forward_date;
 
     /**
+     * Optional. True, if the message is sent to a forum topic
+     *
+     * @var boolean
+     */
+    protected $is_topic_message = true;
+
+    /**
      * Optional. True, if the message is a channel post that was automatically forwarded to the connected discussion
      * group
      *
      * @var boolean
      */
-    protected $is_automatic_forward;
+    protected $is_automatic_forward = true;
 
     /**
      * Optional. For replies, the original message. Note that the Message object in this field will not contain further
@@ -434,6 +448,27 @@ class Message extends Generic
     protected $proximity_alert_triggered;
 
     /**
+     * Optional. Service message: forum topic created
+     *
+     * @var ForumTopicCreated
+     */
+    protected $forum_topic_created;
+
+    /**
+     * Optional. Service message: forum topic closed
+     *
+     * @var ForumTopicClosed
+     */
+    protected $forum_topic_closed;
+
+    /**
+     * Optional. Service message: forum topic reopened
+     *
+     * @var ForumTopicReopened
+     */
+    protected $forum_topic_reopened;
+
+    /**
      * Optional. Service message: voice chat scheduled
      *
      * @var VideoChatScheduled
@@ -493,6 +528,26 @@ class Message extends Generic
     public function setMessageId($message_id)
     {
         $this->message_id = $message_id;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getMessageThreadId()
+    {
+        return $this->message_thread_id;
+    }
+
+    /**
+     * @param int $message_thread_id
+     *
+     * @return $this
+     */
+    public function setMessageThreadId($message_thread_id)
+    {
+        $this->message_thread_id = $message_thread_id;
 
         return $this;
     }
@@ -693,6 +748,26 @@ class Message extends Generic
     public function setForwardDate($forward_date)
     {
         $this->forward_date = $forward_date;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsTopicMessage()
+    {
+        return $this->is_topic_message;
+    }
+
+    /**
+     * @param bool $is_topic_message
+     *
+     * @return $this
+     */
+    public function setIsTopicMessage($is_topic_message)
+    {
+        $this->is_topic_message = $is_topic_message;
 
         return $this;
     }
@@ -1538,6 +1613,66 @@ class Message extends Generic
     }
 
     /**
+     * @return ForumTopicCreated
+     */
+    public function getForumTopicCreated()
+    {
+        return $this->forum_topic_created;
+    }
+
+    /**
+     * @param ForumTopicCreated $forum_topic_created
+     *
+     * @return $this
+     */
+    public function setForumTopicCreated($forum_topic_created)
+    {
+        $this->forum_topic_created = $forum_topic_created;
+
+        return $this;
+    }
+
+    /**
+     * @return ForumTopicClosed
+     */
+    public function getForumTopicClosed()
+    {
+        return $this->forum_topic_closed;
+    }
+
+    /**
+     * @param ForumTopicClosed $forum_topic_closed
+     *
+     * @return $this
+     */
+    public function setForumTopicClosed($forum_topic_closed)
+    {
+        $this->forum_topic_closed = $forum_topic_closed;
+
+        return $this;
+    }
+
+    /**
+     * @return ForumTopicReopened
+     */
+    public function getForumTopicReopened()
+    {
+        return $this->forum_topic_reopened;
+    }
+
+    /**
+     * @param ForumTopicReopened $forum_topic_reopened
+     *
+     * @return $this
+     */
+    public function setForumTopicReopened($forum_topic_reopened)
+    {
+        $this->forum_topic_reopened = $forum_topic_reopened;
+
+        return $this;
+    }
+
+    /**
      * @return VideoChatScheduled
      */
     public function getVideoChatScheduled()
@@ -1618,6 +1753,26 @@ class Message extends Generic
     }
 
     /**
+     * @return WebAppData
+     */
+    public function getWebAppData()
+    {
+        return $this->web_app_data;
+    }
+
+    /**
+     * @param WebAppData $web_app_data
+     *
+     * @return $this
+     */
+    public function setWebAppData($web_app_data)
+    {
+        $this->web_app_data = $web_app_data;
+
+        return $this;
+    }
+
+    /**
      * @return InlineKeyboardMarkup
      */
     public function getReplyMarkup()
@@ -1649,6 +1804,7 @@ class Message extends Generic
         $this->checkVarAndSet('date');
         $this->checkVarAndSet('chat', false, Chat::class);
 
+        $this->checkVarAndSet('message_thread_id', true);
         $this->checkVarAndSet('from', true, User::class);
         $this->checkVarAndSet('sender_chat', true, Chat::class);
         $this->checkVarAndSet('forward_from', true, User::class);
@@ -1657,6 +1813,7 @@ class Message extends Generic
         $this->checkVarAndSet('forward_signature', true);
         $this->checkVarAndSet('forward_sender_name', true);
         $this->checkVarAndSet('forward_date', true);
+        $this->checkVarAndSet('is_topic_message', true);
         $this->checkVarAndSet('is_automatic_forward', true);
         $this->checkVarAndSet('reply_to_message', true, Message::class);
         $this->checkVarAndSet('via_bot', true, User::class);
@@ -1699,6 +1856,9 @@ class Message extends Generic
         $this->checkVarAndSet('connected_website', true);
         $this->checkVarAndSet('passport_data', true, PassportData::class);
         $this->checkVarAndSet('proximity_alert_triggered', true, ProximityAlertTriggered::class);
+        $this->checkVarAndSet('forum_topic_created', true, ForumTopicCreated::class);
+        $this->checkVarAndSet('forum_topic_closed', true, ForumTopicClosed::class);
+        $this->checkVarAndSet('forum_topic_reopened', true, ForumTopicReopened::class);
         $this->checkVarAndSet('video_chat_scheduled', true, VideoChatScheduled::class);
         $this->checkVarAndSet('video_chat_started', true, VideoChatStarted::class);
         $this->checkVarAndSet('video_chat_ended', true, VideoChatEnded::class);
@@ -1710,7 +1870,8 @@ class Message extends Generic
     /**
      * @return false|string
      */
-    public function getCommand() {
+    public function getCommand()
+    {
         $textCommand = trim($this->text);
         (($at = strpos($textCommand, '@')) !== false) && ($textCommand = substr($textCommand, 0, $at));
 

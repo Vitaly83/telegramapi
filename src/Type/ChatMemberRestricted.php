@@ -79,6 +79,13 @@ class ChatMemberRestricted extends ChatMember
     protected $can_pin_messages;
 
     /**
+     * True, if the user is allowed to create forum topics
+     *
+     * @var boolean
+     */
+    protected $can_manage_topics;
+
+    /**
      * True, if the user is allowed to send text messages, contacts, locations and venues
      *
      * @var boolean
@@ -231,6 +238,26 @@ class ChatMemberRestricted extends ChatMember
     /**
      * @return bool
      */
+    public function isCanManageTopics()
+    {
+        return $this->can_manage_topics;
+    }
+
+    /**
+     * @param bool $can_manage_topics
+     *
+     * @return $this
+     */
+    public function setCanManageTopics($can_manage_topics)
+    {
+        $this->can_manage_topics = $can_manage_topics;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
     public function isCanSendMessages()
     {
         return $this->can_send_messages;
@@ -362,6 +389,7 @@ class ChatMemberRestricted extends ChatMember
         $this->checkVarAndSet('can_change_info');
         $this->checkVarAndSet('can_invite_users');
         $this->checkVarAndSet('can_pin_messages');
+        $this->checkVarAndSet('can_manage_topics');
         $this->checkVarAndSet('can_send_messages');
         $this->checkVarAndSet('can_send_media_messages');
         $this->checkVarAndSet('can_send_polls');

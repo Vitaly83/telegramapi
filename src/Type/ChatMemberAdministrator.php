@@ -139,6 +139,13 @@ class ChatMemberAdministrator extends ChatMember
     protected $can_pin_messages;
 
     /**
+     * Optional. True, if the user is allowed to create, rename, close, and reopen forum topics; supergroups only
+     *
+     * @var boolean
+     */
+    protected $can_manage_topics;
+
+    /**
      * Optional. Custom title for this user
      *
      * @var string
@@ -414,6 +421,26 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
+     * @return bool
+     */
+    public function isCanManageTopics()
+    {
+        return $this->can_manage_topics;
+    }
+
+    /**
+     * @param bool $can_manage_topics
+     *
+     * @return $this
+     */
+    public function setCanManageTopics($can_manage_topics)
+    {
+        $this->can_manage_topics = $can_manage_topics;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getCustomTitle()
@@ -456,6 +483,7 @@ class ChatMemberAdministrator extends ChatMember
         $this->checkVarAndSet('can_post_messages', true);
         $this->checkVarAndSet('can_edit_messages', true);
         $this->checkVarAndSet('can_pin_messages', true);
+        $this->checkVarAndSet('can_manage_topics', true);
         $this->checkVarAndSet('custom_title', true);
     }
 }

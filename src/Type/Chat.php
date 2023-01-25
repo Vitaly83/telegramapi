@@ -86,11 +86,32 @@ class Chat extends Generic
     protected $last_name;
 
     /**
+     * Optional. True, if the supergroup chat is a forum (has topics enabled)
+     *
+     * @var boolean
+     */
+    protected $is_forum;
+
+    /**
      * Optional. Chat photo. Returned only in getChat.
      *
      * @var ChatPhoto
      */
     protected $photo;
+
+    /**
+     * Optional. If non-empty, the list of all active chat usernames; for private chats, supergroups and channels. Returned only in getChat.
+     *
+     * @var array
+     */
+    protected $active_usernames;
+
+    /**
+     * Optional. Custom emoji identifier of emoji status of the other party in a private chat. Returned only in getChat.
+     *
+     * @var string
+     */
+    protected $emoji_status_custom_emoji_id;
 
     /**
      * Optional. Bio of the other party in a private chat. Returned only in getChat.
@@ -335,6 +356,26 @@ class Chat extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isIsForum()
+    {
+        return $this->is_forum;
+    }
+
+    /**
+     * @param bool $is_forum
+     *
+     * @return $this
+     */
+    public function setIsForum($is_forum)
+    {
+        $this->is_forum = $is_forum;
+
+        return $this;
+    }
+
+    /**
      * @return ChatPhoto
      */
     public function getPhoto()
@@ -350,6 +391,46 @@ class Chat extends Generic
     public function setPhoto($photo)
     {
         $this->photo = $photo;
+
+        return $this;
+    }
+
+    /**
+     * @return array
+     */
+    public function getActiveUsernames()
+    {
+        return $this->active_usernames;
+    }
+
+    /**
+     * @param array $active_usernames
+     *
+     * @return $this
+     */
+    public function setActiveUsernames($active_usernames)
+    {
+        $this->active_usernames = $active_usernames;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getEmojiStatusCustomEmojiId()
+    {
+        return $this->emoji_status_custom_emoji_id;
+    }
+
+    /**
+     * @param string $emoji_status_custom_emoji_id
+     *
+     * @return $this
+     */
+    public function setEmojiStatusCustomEmojiId($emoji_status_custom_emoji_id)
+    {
+        $this->emoji_status_custom_emoji_id = $emoji_status_custom_emoji_id;
 
         return $this;
     }
@@ -689,7 +770,10 @@ class Chat extends Generic
         $this->checkVarAndSet('username', true);
         $this->checkVarAndSet('first_name', true);
         $this->checkVarAndSet('last_name', true);
+        $this->checkVarAndSet('is_forum', true);
         $this->checkVarAndSet('photo', true, ChatPhoto::class);
+        $this->checkVarArrayAndSet('active_usernames', true);
+        $this->checkVarAndSet('emoji_status_custom_emoji_id', true);
         $this->checkVarAndSet('bio', true);
         $this->checkVarAndSet('has_private_forwards', true);
         $this->checkVarAndSet('has_restricted_voice_and_video_messages', true);

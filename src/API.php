@@ -36,6 +36,7 @@ use Telegram\Type\ChatMember;
 use Telegram\Type\ChatPermissions;
 use Telegram\Type\File;
 use Telegram\Type\ForceReply;
+use Telegram\Type\ForumTopic;
 use Telegram\Type\GameHighScore;
 use Telegram\Type\InlineKeyboardMarkup;
 use Telegram\Type\InlineQueryResult;
@@ -548,6 +549,7 @@ class API
      *
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param string                                                                  $text                        Text of the message to be sent
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $entities                    Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
      * @param boolean                                                                 $disable_web_page_preview    Optional. Disables link previews for links in this message
@@ -563,6 +565,7 @@ class API
     public function sendMessage(
         $chat_id,
         $text,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_web_page_preview = self::DEFAULT_OPTIONAL_VALUE,
@@ -577,6 +580,7 @@ class API
             new Method(
                 ['chat_id', 'text'],
                 [
+                    'message_thread_id',
                     'parse_mode',
                     'entities',
                     'disable_web_page_preview',
@@ -602,6 +606,8 @@ class API
      * @param integer|string $from_chat_id         Unique identifier for the chat where the original message was sent
      *                                             (or channel username in the format @channelusername)
      * @param integer        $message_id           Message identifier in the chat specified in from_chat_id
+     * @param integer        $message_thread_id    Optional. Unique identifier for the target message thread (topic) of
+     *                                             the forum; for forum supergroups only
      * @param boolean        $disable_notification Optional. Sends the message silently. Users will receive a
      *                                             notification with no sound.
      * @param boolean        $protect_content      Optional. Protects the contents of the sent message from forwarding
@@ -614,6 +620,7 @@ class API
         $chat_id,
         $from_chat_id,
         $message_id,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -621,7 +628,7 @@ class API
             __FUNCTION__,
             new Method(
                 ['chat_id', 'from_chat_id', 'message_id'],
-                ['disable_notification', 'protect_content'],
+                ['message_thread_id', 'disable_notification', 'protect_content'],
                 [Message::class]
             ),
             func_get_args()
@@ -639,6 +646,7 @@ class API
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param integer|string                                                          $from_chat_id                Unique identifier for the chat where the original message was sent (or channel username in the format @channelusername)
      * @param integer                                                                 $message_id                  Message identifier in the chat specified in from_chat_id
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param string                                                                  $caption                     Optional. New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the new caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in the new caption, which can be specified instead of parse_mode
@@ -655,6 +663,7 @@ class API
         $chat_id,
         $from_chat_id,
         $message_id,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -669,6 +678,7 @@ class API
             new Method(
                 ['chat_id', 'from_chat_id', 'message_id'],
                 [
+                    'message_thread_id',
                     'caption',
                     'parse_mode',
                     'disable_notification',
@@ -691,6 +701,7 @@ class API
      *
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $photo                       Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data.
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param string                                                                  $caption                     Optional. Photo caption (may also be used when resending photos by file_id), 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
@@ -706,6 +717,7 @@ class API
     public function sendPhoto(
         $chat_id,
         $photo,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -720,6 +732,7 @@ class API
             new Method(
                 ['chat_id', 'photo'],
                 [
+                    'message_thread_id',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -748,6 +761,7 @@ class API
      *
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $audio                       Audio file to send. Pass a file_id as String to send an audio file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an audio file from the Internet, or upload a new one using multipart/form-data.
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param string                                                                  $caption                     Optional. Audio caption, 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
@@ -767,6 +781,7 @@ class API
     public function sendAudio(
         $chat_id,
         $audio,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -785,6 +800,7 @@ class API
             new Method(
                 ['chat_id', 'audio'],
                 [
+                    'message_thread_id',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -814,13 +830,14 @@ class API
      *
      * @param integer|string                                                          $chat_id                        Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $document                       File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
+     * @param integer                                                                 $message_thread_id              Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param InputFile|string                                                        $thumb                          Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
      * @param string                                                                  $caption                        Optional. Document caption (may also be used when resending documents by file_id), 0-1024 characters
      * @param string                                                                  $parse_mode                     Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities               Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
      * @param boolean                                                                 $disable_content_type_detection Optional. Disables automatic server-side content type detection for files uploaded using multipart/form-data
      * @param boolean                                                                 $disable_notification           Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $protect_content                Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id            Optional. If the message is a reply, ID of the original message
      * @param boolean                                                                 $allow_sending_without_reply    Optional. Pass True, if the message should be sent even if the specified replied-to message is not found
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                   Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -831,6 +848,7 @@ class API
     public function sendDocument(
         $chat_id,
         $document,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $thumb = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
@@ -847,6 +865,7 @@ class API
             new Method(
                 ['chat_id', 'document'],
                 [
+                    'message_thread_id',
                     'thumb',
                     'caption',
                     'parse_mode',
@@ -875,6 +894,7 @@ class API
      *
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $video                       Video to send. Pass a file_id as String to send a video that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a video from the Internet, or upload a new video using multipart/form-data.
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param integer                                                                 $duration                    Optional. Duration of sent video in seconds
      * @param integer                                                                 $width                       Optional. Video width
      * @param integer                                                                 $height                      Optional. Video height
@@ -895,6 +915,7 @@ class API
     public function sendVideo(
         $chat_id,
         $video,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $width = self::DEFAULT_OPTIONAL_VALUE,
         $height = self::DEFAULT_OPTIONAL_VALUE,
@@ -914,6 +935,7 @@ class API
             new Method(
                 ['chat_id', 'video'],
                 [
+                    'message_thread_id',
                     'duration',
                     'width',
                     'height',
@@ -945,6 +967,7 @@ class API
      *
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $animation                   Animation to send. Pass a file_id as String to send an animation that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an animation from the Internet, or upload a new animation using multipart/form-data.
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param integer                                                                 $duration                    Optional. Duration of sent animation in seconds
      * @param integer                                                                 $width                       Optional. Animation width
      * @param integer                                                                 $height                      Optional. Animation height
@@ -964,6 +987,7 @@ class API
     public function sendAnimation(
         $chat_id,
         $animation,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $width = self::DEFAULT_OPTIONAL_VALUE,
         $height = self::DEFAULT_OPTIONAL_VALUE,
@@ -982,6 +1006,7 @@ class API
             new Method(
                 ['chat_id', 'animation'],
                 [
+                    'message_thread_id',
                     'duration',
                     'width',
                     'height',
@@ -1013,6 +1038,7 @@ class API
      *
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $voice                       Audio file to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param string                                                                  $caption                     Optional. Voice message caption, 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
@@ -1029,6 +1055,7 @@ class API
     public function sendVoice(
         $chat_id,
         $voice,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -1044,6 +1071,7 @@ class API
             new Method(
                 ['chat_id', 'voice'],
                 [
+                    'message_thread_id',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -1070,6 +1098,7 @@ class API
      *
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $video_note                  Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. Sending video notes by a URL is currently unsupported
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param integer                                                                 $duration                    Optional. Duration of sent video in seconds
      * @param integer                                                                 $length                      Optional. Video width and height, i.e. diameter of the video message
      * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
@@ -1085,6 +1114,7 @@ class API
     public function sendVideoNote(
         $chat_id,
         $video_note,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $length = self::DEFAULT_OPTIONAL_VALUE,
         $thumb = self::DEFAULT_OPTIONAL_VALUE,
@@ -1099,6 +1129,7 @@ class API
             new Method(
                 ['chat_id', 'video_note'],
                 [
+                    'message_thread_id',
                     'duration',
                     'length',
                     'thumb',
@@ -1124,6 +1155,7 @@ class API
      *
      * @param integer|string                                                             $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputMediaAudio[]|InputMediaDocument[]|InputMediaPhoto[]|InputMediaVideo[] $media                       A JSON-serialized array describing messages to be sent, must include 2-10 items
+     * @param integer                                                                    $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param boolean                                                                    $disable_notification        Optional. Sends the messages silently. Users will receive a notification with no sound.
      * @param boolean                                                                    $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                    $reply_to_message_id         Optional. If the messages are a reply, ID of the original message
@@ -1135,6 +1167,7 @@ class API
     public function sendMediaGroup(
         $chat_id,
         $media,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1145,6 +1178,7 @@ class API
             new Method(
                 ['chat_id', 'media'],
                 [
+                    'message_thread_id',
                     'disable_notification',
                     'protect_content',
                     'reply_to_message_id',
@@ -1166,6 +1200,7 @@ class API
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param float                                                                   $latitude                    Latitude of the location
      * @param float                                                                   $longitude                   Longitude of the location
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param float                                                                   $horizontal_accuracy	       Optional. The radius of uncertainty for the location, measured in meters; 0-1500
      * @param integer                                                                 $live_period                 Optional. Period in seconds for which the location will be updated (see Live Locations, should be between 60 and 86400.
      * @param integer                                                                 $heading                     Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
@@ -1183,6 +1218,7 @@ class API
         $chat_id,
         $latitude,
         $longitude,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $horizontal_accuracy = self::DEFAULT_OPTIONAL_VALUE,
         $live_period = self::DEFAULT_OPTIONAL_VALUE,
         $heading = self::DEFAULT_OPTIONAL_VALUE,
@@ -1198,6 +1234,7 @@ class API
             new Method(
                 ['chat_id', 'latitude', 'longitude'],
                 [
+                    'message_thread_id',
                     'horizontal_accuracy',
                     'live_period',
                     'heading',
@@ -1320,6 +1357,7 @@ class API
      * @param float                                                                   $longitude                   Longitude of the venue
      * @param string                                                                  $title                       Name of the venue
      * @param string                                                                  $address                     Address of the venue
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param string                                                                  $foursquare_id               Optional. Foursquare identifier of the venue
      * @param string                                                                  $foursquare_type             Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
      * @param string                                                                  $google_place_id             Optional. Google Places identifier of the venue
@@ -1339,6 +1377,7 @@ class API
         $longitude,
         $title,
         $address,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $foursquare_id = self::DEFAULT_OPTIONAL_VALUE,
         $foursquare_type = self::DEFAULT_OPTIONAL_VALUE,
         $google_place_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1354,6 +1393,7 @@ class API
             new Method(
                 ['chat_id', 'latitude', 'longitude', 'title', 'address'],
                 [
+                    'message_thread_id',
                     'foursquare_id',
                     'foursquare_type',
                     'google_place_id',
@@ -1379,6 +1419,7 @@ class API
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param string                                                                  $phone_number                Contact's phone number
      * @param string                                                                  $first_name                  Contact's first name
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param string                                                                  $last_name                   Optional. Contact's last name
      * @param string                                                                  $vcard                       Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
@@ -1394,6 +1435,7 @@ class API
         $chat_id,
         $phone_number,
         $first_name,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $last_name = self::DEFAULT_OPTIONAL_VALUE,
         $vcard = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
@@ -1407,6 +1449,7 @@ class API
             new Method(
                 ['chat_id', 'phone_number', 'first_name'],
                 [
+                    'message_thread_id',
                     'last_name',
                     'vcard',
                     'disable_notification',
@@ -1431,6 +1474,7 @@ class API
      * @param integer                                                                 $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param string                                                                  $question                    Poll question, 1-300 characters
      * @param string[]                                                                $options                     A JSON-serialized list of answer options, 2-10 strings 1-100 characters each
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param boolean                                                                 $is_anonymous                Optional. True, if the poll needs to be anonymous, defaults to True
      * @param string                                                                  $type                        Optional. Poll type, “quiz” or “regular”, defaults to “regular”
      * @param boolean                                                                 $allows_multiple_answers     Optional. True, if the poll allows multiple answers, ignored for polls in quiz mode, defaults to False
@@ -1454,6 +1498,7 @@ class API
         $chat_id,
         $question,
         array $options,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $is_anonymous = self::DEFAULT_OPTIONAL_VALUE,
         $type = self::DEFAULT_OPTIONAL_VALUE,
         $allows_multiple_answers = self::DEFAULT_OPTIONAL_VALUE,
@@ -1475,6 +1520,7 @@ class API
             new Method(
                 ['chat_id', 'question', 'options'],
                 [
+                    'message_thread_id',
                     'is_anonymous',
                     'type',
                     'allows_multiple_answers',
@@ -1505,6 +1551,7 @@ class API
      * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param string                                                                  $emoji                       Optional. Emoji on which the dice throw animation is based. Currently, must be one of “🎲”, “🎯”, “🏀”, “⚽”, “🎳”, or “🎰”. Dice can have values 1-6 for “🎲”, “🎯” and “🎳”, values 1-5 for “🏀” and “⚽”, and values 1-64 for “🎰”. Defaults to “🎲”
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
@@ -1517,6 +1564,7 @@ class API
      */
     public function sendDice(
         $chat_id,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $emoji = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
@@ -1529,6 +1577,7 @@ class API
             new Method(
                 ['chat_id'],
                 [
+                    'message_thread_id',
                     'emoji',
                     'disable_notification',
                     'protect_content',
@@ -1753,6 +1802,8 @@ class API
      *                                               the chat
      * @param boolean        $can_pin_messages       Optional. Pass True, if the administrator can pin messages,
      *                                               supergroups only
+     * @param boolean        $can_manage_topics      Optional. Pass True if the user is allowed to create, rename,
+     *                                               close, and reopen forum topics, supergroups only
      *
      * @return boolean
      * @throws Exception
@@ -1770,7 +1821,8 @@ class API
         $can_promote_members = self::DEFAULT_OPTIONAL_VALUE,
         $can_change_info = self::DEFAULT_OPTIONAL_VALUE,
         $can_invite_users = self::DEFAULT_OPTIONAL_VALUE,
-        $can_pin_messages = self::DEFAULT_OPTIONAL_VALUE
+        $can_pin_messages = self::DEFAULT_OPTIONAL_VALUE,
+        $can_manage_topics = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -1788,6 +1840,7 @@ class API
                     'can_change_info',
                     'can_invite_users',
                     'can_pin_messages',
+                    'can_manage_topics',
                 ],
                 [Method::TYPE_BOOLEAN]
             ),
@@ -2371,6 +2424,216 @@ class API
     }
 
     /**
+     * Use this method to get custom emoji stickers, which can be used as a forum topic icon by any user. Requires no
+     * parameters. Returns an Array of Sticker objects.
+     *
+     * @see https://core.telegram.org/bots/api#getforumtopiciconstickers
+     *
+     * @return Sticker[]
+     * @throws Exception
+     */
+    public function getForumTopicIconStickers()
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], [], [Sticker::class], true),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to create a topic in a forum supergroup chat. The bot must be an administrator in the chat for
+     * this to work and must have the can_manage_topics administrator rights. Returns information about the created
+     * topic as a ForumTopic object.
+     *
+     * @see https://core.telegram.org/bots/api#createforumtopic
+     * @see https://core.telegram.org/bots/api#getforumtopiciconstickers
+     *
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             supergroup (in the format @supergroupusername)
+     * @param string         $name                 Topic name, 1-128 characters
+     * @param integer        $icon_color           Optional. Color of the topic icon in RGB format. Currently, must be
+     *                                             one of 7322096 (0x6FB9F0), 16766590 (0xFFD67E), 13338331 (0xCB86DB),
+     *                                             9367192 (0x8EEE98), 16749490 (0xFF93B2), or 16478047 (0xFB6F5F)
+     * @param string         $icon_custom_emoji_id Optional. Unique identifier of the custom emoji shown as the topic
+     *                                             icon. Use getForumTopicIconStickers to get all allowed custom emoji
+     *                                             identifiers.
+     *
+     * @return ForumTopic
+     * @throws Exception
+     */
+    public function createForumTopic(
+        $chat_id,
+        $name,
+        $icon_color = self::DEFAULT_OPTIONAL_VALUE,
+        $icon_custom_emoji_id = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'name'],
+                ['icon_color', 'icon_custom_emoji_id'],
+                [ForumTopic::class]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to edit name and icon of a topic in a forum supergroup chat. The bot must be an administrator in
+     * the chat for this to work and must have can_manage_topics administrator rights, unless it is the creator of the
+     * topic. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#editforumtopic
+     * @see https://core.telegram.org/bots/api#getforumtopiciconstickers
+     *
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             supergroup (in the format @supergroupusername)
+     * @param integer        $message_thread_id    Unique identifier for the target message thread of the forum topic
+     * @param string         $name                 Optional. New topic name, 0-128 characters. If not specified or
+     *                                             empty, the current name of the topic will be kept
+     * @param string         $icon_custom_emoji_id Optional. New unique identifier of the custom emoji shown as the
+     *                                             topic icon. Use getForumTopicIconStickers to get all allowed custom
+     *                                             emoji identifiers. Pass an empty string to remove the icon. If not
+     *                                             specified, the current icon will be kept
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function editForumTopic(
+        $chat_id,
+        $message_thread_id,
+        $name = self::DEFAULT_OPTIONAL_VALUE,
+        $icon_custom_emoji_id = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'message_thread_id'],
+                ['name', 'icon_custom_emoji_id'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat
+     * for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the
+     * topic. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#closeforumtopic
+     *
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             supergroup (in the format @supergroupusername)
+     * @param integer        $message_thread_id    Unique identifier for the target message thread of the forum topic
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function closeForumTopic(
+        $chat_id,
+        $message_thread_id
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'message_thread_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat
+     * for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the
+     * topic. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#reopenforumtopic
+     *
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             supergroup (in the format @supergroupusername)
+     * @param integer        $message_thread_id    Unique identifier for the target message thread of the forum topic
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function reopenForumTopic(
+        $chat_id,
+        $message_thread_id
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'message_thread_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to delete a forum topic along with all its messages in a forum supergroup chat. The bot must be
+     * an administrator in the chat for this to work and must have the can_delete_messages administrator rights.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#deleteforumtopic
+     *
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             supergroup (in the format @supergroupusername)
+     * @param integer        $message_thread_id    Unique identifier for the target message thread of the forum topic
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function deleteForumTopic(
+        $chat_id,
+        $message_thread_id
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'message_thread_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to clear the list of pinned messages in a forum topic. The bot must be an administrator in the
+     * chat for this to work and must have the can_pin_messages administrator right in the supergroup. Returns True on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#unpinallforumtopicmessages
+     *
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             supergroup (in the format @supergroupusername)
+     * @param integer        $message_thread_id    Unique identifier for the target message thread of the forum topic
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function unpinAllForumTopicMessages(
+        $chat_id,
+        $message_thread_id
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'message_thread_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
      * Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to
      * the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
      *
@@ -2804,6 +3067,8 @@ class API
     /**
      * Use this method to delete a message, including service messages, with the following limitations:
      * - A message can only be deleted if it was sent less than 48 hours ago.
+     * - Service messages about a supergroup, channel, or forum topic creation can't be deleted.
+     * - A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.
      * - Bots can delete outgoing messages in private chats, groups, and supergroups.
      * - Bots can delete incoming messages in private chats.
      * - Bots granted can_post_messages permissions can delete outgoing messages in channels.
@@ -2843,6 +3108,7 @@ class API
      *
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $sticker                     Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .webp file from the Internet, or upload a new one using multipart/form-data.
+     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id 	       Optional. If the message is a reply, ID of the original message
@@ -2855,6 +3121,7 @@ class API
     public function sendSticker(
         $chat_id,
         $sticker,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -2866,6 +3133,7 @@ class API
             new Method(
                 ['chat_id', 'sticker'],
                 [
+                    'message_thread_id',
                     'disable_notification',
                     'protect_content',
                     'reply_to_message_id',
@@ -3249,6 +3517,9 @@ class API
      * @param LabeledPrice[]       $prices                        Price breakdown, a JSON-serialized list of components
      *                                                            (e.g. product price, tax, discount, delivery cost,
      *                                                            delivery tax, bonus, etc.)
+     * @param integer              $message_thread_id             Optional. Unique identifier for the target message
+     *                                                            thread (topic) of the forum; for forum supergroups
+     *                                                            only
      * @param integer              $max_tip_amount                Optional. The maximum accepted amount for tips in the
      *                                                            smallest units of the currency (integer, not
      *                                                            float/double). For example, for a maximum tip of US$
@@ -3319,6 +3590,7 @@ class API
         $provider_token,
         $currency,
         $prices,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $max_tip_amount = self::DEFAULT_OPTIONAL_VALUE,
         $suggested_tip_amounts = self::DEFAULT_OPTIONAL_VALUE,
         $start_parameter = self::DEFAULT_OPTIONAL_VALUE,
@@ -3353,6 +3625,7 @@ class API
                     'prices',
                 ],
                 [
+                    'message_thread_id',
                     'max_tip_amount',
                     'suggested_tip_amounts',
                     'start_parameter',
@@ -3621,6 +3894,8 @@ class API
      * @param integer              $chat_id                     Unique identifier for the target chat
      * @param string               $game_short_name             Short name of the game, serves as the unique identifier
      *                                                          for the game. Set up your games via Botfather.
+     * @param integer              $message_thread_id           Optional. Unique identifier for the target message
+     *                                                          thread (topic) of the forum; for forum supergroups only
      * @param boolean              $disable_notification        Optional. Sends the message silently. Users will
      *                                                          receive a notification with no sound.
      * @param boolean              $protect_content             Optional. Protects the contents of the sent message
@@ -3640,6 +3915,7 @@ class API
     public function sendGame(
         $chat_id,
         $game_short_name,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -3651,6 +3927,7 @@ class API
             new Method(
                 ['chat_id', 'game_short_name'],
                 [
+                    'message_thread_id',
                     'disable_notification',
                     'protect_content',
                     'reply_to_message_id',
