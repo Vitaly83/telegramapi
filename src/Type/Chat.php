@@ -198,6 +198,22 @@ class Chat extends Generic
     protected $message_auto_delete_time;
 
     /**
+     * Optional. True, if aggressive anti-spam checks are enabled in the supergroup. The field is only available to
+     * chat administrators. Returned only in getChat.
+     *
+     * @var boolean
+     */
+    protected $has_aggressive_anti_spam_enabled = true;
+
+    /**
+     * Optional. True, if non-administrators can only get the list of bots and administrators in the chat. Returned
+     * only in getChat.
+     *
+     * @var boolean
+     */
+    protected $has_hidden_members = true;
+
+    /**
      * Optional. True, if messages from the chat can't be forwarded to other chats. Returned only in getChat.
      *
      * @var boolean
@@ -658,6 +674,46 @@ class Chat extends Generic
     /**
      * @return bool
      */
+    public function isHasAggressiveAntiSpamEnabled()
+    {
+        return $this->has_aggressive_anti_spam_enabled;
+    }
+
+    /**
+     * @param bool $has_aggressive_anti_spam_enabled
+     *
+     * @return $this
+     */
+    public function setHasAggressiveAntiSpamEnabled($has_aggressive_anti_spam_enabled)
+    {
+        $this->has_aggressive_anti_spam_enabled = $has_aggressive_anti_spam_enabled;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isHasHiddenMembers()
+    {
+        return $this->has_hidden_members;
+    }
+
+    /**
+     * @param bool $has_hidden_members
+     *
+     * @return $this
+     */
+    public function setHasHiddenMembers($has_hidden_members)
+    {
+        $this->has_hidden_members = $has_hidden_members;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
     public function isHasProtectedContent()
     {
         return $this->has_protected_content;
@@ -785,6 +841,8 @@ class Chat extends Generic
         $this->checkVarAndSet('permissions', true, ChatPermissions::class);
         $this->checkVarAndSet('slow_mode_delay', true);
         $this->checkVarAndSet('message_auto_delete_time', true);
+        $this->checkVarAndSet('has_aggressive_anti_spam_enabled', true);
+        $this->checkVarAndSet('has_hidden_members', true);
         $this->checkVarAndSet('has_protected_content', true);
         $this->checkVarAndSet('sticker_set_name', true);
         $this->checkVarAndSet('can_set_sticker_set', true);

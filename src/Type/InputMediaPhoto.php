@@ -81,6 +81,13 @@ class InputMediaPhoto extends InputMedia
     protected $caption_entities;
 
     /**
+     * Optional. Pass True if the animation needs to be covered with a spoiler animation
+     *
+     * @var boolean
+     */
+    protected $has_spoiler;
+
+    /**
      * @return string
      */
     public function getType()
@@ -181,6 +188,26 @@ class InputMediaPhoto extends InputMedia
     }
 
     /**
+     * @return bool
+     */
+    public function isHasSpoiler()
+    {
+        return $this->has_spoiler;
+    }
+
+    /**
+     * @param bool $has_spoiler
+     *
+     * @return $this
+     */
+    public function setHasSpoiler($has_spoiler)
+    {
+        $this->has_spoiler = $has_spoiler;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -194,5 +221,6 @@ class InputMediaPhoto extends InputMedia
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);
         $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
+        $this->checkVarAndSet('has_spoiler', true);
     }
 }

@@ -60,6 +60,7 @@ abstract class Generic
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     abstract protected function _check();
 

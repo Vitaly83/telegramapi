@@ -122,6 +122,13 @@ class InputMediaVideo extends InputMedia
     protected $supports_streaming;
 
     /**
+     * Optional. Pass True if the animation needs to be covered with a spoiler animation
+     *
+     * @var boolean
+     */
+    protected $has_spoiler;
+
+    /**
      * @return string
      */
     public function getType()
@@ -322,6 +329,26 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
+     * @return bool
+     */
+    public function isHasSpoiler()
+    {
+        return $this->has_spoiler;
+    }
+
+    /**
+     * @param bool $has_spoiler
+     *
+     * @return $this
+     */
+    public function setHasSpoiler($has_spoiler)
+    {
+        $this->has_spoiler = $has_spoiler;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -346,5 +373,6 @@ class InputMediaVideo extends InputMedia
         $this->checkVarAndSet('height', true);
         $this->checkVarAndSet('duration', true);
         $this->checkVarAndSet('supports_streaming', true);
+        $this->checkVarAndSet('has_spoiler', true);
     }
 }

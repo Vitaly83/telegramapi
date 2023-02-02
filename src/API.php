@@ -705,6 +705,7 @@ class API
      * @param string                                                                  $caption                     Optional. Photo caption (may also be used when resending photos by file_id), 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
+     * @param boolean                                                                 $has_spoiler                 Optional. Pass True if the photo needs to be covered with a spoiler animation
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
@@ -721,6 +722,7 @@ class API
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
+        $has_spoiler = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -736,6 +738,7 @@ class API
                     'caption',
                     'parse_mode',
                     'caption_entities',
+                    'has_spoiler',
                     'disable_notification',
                     'protect_content',
                     'reply_to_message_id',
@@ -902,6 +905,7 @@ class API
      * @param string                                                                  $caption                     Optional. Video caption (may also be used when resending videos by file_id), 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
+     * @param boolean                                                                 $has_spoiler                 Optional. Pass True if the photo needs to be covered with a spoiler animation
      * @param boolean                                                                 $supports_streaming          Optional. Pass True, if the uploaded video is suitable for streaming
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
@@ -923,6 +927,7 @@ class API
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
+        $has_spoiler = self::DEFAULT_OPTIONAL_VALUE,
         $supports_streaming = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
@@ -943,6 +948,7 @@ class API
                     'caption',
                     'parse_mode',
                     'caption_entities',
+                    'has_spoiler',
                     'supports_streaming',
                     'disable_notification',
                     'protect_content',
@@ -975,6 +981,7 @@ class API
      * @param string                                                                  $caption                     Optional. Animation caption (may also be used when resending animation by file_id), 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
+     * @param boolean                                                                 $has_spoiler                 Optional. Pass True if the photo needs to be covered with a spoiler animation
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
@@ -995,6 +1002,7 @@ class API
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
+        $has_spoiler = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1014,6 +1022,7 @@ class API
                     'caption',
                     'parse_mode',
                     'caption_entities',
+                    'has_spoiler',
                     'disable_notification',
                     'protect_content',
                     'reply_to_message_id',
@@ -1605,22 +1614,25 @@ class API
      *
      * @see https://core.telegram.org/bots/api#sendchataction
      *
-     * @param integer|string $chat_id Unique identifier for the target chat or username of the target channel (in the
-     *                                format @channelusername)
-     * @param string         $action  Type of action to broadcast. Choose one, depending on what the user is about to
-     *                                receive: typing for text messages, upload_photo for photos, record_video or
-     *                                upload_video for videos, record_voice or upload_voice for voice notes,
-     *                                upload_document for general files, choose_sticker for stickers, find_location for
-     *                                location data, record_video_note or upload_video_note for video notes.
+     * @param integer|string $chat_id           Unique identifier for the target chat or username of the target channel
+     *                                          (in the format @channelusername)
+     * @param string         $action            Type of action to broadcast. Choose one, depending on what the user is
+     *                                          about to receive: typing for text messages, upload_photo for photos,
+     *                                          record_video or upload_video for videos, record_voice or upload_voice
+     *                                          for voice notes, upload_document for general files, choose_sticker for
+     *                                          stickers, find_location for location data, record_video_note or
+     *                                          upload_video_note for video notes.
+     * @param integer        $message_thread_id Optional. Unique identifier for the target message thread; supergroups
+     *                                          only
      *
      * @return boolean
      * @throws Exception
      */
-    public function sendChatAction($chat_id, $action)
+    public function sendChatAction($chat_id, $action, $message_thread_id)
     {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id', 'action'], [], [Method::TYPE_BOOLEAN]),
+            new Method(['chat_id', 'action'], ['message_thread_id'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }
@@ -2626,6 +2638,139 @@ class API
             __FUNCTION__,
             new Method(
                 ['chat_id', 'message_thread_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an
+     * administrator in the chat for this to work and must have can_manage_topics administrator rights. Returns True on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#editgeneralforumtopic
+     *
+     * @param integer|string $chat_id Unique identifier for the target chat or username of the target supergroup (in
+     *                                the format @supergroupusername)
+     * @param string         $name    New topic name, 1-128 characters
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function editGeneralForumTopic($chat_id, $name)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'name'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in
+     * the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#closegeneralforumtopic
+     *
+     * @param integer|string $chat_id Use this method to close an open 'General' topic in a forum supergroup chat. The
+     *                                bot must be an administrator in the chat for this to work and must have the
+     *                                can_manage_topics administrator rights. Returns True on success.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function closeGeneralForumTopic($chat_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator
+     * in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be
+     * automatically unhidden if it was hidden. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#reopengeneralforumtopic
+     *
+     * @param integer|string $chat_id Use this method to close an open 'General' topic in a forum supergroup chat. The
+     *                                bot must be an administrator in the chat for this to work and must have the
+     *                                can_manage_topics administrator rights. Returns True on success.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function reopenGeneralForumTopic($chat_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the
+     * chat for this to work and must have the can_manage_topics administrator rights. The topic will be automatically
+     * closed if it was open. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#hidegeneralforumtopic
+     *
+     * @param integer|string $chat_id Use this method to close an open 'General' topic in a forum supergroup chat. The
+     *                                bot must be an administrator in the chat for this to work and must have the
+     *                                can_manage_topics administrator rights. Returns True on success.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function hideGeneralForumTopic($chat_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in
+     * the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#unhidegeneralforumtopic
+     *
+     * @param integer|string $chat_id Use this method to close an open 'General' topic in a forum supergroup chat. The
+     *                                bot must be an administrator in the chat for this to work and must have the
+     *                                can_manage_topics administrator rights. Returns True on success.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function unhideGeneralForumTopic($chat_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id'],
                 [],
                 [Method::TYPE_BOOLEAN]
             ),

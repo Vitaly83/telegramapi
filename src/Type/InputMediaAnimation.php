@@ -101,6 +101,13 @@ class InputMediaAnimation extends InputMedia
     protected $width;
 
     /**
+     * Optional. Pass True if the animation needs to be covered with a spoiler animation
+     *
+     * @var boolean
+     */
+    protected $has_spoiler;
+
+    /**
      * Optional. Animation height
      *
      * @var integer
@@ -295,6 +302,26 @@ class InputMediaAnimation extends InputMedia
     }
 
     /**
+     * @return bool
+     */
+    public function isHasSpoiler()
+    {
+        return $this->has_spoiler;
+    }
+
+    /**
+     * @param bool $has_spoiler
+     *
+     * @return $this
+     */
+    public function setHasSpoiler($has_spoiler)
+    {
+        $this->has_spoiler = $has_spoiler;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -318,5 +345,6 @@ class InputMediaAnimation extends InputMedia
         $this->checkVarAndSet('width', true);
         $this->checkVarAndSet('height', true);
         $this->checkVarAndSet('duration', true);
+        $this->checkVarAndSet('has_spoiler', true);
     }
 }

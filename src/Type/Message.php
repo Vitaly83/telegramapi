@@ -266,6 +266,13 @@ class Message extends Generic
     protected $caption_entities;
 
     /**
+     * Optional. True, if the message media is covered by a spoiler animation
+     *
+     * @var boolean
+     */
+    protected $has_media_spoiler;
+
+    /**
      * Optional. Message is a shared contact, information about the contact
      *
      * @var Contact
@@ -433,6 +440,13 @@ class Message extends Generic
     protected $connected_website;
 
     /**
+     * Optional. Service message: the user allowed the bot added to the attachment menu to write messages
+     *
+     * @var WriteAccessAllowed
+     */
+    protected $write_access_allowed;
+
+    /**
      * Optional. Telegram Passport data
      *
      * @var PassportData
@@ -455,6 +469,13 @@ class Message extends Generic
     protected $forum_topic_created;
 
     /**
+     * Optional. Service message: forum topic edited
+     *
+     * @var ForumTopicEdited
+     */
+    protected $forum_topic_edited;
+
+    /**
      * Optional. Service message: forum topic closed
      *
      * @var ForumTopicClosed
@@ -467,6 +488,20 @@ class Message extends Generic
      * @var ForumTopicReopened
      */
     protected $forum_topic_reopened;
+
+    /**
+     * Optional. Service message: the 'General' forum topic hidden
+     *
+     * @var GeneralForumTopicHidden
+     */
+    protected $general_forum_topic_hidden;
+
+    /**
+     * Optional. Service message: the 'General' forum topic unhidden
+     *
+     * @var GeneralForumTopicUnhidden
+     */
+    protected $general_forum_topic_unhidden;
 
     /**
      * Optional. Service message: voice chat scheduled
@@ -1153,6 +1188,26 @@ class Message extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isHasMediaSpoiler()
+    {
+        return $this->has_media_spoiler;
+    }
+
+    /**
+     * @param bool $has_media_spoiler
+     *
+     * @return $this
+     */
+    public function setHasMediaSpoiler($has_media_spoiler)
+    {
+        $this->has_media_spoiler = $has_media_spoiler;
+
+        return $this;
+    }
+
+    /**
      * @return Contact
      */
     public function getContact()
@@ -1573,6 +1628,26 @@ class Message extends Generic
     }
 
     /**
+     * @return WriteAccessAllowed
+     */
+    public function getWriteAccessAllowed()
+    {
+        return $this->write_access_allowed;
+    }
+
+    /**
+     * @param WriteAccessAllowed $write_access_allowed
+     *
+     * @return $this
+     */
+    public function setWriteAccessAllowed($write_access_allowed)
+    {
+        $this->write_access_allowed = $write_access_allowed;
+
+        return $this;
+    }
+
+    /**
      * @return PassportData
      */
     public function getPassportData()
@@ -1633,6 +1708,26 @@ class Message extends Generic
     }
 
     /**
+     * @return ForumTopicEdited
+     */
+    public function getForumTopicEdited()
+    {
+        return $this->forum_topic_edited;
+    }
+
+    /**
+     * @param ForumTopicEdited $forum_topic_edited
+     *
+     * @return $this
+     */
+    public function setForumTopicEdited($forum_topic_edited)
+    {
+        $this->forum_topic_edited = $forum_topic_edited;
+
+        return $this;
+    }
+
+    /**
      * @return ForumTopicClosed
      */
     public function getForumTopicClosed()
@@ -1668,6 +1763,46 @@ class Message extends Generic
     public function setForumTopicReopened($forum_topic_reopened)
     {
         $this->forum_topic_reopened = $forum_topic_reopened;
+
+        return $this;
+    }
+
+    /**
+     * @return GeneralForumTopicHidden
+     */
+    public function getGeneralForumTopicHidden()
+    {
+        return $this->general_forum_topic_hidden;
+    }
+
+    /**
+     * @param GeneralForumTopicHidden $general_forum_topic_hidden
+     *
+     * @return $this
+     */
+    public function setGeneralForumTopicHidden($general_forum_topic_hidden)
+    {
+        $this->general_forum_topic_hidden = $general_forum_topic_hidden;
+
+        return $this;
+    }
+
+    /**
+     * @return GeneralForumTopicUnhidden
+     */
+    public function getGeneralForumTopicUnhidden()
+    {
+        return $this->general_forum_topic_unhidden;
+    }
+
+    /**
+     * @param GeneralForumTopicUnhidden $general_forum_topic_unhidden
+     *
+     * @return $this
+     */
+    public function setGeneralForumTopicUnhidden($general_forum_topic_unhidden)
+    {
+        $this->general_forum_topic_unhidden = $general_forum_topic_unhidden;
 
         return $this;
     }
@@ -1833,6 +1968,7 @@ class Message extends Generic
         $this->checkVarAndSet('voice', true, Voice::class);
         $this->checkVarAndSet('caption', true);
         $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
+        $this->checkVarAndSet('has_media_spoiler', true);
         $this->checkVarAndSet('contact', true, Contact::class);
         $this->checkVarAndSet('dice', true, Dice::class);
         $this->checkVarAndSet('game', true, Game::class);
@@ -1854,11 +1990,15 @@ class Message extends Generic
         $this->checkVarAndSet('invoice', true, Invoice::class);
         $this->checkVarAndSet('successful_payment', true, SuccessfulPayment::class);
         $this->checkVarAndSet('connected_website', true);
+        $this->checkVarAndSet('write_access_allowed', true, WriteAccessAllowed::class);
         $this->checkVarAndSet('passport_data', true, PassportData::class);
         $this->checkVarAndSet('proximity_alert_triggered', true, ProximityAlertTriggered::class);
         $this->checkVarAndSet('forum_topic_created', true, ForumTopicCreated::class);
+        $this->checkVarAndSet('forum_topic_edited', true, ForumTopicEdited::class);
         $this->checkVarAndSet('forum_topic_closed', true, ForumTopicClosed::class);
         $this->checkVarAndSet('forum_topic_reopened', true, ForumTopicReopened::class);
+        $this->checkVarAndSet('general_forum_topic_hidden', true, GeneralForumTopicHidden::class);
+        $this->checkVarAndSet('general_forum_topic_unhidden', true, GeneralForumTopicUnhidden::class);
         $this->checkVarAndSet('video_chat_scheduled', true, VideoChatScheduled::class);
         $this->checkVarAndSet('video_chat_started', true, VideoChatStarted::class);
         $this->checkVarAndSet('video_chat_ended', true, VideoChatEnded::class);

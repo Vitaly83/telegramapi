@@ -45,6 +45,13 @@ class ReplyKeyboardMarkup extends Generic
     protected $keyboard;
 
     /**
+     * Optional. Requests clients to always show the keyboard when the regular keyboard is hidden. Defaults to false, in which case the custom keyboard can be hidden and opened with a keyboard icon.
+     *
+     * @var boolean
+     */
+    protected $is_persistent;
+
+    /**
      * Optional. Requests clients to resize the keyboard vertically for optimal fit (e.g., make the keyboard smaller if
      * there are just two rows of buttons). Defaults to false, in which case the custom keyboard is always of the same
      * height as the app's standard keyboard.
@@ -98,6 +105,26 @@ class ReplyKeyboardMarkup extends Generic
     public function setKeyboard($keyboard)
     {
         $this->keyboard = $keyboard;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsPersistent()
+    {
+        return $this->is_persistent;
+    }
+
+    /**
+     * @param bool $is_persistent
+     *
+     * @return $this
+     */
+    public function setIsPersistent($is_persistent)
+    {
+        $this->is_persistent = $is_persistent;
 
         return $this;
     }
@@ -198,6 +225,7 @@ class ReplyKeyboardMarkup extends Generic
             }, $this->_data->$var);
         });
 
+        $this->checkVarAndSet('is_persistent', true);
         $this->checkVarAndSet('resize_keyboard', true);
         $this->checkVarAndSet('one_time_keyboard', true);
         $this->checkVarAndSet('input_field_placeholder', true);
