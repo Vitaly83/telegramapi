@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -242,7 +242,7 @@ class InputMediaAnimation extends InputMedia
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getWidth()
     {
@@ -250,7 +250,7 @@ class InputMediaAnimation extends InputMedia
     }
 
     /**
-     * @param int $width
+     * @param integer $width
      *
      * @return $this
      */
@@ -262,7 +262,7 @@ class InputMediaAnimation extends InputMedia
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getHeight()
     {
@@ -270,7 +270,7 @@ class InputMediaAnimation extends InputMedia
     }
 
     /**
-     * @param int $height
+     * @param integer $height
      *
      * @return $this
      */
@@ -282,7 +282,7 @@ class InputMediaAnimation extends InputMedia
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getDuration()
     {
@@ -290,7 +290,7 @@ class InputMediaAnimation extends InputMedia
     }
 
     /**
-     * @param int $duration
+     * @param integer $duration
      *
      * @return $this
      */
@@ -302,7 +302,7 @@ class InputMediaAnimation extends InputMedia
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isHasSpoiler()
     {
@@ -310,7 +310,7 @@ class InputMediaAnimation extends InputMedia
     }
 
     /**
-     * @param bool $has_spoiler
+     * @param boolean $has_spoiler
      *
      * @return $this
      */

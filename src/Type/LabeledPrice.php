@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -73,7 +73,7 @@ class LabeledPrice extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getAmount()
     {
@@ -81,7 +81,7 @@ class LabeledPrice extends Generic
     }
 
     /**
-     * @param int $amount
+     * @param integer $amount
      *
      * @return $this
      */

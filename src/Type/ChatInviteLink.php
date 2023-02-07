@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -142,7 +142,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCreatesJoinRequest()
     {
@@ -150,7 +150,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @param bool $creates_join_request
+     * @param boolean $creates_join_request
      *
      * @return $this
      */
@@ -222,7 +222,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getExpireDate()
     {
@@ -230,7 +230,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @param int $expire_date
+     * @param integer $expire_date
      *
      * @return $this
      */
@@ -242,7 +242,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMemberLimit()
     {
@@ -250,7 +250,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @param int $member_limit
+     * @param integer $member_limit
      *
      * @return $this
      */
@@ -262,7 +262,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getPendingJoinRequestCount()
     {
@@ -270,7 +270,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @param int $pending_join_request_count
+     * @param integer $pending_join_request_count
      *
      * @return $this
      */

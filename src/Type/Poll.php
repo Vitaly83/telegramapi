@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -193,7 +193,7 @@ class Poll extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getTotalVoterCount()
     {
@@ -201,7 +201,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param int $total_voter_count
+     * @param integer $total_voter_count
      *
      * @return $this
      */
@@ -293,7 +293,7 @@ class Poll extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getCorrectOptionId()
     {
@@ -301,7 +301,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param int $correct_option_id
+     * @param integer $correct_option_id
      *
      * @return $this
      */
@@ -353,7 +353,7 @@ class Poll extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getOpenPeriod()
     {
@@ -361,7 +361,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param int $open_period
+     * @param integer $open_period
      *
      * @return $this
      */
@@ -373,7 +373,7 @@ class Poll extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getCloseDate()
     {
@@ -381,7 +381,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param int $close_date
+     * @param integer $close_date
      *
      * @return $this
      */

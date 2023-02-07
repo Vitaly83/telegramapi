@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -202,7 +202,7 @@ class InlineQueryResultGif extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getGifWidth()
     {
@@ -210,7 +210,7 @@ class InlineQueryResultGif extends InlineQueryResult
     }
 
     /**
-     * @param int $gif_width
+     * @param integer $gif_width
      *
      * @return $this
      */
@@ -222,7 +222,7 @@ class InlineQueryResultGif extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getGifHeight()
     {
@@ -230,7 +230,7 @@ class InlineQueryResultGif extends InlineQueryResult
     }
 
     /**
-     * @param int $gif_height
+     * @param integer $gif_height
      *
      * @return $this
      */
@@ -242,7 +242,7 @@ class InlineQueryResultGif extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getGifDuration()
     {
@@ -250,7 +250,7 @@ class InlineQueryResultGif extends InlineQueryResult
     }
 
     /**
-     * @param int $gif_duration
+     * @param integer $gif_duration
      *
      * @return $this
      */

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -86,7 +86,7 @@ class ChatMemberBanned extends ChatMember
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getUntilDate()
     {
@@ -94,7 +94,7 @@ class ChatMemberBanned extends ChatMember
     }
 
     /**
-     * @param int $until_date
+     * @param integer $until_date
      *
      * @return $this
      */

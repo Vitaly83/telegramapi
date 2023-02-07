@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -431,6 +431,20 @@ class Message extends Generic
     protected $successful_payment;
 
     /**
+     * Optional. Service message: a user was shared with the bot
+     *
+     * @var UserShared
+     */
+    protected $user_shared;
+
+    /**
+     * Optional. Service message: a chat was shared with the bot
+     *
+     * @var ChatShared
+     */
+    protected $chat_shared;
+
+    /**
      * Optional. The domain name of the website on which the user has logged in.
      *
      * @see https://core.telegram.org/widgets/login
@@ -548,7 +562,7 @@ class Message extends Generic
     protected $reply_markup;
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMessageId()
     {
@@ -556,7 +570,7 @@ class Message extends Generic
     }
 
     /**
-     * @param int $message_id
+     * @param integer $message_id
      *
      * @return $this
      */
@@ -568,7 +582,7 @@ class Message extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMessageThreadId()
     {
@@ -576,7 +590,7 @@ class Message extends Generic
     }
 
     /**
-     * @param int $message_thread_id
+     * @param integer $message_thread_id
      *
      * @return $this
      */
@@ -628,7 +642,7 @@ class Message extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getDate()
     {
@@ -636,7 +650,7 @@ class Message extends Generic
     }
 
     /**
-     * @param int $date
+     * @param integer $date
      *
      * @return $this
      */
@@ -708,7 +722,7 @@ class Message extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getForwardFromMessageId()
     {
@@ -716,7 +730,7 @@ class Message extends Generic
     }
 
     /**
-     * @param int $forward_from_message_id
+     * @param integer $forward_from_message_id
      *
      * @return $this
      */
@@ -768,7 +782,7 @@ class Message extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getForwardDate()
     {
@@ -776,7 +790,7 @@ class Message extends Generic
     }
 
     /**
-     * @param int $forward_date
+     * @param integer $forward_date
      *
      * @return $this
      */
@@ -788,7 +802,7 @@ class Message extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isIsTopicMessage()
     {
@@ -796,7 +810,7 @@ class Message extends Generic
     }
 
     /**
-     * @param bool $is_topic_message
+     * @param boolean $is_topic_message
      *
      * @return $this
      */
@@ -808,7 +822,7 @@ class Message extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isIsAutomaticForward()
     {
@@ -816,7 +830,7 @@ class Message extends Generic
     }
 
     /**
-     * @param bool $is_automatic_forward
+     * @param boolean $is_automatic_forward
      *
      * @return $this
      */
@@ -868,7 +882,7 @@ class Message extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getEditDate()
     {
@@ -876,7 +890,7 @@ class Message extends Generic
     }
 
     /**
-     * @param int $edit_date
+     * @param integer $edit_date
      *
      * @return $this
      */
@@ -888,7 +902,7 @@ class Message extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isHasProtectedContent()
     {
@@ -896,7 +910,7 @@ class Message extends Generic
     }
 
     /**
-     * @param bool $has_protected_content
+     * @param boolean $has_protected_content
      *
      * @return $this
      */
@@ -1188,7 +1202,7 @@ class Message extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isHasMediaSpoiler()
     {
@@ -1196,7 +1210,7 @@ class Message extends Generic
     }
 
     /**
-     * @param bool $has_media_spoiler
+     * @param boolean $has_media_spoiler
      *
      * @return $this
      */
@@ -1508,7 +1522,7 @@ class Message extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMigrateToChatId()
     {
@@ -1516,7 +1530,7 @@ class Message extends Generic
     }
 
     /**
-     * @param int $migrate_to_chat_id
+     * @param integer $migrate_to_chat_id
      *
      * @return $this
      */
@@ -1528,7 +1542,7 @@ class Message extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMigrateFromChatId()
     {
@@ -1536,7 +1550,7 @@ class Message extends Generic
     }
 
     /**
-     * @param int $migrate_from_chat_id
+     * @param integer $migrate_from_chat_id
      *
      * @return $this
      */
@@ -1603,6 +1617,46 @@ class Message extends Generic
     public function setSuccessfulPayment($successful_payment)
     {
         $this->successful_payment = $successful_payment;
+
+        return $this;
+    }
+
+    /**
+     * @return UserShared
+     */
+    public function getUserShared()
+    {
+        return $this->user_shared;
+    }
+
+    /**
+     * @param UserShared $user_shared
+     *
+     * @return $this
+     */
+    public function setUserShared($user_shared)
+    {
+        $this->user_shared = $user_shared;
+
+        return $this;
+    }
+
+    /**
+     * @return ChatShared
+     */
+    public function getChatShared()
+    {
+        return $this->chat_shared;
+    }
+
+    /**
+     * @param ChatShared $chat_shared
+     *
+     * @return $this
+     */
+    public function setChatShared($chat_shared)
+    {
+        $this->chat_shared = $chat_shared;
 
         return $this;
     }
@@ -1989,6 +2043,8 @@ class Message extends Generic
         $this->checkVarAndSet('pinned_message', true, Message::class);
         $this->checkVarAndSet('invoice', true, Invoice::class);
         $this->checkVarAndSet('successful_payment', true, SuccessfulPayment::class);
+        $this->checkVarAndSet('user_shared', true, UserShared::class);
+        $this->checkVarAndSet('chat_shared', true, ChatShared::class);
         $this->checkVarAndSet('connected_website', true);
         $this->checkVarAndSet('write_access_allowed', true, WriteAccessAllowed::class);
         $this->checkVarAndSet('passport_data', true, PassportData::class);

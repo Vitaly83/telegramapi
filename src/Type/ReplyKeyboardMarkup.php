@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -110,7 +110,7 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isIsPersistent()
     {
@@ -118,7 +118,7 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
-     * @param bool $is_persistent
+     * @param boolean $is_persistent
      *
      * @return $this
      */

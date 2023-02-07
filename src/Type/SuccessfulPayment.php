@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -108,7 +108,7 @@ class SuccessfulPayment extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getTotalAmount()
     {
@@ -116,7 +116,7 @@ class SuccessfulPayment extends Generic
     }
 
     /**
-     * @param int $total_amount
+     * @param integer $total_amount
      *
      * @return $this
      */

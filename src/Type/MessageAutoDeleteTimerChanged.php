@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -44,7 +44,7 @@ class MessageAutoDeleteTimerChanged extends Generic
     protected $message_auto_delete_time;
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMessageAutoDeleteTime()
     {
@@ -52,7 +52,7 @@ class MessageAutoDeleteTimerChanged extends Generic
     }
 
     /**
-     * @param int $message_auto_delete_time
+     * @param integer $message_auto_delete_time
      *
      * @return $this
      */

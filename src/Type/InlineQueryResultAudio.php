@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -257,7 +257,7 @@ class InlineQueryResultAudio extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getAudioDuration()
     {
@@ -265,7 +265,7 @@ class InlineQueryResultAudio extends InlineQueryResult
     }
 
     /**
-     * @param int $audio_duration
+     * @param integer $audio_duration
      *
      * @return $this
      */

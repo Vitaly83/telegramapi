@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -181,7 +181,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanBeEdited()
     {
@@ -189,7 +189,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_be_edited
+     * @param boolean $can_be_edited
      *
      * @return $this
      */
@@ -201,7 +201,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isIsAnonymous()
     {
@@ -209,7 +209,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $is_anonymous
+     * @param boolean $is_anonymous
      *
      * @return $this
      */
@@ -221,7 +221,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanManageChat()
     {
@@ -229,7 +229,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_manage_chat
+     * @param boolean $can_manage_chat
      *
      * @return $this
      */
@@ -241,7 +241,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanDeleteMessages()
     {
@@ -249,7 +249,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_delete_messages
+     * @param boolean $can_delete_messages
      *
      * @return $this
      */
@@ -261,7 +261,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanManageVideoChats()
     {
@@ -269,7 +269,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_manage_video_chats
+     * @param boolean $can_manage_video_chats
      *
      * @return $this
      */
@@ -281,7 +281,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanRestrictMembers()
     {
@@ -289,7 +289,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_restrict_members
+     * @param boolean $can_restrict_members
      *
      * @return $this
      */
@@ -301,7 +301,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanPromoteMembers()
     {
@@ -309,7 +309,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_promote_members
+     * @param boolean $can_promote_members
      *
      * @return $this
      */
@@ -321,7 +321,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanChangeInfo()
     {
@@ -329,7 +329,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_change_info
+     * @param boolean $can_change_info
      *
      * @return $this
      */
@@ -341,7 +341,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanInviteUsers()
     {
@@ -349,7 +349,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_invite_users
+     * @param boolean $can_invite_users
      *
      * @return $this
      */
@@ -361,7 +361,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanPostMessages()
     {
@@ -369,7 +369,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_post_messages
+     * @param boolean $can_post_messages
      *
      * @return $this
      */
@@ -381,7 +381,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanEditMessages()
     {
@@ -389,7 +389,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_edit_messages
+     * @param boolean $can_edit_messages
      *
      * @return $this
      */
@@ -401,7 +401,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanPinMessages()
     {
@@ -409,7 +409,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_pin_messages
+     * @param boolean $can_pin_messages
      *
      * @return $this
      */
@@ -421,7 +421,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isCanManageTopics()
     {
@@ -429,7 +429,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_manage_topics
+     * @param boolean $can_manage_topics
      *
      * @return $this
      */

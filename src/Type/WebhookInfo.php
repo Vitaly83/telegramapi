@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -142,7 +142,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getPendingUpdateCount()
     {
@@ -150,7 +150,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @param int $pending_update_count
+     * @param integer $pending_update_count
      *
      * @return $this
      */
@@ -182,7 +182,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getLastErrorDate()
     {
@@ -190,7 +190,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @param int $last_error_date
+     * @param integer $last_error_date
      *
      * @return $this
      */
@@ -222,7 +222,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getLastSynchronizationErrorDate()
     {
@@ -230,7 +230,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @param int $last_synchronization_error_date
+     * @param integer $last_synchronization_error_date
      *
      * @return $this
      */
@@ -242,7 +242,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMaxConnections()
     {
@@ -250,7 +250,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @param int $max_connections
+     * @param integer $max_connections
      *
      * @return $this
      */

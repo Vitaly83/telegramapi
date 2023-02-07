@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -235,7 +235,7 @@ class InputMediaAudio extends InputMedia
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getDuration()
     {
@@ -243,7 +243,7 @@ class InputMediaAudio extends InputMedia
     }
 
     /**
-     * @param int $duration
+     * @param integer $duration
      *
      * @return $this
      */

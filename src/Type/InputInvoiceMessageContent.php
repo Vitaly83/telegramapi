@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -307,7 +307,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMaxTipAmount()
     {
@@ -315,7 +315,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param int $max_tip_amount
+     * @param integer $max_tip_amount
      *
      * @return $this
      */
@@ -387,7 +387,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getPhotoSize()
     {
@@ -395,7 +395,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param int $photo_size
+     * @param integer $photo_size
      *
      * @return $this
      */
@@ -407,7 +407,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getPhotoWidth()
     {
@@ -415,7 +415,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param int $photo_width
+     * @param integer $photo_width
      *
      * @return $this
      */
@@ -427,7 +427,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getPhotoHeight()
     {
@@ -435,7 +435,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param int $photo_height
+     * @param integer $photo_height
      *
      * @return $this
      */
@@ -447,7 +447,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isNeedName()
     {
@@ -455,7 +455,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param bool $need_name
+     * @param boolean $need_name
      *
      * @return $this
      */
@@ -467,7 +467,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isNeedPhoneNumber()
     {
@@ -475,7 +475,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param bool $need_phone_number
+     * @param boolean $need_phone_number
      *
      * @return $this
      */
@@ -487,7 +487,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isNeedEmail()
     {
@@ -495,7 +495,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param bool $need_email
+     * @param boolean $need_email
      *
      * @return $this
      */
@@ -507,7 +507,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isNeedShippingAddress()
     {
@@ -515,7 +515,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param bool $need_shipping_address
+     * @param boolean $need_shipping_address
      *
      * @return $this
      */
@@ -527,7 +527,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isSendPhoneNumberToProvider()
     {
@@ -535,7 +535,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param bool $send_phone_number_to_provider
+     * @param boolean $send_phone_number_to_provider
      *
      * @return $this
      */
@@ -547,7 +547,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isSendEmailToProvider()
     {
@@ -555,7 +555,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param bool $send_email_to_provider
+     * @param boolean $send_email_to_provider
      *
      * @return $this
      */
@@ -567,7 +567,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isIsFlexible()
     {
@@ -575,7 +575,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param bool $is_flexible
+     * @param boolean $is_flexible
      *
      * @return $this
      */

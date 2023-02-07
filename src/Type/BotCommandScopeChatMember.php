@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -80,7 +80,7 @@ class BotCommandScopeChatMember extends BotCommandScope
     }
 
     /**
-     * @return int|string
+     * @param integer|string
      */
     public function getChatId()
     {
@@ -88,7 +88,7 @@ class BotCommandScopeChatMember extends BotCommandScope
     }
 
     /**
-     * @param int|string $chat_id
+     * @param integer|string $chat_id
      *
      * @return $this
      */
@@ -100,7 +100,7 @@ class BotCommandScopeChatMember extends BotCommandScope
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getUserId()
     {
@@ -108,7 +108,7 @@ class BotCommandScopeChatMember extends BotCommandScope
     }
 
     /**
-     * @param int $user_id
+     * @param integer $user_id
      *
      * @return $this
      */

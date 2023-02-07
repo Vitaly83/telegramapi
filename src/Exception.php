@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -25,6 +25,8 @@
 
 namespace Telegram;
 
+use stdClass;
+
 /**
  * Class Exception
  *
@@ -45,11 +47,11 @@ class Exception extends \Exception
     /**
      * Exception constructor.
      *
-     * @param string          $message
-     * @param int             $code
-     * @param \stdClass|array $request
-     * @param \stdClass|array $response
-     * @param \Exception      $previous
+     * @param string         $message
+     * @param integer        $code
+     * @param stdClass|array $request
+     * @param stdClass|array $response
+     * @param \Exception     $previous
      */
     public function __construct($message = '', $code = 0, $request = null, $response = null, \Exception $previous = null)
     {

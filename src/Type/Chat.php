@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -252,7 +252,7 @@ class Chat extends Generic
     protected $location;
 
     /**
-     * @return int
+     * @param integer
      */
     public function getId()
     {
@@ -260,7 +260,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param int $id
+     * @param integer $id
      *
      * @return $this
      */
@@ -372,7 +372,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isIsForum()
     {
@@ -380,7 +380,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param bool $is_forum
+     * @param boolean $is_forum
      *
      * @return $this
      */
@@ -472,7 +472,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isHasPrivateForwards()
     {
@@ -480,7 +480,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param bool $has_private_forwards
+     * @param boolean $has_private_forwards
      *
      * @return $this
      */
@@ -492,7 +492,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isHasRestrictedVoiceAndVideoMessages()
     {
@@ -500,7 +500,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param bool $has_restricted_voice_and_video_messages
+     * @param boolean $has_restricted_voice_and_video_messages
      *
      * @return $this
      */
@@ -512,7 +512,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isJoinToSendMessages()
     {
@@ -520,7 +520,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param bool $join_to_send_messages
+     * @param boolean $join_to_send_messages
      *
      * @return $this
      */
@@ -532,7 +532,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isJoinByRequest()
     {
@@ -540,7 +540,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param bool $join_by_request
+     * @param boolean $join_by_request
      *
      * @return $this
      */
@@ -632,7 +632,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getSlowModeDelay()
     {
@@ -640,7 +640,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param int $slow_mode_delay
+     * @param integer $slow_mode_delay
      *
      * @return $this
      */
@@ -652,7 +652,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMessageAutoDeleteTime()
     {
@@ -660,7 +660,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param int $message_auto_delete_time
+     * @param integer $message_auto_delete_time
      *
      * @return $this
      */
@@ -672,7 +672,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isHasAggressiveAntiSpamEnabled()
     {
@@ -680,7 +680,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param bool $has_aggressive_anti_spam_enabled
+     * @param boolean $has_aggressive_anti_spam_enabled
      *
      * @return $this
      */
@@ -692,7 +692,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isHasHiddenMembers()
     {
@@ -700,7 +700,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param bool $has_hidden_members
+     * @param boolean $has_hidden_members
      *
      * @return $this
      */
@@ -712,7 +712,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isHasProtectedContent()
     {
@@ -720,7 +720,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param bool $has_protected_content
+     * @param boolean $has_protected_content
      *
      * @return $this
      */
@@ -772,7 +772,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getLinkedChatId()
     {
@@ -780,7 +780,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param int $linked_chat_id
+     * @param integer $linked_chat_id
      *
      * @return $this
      */

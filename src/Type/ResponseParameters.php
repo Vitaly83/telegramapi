@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -55,7 +55,7 @@ class ResponseParameters extends Generic
     protected $retry_after;
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMigrateToChatId()
     {
@@ -63,7 +63,7 @@ class ResponseParameters extends Generic
     }
 
     /**
-     * @param int $migrate_to_chat_id
+     * @param integer $migrate_to_chat_id
      *
      * @return $this
      */
@@ -75,7 +75,7 @@ class ResponseParameters extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getRetryAfter()
     {
@@ -83,7 +83,7 @@ class ResponseParameters extends Generic
     }
 
     /**
-     * @param int $retry_after
+     * @param integer $retry_after
      *
      * @return $this
      */

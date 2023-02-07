@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -122,14 +122,14 @@ class API
     /**
      * Debug telegram id
      *
-     * @var int|string
+     * @var integer|string
      */
     protected $debug_id = null;
 
     /**
      * Proxy type
      *
-     * @var int
+     * @var integer
      */
     protected $proxy_type = CURLPROXY_HTTP;
 
@@ -181,7 +181,7 @@ class API
     }
 
     /**
-     * @return int|string
+     * @param integer|string
      */
     public function getDebugId()
     {
@@ -189,7 +189,7 @@ class API
     }
 
     /**
-     * @param int|string $debug_id
+     * @param integer|string $debug_id
      *
      * @return $this
      */
@@ -201,7 +201,7 @@ class API
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getProxyType()
     {
@@ -209,7 +209,7 @@ class API
     }
 
     /**
-     * @param int $proxy_type
+     * @param integer $proxy_type
      *
      * @return $this
      */
@@ -1755,13 +1755,23 @@ class API
      *
      * @see https://core.telegram.org/bots/api#restrictchatmember
      *
-     * @param integer|string  $chat_id     Unique identifier for the target chat or username of the target supergroup
-     *                                     (in the format @supergroupusername)
-     * @param integer         $user_id     Unique identifier of the target user
-     * @param ChatPermissions $permissions New user permissions
-     * @param integer         $until_date  Optional. Date when restrictions will be lifted for the user, unix time. If
-     *                                     user is restricted for more than 366 days or less than 30 seconds from the
-     *                                     current time, they are considered to be restricted forever
+     * @param integer|string  $chat_id                          Unique identifier for the target chat or username of
+     *                                                          the target supergroup
+     *                                                          (in the format @supergroupusername)
+     * @param integer         $user_id                          Unique identifier of the target user
+     * @param ChatPermissions $permissions                      New user permissions
+     * @param boolean         $use_independent_chat_permissions Optional. Pass True if chat permissions are set
+     *                                                          independently. Otherwise, the can_send_other_messages
+     *                                                          and can_add_web_page_previews permissions will imply
+     *                                                          the can_send_messages, can_send_audios,
+     *                                                          can_send_documents, can_send_photos, can_send_videos,
+     *                                                          can_send_video_notes, and can_send_voice_notes
+     *                                                          permissions; the can_send_polls permission will imply
+     *                                                          the can_send_messages permission.
+     * @param integer         $until_date                       Optional. Date when restrictions will be lifted for the
+     *                                                          user, unix time. If user is restricted for more than
+     *                                                          366 days or less than 30 seconds from the current time,
+     *                                                          they are considered to be restricted forever
      *
      * @return boolean
      * @throws Exception
@@ -1770,11 +1780,16 @@ class API
         $chat_id,
         $user_id,
         ChatPermissions $permissions,
+        $use_independent_chat_permissions = self::DEFAULT_OPTIONAL_VALUE,
         $until_date = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id', 'user_id', 'permissions'], ['until_date'], [Method::TYPE_BOOLEAN]),
+            new Method(
+                ['chat_id', 'user_id', 'permissions'],
+                ['use_independent_chat_permissions', 'until_date'],
+                [Method::TYPE_BOOLEAN]
+            ),
             func_get_args()
         );
     }
@@ -1936,18 +1951,30 @@ class API
      *
      * @see https://core.telegram.org/bots/api#setchatpermissions
      *
-     * @param integer|string  $chat_id     Unique identifier for the target chat or username of the target supergroup
-     *                                     (in the format @supergroupusername)
-     * @param ChatPermissions $permissions New default chat permissions
+     * @param integer|string  $chat_id                          Unique identifier for the target chat or username of
+     *                                                          the target supergroup
+     *                                                          (in the format @supergroupusername)
+     * @param ChatPermissions $permissions                      New default chat permissions
+     * @param boolean         $use_independent_chat_permissions Optional. Pass True if chat permissions are set
+     *                                                          independently. Otherwise, the can_send_other_messages
+     *                                                          and can_add_web_page_previews permissions will imply
+     *                                                          the can_send_messages, can_send_audios,
+     *                                                          can_send_documents, can_send_photos, can_send_videos,
+     *                                                          can_send_video_notes, and can_send_voice_notes
+     *                                                          permissions; the can_send_polls permission will imply
+     *                                                          the can_send_messages permission.
      *
      * @return boolean
      * @throws Exception
      */
-    public function setChatPermissions($chat_id, ChatPermissions $permissions)
-    {
+    public function setChatPermissions(
+        $chat_id,
+        ChatPermissions $permissions,
+        $use_independent_chat_permissions = self::DEFAULT_OPTIONAL_VALUE
+    ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id', 'permissions'], [], [Method::TYPE_BOOLEAN]),
+            new Method(['chat_id', 'permissions'], ['use_independent_chat_permissions'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }

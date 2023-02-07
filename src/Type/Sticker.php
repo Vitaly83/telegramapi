@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -200,7 +200,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getWidth()
     {
@@ -208,7 +208,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @param int $width
+     * @param integer $width
      *
      * @return $this
      */
@@ -220,7 +220,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getHeight()
     {
@@ -228,7 +228,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @param int $height
+     * @param integer $height
      *
      * @return $this
      */
@@ -260,7 +260,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isIsVideo()
     {
@@ -268,7 +268,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @param bool $is_video
+     * @param boolean $is_video
      *
      * @return $this
      */
@@ -400,7 +400,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getFileSize()
     {
@@ -408,7 +408,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @param int $file_size
+     * @param integer $file_size
      *
      * @return $this
      */

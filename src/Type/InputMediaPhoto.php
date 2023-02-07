@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -188,7 +188,7 @@ class InputMediaPhoto extends InputMedia
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isHasSpoiler()
     {
@@ -196,7 +196,7 @@ class InputMediaPhoto extends InputMedia
     }
 
     /**
-     * @param bool $has_spoiler
+     * @param boolean $has_spoiler
      *
      * @return $this
      */

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -185,7 +185,7 @@ class StickerSet extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isIsVideo()
     {
@@ -193,7 +193,7 @@ class StickerSet extends Generic
     }
 
     /**
-     * @param bool $is_video
+     * @param boolean $is_video
      *
      * @return $this
      */

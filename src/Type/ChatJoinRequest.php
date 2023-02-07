@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -49,6 +49,13 @@ class ChatJoinRequest extends Generic
      * @var User
      */
     protected $from;
+
+    /**
+     * Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot can use this identifier for 24 hours to send messages until the join request is processed, assuming no other administrator contacted the user.
+     *
+     * @var integer
+     */
+    protected $user_chat_id;
 
     /**
      * Date the request was sent in Unix time
@@ -112,7 +119,27 @@ class ChatJoinRequest extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
+     */
+    public function getUserChatId()
+    {
+        return $this->user_chat_id;
+    }
+
+    /**
+     * @param integer $user_chat_id
+     *
+     * @return $this
+     */
+    public function setUserChatId($user_chat_id)
+    {
+        $this->user_chat_id = $user_chat_id;
+
+        return $this;
+    }
+
+    /**
+     * @param integer
      */
     public function getDate()
     {
@@ -120,7 +147,7 @@ class ChatJoinRequest extends Generic
     }
 
     /**
-     * @param int $date
+     * @param integer $date
      *
      * @return $this
      */
@@ -181,6 +208,7 @@ class ChatJoinRequest extends Generic
     {
         $this->checkVarAndSet('chat', false, Chat::class);
         $this->checkVarAndSet('from', false, User::class);
+        $this->checkVarAndSet('user_chat_id');
         $this->checkVarAndSet('date');
 
         $this->checkVarAndSet('bio', true);

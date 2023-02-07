@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -338,7 +338,7 @@ class InlineQueryResultVideo extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getVideoWidth()
     {
@@ -346,7 +346,7 @@ class InlineQueryResultVideo extends InlineQueryResult
     }
 
     /**
-     * @param int $video_width
+     * @param integer $video_width
      *
      * @return $this
      */
@@ -358,7 +358,7 @@ class InlineQueryResultVideo extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getVideoHeight()
     {
@@ -366,7 +366,7 @@ class InlineQueryResultVideo extends InlineQueryResult
     }
 
     /**
-     * @param int $video_height
+     * @param integer $video_height
      *
      * @return $this
      */
@@ -378,7 +378,7 @@ class InlineQueryResultVideo extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getVideoDuration()
     {
@@ -386,7 +386,7 @@ class InlineQueryResultVideo extends InlineQueryResult
     }
 
     /**
-     * @param int $video_duration
+     * @param integer $video_duration
      *
      * @return $this
      */

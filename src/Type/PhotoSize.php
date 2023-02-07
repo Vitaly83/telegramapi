@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -113,7 +113,7 @@ class PhotoSize extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getWidth()
     {
@@ -121,7 +121,7 @@ class PhotoSize extends Generic
     }
 
     /**
-     * @param int $width
+     * @param integer $width
      *
      * @return $this
      */
@@ -133,7 +133,7 @@ class PhotoSize extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getHeight()
     {
@@ -141,7 +141,7 @@ class PhotoSize extends Generic
     }
 
     /**
-     * @param int $height
+     * @param integer $height
      *
      * @return $this
      */
@@ -153,7 +153,7 @@ class PhotoSize extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getFileSize()
     {
@@ -161,7 +161,7 @@ class PhotoSize extends Generic
     }
 
     /**
-     * @param int $file_size
+     * @param integer $file_size
      *
      * @return $this
      */

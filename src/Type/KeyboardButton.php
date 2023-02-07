@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -56,6 +56,20 @@ class KeyboardButton extends Generic
     protected $text;
 
     /**
+     * Optional. If specified, pressing the button will open a list of suitable users. Tapping on any user will send their identifier to the bot in a “user_shared” service message. Available in private chats only.
+     *
+     * @var KeyboardButtonRequestUser
+     */
+    protected $request_user;
+
+    /**
+     * Optional. If specified, pressing the button will open a list of suitable chats. Tapping on a chat will send its identifier to the bot in a “chat_shared” service message. Available in private chats only.
+     *
+     * @var KeyboardButtonRequestChat
+     */
+    protected $request_chat;
+
+    /**
      * Optional. If True, the user's phone number will be sent as a contact when the button is pressed. Available in
      * private chats only
      *
@@ -105,6 +119,46 @@ class KeyboardButton extends Generic
     public function setText($text)
     {
         $this->text = $text;
+
+        return $this;
+    }
+
+    /**
+     * @return KeyboardButtonRequestUser
+     */
+    public function getRequestUser()
+    {
+        return $this->request_user;
+    }
+
+    /**
+     * @param KeyboardButtonRequestUser $request_user
+     *
+     * @return $this
+     */
+    public function setRequestUser($request_user)
+    {
+        $this->request_user = $request_user;
+
+        return $this;
+    }
+
+    /**
+     * @return KeyboardButtonRequestChat
+     */
+    public function getRequestChat()
+    {
+        return $this->request_chat;
+    }
+
+    /**
+     * @param KeyboardButtonRequestChat $request_chat
+     *
+     * @return $this
+     */
+    public function setRequestChat($request_chat)
+    {
+        $this->request_chat = $request_chat;
 
         return $this;
     }
@@ -199,6 +253,8 @@ class KeyboardButton extends Generic
     {
         $this->checkVarAndSet('text');
 
+        $this->checkVarAndSet('request_user', true, KeyboardButtonRequestUser::class);
+        $this->checkVarAndSet('request_chat', true, KeyboardButtonRequestChat::class);
         $this->checkVarAndSet('request_contact', true);
         $this->checkVarAndSet('request_location', true);
         $this->checkVarAndSet('request_poll', true, KeyboardButtonPollType::class);

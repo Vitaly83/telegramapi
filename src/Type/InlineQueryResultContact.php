@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -299,7 +299,7 @@ class InlineQueryResultContact extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getThumbWidth()
     {
@@ -307,7 +307,7 @@ class InlineQueryResultContact extends InlineQueryResult
     }
 
     /**
-     * @param int $thumb_width
+     * @param integer $thumb_width
      *
      * @return $this
      */
@@ -319,7 +319,7 @@ class InlineQueryResultContact extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getThumbHeight()
     {
@@ -327,7 +327,7 @@ class InlineQueryResultContact extends InlineQueryResult
     }
 
     /**
-     * @param int $thumb_height
+     * @param integer $thumb_height
      *
      * @return $this
      */

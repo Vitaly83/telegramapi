@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -142,7 +142,7 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getLivePeriod()
     {
@@ -150,7 +150,7 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
-     * @param int $live_period
+     * @param integer $live_period
      *
      * @return $this
      */
@@ -162,7 +162,7 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getHeading()
     {
@@ -170,7 +170,7 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
-     * @param int $heading
+     * @param integer $heading
      *
      * @return $this
      */
@@ -182,7 +182,7 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getProximityAlertRadius()
     {
@@ -190,7 +190,7 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
-     * @param int $proximity_alert_radius
+     * @param integer $proximity_alert_radius
      *
      * @return $this
      */

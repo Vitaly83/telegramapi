@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -107,7 +107,7 @@ class PassportFile extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getFileSize()
     {
@@ -115,7 +115,7 @@ class PassportFile extends Generic
     }
 
     /**
-     * @param int $file_size
+     * @param integer $file_size
      *
      * @return $this
      */
@@ -127,7 +127,7 @@ class PassportFile extends Generic
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getFileDate()
     {
@@ -135,7 +135,7 @@ class PassportFile extends Generic
     }
 
     /**
-     * @param int $file_date
+     * @param integer $file_date
      *
      * @return $this
      */

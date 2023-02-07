@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -118,7 +118,7 @@ class User extends Generic
     protected $supports_inline_queries;
 
     /**
-     * @return int
+     * @param integer
      */
     public function getId()
     {
@@ -126,7 +126,7 @@ class User extends Generic
     }
 
     /**
-     * @param int $id
+     * @param integer $id
      *
      * @return $this
      */
@@ -238,7 +238,7 @@ class User extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isIsPremium()
     {
@@ -246,7 +246,7 @@ class User extends Generic
     }
 
     /**
-     * @param bool $is_premium
+     * @param boolean $is_premium
      *
      * @return $this
      */
@@ -258,7 +258,7 @@ class User extends Generic
     }
 
     /**
-     * @return bool
+     * @param boolean
      */
     public function isAddedToAttachmentMenu()
     {
@@ -266,7 +266,7 @@ class User extends Generic
     }
 
     /**
-     * @param bool $added_to_attachment_menu
+     * @param boolean $added_to_attachment_menu
      *
      * @return $this
      */

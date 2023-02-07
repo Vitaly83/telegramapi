@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2022 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -202,7 +202,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMpeg4Width()
     {
@@ -210,7 +210,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     }
 
     /**
-     * @param int $mpeg4_width
+     * @param integer $mpeg4_width
      *
      * @return $this
      */
@@ -222,7 +222,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMpeg4Height()
     {
@@ -230,7 +230,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     }
 
     /**
-     * @param int $mpeg4_height
+     * @param integer $mpeg4_height
      *
      * @return $this
      */
@@ -242,7 +242,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     }
 
     /**
-     * @return int
+     * @param integer
      */
     public function getMpeg4Duration()
     {
@@ -250,7 +250,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     }
 
     /**
-     * @param int $mpeg4_duration
+     * @param integer $mpeg4_duration
      *
      * @return $this
      */
