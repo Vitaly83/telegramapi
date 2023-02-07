@@ -141,7 +141,7 @@ class Location extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getLivePeriod()
     {
@@ -161,7 +161,7 @@ class Location extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getHeading()
     {
@@ -181,7 +181,7 @@ class Location extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getProximityAlertRadius()
     {

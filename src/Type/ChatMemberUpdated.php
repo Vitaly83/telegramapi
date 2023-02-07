@@ -119,7 +119,7 @@ class ChatMemberUpdated extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDate()
     {

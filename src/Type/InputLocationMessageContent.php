@@ -142,7 +142,7 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getLivePeriod()
     {
@@ -162,7 +162,7 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getHeading()
     {
@@ -182,7 +182,7 @@ class InputLocationMessageContent extends InputMessageContent
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getProximityAlertRadius()
     {

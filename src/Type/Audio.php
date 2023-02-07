@@ -143,7 +143,7 @@ class Audio extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDuration()
     {
@@ -243,7 +243,7 @@ class Audio extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getFileSize()
     {

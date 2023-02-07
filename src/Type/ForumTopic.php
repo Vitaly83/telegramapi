@@ -65,7 +65,7 @@ class ForumTopic extends Generic
     protected $icon_custom_emoji_id;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMessageThreadId()
     {
@@ -105,7 +105,7 @@ class ForumTopic extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getIconColor()
     {

@@ -142,7 +142,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCreatesJoinRequest()
     {
@@ -222,7 +222,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getExpireDate()
     {
@@ -242,7 +242,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMemberLimit()
     {
@@ -262,7 +262,7 @@ class ChatInviteLink extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getPendingJoinRequestCount()
     {

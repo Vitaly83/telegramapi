@@ -99,7 +99,7 @@ class ProximityAlertTriggered extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDistance()
     {

@@ -200,7 +200,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getWidth()
     {
@@ -220,7 +220,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getHeight()
     {
@@ -260,7 +260,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsVideo()
     {
@@ -400,7 +400,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getFileSize()
     {

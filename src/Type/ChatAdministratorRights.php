@@ -125,7 +125,7 @@ class ChatAdministratorRights extends Generic
     protected $can_manage_topics;
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsAnonymous()
     {
@@ -145,7 +145,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanManageChat()
     {
@@ -165,7 +165,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanDeleteMessages()
     {
@@ -185,7 +185,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanManageVideoChats()
     {
@@ -205,7 +205,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanRestrictMembers()
     {
@@ -225,7 +225,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanPromoteMembers()
     {
@@ -245,7 +245,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanChangeInfo()
     {
@@ -265,7 +265,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanInviteUsers()
     {
@@ -285,7 +285,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanPostMessages()
     {
@@ -305,7 +305,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanEditMessages()
     {
@@ -325,7 +325,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanPinMessages()
     {
@@ -345,7 +345,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanManageTopics()
     {

@@ -562,7 +562,7 @@ class Message extends Generic
     protected $reply_markup;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMessageId()
     {
@@ -582,7 +582,7 @@ class Message extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMessageThreadId()
     {
@@ -642,7 +642,7 @@ class Message extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDate()
     {
@@ -722,7 +722,7 @@ class Message extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getForwardFromMessageId()
     {
@@ -782,7 +782,7 @@ class Message extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getForwardDate()
     {
@@ -802,7 +802,7 @@ class Message extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsTopicMessage()
     {
@@ -822,7 +822,7 @@ class Message extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsAutomaticForward()
     {
@@ -882,7 +882,7 @@ class Message extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getEditDate()
     {
@@ -902,7 +902,7 @@ class Message extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isHasProtectedContent()
     {
@@ -1202,7 +1202,7 @@ class Message extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isHasMediaSpoiler()
     {
@@ -1522,7 +1522,7 @@ class Message extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMigrateToChatId()
     {
@@ -1542,7 +1542,7 @@ class Message extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMigrateFromChatId()
     {

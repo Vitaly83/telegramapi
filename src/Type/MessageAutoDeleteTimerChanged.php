@@ -44,7 +44,7 @@ class MessageAutoDeleteTimerChanged extends Generic
     protected $message_auto_delete_time;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMessageAutoDeleteTime()
     {

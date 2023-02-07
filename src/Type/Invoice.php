@@ -155,7 +155,7 @@ class Invoice extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getTotalAmount()
     {

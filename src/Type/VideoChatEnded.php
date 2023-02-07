@@ -44,7 +44,7 @@ class VideoChatEnded extends Generic
     protected $duration;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDuration()
     {

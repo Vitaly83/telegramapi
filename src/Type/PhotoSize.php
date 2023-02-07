@@ -113,7 +113,7 @@ class PhotoSize extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getWidth()
     {
@@ -133,7 +133,7 @@ class PhotoSize extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getHeight()
     {
@@ -153,7 +153,7 @@ class PhotoSize extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getFileSize()
     {

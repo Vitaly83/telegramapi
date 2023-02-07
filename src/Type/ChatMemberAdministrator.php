@@ -181,7 +181,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanBeEdited()
     {
@@ -201,7 +201,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsAnonymous()
     {
@@ -221,7 +221,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanManageChat()
     {
@@ -241,7 +241,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanDeleteMessages()
     {
@@ -261,7 +261,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanManageVideoChats()
     {
@@ -281,7 +281,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanRestrictMembers()
     {
@@ -301,7 +301,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanPromoteMembers()
     {
@@ -321,7 +321,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanChangeInfo()
     {
@@ -341,7 +341,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanInviteUsers()
     {
@@ -361,7 +361,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanPostMessages()
     {
@@ -381,7 +381,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanEditMessages()
     {
@@ -401,7 +401,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanPinMessages()
     {
@@ -421,7 +421,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanManageTopics()
     {

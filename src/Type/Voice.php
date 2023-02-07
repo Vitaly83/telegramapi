@@ -115,7 +115,7 @@ class Voice extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDuration()
     {
@@ -155,7 +155,7 @@ class Voice extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getFileSize()
     {

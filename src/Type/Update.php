@@ -151,7 +151,7 @@ class Update extends Generic
     protected $chat_join_request;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getUpdateId()
     {

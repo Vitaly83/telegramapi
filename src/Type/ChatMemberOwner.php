@@ -93,7 +93,7 @@ class ChatMemberOwner extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsAnonymous()
     {

@@ -202,7 +202,7 @@ class MessageEntity extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getOffset()
     {
@@ -222,7 +222,7 @@ class MessageEntity extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getLength()
     {

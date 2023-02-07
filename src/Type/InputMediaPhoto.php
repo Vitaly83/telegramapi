@@ -188,7 +188,7 @@ class InputMediaPhoto extends InputMedia
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isHasSpoiler()
     {

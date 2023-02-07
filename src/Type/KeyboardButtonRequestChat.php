@@ -100,7 +100,7 @@ class KeyboardButtonRequestChat extends Generic
     protected $bot_is_member;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getRequestId()
     {
@@ -120,7 +120,7 @@ class KeyboardButtonRequestChat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isChatIsChannel()
     {
@@ -140,7 +140,7 @@ class KeyboardButtonRequestChat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isChatIsForum()
     {
@@ -160,7 +160,7 @@ class KeyboardButtonRequestChat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isChatHasUsername()
     {
@@ -180,7 +180,7 @@ class KeyboardButtonRequestChat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isChatIsCreated()
     {
@@ -240,7 +240,7 @@ class KeyboardButtonRequestChat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isBotIsMember()
     {

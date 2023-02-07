@@ -72,7 +72,7 @@ class Dice extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getValue()
     {

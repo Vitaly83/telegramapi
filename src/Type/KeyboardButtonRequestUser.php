@@ -62,7 +62,7 @@ class KeyboardButtonRequestUser extends Generic
     protected $user_is_premium;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getRequestId()
     {
@@ -82,7 +82,7 @@ class KeyboardButtonRequestUser extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isUserIsBot()
     {
@@ -102,7 +102,7 @@ class KeyboardButtonRequestUser extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isUserIsPremium()
     {

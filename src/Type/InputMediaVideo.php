@@ -249,7 +249,7 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getWidth()
     {
@@ -269,7 +269,7 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getHeight()
     {
@@ -289,7 +289,7 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDuration()
     {
@@ -329,7 +329,7 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isHasSpoiler()
     {

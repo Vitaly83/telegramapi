@@ -121,7 +121,7 @@ class VideoNote extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getLength()
     {
@@ -141,7 +141,7 @@ class VideoNote extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDuration()
     {
@@ -181,7 +181,7 @@ class VideoNote extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getFileSize()
     {

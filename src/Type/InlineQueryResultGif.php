@@ -202,7 +202,7 @@ class InlineQueryResultGif extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getGifWidth()
     {
@@ -222,7 +222,7 @@ class InlineQueryResultGif extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getGifHeight()
     {
@@ -242,7 +242,7 @@ class InlineQueryResultGif extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getGifDuration()
     {

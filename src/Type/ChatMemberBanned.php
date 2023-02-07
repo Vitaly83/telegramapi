@@ -86,7 +86,7 @@ class ChatMemberBanned extends ChatMember
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getUntilDate()
     {

@@ -192,7 +192,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsMember()
     {
@@ -212,7 +212,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanChangeInfo()
     {
@@ -232,7 +232,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanInviteUsers()
     {
@@ -252,7 +252,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanPinMessages()
     {
@@ -272,7 +272,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanManageTopics()
     {
@@ -292,7 +292,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendMessages()
     {
@@ -312,7 +312,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendAudios()
     {
@@ -332,7 +332,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendDocuments()
     {
@@ -352,7 +352,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendPhotos()
     {
@@ -372,7 +372,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendVideos()
     {
@@ -392,7 +392,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendVideoNotes()
     {
@@ -412,7 +412,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendVoiceNotes()
     {
@@ -432,7 +432,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendPolls()
     {
@@ -452,7 +452,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendOtherMessages()
     {
@@ -472,7 +472,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanAddWebPagePreviews()
     {
@@ -492,7 +492,7 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getUntilDate()
     {

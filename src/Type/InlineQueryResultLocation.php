@@ -262,7 +262,7 @@ class InlineQueryResultLocation extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getLivePeriod()
     {
@@ -282,7 +282,7 @@ class InlineQueryResultLocation extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getHeading()
     {
@@ -302,7 +302,7 @@ class InlineQueryResultLocation extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getProximityAlertRadius()
     {
@@ -382,7 +382,7 @@ class InlineQueryResultLocation extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getThumbWidth()
     {
@@ -402,7 +402,7 @@ class InlineQueryResultLocation extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getThumbHeight()
     {

@@ -143,7 +143,7 @@ class Animation extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getWidth()
     {
@@ -163,7 +163,7 @@ class Animation extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getHeight()
     {
@@ -183,7 +183,7 @@ class Animation extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDuration()
     {
@@ -263,7 +263,7 @@ class Animation extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getFileSize()
     {

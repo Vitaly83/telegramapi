@@ -78,7 +78,7 @@ class ForumTopicCreated extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getIconColor()
     {

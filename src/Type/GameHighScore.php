@@ -58,7 +58,7 @@ class GameHighScore extends Generic
     protected $score;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getPosition()
     {
@@ -98,7 +98,7 @@ class GameHighScore extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getScore()
     {

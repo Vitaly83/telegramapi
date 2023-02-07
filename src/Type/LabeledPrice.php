@@ -73,7 +73,7 @@ class LabeledPrice extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getAmount()
     {

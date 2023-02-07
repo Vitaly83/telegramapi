@@ -202,7 +202,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMpeg4Width()
     {
@@ -222,7 +222,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMpeg4Height()
     {
@@ -242,7 +242,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMpeg4Duration()
     {

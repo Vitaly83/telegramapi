@@ -158,7 +158,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendAudios()
     {
@@ -178,7 +178,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendDocuments()
     {
@@ -198,7 +198,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendPhotos()
     {
@@ -218,7 +218,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendVideos()
     {
@@ -238,7 +238,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendVideoNotes()
     {
@@ -258,7 +258,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanSendVoiceNotes()
     {
@@ -398,7 +398,7 @@ class ChatPermissions extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isCanManageTopics()
     {

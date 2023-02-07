@@ -338,7 +338,7 @@ class InlineQueryResultVideo extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getVideoWidth()
     {
@@ -358,7 +358,7 @@ class InlineQueryResultVideo extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getVideoHeight()
     {
@@ -378,7 +378,7 @@ class InlineQueryResultVideo extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getVideoDuration()
     {

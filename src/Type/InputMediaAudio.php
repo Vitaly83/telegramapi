@@ -235,7 +235,7 @@ class InputMediaAudio extends InputMedia
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDuration()
     {

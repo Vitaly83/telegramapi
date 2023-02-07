@@ -201,7 +201,7 @@ class API
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getProxyType()
     {

@@ -144,7 +144,7 @@ class Video extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getWidth()
     {
@@ -164,7 +164,7 @@ class Video extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getHeight()
     {
@@ -184,7 +184,7 @@ class Video extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDuration()
     {
@@ -264,7 +264,7 @@ class Video extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getFileSize()
     {

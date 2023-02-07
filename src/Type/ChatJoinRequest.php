@@ -119,7 +119,7 @@ class ChatJoinRequest extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getUserChatId()
     {
@@ -139,7 +139,7 @@ class ChatJoinRequest extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getDate()
     {

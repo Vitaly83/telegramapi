@@ -100,7 +100,7 @@ class BotCommandScopeChatMember extends BotCommandScope
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getUserId()
     {

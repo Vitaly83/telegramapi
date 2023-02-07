@@ -55,7 +55,7 @@ class ResponseParameters extends Generic
     protected $retry_after;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMigrateToChatId()
     {
@@ -75,7 +75,7 @@ class ResponseParameters extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getRetryAfter()
     {

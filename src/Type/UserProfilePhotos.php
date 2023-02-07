@@ -51,7 +51,7 @@ class UserProfilePhotos extends Generic
     protected $photos;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getTotalCount()
     {

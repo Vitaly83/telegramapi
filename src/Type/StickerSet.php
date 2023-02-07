@@ -185,7 +185,7 @@ class StickerSet extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsVideo()
     {

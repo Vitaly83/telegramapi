@@ -142,7 +142,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getPendingUpdateCount()
     {
@@ -182,7 +182,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getLastErrorDate()
     {
@@ -222,7 +222,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getLastSynchronizationErrorDate()
     {
@@ -242,7 +242,7 @@ class WebhookInfo extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMaxConnections()
     {

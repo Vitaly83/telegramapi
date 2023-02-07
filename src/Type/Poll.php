@@ -193,7 +193,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getTotalVoterCount()
     {
@@ -293,7 +293,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getCorrectOptionId()
     {
@@ -353,7 +353,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getOpenPeriod()
     {
@@ -373,7 +373,7 @@ class Poll extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getCloseDate()
     {

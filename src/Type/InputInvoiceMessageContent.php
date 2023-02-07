@@ -307,7 +307,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMaxTipAmount()
     {
@@ -387,7 +387,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getPhotoSize()
     {
@@ -407,7 +407,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getPhotoWidth()
     {
@@ -427,7 +427,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getPhotoHeight()
     {
@@ -447,7 +447,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isNeedName()
     {
@@ -467,7 +467,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isNeedPhoneNumber()
     {
@@ -487,7 +487,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isNeedEmail()
     {
@@ -507,7 +507,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isNeedShippingAddress()
     {
@@ -527,7 +527,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isSendPhoneNumberToProvider()
     {
@@ -547,7 +547,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isSendEmailToProvider()
     {
@@ -567,7 +567,7 @@ class InputInvoiceMessageContent extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsFlexible()
     {

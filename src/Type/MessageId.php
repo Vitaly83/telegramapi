@@ -44,7 +44,7 @@ class MessageId extends Generic
     protected $message_id;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMessageId()
     {

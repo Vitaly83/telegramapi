@@ -107,7 +107,7 @@ class PassportFile extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getFileSize()
     {
@@ -127,7 +127,7 @@ class PassportFile extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getFileDate()
     {

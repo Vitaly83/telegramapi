@@ -257,7 +257,7 @@ class InlineQueryResultAudio extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getAudioDuration()
     {

@@ -118,7 +118,7 @@ class User extends Generic
     protected $supports_inline_queries;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getId()
     {
@@ -238,7 +238,7 @@ class User extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsPremium()
     {
@@ -258,7 +258,7 @@ class User extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isAddedToAttachmentMenu()
     {

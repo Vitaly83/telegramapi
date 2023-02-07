@@ -57,7 +57,7 @@ class UserShared extends Generic
     protected $user_id;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getRequestId()
     {
@@ -77,7 +77,7 @@ class UserShared extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getUserId()
     {

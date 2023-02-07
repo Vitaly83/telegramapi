@@ -216,7 +216,7 @@ class InlineQueryResultPhoto extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getPhotoWidth()
     {
@@ -236,7 +236,7 @@ class InlineQueryResultPhoto extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getPhotoHeight()
     {

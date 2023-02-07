@@ -110,7 +110,7 @@ class ReplyKeyboardMarkup extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsPersistent()
     {

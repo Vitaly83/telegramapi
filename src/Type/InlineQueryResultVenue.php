@@ -410,7 +410,7 @@ class InlineQueryResultVenue extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getThumbWidth()
     {
@@ -430,7 +430,7 @@ class InlineQueryResultVenue extends InlineQueryResult
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getThumbHeight()
     {

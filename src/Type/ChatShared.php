@@ -57,7 +57,7 @@ class ChatShared extends Generic
     protected $chat_id;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getRequestId()
     {
@@ -77,7 +77,7 @@ class ChatShared extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getChatId()
     {

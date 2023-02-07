@@ -44,7 +44,7 @@ class VideoChatScheduled extends Generic
     protected $start_date;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getStartDate()
     {

@@ -252,7 +252,7 @@ class Chat extends Generic
     protected $location;
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getId()
     {
@@ -372,7 +372,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isIsForum()
     {
@@ -472,7 +472,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isHasPrivateForwards()
     {
@@ -492,7 +492,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isHasRestrictedVoiceAndVideoMessages()
     {
@@ -512,7 +512,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isJoinToSendMessages()
     {
@@ -532,7 +532,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isJoinByRequest()
     {
@@ -632,7 +632,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getSlowModeDelay()
     {
@@ -652,7 +652,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getMessageAutoDeleteTime()
     {
@@ -672,7 +672,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isHasAggressiveAntiSpamEnabled()
     {
@@ -692,7 +692,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isHasHiddenMembers()
     {
@@ -712,7 +712,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param boolean
+     * @return boolean
      */
     public function isHasProtectedContent()
     {
@@ -772,7 +772,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param integer
+     * @return integer
      */
     public function getLinkedChatId()
     {
