@@ -25,6 +25,8 @@
 
 namespace Telegram\Type;
 
+use stdClass;
+
 /**
  * This object represents one result of an inline query. Telegram clients currently support results of the following 20
  * types:
@@ -55,5 +57,70 @@ namespace Telegram\Type;
  */
 abstract class InlineQueryResult extends Generic
 {
+    const TYPE_ARTICLE   = 'article';
+    const TYPE_PHOTO     = 'photo';
+    const TYPE_GIF       = 'gif';
+    const TYPE_MPEG4_GIF = 'mpeg4_gif';
+    const TYPE_VIDEO     = 'video';
+    const TYPE_AUDIO     = 'audio';
+    const TYPE_VOICE     = 'voice';
+    const TYPE_DOCUMENT  = 'document';
+    const TYPE_LOCATION  = 'location';
+    const TYPE_VENUE     = 'venue';
+    const TYPE_CONTACT   = 'contact';
+    const TYPE_GAME      = 'game';
+    const TYPE_STICKER   = 'sticker';
 
+    /**
+     * @param stdClass|null $data
+     *
+     * @return string|null
+     */
+    public static final function getClass(stdClass $data = null)
+    {
+        switch ($data->type) {
+            default:
+                return null;
+            case self::TYPE_ARTICLE:
+                return InlineQueryResultArticle::class;
+            case self::TYPE_PHOTO:
+                return isset($data->photo_url)
+                    ? InlineQueryResultPhoto::class
+                    : InlineQueryResultCachedPhoto::class;
+            case self::TYPE_GIF:
+                return isset($data->gif_url)
+                    ? InlineQueryResultGif::class
+                    : InlineQueryResultCachedGif::class;
+            case self::TYPE_MPEG4_GIF:
+                return isset($data->mpeg4_url)
+                    ? InlineQueryResultMpeg4Gif::class
+                    : InlineQueryResultCachedMpeg4Gif::class;
+            case self::TYPE_VIDEO:
+                return isset($data->video_url)
+                    ? InlineQueryResultVideo::class
+                    : InlineQueryResultCachedVideo::class;
+            case self::TYPE_AUDIO:
+                return isset($data->audio_url)
+                    ? InlineQueryResultAudio::class
+                    : InlineQueryResultCachedAudio::class;
+            case self::TYPE_VOICE:
+                return isset($data->voice_url)
+                    ? InlineQueryResultVoice::class
+                    : InlineQueryResultCachedVoice::class;
+            case self::TYPE_DOCUMENT:
+                return isset($data->document_url)
+                    ? InlineQueryResultDocument::class
+                    : InlineQueryResultCachedDocument::class;
+            case self::TYPE_LOCATION:
+                return InlineQueryResultLocation::class;
+            case self::TYPE_VENUE:
+                return InlineQueryResultVenue::class;
+            case self::TYPE_CONTACT:
+                return InlineQueryResultContact::class;
+            case self::TYPE_GAME:
+                return InlineQueryResultGame::class;
+            case self::TYPE_STICKER:
+                return InlineQueryResultCachedSticker::class;
+        }
+    }
 }

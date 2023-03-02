@@ -61,7 +61,7 @@ class InputTextMessageContent extends InputMessageContent
      *
      * @var MessageEntity[]
      */
-    protected $caption_entities;
+    protected $entities;
 
     /**
      * Optional. Disables link previews for links in the sent message
@@ -113,19 +113,19 @@ class InputTextMessageContent extends InputMessageContent
     /**
      * @return MessageEntity[]
      */
-    public function getCaptionEntities()
+    public function getEntities()
     {
-        return $this->caption_entities;
+        return $this->entities;
     }
 
     /**
-     * @param MessageEntity[] $caption_entities
+     * @param MessageEntity[] $entities
      *
      * @return $this
      */
-    public function setCaptionEntities($caption_entities)
+    public function setEntities($entities)
     {
-        $this->caption_entities = $caption_entities;
+        $this->entities = $entities;
 
         return $this;
     }
@@ -161,7 +161,7 @@ class InputTextMessageContent extends InputMessageContent
         $this->checkVarAndSet('message_text');
 
         $this->checkVarAndSet('parse_mode', true);
-        $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
+        $this->checkVarArrayAndSet('entities', true, MessageEntity::class);
         $this->checkVarAndSet('disable_web_page_preview', true);
     }
 }

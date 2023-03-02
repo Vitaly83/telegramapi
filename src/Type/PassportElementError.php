@@ -25,6 +25,8 @@
 
 namespace Telegram\Type;
 
+use stdClass;
+
 /**
  * This object represents an error in the Telegram Passport element which was submitted that should be resolved by the
  * user. It should be one of:
@@ -44,5 +46,44 @@ namespace Telegram\Type;
  */
 abstract class PassportElementError extends Generic
 {
+    const SOURCE_DATA              = 'data';
+    const SOURCE_FRONT_SIDE        = 'front_side';
+    const SOURCE_REVERSE_SIDE      = 'reverse_side';
+    const SOURCE_SELFIE            = 'selfie';
+    const SOURCE_FILE              = 'file';
+    const SOURCE_FILES             = 'files';
+    const SOURCE_TRANSLATION_FILE  = 'translation_file';
+    const SOURCE_TRANSLATION_FILES = 'translation_files';
+    const SOURCE_UNSPECIFIED       = 'unspecified';
 
+    /**
+     * @param stdClass|null $data
+     *
+     * @return string|null
+     */
+    public static final function getClass(stdClass $data = null)
+    {
+        switch ($data->source) {
+            default:
+                return null;
+            case self::SOURCE_DATA:
+                return PassportElementErrorDataField::class;
+            case self::SOURCE_FRONT_SIDE:
+                return PassportElementErrorFrontSide::class;
+            case self::SOURCE_REVERSE_SIDE:
+                return PassportElementErrorReverseSide::class;
+            case self::SOURCE_SELFIE:
+                return PassportElementErrorSelfie::class;
+            case self::SOURCE_FILE:
+                return PassportElementErrorFile::class;
+            case self::SOURCE_FILES:
+                return PassportElementErrorFiles::class;
+            case self::SOURCE_TRANSLATION_FILE:
+                return PassportElementErrorTranslationFile::class;
+            case self::SOURCE_TRANSLATION_FILES:
+                return PassportElementErrorTranslationFiles::class;
+            case self::SOURCE_UNSPECIFIED:
+                return PassportElementErrorUnspecified::class;
+        }
+    }
 }

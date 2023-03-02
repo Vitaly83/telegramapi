@@ -25,6 +25,8 @@
 
 namespace Telegram\Type;
 
+use stdClass;
+
 /**
  * This object describes the bot's menu button in a private chat. It should be one of
  *  - MenuButtonCommands
@@ -39,5 +41,26 @@ namespace Telegram\Type;
  */
 abstract class MenuButton extends Generic
 {
+    const TYPE_COMMANDS = 'commands';
+    const TYPE_WEB_APP  = 'web_app';
+    const TYPE_DEFAULT  = 'default';
 
+    /**
+     * @param stdClass|null $data
+     *
+     * @return string|null
+     */
+    public static final function getClass(stdClass $data = null)
+    {
+        switch ($data->type) {
+            default:
+                return null;
+            case self::TYPE_COMMANDS:
+                return MenuButtonCommands::class;
+            case self::TYPE_WEB_APP:
+                return MenuButtonWebApp::class;
+            case self::TYPE_DEFAULT:
+                return MenuButtonDefault::class;
+        }
+    }
 }

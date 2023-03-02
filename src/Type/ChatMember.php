@@ -25,6 +25,8 @@
 
 namespace Telegram\Type;
 
+use stdClass;
+
 /**
  * This object contains information about one member of a chat. Currently, the following 6 types of chat members are
  * supported:
@@ -48,4 +50,28 @@ abstract class ChatMember extends Generic
     const STATUS_LEFT          = 'left';
     const STATUS_KICKED        = 'kicked';
 
+    /**
+     * @param stdClass|null $data
+     *
+     * @return string|null
+     */
+    public static final function getClass(stdClass $data = null)
+    {
+        switch ($data->status) {
+            default:
+                return null;
+            case self::STATUS_CREATOR:
+                return ChatMemberOwner::class;
+            case self::STATUS_ADMINISTRATOR:
+                return ChatMemberAdministrator::class;
+            case self::STATUS_MEMBER:
+                return ChatMemberMember::class;
+            case self::STATUS_RESTRICTED:
+                return ChatMemberRestricted::class;
+            case self::STATUS_LEFT:
+                return ChatMemberLeft::class;
+            case self::STATUS_KICKED:
+                return ChatMemberBanned::class;
+        }
+    }
 }

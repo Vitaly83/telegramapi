@@ -87,8 +87,79 @@ class API
     /**
      * Parse modes
      */
-    const PARSE_MODE_MARKDOWN = 'Markdown';
-    const PARSE_MODE_HTML     = 'HTML';
+    /*
+        *bold text*
+        _italic text_
+        [inline URL](http://www.example.com/)
+        [inline mention of a user](tg://user?id=123456789)
+        `inline fixed-width code`
+        ```
+        pre-formatted fixed-width code block
+        ```
+        ```python
+        pre-formatted fixed-width code block written in the Python programming language
+        ```
+
+
+        Please note:
+
+        Entities must not be nested, use parse mode MarkdownV2 instead.
+        There is no way to specify underline and strikethrough entities, use parse mode MarkdownV2 instead.
+        To escape characters '_', '*', '`', '[' outside of an entity, prepend the characters '\' before them.
+        Escaping inside entities is not allowed, so entity must be closed first and reopened again: use _snake_\__case_ for italic snake_case and *2*\**2=4* for bold 2*2=4.
+     */
+    const PARSE_MODE_MARKDOWN    = 'Markdown';
+    /*
+        *bold \*text*
+        _italic \*text_
+        __underline__
+        ~strikethrough~
+        ||spoiler||
+        *bold _italic bold ~italic bold strikethrough ||italic bold strikethrough spoiler||~ __underline italic bold___ bold*
+        [inline URL](http://www.example.com/)
+        [inline mention of a user](tg://user?id=123456789)
+        `inline fixed-width code`
+        ```
+        pre-formatted fixed-width code block
+        ```
+        ```python
+        pre-formatted fixed-width code block written in the Python programming language
+        ```
+
+
+        Please note:
+
+        Any character with code between 1 and 126 inclusively can be escaped anywhere with a preceding '\' character, in which case it is treated as an ordinary character and not a part of the markup. This implies that '\' character usually must be escaped with a preceding '\' character.
+        Inside pre and code entities, all '`' and '\' characters must be escaped with a preceding '\' character.
+        Inside (...) part of inline link definition, all ')' and '\' must be escaped with a preceding '\' character.
+        In all other places characters '_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!' must be escaped with the preceding character '\'.
+        In case of ambiguity between italic and underline entities __ is always greadily treated from left to right as beginning or end of underline entity, so instead of ___italic underline___ use ___italic underline_\r__, where \r is a character with code 13, which will be ignored.
+     */
+    const PARSE_MODE_MARKDOWN_V2 = 'MarkdownV2';
+    /*
+        <b>bold</b>, <strong>bold</strong>
+        <i>italic</i>, <em>italic</em>
+        <u>underline</u>, <ins>underline</ins>
+        <s>strikethrough</s>, <strike>strikethrough</strike>, <del>strikethrough</del>
+        <span class="tg-spoiler">spoiler</span>, <tg-spoiler>spoiler</tg-spoiler>
+        <b>bold <i>italic bold <s>italic bold strikethrough <span class="tg-spoiler">italic bold strikethrough spoiler</span></s> <u>underline italic bold</u></i> bold</b>
+        <a href="http://www.example.com/">inline URL</a>
+        <a href="tg://user?id=123456789">inline mention of a user</a>
+        <code>inline fixed-width code</code>
+        <pre>pre-formatted fixed-width code block</pre>
+        <pre><code class="language-python">pre-formatted fixed-width code block written in the Python programming language</code></pre>
+
+
+        Please note:
+
+        Only the tags mentioned above are currently supported.
+        All <, > and & symbols that are not a part of a tag or an HTML entity must be replaced with the corresponding HTML entities (< with &lt;, > with &gt; and & with &amp;).
+        All numerical HTML entities are supported.
+        The API currently supports only the following named HTML entities: &lt;, &gt;, &amp; and &quot;.
+        Use nested pre and code tags, to define programming language for pre entity.
+        Programming language can't be specified for standalone code tags.
+     */
+    const PARSE_MODE_HTML        = 'HTML';
 
     /**
      * Method aliases

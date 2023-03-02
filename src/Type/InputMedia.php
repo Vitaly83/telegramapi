@@ -25,6 +25,8 @@
 
 namespace Telegram\Type;
 
+use stdClass;
+
 /**
  * This object represents the content of a media message to be sent. It should be one of:
  *  - InputMediaAnimation
@@ -39,5 +41,32 @@ namespace Telegram\Type;
  */
 abstract class InputMedia extends Generic
 {
+    const TYPE_PHOTO     = 'photo';
+    const TYPE_VIDEO     = 'video';
+    const TYPE_ANIMATION = 'animation';
+    const TYPE_AUDIO     = 'audio';
+    const TYPE_DOCUMENT  = 'document';
 
+    /**
+     * @param stdClass|null $data
+     *
+     * @return string|null
+     */
+    public static final function getClass(stdClass $data = null)
+    {
+        switch ($data->type) {
+            default:
+                return null;
+            case self::TYPE_PHOTO:
+                return InputMediaPhoto::class;
+            case self::TYPE_VIDEO:
+                return InputMediaVideo::class;
+            case self::TYPE_ANIMATION:
+                return InputMediaAnimation::class;
+            case self::TYPE_AUDIO:
+                return InputMediaAudio::class;
+            case self::TYPE_DOCUMENT:
+                return InputMediaDocument::class;
+        }
+    }
 }

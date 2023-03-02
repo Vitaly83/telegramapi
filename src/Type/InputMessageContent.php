@@ -25,13 +25,16 @@
 
 namespace Telegram\Type;
 
+use stdClass;
+
 /**
  * This object represents the content of a message to be sent as a result of an inline query. Telegram clients
- * currently support the following 4 types:
+ * currently support the following 5 types:
  *  - InputTextMessageContent
  *  - InputLocationMessageContent
  *  - InputVenueMessageContent
  *  - InputContactMessageContent
+ *  - InputInvoiceMessageContent
  *
  * @see     https://core.telegram.org/bots/api#inputmessagecontent
  *
@@ -39,5 +42,26 @@ namespace Telegram\Type;
  */
 abstract class InputMessageContent extends Generic
 {
-
+    /**
+     * @param stdClass|null $data
+     *
+     * @return string|null
+     */
+    public static final function getClass(stdClass $data = null)
+    {
+        switch (true) {
+            default:
+                return null;
+            case isset($data->message_text):
+                return InputTextMessageContent::class;
+            case isset($data->latitude):
+                return isset($data->address)
+                    ? InputVenueMessageContent::class
+                    : InputLocationMessageContent::class;
+            case isset($data->phone_number):
+                return InputContactMessageContent::class;
+            case isset($data->payload):
+                return InputInvoiceMessageContent::class;
+        }
+    }
 }

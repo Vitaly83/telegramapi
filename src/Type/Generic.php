@@ -148,6 +148,14 @@ abstract class Generic
                 if ($className === null) {
                     $this->$var = $this->_data->$var;
                 } else {
+                    $class = new \ReflectionClass($className);
+                    if ($class->isAbstract()) {
+                        $childClass = $className::getClass($this->_data->$var);
+                        if ($childClass === null) {
+                            throw new Exception("Abstract class '{$childClass}' doesn't contain method getClass()");
+                        }
+                        $className = $childClass;
+                    }
                     $this->$var = new $className($this->_data->$var);
                 }
             } elseif ($className !== null) {

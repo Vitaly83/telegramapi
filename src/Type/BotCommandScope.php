@@ -25,6 +25,8 @@
 
 namespace Telegram\Type;
 
+use stdClass;
+
 /**
  * This object represents the scope to which bot commands are applied. Currently, the following 7 scopes are supported:
  *  BotCommandScopeDefault
@@ -67,5 +69,38 @@ namespace Telegram\Type;
  */
 abstract class BotCommandScope extends Generic
 {
+    const TYPE_DEFAULT                 = 'default';
+    const TYPE_ALL_PRIVATE_CHATS       = 'all_private_chats';
+    const TYPE_ALL_GROUP_CHATS         = 'all_group_chats';
+    const TYPE_ALL_CHAT_ADMINISTRATORS = 'all_chat_administrators';
+    const TYPE_CHAT                    = 'chat';
+    const TYPE_CHAT_ADMINISTRATORS     = 'chat_administrators';
+    const TYPE_CHAT_MEMBER             = 'chat_member';
 
+    /**
+     * @param stdClass|null $data
+     *
+     * @return string|null
+     */
+    public static final function getClass(stdClass $data = null)
+    {
+        switch ($data->type) {
+            default:
+                return null;
+            case self::TYPE_DEFAULT:
+                return BotCommandScopeDefault::class;
+            case self::TYPE_ALL_PRIVATE_CHATS:
+                return BotCommandScopeAllPrivateChats::class;
+            case self::TYPE_ALL_GROUP_CHATS:
+                return BotCommandScopeAllGroupChats::class;
+            case self::TYPE_ALL_CHAT_ADMINISTRATORS:
+                return BotCommandScopeAllChatAdministrators::class;
+            case self::TYPE_CHAT:
+                return BotCommandScopeChat::class;
+            case self::TYPE_CHAT_ADMINISTRATORS:
+                return BotCommandScopeChatAdministrators::class;
+            case self::TYPE_CHAT_MEMBER:
+                return BotCommandScopeChatMember::class;
+        }
+    }
 }
