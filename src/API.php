@@ -29,6 +29,8 @@ use CURLFile;
 use stdClass;
 use Telegram\Type\BotCommand;
 use Telegram\Type\BotCommandScope;
+use Telegram\Type\BotDescription;
+use Telegram\Type\BotShortDescription;
 use Telegram\Type\Chat;
 use Telegram\Type\ChatAdministratorRights;
 use Telegram\Type\ChatInviteLink;
@@ -46,6 +48,7 @@ use Telegram\Type\InputMediaAudio;
 use Telegram\Type\InputMediaDocument;
 use Telegram\Type\InputMediaPhoto;
 use Telegram\Type\InputMediaVideo;
+use Telegram\Type\InputSticker;
 use Telegram\Type\LabeledPrice;
 use Telegram\Type\MaskPosition;
 use Telegram\Type\MenuButton;
@@ -842,7 +845,7 @@ class API
      * @param integer                                                                 $duration                    Optional. Duration of the audio in seconds
      * @param string                                                                  $performer                   Optional. Performer
      * @param string                                                                  $title                       Optional. Track name
-     * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param InputFile|string                                                        $thumbnail                   Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
@@ -862,7 +865,7 @@ class API
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $performer = self::DEFAULT_OPTIONAL_VALUE,
         $title = self::DEFAULT_OPTIONAL_VALUE,
-        $thumb = self::DEFAULT_OPTIONAL_VALUE,
+        $thumbnail = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -881,7 +884,7 @@ class API
                     'duration',
                     'performer',
                     'title',
-                    'thumb',
+                    'thumbnail',
                     'disable_notification',
                     'protect_content',
                     'reply_to_message_id',
@@ -905,7 +908,7 @@ class API
      * @param integer|string                                                          $chat_id                        Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $document                       File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
      * @param integer                                                                 $message_thread_id              Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-     * @param InputFile|string                                                        $thumb                          Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param InputFile|string                                                        $thumbnail                      Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
      * @param string                                                                  $caption                        Optional. Document caption (may also be used when resending documents by file_id), 0-1024 characters
      * @param string                                                                  $parse_mode                     Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities               Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
@@ -923,7 +926,7 @@ class API
         $chat_id,
         $document,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
-        $thumb = self::DEFAULT_OPTIONAL_VALUE,
+        $thumbnail = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -940,7 +943,7 @@ class API
                 ['chat_id', 'document'],
                 [
                     'message_thread_id',
-                    'thumb',
+                    'thumbnail',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -972,7 +975,7 @@ class API
      * @param integer                                                                 $duration                    Optional. Duration of sent video in seconds
      * @param integer                                                                 $width                       Optional. Video width
      * @param integer                                                                 $height                      Optional. Video height
-     * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param InputFile|string                                                        $thumbnail                   Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
      * @param string                                                                  $caption                     Optional. Video caption (may also be used when resending videos by file_id), 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
@@ -994,7 +997,7 @@ class API
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $width = self::DEFAULT_OPTIONAL_VALUE,
         $height = self::DEFAULT_OPTIONAL_VALUE,
-        $thumb = self::DEFAULT_OPTIONAL_VALUE,
+        $thumbnail = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -1015,7 +1018,7 @@ class API
                     'duration',
                     'width',
                     'height',
-                    'thumb',
+                    'thumbnail',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -1048,7 +1051,7 @@ class API
      * @param integer                                                                 $duration                    Optional. Duration of sent animation in seconds
      * @param integer                                                                 $width                       Optional. Animation width
      * @param integer                                                                 $height                      Optional. Animation height
-     * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param InputFile|string                                                        $thumbnail                   Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
      * @param string                                                                  $caption                     Optional. Animation caption (may also be used when resending animation by file_id), 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
@@ -1069,7 +1072,7 @@ class API
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $width = self::DEFAULT_OPTIONAL_VALUE,
         $height = self::DEFAULT_OPTIONAL_VALUE,
-        $thumb = self::DEFAULT_OPTIONAL_VALUE,
+        $thumbnail = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -1089,7 +1092,7 @@ class API
                     'duration',
                     'width',
                     'height',
-                    'thumb',
+                    'thumbnail',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -1181,7 +1184,7 @@ class API
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param integer                                                                 $duration                    Optional. Duration of sent video in seconds
      * @param integer                                                                 $length                      Optional. Video width and height, i.e. diameter of the video message
-     * @param InputFile|string                                                        $thumb                       Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param InputFile|string                                                        $thumbnail                   Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id         Optional. If the message is a reply, ID of the original message
@@ -1197,7 +1200,7 @@ class API
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $length = self::DEFAULT_OPTIONAL_VALUE,
-        $thumb = self::DEFAULT_OPTIONAL_VALUE,
+        $thumbnail = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1212,7 +1215,7 @@ class API
                     'message_thread_id',
                     'duration',
                     'length',
-                    'thumb',
+                    'thumbnail',
                     'disable_notification',
                     'protect_content',
                     'reply_to_message_id',
@@ -2997,6 +3000,99 @@ class API
     }
 
     /**
+     * Use this method to change the bot's description, which is shown in the chat with the bot if the chat is empty.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setmydescription
+     *
+     * @param string $description   Optional. New bot description; 0-512 characters. Pass an empty string to remove the
+     *                              dedicated description for the given language.
+     * @param string $language_code Optional. A two-letter ISO 639-1 language code. If empty, the description will be
+     *                              applied to all users for whose language there is no dedicated description.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setMyDescription(
+        $description = self::DEFAULT_OPTIONAL_VALUE,
+        $language_code = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['description', 'language_code'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to get the current bot description for the given user language. Returns BotDescription on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#getmydescription
+     * @see https://core.telegram.org/bots/api#botdescription
+     *
+     * @param string $language_code Optional. A two-letter ISO 639-1 language code or an empty string
+     *
+     * @return BotDescription
+     * @throws Exception
+     */
+    public function getMyDescription($language_code = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['language_code'], [BotDescription::class]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to change the bot's short description, which is shown on the bot's profile page and is sent
+     * together with the link when users share the bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setmyshortdescription
+     *
+     * @param string $short_description Optional. New short description for the bot; 0-120 characters. Pass an empty
+     *                                  string to remove the dedicated short description for the given language.
+     * @param string $language_code     Optional. A two-letter ISO 639-1 language code. If empty, the short description
+     *                                  will be applied to all users for whose language there is no dedicated short
+     *                                  description.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setMyShortDescription(
+        $short_description = self::DEFAULT_OPTIONAL_VALUE,
+        $language_code = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['short_description', 'language_code'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to get the current bot short description for the given user language. Returns
+     * BotShortDescription on success.
+     *
+     * @see https://core.telegram.org/bots/api#getmyshortdescription
+     * @see https://core.telegram.org/bots/api#botshortdescription
+     *
+     * @param string $language_code Optional. A two-letter ISO 639-1 language code or an empty string
+     *
+     * @return BotDescription
+     * @throws Exception
+     */
+    public function getMyShortDescription($language_code = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['language_code'], [BotShortDescription::class]),
+            func_get_args()
+        );
+    }
+
+    /**
      * Use this method to change the bot's menu button in a private chat, or the default menu button. Returns True on
      * success.
      *
@@ -3352,6 +3448,7 @@ class API
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param InputFile|string                                                        $sticker                     Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .webp file from the Internet, or upload a new one using multipart/form-data.
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param string                                                                  $emoji                       Optional. Emoji associated with the sticker; only for just uploaded stickers
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param integer                                                                 $reply_to_message_id 	       Optional. If the message is a reply, ID of the original message
@@ -3365,6 +3462,7 @@ class API
         $chat_id,
         $sticker,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $emoji = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $reply_to_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -3377,6 +3475,7 @@ class API
                 ['chat_id', 'sticker'],
                 [
                     'message_thread_id',
+                    'emoji',
                     'disable_notification',
                     'protect_content',
                     'reply_to_message_id',
@@ -3431,61 +3530,59 @@ class API
     }
 
     /**
-     * Use this method to upload a .png file with a sticker for later use in createNewStickerSet and addStickerToSet
-     * methods (can be used multiple times). Returns the uploaded File on success.
+     * Use this method to upload a file with a sticker for later use in the createNewStickerSet and addStickerToSet
+     * methods (the file can be used multiple times). Returns the uploaded File on success.
      *
      * @see https://core.telegram.org/bots/api#uploadstickerfile
+     * @see https://core.telegram.org/bots/api#createnewstickerset
+     * @see https://core.telegram.org/bots/api#addstickertoset
+     * @see https://core.telegram.org/bots/api#file
      *
-     * @param integer   $user_id     User identifier of sticker file owner
-     * @param InputFile $png_sticker Png image with the sticker, must be up to 512 kilobytes in size, dimensions must
-     *                               not exceed 512px, and either width or height must be exactly 512px.
+     * @param integer   $user_id        User identifier of sticker file owner
+     * @param InputFile $sticker        A file with the sticker in .WEBP, .PNG, .TGS, or .WEBM format. See
+     *                                  https://core.telegram.org/stickers for technical requirements. More information
+     *                                  on Sending Files »
+     * @param string    $sticker_format Format of the sticker, must be one of “static”, “animated”, “video”
      *
      * @return File
      * @throws Exception
      */
-    public function uploadStickerFile($user_id, InputFile $png_sticker)
+    public function uploadStickerFile($user_id, InputFile $sticker, $sticker_format)
     {
+        if (!in_array($sticker_format, ['static', 'animated', 'video'])) {
+            throw new Exception('Sticker Format must have one of these values: static, animated, video');
+        }
+
         return $this->call(
             __FUNCTION__,
-            new Method(['user_id', 'png_sticker'], [], [File::class]),
+            new Method(['user_id', 'sticker', 'sticker_format'], [], [File::class]),
             func_get_args()
         );
     }
 
     /**
      * Use this method to create a new sticker set owned by a user. The bot will be able to edit the sticker set thus
-     * created. You must use exactly one of the fields png_sticker, tgs_sticker, or webm_sticker. Returns True on
-     * success.
+     * created. Returns True on success.
      *
      * @see https://core.telegram.org/bots/api#createnewstickerset
      *
-     * @param integer          $user_id        User identifier of created sticker set owner
-     * @param string           $name           Short name of sticker set, to be used in t.me/addstickers/ URLs (e.g.,
+     * @param integer        $user_id          User identifier of created sticker set owner
+     * @param string         $name             Short name of sticker set, to be used in t.me/addstickers/ URLs (e.g.,
      *                                         animals). Can contain only english letters, digits and underscores. Must
      *                                         begin with a letter, can't contain consecutive underscores and must end
      *                                         in “_by_<bot username>”. <bot_username> is case insensitive. 1-64
      *                                         characters.
-     * @param string           $title          Sticker set title, 1-64 characters
-     * @param string           $emojis         One or more emoji corresponding to the sticker
-     * @param InputFile|string $png_sticker    Optional. PNG image with the sticker, must be up to 512 kilobytes in
-     *                                         size, dimensions must not exceed 512px, and either width or height must
-     *                                         be exactly 512px. Pass a file_id as a String to send a file that already
-     *                                         exists on the Telegram servers, pass an HTTP URL as a String for
-     *                                         Telegram to get a file from the Internet, or upload a new one using
-     *                                         multipart/form-data.
-     * @param InputFile        $tgs_sticker    Optional. TGS animation with the sticker, uploaded using
-     *                                         multipart/form-data. See
-     *                                         https://core.telegram.org/animated_stickers#technical-requirements for
-     *                                         technical requirements
-     * @param InputFile        $webm_sticker   Optional. WEBM video with the sticker, uploaded using
-     *                                         multipart/form-data. See
-     *                                         https://core.telegram.org/stickers#video-sticker-requirements for
-     *                                         technical requirements
-     * @param string           $sticker_type   Optional. Type of stickers in the set, pass “regular” or “mask”. Custom
-     *                                         emoji sticker sets can't be created via the Bot API at the moment. By
-     *                                         default, a regular sticker set is created.
-     * @param MaskPosition     $mask_position  Optional. A JSON-serialized object for position where the mask should be
-     *                                         placed on faces
+     * @param string         $title            Sticker set title, 1-64 characters
+     * @param InputSticker[] $stickers         A JSON-serialized list of 1-50 initial stickers to be added to the
+     *                                         sticker set
+     * @param string         $sticker_format   Format of stickers in the set, must be one of “static”, “animated”,
+     *                                         “video”
+     * @param string         $sticker_type     Optional. Type of stickers in the set, pass “regular”, “mask”, or
+     *                                         “custom_emoji”. By default, a regular sticker set is created.
+     * @param boolean        $needs_repainting Optional.Pass True if stickers in the sticker set must be repainted to
+     *                                         the color of text when used in messages, the accent color if used as
+     *                                         emoji status, white on chat photos, or another appropriate color based
+     *                                         on context; for custom emoji sticker sets only
      *
      * @return boolean
      * @throws Exception
@@ -3494,25 +3591,24 @@ class API
         $user_id,
         $name,
         $title,
-        $emojis,
-        $png_sticker = self::DEFAULT_OPTIONAL_VALUE,
-        InputFile $tgs_sticker = self::DEFAULT_OPTIONAL_VALUE,
-        InputFile $webm_sticker = self::DEFAULT_OPTIONAL_VALUE,
+        $stickers,
+        $sticker_format = self::DEFAULT_OPTIONAL_VALUE,
         $sticker_type = self::DEFAULT_OPTIONAL_VALUE,
-        MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
+        $needs_repainting = self::DEFAULT_OPTIONAL_VALUE
     ) {
-        if ($png_sticker === self::DEFAULT_OPTIONAL_VALUE
-            && $tgs_sticker === self::DEFAULT_OPTIONAL_VALUE
-            && $webm_sticker === self::DEFAULT_OPTIONAL_VALUE
-        ) {
-            throw new Exception('You must use exactly one of the fields png_sticker, tgs_sticker or webm_sticker');
+        if ($sticker_format === self::DEFAULT_OPTIONAL_VALUE && !in_array($sticker_format, ['static', 'animated', 'video'])) {
+            throw new Exception('Sticker Format must have one of these values: static, animated, video');
+        }
+
+        if ($sticker_type === self::DEFAULT_OPTIONAL_VALUE && !in_array($sticker_format, ['regular', 'mask', 'custom_emoji'])) {
+            throw new Exception('Sticker Type must have one of these values: regular, mask, custom_emoji');
         }
 
         return $this->call(
             __FUNCTION__,
             new Method(
-                ['user_id', 'name', 'title', 'emojis'],
-                ['png_sticker', 'tgs_sticker', 'webm_sticker', 'sticker_type', 'mask_position'],
+                ['user_id', 'name', 'title', 'stickers'],
+                ['sticker_format', 'sticker_type', 'needs_repainting'],
                 [Method::TYPE_BOOLEAN]
             ),
             func_get_args()
@@ -3520,32 +3616,17 @@ class API
     }
 
     /**
-     * Use this method to add a new sticker to a set created by the bot. You must use exactly one of the fields
-     * png_sticker or tgs_sticker. Animated stickers can be added to animated sticker sets and only to them. Animated
+     * Use this method to add a new sticker to a set created by the bot. The format of the added sticker must match the
+     * format of the other stickers in the set. Emoji sticker sets can have up to 200 stickers. Animated and video
      * sticker sets can have up to 50 stickers. Static sticker sets can have up to 120 stickers. Returns True on
      * success.
      *
      * @see https://core.telegram.org/bots/api#addstickertoset
      *
-     * @param integer          $user_id       User identifier of sticker set owner
-     * @param string           $name          Sticker set name
-     * @param string           $emojis        One or more emoji corresponding to the sticker
-     * @param InputFile|string $png_sticker   Optional. PNG image with the sticker, must be up to 512 kilobytes in
-     *                                        size, dimensions must not exceed 512px, and either width or height must
-     *                                        be exactly 512px. Pass a file_id as a String to send a file that already
-     *                                        exists on the Telegram servers, pass an HTTP URL as a String for Telegram
-     *                                        to get a file from the Internet, or upload a new one using
-     *                                        multipart/form-data.
-     * @param InputFile        $tgs_sticker   Optional. TGS animation with the sticker, uploaded using
-     *                                        multipart/form-data. See
-     *                                        https://core.telegram.org/animated_stickers#technical-requirements for
-     *                                        technical requirements
-     * @param InputFile        $webm_sticker  Optional. WEBM video with the sticker, uploaded using
-     *                                        multipart/form-data. See
-     *                                        https://core.telegram.org/stickers#video-sticker-requirements for
-     *                                        technical requirements
-     * @param MaskPosition     $mask_position Optional. A JSON-serialized object for position where the mask should be
-     *                                        placed on faces
+     * @param integer      $user_id User identifier of sticker set owner
+     * @param string       $name    Sticker set name
+     * @param InputSticker $sticker A JSON-serialized object with information about the added sticker. If exactly the
+     *                              same sticker had already been added to the set, then the set isn't changed.
      *
      * @return boolean
      * @throws Exception
@@ -3553,21 +3634,13 @@ class API
     public function addStickerToSet(
         $user_id,
         $name,
-        $emojis,
-        $png_sticker = self::DEFAULT_OPTIONAL_VALUE,
-        InputFile $tgs_sticker = self::DEFAULT_OPTIONAL_VALUE,
-        InputFile $webm_sticker = self::DEFAULT_OPTIONAL_VALUE,
-        MaskPosition $mask_position = self::DEFAULT_OPTIONAL_VALUE
+        InputSticker $sticker
     ) {
-        if ($png_sticker === self::DEFAULT_OPTIONAL_VALUE && $tgs_sticker === self::DEFAULT_OPTIONAL_VALUE) {
-            throw new Exception('You must use exactly one of the fields png_sticker or tgs_sticker');
-        }
-
         return $this->call(
             __FUNCTION__,
             new Method(
-                ['user_id', 'name', 'emojis'],
-                ['png_sticker', 'tgs_sticker', 'webm_sticker', 'mask_position'],
+                ['user_id', 'name', 'sticker'],
+                [],
                 [Method::TYPE_BOOLEAN]
             ),
             func_get_args()
@@ -3614,31 +3687,158 @@ class API
     }
 
     /**
-     * Use this method to set the thumbnail of a sticker set. Animated thumbnails can be set for animated sticker sets
-     * only. Returns True on success.
+     * Use this method to change the list of emoji assigned to a regular or custom emoji sticker. The sticker must
+     * belong to a sticker set created by the bot. Returns True on success.
      *
-     * @see https://core.telegram.org/bots/api#setstickersetthumb
+     * @see https://core.telegram.org/bots/api#setstickeremojilist
      *
-     * @param string           $name    Sticker set name
-     * @param integer          $user_id User identifier of the sticker set owner
-     * @param InputFile|string $thumb   Optional. A PNG image with the thumbnail, must be up to 128 kilobytes in size
-     *                                  and have width and height exactly 100px, or a TGS animation with the thumbnail
-     *                                  up to 32 kilobytes in size; see
-     *                                  https://core.telegram.org/animated_stickers#technical-requirements for animated
-     *                                  sticker technical requirements. Pass a file_id as a String to send a file that
-     *                                  already exists on the Telegram servers, pass an HTTP URL as a String for
-     *                                  Telegram to get a file from the Internet, or upload a new one using
-     *                                  multipart/form-data. Animated sticker set thumbnail can't be uploaded via HTTP
-     *                                  URL.
+     * @param string   $sticker    File identifier of the sticker
+     * @param string[] $emoji_list A JSON-serialized list of 1-20 emoji associated with the sticker
      *
      * @return boolean
      * @throws Exception
      */
-    public function setStickerSetThumb($name, $user_id, $thumb)
+    public function setStickerEmojiList($sticker, array $emoji_list)
     {
         return $this->call(
             __FUNCTION__,
-            new Method(['name', 'user_id'], ['thumb'], [Method::TYPE_BOOLEAN]),
+            new Method(['sticker', 'emoji_list'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to change search keywords assigned to a regular or custom emoji sticker. The sticker must belong
+     * to a sticker set created by the bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setstickerkeywords
+     *
+     * @param string   $sticker  File identifier of the sticker
+     * @param string[] $keywords Optional. A JSON-serialized list of 0-20 search keywords for the sticker with total
+     *                           length of up to 64 characters
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setStickerKeywords($sticker, array $keywords = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['sticker'], ['keywords'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to change the mask position of a mask sticker. The sticker must belong to a sticker set that was
+     * created by the bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setstickermaskposition
+     *
+     * @param string       $sticker       File identifier of the sticker
+     * @param MaskPosition $mask_position Optional. A JSON-serialized object with the position where the mask should be
+     *                                    placed on faces. Omit the parameter to remove the mask position.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setStickerMaskPosition($sticker, $mask_position = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['sticker'], ['mask_position'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to set the title of a created sticker set. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setstickersettitle
+     *
+     * @param string $name  Sticker set name
+     * @param string $title Sticker set title, 1-64 characters
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setStickerSetTitle($name, $title)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['name', 'title'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to set the thumbnail of a regular or mask sticker set. The format of the thumbnail file must
+     * match the format of the stickers in the set. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setstickersetthumbnail
+     *
+     * @param string           $name      Sticker set name
+     * @param integer          $user_id   User identifier of the sticker set owner
+     * @param InputFile|string $thumbnail Optional. A .WEBP or .PNG image with the thumbnail, must be up to 128
+     *                                    kilobytes in size and have a width and height of exactly 100px, or a .TGS
+     *                                    animation with a thumbnail up to 32 kilobytes in size (see
+     *                                    https://core.telegram.org/stickers#animated-sticker-requirements for animated
+     *                                    sticker technical requirements), or a WEBM video with the thumbnail up to 32
+     *                                    kilobytes in size; see
+     *                                    https://core.telegram.org/stickers#video-sticker-requirements for video
+     *                                    sticker technical requirements. Pass a file_id as a String to send a file
+     *                                    that already exists on the Telegram servers, pass an HTTP URL as a String for
+     *                                    Telegram to get a file from the Internet, or upload a new one using
+     *                                    multipart/form-data. More information on Sending Files ». Animated and video sticker set thumbnails can't be uploaded via HTTP URL. If omitted, then the thumbnail is dropped and the first sticker is used as the thumbnail.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setStickerSetThumbnail($name, $user_id, $thumbnail)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['name', 'user_id'], ['thumbnail'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to set the thumbnail of a custom emoji sticker set. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setcustomemojistickersetthumbnail
+     *
+     * @param string $name            Sticker set name
+     * @param string $custom_emoji_id Optional. Custom emoji identifier of a sticker from the sticker set; pass an
+     *                                empty string to drop the thumbnail and use the first sticker as the thumbnail.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setCustomEmojiStickerSetThumbnail($name, $custom_emoji_id = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['name'], ['custom_emoji_id'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to delete a sticker set that was created by the bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#deletestickerset
+     *
+     * @param string $name Sticker set name
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function deleteStickerSet($name)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['name'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }

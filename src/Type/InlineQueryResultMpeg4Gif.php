@@ -85,7 +85,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
      *
      * @var string
      */
-    protected $thumb_url;
+    protected $thumbnail_url;
 
     /**
      * Optional. MIME type of the thumbnail, must be one of “image/jpeg”, “image/gif”, or “video/mp4”. Defaults to
@@ -93,7 +93,7 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
      *
      * @var string
      */
-    protected $thumb_mime_type;
+    protected $thumbnail_mime_type;
 
     /**
      * Optional. Title for the result
@@ -264,19 +264,19 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     /**
      * @return string
      */
-    public function getThumbUrl()
+    public function getThumbnailUrl()
     {
-        return $this->thumb_url;
+        return $this->thumbnail_url;
     }
 
     /**
-     * @param string $thumb_url
+     * @param string $thumbnail_url
      *
      * @return $this
      */
-    public function setThumbUrl($thumb_url)
+    public function setThumbnailUrl($thumbnail_url)
     {
-        $this->thumb_url = $thumb_url;
+        $this->thumbnail_url = $thumbnail_url;
 
         return $this;
     }
@@ -284,19 +284,19 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
     /**
      * @return string
      */
-    public function getThumbMimeType()
+    public function getThumbnailMimeType()
     {
-        return $this->thumb_mime_type;
+        return $this->thumbnail_mime_type;
     }
 
     /**
-     * @param string $thumb_mime_type
+     * @param string $thumbnail_mime_type
      *
      * @return $this
      */
-    public function setThumbMimeType($thumb_mime_type)
+    public function setThumbnailMimeType($thumbnail_mime_type)
     {
-        $this->thumb_mime_type = $thumb_mime_type;
+        $this->thumbnail_mime_type = $thumbnail_mime_type;
 
         return $this;
     }
@@ -432,12 +432,12 @@ class InlineQueryResultMpeg4Gif extends InlineQueryResult
         $this->checkVarAndSet('type');
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('mpeg4_url');
-        $this->checkVarAndSet('thumb_url');
+        $this->checkVarAndSet('thumbnail_url');
 
         $this->checkVarAndSet('mpeg4_width', true);
         $this->checkVarAndSet('mpeg4_height', true);
         $this->checkVarAndSet('mpeg4_duration', true);
-        $this->checkVarAndSet('thumb_mime_type', true);
+        $this->checkVarAndSet('thumbnail_mime_type', true);
         $this->checkVarAndSet('title', true);
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);

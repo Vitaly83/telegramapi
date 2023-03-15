@@ -77,7 +77,7 @@ class InlineQueryResultVideo extends InlineQueryResult
      *
      * @var string
      */
-    protected $thumb_url;
+    protected $thumbnail_url;
 
     /**
      * Title for the result
@@ -240,19 +240,19 @@ class InlineQueryResultVideo extends InlineQueryResult
     /**
      * @return string
      */
-    public function getThumbUrl()
+    public function getThumbnailUrl()
     {
-        return $this->thumb_url;
+        return $this->thumbnail_url;
     }
 
     /**
-     * @param string $thumb_url
+     * @param string $thumbnail_url
      *
      * @return $this
      */
-    public function setThumbUrl($thumb_url)
+    public function setThumbnailUrl($thumbnail_url)
     {
-        $this->thumb_url = $thumb_url;
+        $this->thumbnail_url = $thumbnail_url;
 
         return $this;
     }
@@ -469,7 +469,7 @@ class InlineQueryResultVideo extends InlineQueryResult
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('video_url');
         $this->checkVarAndSet('mime_type');
-        $this->checkVarAndSet('thumb_url');
+        $this->checkVarAndSet('thumbnail_url');
         $this->checkVarAndSet('title');
 
         $this->checkVarAndSet('caption', true);

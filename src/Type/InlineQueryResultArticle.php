@@ -99,21 +99,21 @@ class InlineQueryResultArticle extends InlineQueryResult
      *
      * @var string
      */
-    protected $thumb_url;
+    protected $thumbnail_url;
 
     /**
      * Optional. Thumbnail width
      *
      * @var integer
      */
-    protected $thumb_width;
+    protected $thumbnail_width;
 
     /**
      * Optional. Thumbnail height
      *
      * @var integer
      */
-    protected $thumb_height;
+    protected $thumbnail_height;
 
     /**
      * @return string
@@ -278,19 +278,19 @@ class InlineQueryResultArticle extends InlineQueryResult
     /**
      * @return string
      */
-    public function getThumbUrl()
+    public function getThumbnailUrl()
     {
-        return $this->thumb_url;
+        return $this->thumbnail_url;
     }
 
     /**
-     * @param string $thumb_url
+     * @param string $thumbnail_url
      *
      * @return $this
      */
-    public function setThumbUrl($thumb_url)
+    public function setThumbnailUrl($thumbnail_url)
     {
-        $this->thumb_url = $thumb_url;
+        $this->thumbnail_url = $thumbnail_url;
 
         return $this;
     }
@@ -298,19 +298,19 @@ class InlineQueryResultArticle extends InlineQueryResult
     /**
      * @return integer
      */
-    public function getThumbWidth()
+    public function getThumbnailWidth()
     {
-        return $this->thumb_width;
+        return $this->thumbnail_width;
     }
 
     /**
-     * @param integer $thumb_width
+     * @param integer $thumbnail_width
      *
      * @return $this
      */
-    public function setThumbWidth($thumb_width)
+    public function setThumbnailWidth($thumbnail_width)
     {
-        $this->thumb_width = $thumb_width;
+        $this->thumbnail_width = $thumbnail_width;
 
         return $this;
     }
@@ -318,19 +318,19 @@ class InlineQueryResultArticle extends InlineQueryResult
     /**
      * @return integer
      */
-    public function getThumbHeight()
+    public function getThumbnailHeight()
     {
-        return $this->thumb_height;
+        return $this->thumbnail_height;
     }
 
     /**
-     * @param integer $thumb_height
+     * @param integer $thumbnail_height
      *
      * @return $this
      */
-    public function setThumbHeight($thumb_height)
+    public function setThumbnailHeight($thumbnail_height)
     {
-        $this->thumb_height = $thumb_height;
+        $this->thumbnail_height = $thumbnail_height;
 
         return $this;
     }
@@ -352,8 +352,8 @@ class InlineQueryResultArticle extends InlineQueryResult
         $this->checkVarAndSet('url', true);
         $this->checkVarAndSet('hide_url', true);
         $this->checkVarAndSet('description', true);
-        $this->checkVarAndSet('thumb_url', true);
-        $this->checkVarAndSet('thumb_width', true);
-        $this->checkVarAndSet('thumb_height', true);
+        $this->checkVarAndSet('thumbnail_url', true);
+        $this->checkVarAndSet('thumbnail_width', true);
+        $this->checkVarAndSet('thumbnail_height', true);
     }
 }

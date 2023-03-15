@@ -100,7 +100,7 @@ class Audio extends Generic
      *
      * @var PhotoSize
      */
-    protected $thumb;
+    protected $thumbnail;
 
     /**
      * @return string
@@ -265,19 +265,19 @@ class Audio extends Generic
     /**
      * @return PhotoSize
      */
-    public function getThumb()
+    public function getThumbnail()
     {
-        return $this->thumb;
+        return $this->thumbnail;
     }
 
     /**
-     * @param PhotoSize $thumb
+     * @param PhotoSize $thumbnail
      *
      * @return $this
      */
-    public function setThumb($thumb)
+    public function setThumbnail($thumbnail)
     {
-        $this->thumb = $thumb;
+        $this->thumbnail = $thumbnail;
 
         return $this;
     }
@@ -299,6 +299,6 @@ class Audio extends Generic
         $this->checkVarAndSet('file_name', true);
         $this->checkVarAndSet('mime_type', true);
         $this->checkVarAndSet('file_size', true);
-        $this->checkVarAndSet('thumb', true, PhotoSize::class);
+        $this->checkVarAndSet('thumbnail', true, PhotoSize::class);
     }
 }

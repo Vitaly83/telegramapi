@@ -35,5 +35,5 @@ namespace Telegram\Type;
  */
 class InputFile
 {
-
+    // TODO: add code
 }

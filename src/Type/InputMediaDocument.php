@@ -65,7 +65,7 @@ class InputMediaDocument extends InputMedia
      *
      * @var InputFile|string
      */
-    protected $thumb;
+    protected $thumbnail;
 
     /**
      * Optional. Caption of the document to be sent, 0-1024 characters
@@ -144,19 +144,19 @@ class InputMediaDocument extends InputMedia
     /**
      * @return string|InputFile
      */
-    public function getThumb()
+    public function getThumbnail()
     {
-        return $this->thumb;
+        return $this->thumbnail;
     }
 
     /**
-     * @param string|InputFile $thumb
+     * @param string|InputFile $thumbnail
      *
      * @return $this
      */
-    public function setThumb($thumb)
+    public function setThumbnail($thumbnail)
     {
-        $this->thumb = $thumb;
+        $this->thumbnail = $thumbnail;
 
         return $this;
     }
@@ -252,7 +252,7 @@ class InputMediaDocument extends InputMedia
         $this->checkVarAndSet('type');
         $this->checkVarAndSet('media');
 
-        $this->checkVar('thumb', true, function ($var) {
+        $this->checkVar('thumbnail', true, function ($var) {
             try {
                 $this->$var = new InputFile($this->_data->$var);
             } catch (Exception $e) {

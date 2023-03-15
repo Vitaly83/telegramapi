@@ -63,7 +63,7 @@ class InlineQueryResultPhoto extends InlineQueryResult
      *
      * @var string
      */
-    protected $thumb_url;
+    protected $thumbnail_url;
 
     /**
      * Optional. Width of the photo
@@ -198,19 +198,19 @@ class InlineQueryResultPhoto extends InlineQueryResult
     /**
      * @return string
      */
-    public function getThumbUrl()
+    public function getThumbnailUrl()
     {
-        return $this->thumb_url;
+        return $this->thumbnail_url;
     }
 
     /**
-     * @param string $thumb_url
+     * @param string $thumbnail_url
      *
      * @return $this
      */
-    public function setThumbUrl($thumb_url)
+    public function setThumbnailUrl($thumbnail_url)
     {
-        $this->thumb_url = $thumb_url;
+        $this->thumbnail_url = $thumbnail_url;
 
         return $this;
     }
@@ -406,7 +406,7 @@ class InlineQueryResultPhoto extends InlineQueryResult
         $this->checkVarAndSet('type');
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('photo_url');
-        $this->checkVarAndSet('thumb_url');
+        $this->checkVarAndSet('thumbnail_url');
 
         $this->checkVarAndSet('photo_width', true);
         $this->checkVarAndSet('photo_height', true);

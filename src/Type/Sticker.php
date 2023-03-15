@@ -52,7 +52,8 @@ class Sticker extends Generic
     protected $file_unique_id;
 
     /**
-     * Type of the sticker, currently one of “regular”, “mask”, “custom_emoji”. The type of the sticker is independent from its format, which is determined by the fields is_animated and is_video.
+     * Type of the sticker, currently one of “regular”, “mask”, “custom_emoji”. The type of the sticker is independent
+     * from its format, which is determined by the fields is_animated and is_video.
      *
      * @var string
      */
@@ -95,7 +96,7 @@ class Sticker extends Generic
      *
      * @var PhotoSize
      */
-    protected $thumb;
+    protected $thumbnail;
 
     /**
      * Optional. Emoji associated with the sticker
@@ -131,6 +132,14 @@ class Sticker extends Generic
      * @var string
      */
     protected $custom_emoji_id;
+
+    /**
+     * Optional. True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium
+     * badge in emoji status, white color on chat photos, or another appropriate color in other places
+     *
+     * @var boolean
+     */
+    protected $needs_repainting;
 
     /**
      * Optional. File size
@@ -282,19 +291,19 @@ class Sticker extends Generic
     /**
      * @return PhotoSize
      */
-    public function getThumb()
+    public function getThumbnail()
     {
-        return $this->thumb;
+        return $this->thumbnail;
     }
 
     /**
-     * @param PhotoSize $thumb
+     * @param PhotoSize $thumbnail
      *
      * @return $this
      */
-    public function setThumb($thumb)
+    public function setThumbnail($thumbnail)
     {
-        $this->thumb = $thumb;
+        $this->thumbnail = $thumbnail;
 
         return $this;
     }
@@ -400,6 +409,26 @@ class Sticker extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isNeedsRepainting()
+    {
+        return $this->needs_repainting;
+    }
+
+    /**
+     * @param bool $needs_repainting
+     *
+     * @return $this
+     */
+    public function setNeedsRepainting($needs_repainting)
+    {
+        $this->needs_repainting = $needs_repainting;
+
+        return $this;
+    }
+
+    /**
      * @return integer
      */
     public function getFileSize()
@@ -435,12 +464,13 @@ class Sticker extends Generic
         $this->checkVarAndSet('is_animated');
         $this->checkVarAndSet('is_video');
 
-        $this->checkVarAndSet('thumb', true, PhotoSize::class);
+        $this->checkVarAndSet('thumbnail', true, PhotoSize::class);
         $this->checkVarAndSet('emoji', true);
         $this->checkVarAndSet('set_name', true);
         $this->checkVarAndSet('premium_animation', true, File::class);
         $this->checkVarAndSet('mask_position', true, MaskPosition::class);
         $this->checkVarAndSet('custom_emoji_id', true);
+        $this->checkVarAndSet('needs_repainting', true);
         $this->checkVarAndSet('file_size', true);
     }
 }

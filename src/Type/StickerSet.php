@@ -36,19 +36,8 @@ use Telegram\Exception;
  */
 class StickerSet extends Generic
 {
-    /**
-     *
-     */
     const STICKER_TYPE_REGULAR = 'regular';
-
-    /**
-     *
-     */
     const STICKER_TYPE_MASK = 'mask';
-
-    /**
-     *
-     */
     const STICKER_TYPE_CUSTOM_EMOJI = 'custom_emoji';
 
     /**
@@ -102,7 +91,7 @@ class StickerSet extends Generic
      *
      * @var PhotoSize
      */
-    protected $thumb;
+    protected $thumbnail;
 
     /**
      * @return string
@@ -227,19 +216,19 @@ class StickerSet extends Generic
     /**
      * @return PhotoSize
      */
-    public function getThumb()
+    public function getThumbnail()
     {
-        return $this->thumb;
+        return $this->thumbnail;
     }
 
     /**
-     * @param PhotoSize $thumb
+     * @param PhotoSize $thumbnail
      *
      * @return $this
      */
-    public function setThumb($thumb)
+    public function setThumbnail($thumbnail)
     {
-        $this->thumb = $thumb;
+        $this->thumbnail = $thumbnail;
 
         return $this;
     }
@@ -259,6 +248,6 @@ class StickerSet extends Generic
         $this->checkVarAndSet('is_video');
         $this->checkVarArrayAndSet('stickers', false, Sticker::class);
 
-        $this->checkVarAndSet('thumb', true, PhotoSize::class);
+        $this->checkVarAndSet('thumbnail', true, PhotoSize::class);
     }
 }
