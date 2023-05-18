@@ -100,6 +100,13 @@ class InlineKeyboardButton extends Generic
     protected $switch_inline_query_current_chat;
 
     /**
+     * Optional. If set, pressing the button will prompt the user to select one of their chats of the specified type, open that chat and insert the bot's username and the specified inline query in the input field
+     *
+     * @var SwitchInlineQueryChosenChat
+     */
+    protected $switch_inline_query_chosen_chat;
+
+    /**
      * Optional. Description of the game that will be launched when the user presses the button.
      *
      * NOTE: This type of button must always be the first button in the first row.
@@ -258,6 +265,26 @@ class InlineKeyboardButton extends Generic
     }
 
     /**
+     * @return SwitchInlineQueryChosenChat
+     */
+    public function getSwitchInlineQueryChosenChat()
+    {
+        return $this->switch_inline_query_chosen_chat;
+    }
+
+    /**
+     * @param SwitchInlineQueryChosenChat $switch_inline_query_chosen_chat
+     *
+     * @return $this
+     */
+    public function setSwitchInlineQueryChosenChat($switch_inline_query_chosen_chat)
+    {
+        $this->switch_inline_query_chosen_chat = $switch_inline_query_chosen_chat;
+
+        return $this;
+    }
+
+    /**
      * @return CallbackGame
      */
     public function getCallbackGame()
@@ -313,6 +340,7 @@ class InlineKeyboardButton extends Generic
         $this->checkVarAndSet('web_app', true, WebAppInfo::class);
         $this->checkVarAndSet('switch_inline_query', true);
         $this->checkVarAndSet('switch_inline_query_current_chat', true);
+        $this->checkVarAndSet('switch_inline_query_chosen_chat', true, SwitchInlineQueryChosenChat::class);
         $this->checkVarAndSet('callback_game', true, CallbackGame::class);
         $this->checkVarAndSet('pay', true);
 
@@ -323,6 +351,7 @@ class InlineKeyboardButton extends Generic
             'login_url',
             'switch_inline_query',
             'switch_inline_query_current_chat',
+            'switch_inline_query_chosen_chat',
             'callback_game',
             'pay',
         ));

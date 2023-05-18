@@ -79,6 +79,13 @@ class ChatMemberUpdated extends Generic
     protected $invite_link;
 
     /**
+     * Optional. True, if the user joined the chat via a chat folder invite link
+     *
+     * @var boolean
+     */
+    protected $via_chat_folder_invite_link;
+
+    /**
      * @return Chat
      */
     public function getChat()
@@ -199,6 +206,26 @@ class ChatMemberUpdated extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isViaChatFolderInviteLink()
+    {
+        return $this->via_chat_folder_invite_link;
+    }
+
+    /**
+     * @param boolean $via_chat_folder_invite_link
+     *
+     * @return $this
+     */
+    public function setViaChatFolderInviteLink($via_chat_folder_invite_link)
+    {
+        $this->via_chat_folder_invite_link = $via_chat_folder_invite_link;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -213,5 +240,6 @@ class ChatMemberUpdated extends Generic
         $this->checkVarAndSet('new_chat_member', false, ChatMember::class);
 
         $this->checkVarAndSet('invite_link', true, ChatInviteLink::class);
+        $this->checkVarAndSet('via_chat_folder_invite_link', true);
     }
 }

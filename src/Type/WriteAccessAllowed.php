@@ -28,8 +28,8 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * This object represents a service message about a user allowing a bot added to the attachment menu to write messages.
- * Currently holds no information.
+ * This object represents a service message about a user allowing a bot to write messages after adding the bot to the
+ * attachment menu or launching a Web App from a link.
  *
  * @see     https://core.telegram.org/bots/api#writeaccessallowed
  *
@@ -37,6 +37,32 @@ use Telegram\Exception;
  */
 class WriteAccessAllowed extends Generic
 {
+    /**
+     * Optional. Name of the Web App which was launched from a link
+     *
+     * @var string
+     */
+    protected $web_app_name;
+
+    /**
+     * @return string
+     */
+    public function getWebAppName()
+    {
+        return $this->web_app_name;
+    }
+
+    /**
+     * @param string $web_app_name
+     *
+     * @return $this
+     */
+    public function setWebAppName($web_app_name)
+    {
+        $this->web_app_name = $web_app_name;
+
+        return $this;
+    }
 
     /**
      * Run checks
@@ -46,6 +72,6 @@ class WriteAccessAllowed extends Generic
      */
     protected function _check()
     {
-        // TODO: Implement _check() method.
+        $this->checkVarAndSet('web_app_name', true);
     }
 }

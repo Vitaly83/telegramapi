@@ -409,7 +409,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isNeedsRepainting()
     {

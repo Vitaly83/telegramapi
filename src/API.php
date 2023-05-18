@@ -30,6 +30,7 @@ use stdClass;
 use Telegram\Type\BotCommand;
 use Telegram\Type\BotCommandScope;
 use Telegram\Type\BotDescription;
+use Telegram\Type\BotName;
 use Telegram\Type\BotShortDescription;
 use Telegram\Type\Chat;
 use Telegram\Type\ChatAdministratorRights;
@@ -2995,6 +2996,51 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method([], ['scope', 'language_code'], [BotCommand::class], true),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to change the bot's name. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setmyname
+     *
+     * @param string $name          Optional. New bot name; 0-64 characters. Pass an empty string to remove the
+     *                              dedicated name for the given language.
+     * @param string $language_code Optional. A two-letter ISO 639-1 language code. If empty, the name will be shown to
+     *                              all users for whose language there is no dedicated name.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setMyName(
+        $name = self::DEFAULT_OPTIONAL_VALUE,
+        $language_code = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['name', 'language_code'], [Method::TYPE_BOOLEAN], true),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to get the current bot name for the given user language. Returns BotName on success.
+     *
+     * @see https://core.telegram.org/bots/api#getmyname
+     * @see https://core.telegram.org/bots/api#botname
+     *
+     * @param string $language_code Optional. A two-letter ISO 639-1 language code or an empty string
+     *
+     * @return BotName
+     * @throws Exception
+     */
+    public function getMyName(
+        $language_code = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['language_code'], [BotName::class], true),
             func_get_args()
         );
     }
