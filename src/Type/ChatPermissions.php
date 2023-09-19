@@ -423,7 +423,7 @@ class ChatPermissions extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('can_send_messages', true);
         $this->checkVarAndSet('can_send_audios');

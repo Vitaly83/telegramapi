@@ -262,7 +262,7 @@ class InputVenueMessageContent extends InputMessageContent
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('latitude');
         $this->checkVarAndSet('longitude');

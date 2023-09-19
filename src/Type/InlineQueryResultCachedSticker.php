@@ -186,7 +186,7 @@ class InlineQueryResultCachedSticker extends InlineQueryResult
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('type');
         $this->checkVarAndSet('id');

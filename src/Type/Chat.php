@@ -100,7 +100,8 @@ class Chat extends Generic
     protected $photo;
 
     /**
-     * Optional. If non-empty, the list of all active chat usernames; for private chats, supergroups and channels. Returned only in getChat.
+     * Optional. If non-empty, the list of all active chat usernames; for private chats, supergroups and channels.
+     * Returned only in getChat.
      *
      * @var array
      */
@@ -112,6 +113,14 @@ class Chat extends Generic
      * @var string
      */
     protected $emoji_status_custom_emoji_id;
+
+    /**
+     * Optional. Expiration date of the emoji status of the other party in a private chat in Unix time, if any.
+     * Returned only in getChat.
+     *
+     * @var integer
+     */
+    protected $emoji_status_expiration_date;
 
     /**
      * Optional. Bio of the other party in a private chat. Returned only in getChat.
@@ -129,7 +138,8 @@ class Chat extends Generic
     protected $has_private_forwards;
 
     /**
-     * Optional. True, if the privacy settings of the other party restrict sending voice and video note messages in the private chat. Returned only in getChat.
+     * Optional. True, if the privacy settings of the other party restrict sending voice and video note messages in the
+     * private chat. Returned only in getChat.
      *
      * @see https://core.telegram.org/bots/api#getchat
      *
@@ -145,7 +155,8 @@ class Chat extends Generic
     protected $join_to_send_messages;
 
     /**
-     * Optional. True, if all users directly joining the supergroup need to be approved by supergroup administrators. Returned only in getChat.
+     * Optional. True, if all users directly joining the supergroup need to be approved by supergroup administrators.
+     * Returned only in getChat.
      *
      * @var boolean
      */
@@ -447,6 +458,26 @@ class Chat extends Generic
     public function setEmojiStatusCustomEmojiId($emoji_status_custom_emoji_id)
     {
         $this->emoji_status_custom_emoji_id = $emoji_status_custom_emoji_id;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getEmojiStatusExpirationDate()
+    {
+        return $this->emoji_status_expiration_date;
+    }
+
+    /**
+     * @param int $emoji_status_expiration_date
+     *
+     * @return $this
+     */
+    public function setEmojiStatusExpirationDate($emoji_status_expiration_date)
+    {
+        $this->emoji_status_expiration_date = $emoji_status_expiration_date;
 
         return $this;
     }
@@ -817,7 +848,7 @@ class Chat extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('type');
@@ -830,6 +861,7 @@ class Chat extends Generic
         $this->checkVarAndSet('photo', true, ChatPhoto::class);
         $this->checkVarArrayAndSet('active_usernames', true);
         $this->checkVarAndSet('emoji_status_custom_emoji_id', true);
+        $this->checkVarAndSet('emoji_status_expiration_date', true);
         $this->checkVarAndSet('bio', true);
         $this->checkVarAndSet('has_private_forwards', true);
         $this->checkVarAndSet('has_restricted_voice_and_video_messages', true);

@@ -44,7 +44,14 @@ class PollAnswer extends Generic
     protected $poll_id;
 
     /**
-     * The user, who changed the answer to the poll
+     * Optional. The chat that changed the answer to the poll, if the voter is anonymous
+     *
+     * @var Chat
+     */
+    protected $voter_chat;
+
+    /**
+     * Optional. The user that changed the answer to the poll, if the voter isn't anonymous
      *
      * @var User
      */
@@ -73,6 +80,26 @@ class PollAnswer extends Generic
     public function setPollId($poll_id)
     {
         $this->poll_id = $poll_id;
+
+        return $this;
+    }
+
+    /**
+     * @return Chat
+     */
+    public function getVoterChat()
+    {
+        return $this->voter_chat;
+    }
+
+    /**
+     * @param Chat $voter_chat
+     *
+     * @return $this
+     */
+    public function setVoterChat($voter_chat)
+    {
+        $this->voter_chat = $voter_chat;
 
         return $this;
     }
@@ -126,7 +153,9 @@ class PollAnswer extends Generic
     protected function _check()
     {
         $this->checkVarAndSet('poll_id');
-        $this->checkVarAndSet('user');
         $this->checkVarArrayAndSet('option_ids');
+
+        $this->checkVarAndSet('voter_chat', true, Chat::class);
+        $this->checkVarAndSet('user', true, User::class);
     }
 }

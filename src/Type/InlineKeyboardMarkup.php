@@ -73,7 +73,7 @@ class InlineKeyboardMarkup extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVar('inline_keyboard', false, function ($var) {
             $this->$var = array_map(function ($arr) {

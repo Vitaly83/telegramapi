@@ -287,7 +287,7 @@ class WebhookInfo extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('url');
         $this->checkVarAndSet('has_custom_certificate');

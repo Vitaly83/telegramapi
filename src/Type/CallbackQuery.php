@@ -243,7 +243,7 @@ class CallbackQuery extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('from', false, User::class);

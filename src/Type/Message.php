@@ -25,6 +25,8 @@
 
 namespace Telegram\Type;
 
+use Telegram\Exception;
+
 /**
  * This object represents a message.
  *
@@ -228,6 +230,13 @@ class Message extends Generic
      * @var Sticker
      */
     protected $sticker;
+
+    /**
+     * Optional. Message is a forwarded story
+     *
+     * @var Story
+     */
+    protected $story;
 
     /**
      * Optional. Message is a video, information about the video
@@ -1097,6 +1106,26 @@ class Message extends Generic
     public function setSticker($sticker)
     {
         $this->sticker = $sticker;
+
+        return $this;
+    }
+
+    /**
+     * @return Story
+     */
+    public function getStory()
+    {
+        return $this->story;
+    }
+
+    /**
+     * @param Story $story
+     *
+     * @return $this
+     */
+    public function setStory($story)
+    {
+        $this->story = $story;
 
         return $this;
     }
@@ -1985,9 +2014,9 @@ class Message extends Generic
      * Run checks
      *
      * @return void
-     * @throws \Telegram\Exception
+     * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('message_id');
         $this->checkVarAndSet('date');
@@ -2017,6 +2046,7 @@ class Message extends Generic
         $this->checkVarAndSet('document', true, Document::class);
         $this->checkVarArrayAndSet('photo', true, PhotoSize::class);
         $this->checkVarAndSet('sticker', true, Sticker::class);
+        $this->checkVarAndSet('story', true, Story::class);
         $this->checkVarAndSet('video', true, Video::class);
         $this->checkVarAndSet('video_note', true, VideoNote::class);
         $this->checkVarAndSet('voice', true, Voice::class);

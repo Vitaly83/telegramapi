@@ -96,7 +96,7 @@ class UserProfilePhotos extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('total_count');
         $this->checkVar('photos', false, function ($var) {

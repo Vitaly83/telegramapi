@@ -398,7 +398,7 @@ class Poll extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('question');

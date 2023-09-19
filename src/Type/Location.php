@@ -206,7 +206,7 @@ class Location extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('longitude');
         $this->checkVarAndSet('latitude');

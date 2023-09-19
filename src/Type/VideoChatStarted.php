@@ -39,9 +39,10 @@ class VideoChatStarted extends Generic
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
     protected function _check()
     {
-
+        // TODO: Implement _check() method.
     }
 }

@@ -154,7 +154,7 @@ class ChatPhoto extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('small_file_id');
         $this->checkVarAndSet('small_file_unique_id');

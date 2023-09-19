@@ -181,7 +181,7 @@ class ChosenInlineResult extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('result_id');
         $this->checkVarAndSet('from', false, User::class);

@@ -39,8 +39,9 @@ class CallbackGame extends Generic
      * Run checks
      *
      * @return void
+     * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         // TODO: Implement _check() method.
     }

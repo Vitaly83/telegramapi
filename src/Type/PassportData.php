@@ -96,7 +96,7 @@ class PassportData extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarArrayAndSet('data', false, EncryptedPassportElement::class);
         $this->checkVarAndSet('credentials', false, EncryptedCredentials::class);

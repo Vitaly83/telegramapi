@@ -100,7 +100,7 @@ class ResponseParameters extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('migrate_to_chat_id', true);
         $this->checkVarAndSet('retry_after', true);

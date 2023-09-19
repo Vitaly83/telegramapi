@@ -206,7 +206,7 @@ class VideoNote extends Generic
      * @return void
      * @throws Exception
      */
-    public function _check()
+    protected function _check()
     {
         $this->checkVarAndSet('file_id');
         $this->checkVarAndSet('file_unique_id');
