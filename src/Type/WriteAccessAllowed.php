@@ -28,21 +28,58 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * This object represents a service message about a user allowing a bot to write messages after adding the bot to the
- * attachment menu or launching a Web App from a link.
+ * This object represents a service message about a user allowing a bot to write messages after adding it to the
+ * attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method
+ * requestWriteAccess.
  *
  * @see     https://core.telegram.org/bots/api#writeaccessallowed
+ * @see     https://core.telegram.org/bots/webapps#initializing-mini-apps
  *
  * @package Telegram\Type
  */
 class WriteAccessAllowed extends Generic
 {
     /**
+     * Optional. True, if the access was granted after the user accepted an explicit request from a Web App sent by the
+     * method requestWriteAccess
+     *
+     * @var boolean
+     */
+    protected $from_request;
+
+    /**
      * Optional. Name of the Web App which was launched from a link
      *
      * @var string
      */
     protected $web_app_name;
+
+    /**
+     * Optional. True, if the access was granted when the bot was added to the attachment or side menu
+     *
+     * @var boolean
+     */
+    protected $from_attachment_menu;
+
+    /**
+     * @return bool
+     */
+    public function isFromRequest()
+    {
+        return $this->from_request;
+    }
+
+    /**
+     * @param bool $from_request
+     *
+     * @return $this
+     */
+    public function setFromRequest($from_request)
+    {
+        $this->from_request = $from_request;
+
+        return $this;
+    }
 
     /**
      * @return string
@@ -65,6 +102,26 @@ class WriteAccessAllowed extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isFromAttachmentMenu()
+    {
+        return $this->from_attachment_menu;
+    }
+
+    /**
+     * @param bool $from_attachment_menu
+     *
+     * @return $this
+     */
+    public function setFromAttachmentMenu($from_attachment_menu)
+    {
+        $this->from_attachment_menu = $from_attachment_menu;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -72,6 +129,8 @@ class WriteAccessAllowed extends Generic
      */
     protected function _check()
     {
+        $this->checkVarAndSet('from_request', true);
         $this->checkVarAndSet('web_app_name', true);
+        $this->checkVarAndSet('from_attachment_menu', true);
     }
 }

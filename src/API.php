@@ -1891,6 +1891,12 @@ class API
      *                                               other users and can pin messages, channels only
      * @param boolean        $can_delete_messages    Optional. Pass True, if the administrator can delete messages of
      *                                               other users
+     * @param boolean        $can_post_stories       Optional    Pass True if the administrator can post stories in the
+     *                                               channel; channels only
+     * @param boolean        $can_edit_stories       Optional    Pass True if the administrator can edit stories posted
+     *                                               by other users; channels only
+     * @param boolean        $can_delete_stories     Optional    Pass True if the administrator can delete stories
+     *                                               posted by other users; channels only
      * @param boolean        $can_manage_video_chats Optional. Pass True, if the administrator can manage video chats
      * @param boolean        $can_restrict_members   Optional. Pass True, if the administrator can restrict, ban or
      *                                               unban chat members
@@ -1918,6 +1924,9 @@ class API
         $can_post_messages = self::DEFAULT_OPTIONAL_VALUE,
         $can_edit_messages = self::DEFAULT_OPTIONAL_VALUE,
         $can_delete_messages = self::DEFAULT_OPTIONAL_VALUE,
+        $can_post_stories = self::DEFAULT_OPTIONAL_VALUE,
+        $can_edit_stories = self::DEFAULT_OPTIONAL_VALUE,
+        $can_delete_stories = self::DEFAULT_OPTIONAL_VALUE,
         $can_manage_video_chats = self::DEFAULT_OPTIONAL_VALUE,
         $can_restrict_members = self::DEFAULT_OPTIONAL_VALUE,
         $can_promote_members = self::DEFAULT_OPTIONAL_VALUE,
@@ -1936,7 +1945,9 @@ class API
                     'can_post_messages',
                     'can_edit_messages',
                     'can_delete_messages',
-                    'can_manage_video_chats',
+                    'can_post_stories',
+                    'can_edit_stories',
+                    'can_delete_stories',
                     'can_restrict_members',
                     'can_promote_members',
                     'can_change_info',

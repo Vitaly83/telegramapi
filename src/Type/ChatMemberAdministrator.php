@@ -139,6 +139,27 @@ class ChatMemberAdministrator extends ChatMember
     protected $can_pin_messages;
 
     /**
+     * Optional. True, if the administrator can post stories in the channel; channels only
+     *
+     * @var boolean
+     */
+    protected $can_post_stories;
+
+    /**
+     * Optional. True, if the administrator can edit stories posted by other users; channels only
+     *
+     * @var boolean
+     */
+    protected $can_edit_stories;
+
+    /**
+     * Optional. True, if the administrator can delete stories posted by other users; channels only
+     *
+     * @var boolean
+     */
+    protected $can_delete_stories;
+
+    /**
      * Optional. True, if the user is allowed to create, rename, close, and reopen forum topics; supergroups only
      *
      * @var boolean
@@ -421,6 +442,66 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
+     * @return bool
+     */
+    public function isCanPostStories()
+    {
+        return $this->can_post_stories;
+    }
+
+    /**
+     * @param bool $can_post_stories
+     *
+     * @return $this
+     */
+    public function setCanPostStories($can_post_stories)
+    {
+        $this->can_post_stories = $can_post_stories;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanEditStories()
+    {
+        return $this->can_edit_stories;
+    }
+
+    /**
+     * @param bool $can_edit_stories
+     *
+     * @return $this
+     */
+    public function setCanEditStories($can_edit_stories)
+    {
+        $this->can_edit_stories = $can_edit_stories;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanDeleteStories()
+    {
+        return $this->can_delete_stories;
+    }
+
+    /**
+     * @param bool $can_delete_stories
+     *
+     * @return $this
+     */
+    public function setCanDeleteStories($can_delete_stories)
+    {
+        $this->can_delete_stories = $can_delete_stories;
+
+        return $this;
+    }
+
+    /**
      * @return boolean
      */
     public function isCanManageTopics()
@@ -483,6 +564,9 @@ class ChatMemberAdministrator extends ChatMember
         $this->checkVarAndSet('can_post_messages', true);
         $this->checkVarAndSet('can_edit_messages', true);
         $this->checkVarAndSet('can_pin_messages', true);
+        $this->checkVarAndSet('can_post_stories', true);
+        $this->checkVarAndSet('can_edit_stories', true);
+        $this->checkVarAndSet('can_delete_stories', true);
         $this->checkVarAndSet('can_manage_topics', true);
         $this->checkVarAndSet('custom_title', true);
     }
