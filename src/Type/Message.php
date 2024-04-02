@@ -69,6 +69,13 @@ class Message extends Generic
     protected $sender_chat;
 
     /**
+     * Optional. If the sender of the message boosted the chat, the number of boosts added by the user
+     *
+     * @var integer
+     */
+    protected $sender_boost_count;
+
+    /**
      * Date the message was sent in Unix time. It is always a positive number, representing a valid date.
      *
      * @var integer
@@ -125,6 +132,13 @@ class Message extends Generic
      * @var TextQuote
      */
     protected $quote;
+
+    /**
+     * Optional. For replies to a story, the original story
+     *
+     * @var Story
+     */
+    protected $reply_to_story;
 
     /**
      * Optional. Bot through which the message was sent
@@ -482,6 +496,13 @@ class Message extends Generic
     protected $proximity_alert_triggered;
 
     /**
+     * Optional. Service message: user boosted the chat
+     *
+     * @var ChatBoostAdded
+     */
+    protected $boost_added;
+
+    /**
      * Optional. Service message: forum topic created
      *
      * @var ForumTopicCreated
@@ -676,6 +697,26 @@ class Message extends Generic
     /**
      * @return integer
      */
+    public function getSenderBoostCount()
+    {
+        return $this->sender_boost_count;
+    }
+
+    /**
+     * @param integer $sender_boost_count
+     *
+     * @return $this
+     */
+    public function setSenderBoostCount($sender_boost_count)
+    {
+        $this->sender_boost_count = $sender_boost_count;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
     public function getDate()
     {
         return $this->date;
@@ -829,6 +870,26 @@ class Message extends Generic
     public function setQuote($quote)
     {
         $this->quote = $quote;
+
+        return $this;
+    }
+
+    /**
+     * @return Story
+     */
+    public function getReplyToStory()
+    {
+        return $this->reply_to_story;
+    }
+
+    /**
+     * @param Story $reply_to_story
+     *
+     * @return $this
+     */
+    public function setReplyToStory($reply_to_story)
+    {
+        $this->reply_to_story = $reply_to_story;
 
         return $this;
     }
@@ -1754,6 +1815,26 @@ class Message extends Generic
     }
 
     /**
+     * @return ChatBoostAdded
+     */
+    public function getBoostAdded()
+    {
+        return $this->boost_added;
+    }
+
+    /**
+     * @param ChatBoostAdded $boost_added
+     *
+     * @return $this
+     */
+    public function setBoostAdded($boost_added)
+    {
+        $this->boost_added = $boost_added;
+
+        return $this;
+    }
+
+    /**
      * @return ForumTopicCreated
      */
     public function getForumTopicCreated()
@@ -2088,12 +2169,14 @@ class Message extends Generic
         $this->checkVarAndSet('message_thread_id', true);
         $this->checkVarAndSet('from', true, User::class);
         $this->checkVarAndSet('sender_chat', true, Chat::class);
+        $this->checkVarAndSet('sender_boost_count', true);
         $this->checkVarAndSet('forward_origin', true, MessageOrigin::class);
         $this->checkVarAndSet('is_topic_message', true);
         $this->checkVarAndSet('is_automatic_forward', true);
         $this->checkVarAndSet('reply_to_message', true, Message::class);
         $this->checkVarAndSet('external_reply', true, ExternalReplyInfo::class);
         $this->checkVarAndSet('quote', true, TextQuote::class);
+        $this->checkVarAndSet('reply_to_story', true, Story::class);
         $this->checkVarAndSet('via_bot', true, User::class);
         $this->checkVarAndSet('edit_date', true);
         $this->checkVarAndSet('has_protected_content', true);
@@ -2140,6 +2223,7 @@ class Message extends Generic
         $this->checkVarAndSet('write_access_allowed', true, WriteAccessAllowed::class);
         $this->checkVarAndSet('passport_data', true, PassportData::class);
         $this->checkVarAndSet('proximity_alert_triggered', true, ProximityAlertTriggered::class);
+        $this->checkVarAndSet('boost_added', true, ChatBoostAdded::class);
         $this->checkVarAndSet('forum_topic_created', true, ForumTopicCreated::class);
         $this->checkVarAndSet('forum_topic_edited', true, ForumTopicEdited::class);
         $this->checkVarAndSet('forum_topic_closed', true, ForumTopicClosed::class);

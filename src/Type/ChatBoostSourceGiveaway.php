@@ -67,7 +67,7 @@ class ChatBoostSourceGiveaway extends ChatBoostSource
     protected $is_unclaimed = true;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getGiveawayMessageId()
     {
@@ -75,7 +75,7 @@ class ChatBoostSourceGiveaway extends ChatBoostSource
     }
 
     /**
-     * @param int $giveaway_message_id
+     * @param integer $giveaway_message_id
      *
      * @return $this
      */

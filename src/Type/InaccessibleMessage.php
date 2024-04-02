@@ -78,7 +78,7 @@ class InaccessibleMessage extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getMessageId()
     {
@@ -86,7 +86,7 @@ class InaccessibleMessage extends Generic
     }
 
     /**
-     * @param int $message_id
+     * @param integer $message_id
      *
      * @return $this
      */
@@ -98,7 +98,7 @@ class InaccessibleMessage extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getDate()
     {
@@ -106,7 +106,7 @@ class InaccessibleMessage extends Generic
     }
 
     /**
-     * @param int $date
+     * @param integer $date
      *
      * @return $this
      */

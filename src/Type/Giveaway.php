@@ -233,7 +233,7 @@ class Giveaway extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getPremiumSubscriptionMonthCount()
     {
@@ -241,7 +241,7 @@ class Giveaway extends Generic
     }
 
     /**
-     * @param int $premium_subscription_month_count
+     * @param integer $premium_subscription_month_count
      *
      * @return $this
      */

@@ -58,7 +58,7 @@ class GiveawayCompleted extends Generic
     protected $giveaway_message;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getWinnerCount()
     {
@@ -66,7 +66,7 @@ class GiveawayCompleted extends Generic
     }
 
     /**
-     * @param int $winner_count
+     * @param integer $winner_count
      *
      * @return $this
      */
@@ -78,7 +78,7 @@ class GiveawayCompleted extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getUnclaimedPrizeCount()
     {
@@ -86,7 +86,7 @@ class GiveawayCompleted extends Generic
     }
 
     /**
-     * @param int $unclaimed_prize_count
+     * @param integer $unclaimed_prize_count
      *
      * @return $this
      */

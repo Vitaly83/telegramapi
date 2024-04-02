@@ -241,6 +241,13 @@ class Chat extends Generic
     protected $slow_mode_delay;
 
     /**
+     * Optional. For supergroups, the minimum number of boosts that a non-administrator user needs to add in order to ignore slow mode and chat permissions. Returned only in getChat.
+     *
+     * @var integer
+     */
+    protected $unrestrict_boost_count;
+
+    /**
      * Optional. The time after which all messages sent to the chat will be automatically deleted; in seconds. Returned
      * only in getChat.
      *
@@ -292,6 +299,13 @@ class Chat extends Generic
      * @var boolean
      */
     protected $can_set_sticker_set;
+
+    /**
+     * Optional. For supergroups, the name of the group's custom emoji sticker set. Custom emoji from this set can be used by all users and bots in the group. Returned only in getChat.
+     *
+     * @var string
+     */
+    protected $custom_emoji_sticker_set_name;
 
     /**
      * Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice
@@ -833,6 +847,26 @@ class Chat extends Generic
     /**
      * @return integer
      */
+    public function getUnrestrictBoostCount()
+    {
+        return $this->unrestrict_boost_count;
+    }
+
+    /**
+     * @param integer $unrestrict_boost_count
+     *
+     * @return $this
+     */
+    public function setUnrestrictBoostCount($unrestrict_boost_count)
+    {
+        $this->unrestrict_boost_count = $unrestrict_boost_count;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
     public function getMessageAutoDeleteTime()
     {
         return $this->message_auto_delete_time;
@@ -971,6 +1005,26 @@ class Chat extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getCustomEmojiStickerSetName()
+    {
+        return $this->custom_emoji_sticker_set_name;
+    }
+
+    /**
+     * @param string $custom_emoji_sticker_set_name
+     *
+     * @return $this
+     */
+    public function setCustomEmojiStickerSetName($custom_emoji_sticker_set_name)
+    {
+        $this->custom_emoji_sticker_set_name = $custom_emoji_sticker_set_name;
+
+        return $this;
+    }
+
+    /**
      * @return integer
      */
     public function getLinkedChatId()
@@ -1046,6 +1100,7 @@ class Chat extends Generic
         $this->checkVarAndSet('pinned_message', true, Message::class);
         $this->checkVarAndSet('permissions', true, ChatPermissions::class);
         $this->checkVarAndSet('slow_mode_delay', true);
+        $this->checkVarAndSet('unrestrict_boost_count', true);
         $this->checkVarAndSet('message_auto_delete_time', true);
         $this->checkVarAndSet('has_aggressive_anti_spam_enabled', true);
         $this->checkVarAndSet('has_hidden_members', true);
@@ -1053,6 +1108,7 @@ class Chat extends Generic
         $this->checkVarAndSet('has_visible_history', true);
         $this->checkVarAndSet('sticker_set_name', true);
         $this->checkVarAndSet('can_set_sticker_set', true);
+        $this->checkVarAndSet('custom_emoji_sticker_set_name', true);
         $this->checkVarAndSet('linked_chat_id', true);
         $this->checkVarAndSet('location', true, ChatLocation::class);
     }

@@ -73,7 +73,7 @@ class LinkPreviewOptions extends Generic
     protected $show_above_text;
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsDisabled()
     {
@@ -81,7 +81,7 @@ class LinkPreviewOptions extends Generic
     }
 
     /**
-     * @param bool $is_disabled
+     * @param boolean $is_disabled
      *
      * @return $this
      */
@@ -113,7 +113,7 @@ class LinkPreviewOptions extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isPreferSmallMedia()
     {
@@ -121,7 +121,7 @@ class LinkPreviewOptions extends Generic
     }
 
     /**
-     * @param bool $prefer_small_media
+     * @param boolean $prefer_small_media
      *
      * @return $this
      */
@@ -133,7 +133,7 @@ class LinkPreviewOptions extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isPreferLargeMedia()
     {
@@ -141,7 +141,7 @@ class LinkPreviewOptions extends Generic
     }
 
     /**
-     * @param bool $prefer_large_media
+     * @param boolean $prefer_large_media
      *
      * @return $this
      */
@@ -153,7 +153,7 @@ class LinkPreviewOptions extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isShowAboveText()
     {
@@ -161,7 +161,7 @@ class LinkPreviewOptions extends Generic
     }
 
     /**
-     * @param bool $show_above_text
+     * @param boolean $show_above_text
      *
      * @return $this
      */

@@ -134,7 +134,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getGiveawayMessageId()
     {
@@ -142,7 +142,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @param int $giveaway_message_id
+     * @param integer $giveaway_message_id
      *
      * @return $this
      */
@@ -154,7 +154,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getWinnersSelectionDate()
     {
@@ -162,7 +162,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @param int $winners_selection_date
+     * @param integer $winners_selection_date
      *
      * @return $this
      */
@@ -174,7 +174,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getWinnerCount()
     {
@@ -182,7 +182,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @param int $winner_count
+     * @param integer $winner_count
      *
      * @return $this
      */
@@ -214,7 +214,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getAdditionalChatCount()
     {
@@ -222,7 +222,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @param int $additional_chat_count
+     * @param integer $additional_chat_count
      *
      * @return $this
      */
@@ -234,7 +234,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getPremiumSubscriptionMonthCount()
     {
@@ -242,7 +242,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @param int $premium_subscription_month_count
+     * @param integer $premium_subscription_month_count
      *
      * @return $this
      */
@@ -254,7 +254,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getUnclaimedPrizeCount()
     {
@@ -262,7 +262,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @param int $unclaimed_prize_count
+     * @param integer $unclaimed_prize_count
      *
      * @return $this
      */
@@ -274,7 +274,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isOnlyNewMembers()
     {
@@ -282,7 +282,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @param bool $only_new_members
+     * @param boolean $only_new_members
      *
      * @return $this
      */
@@ -294,7 +294,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isWasRefunded()
     {
@@ -302,7 +302,7 @@ class GiveawayWinners extends Generic
     }
 
     /**
-     * @param bool $was_refunded
+     * @param boolean $was_refunded
      *
      * @return $this
      */

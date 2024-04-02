@@ -28,7 +28,7 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * This object represents a message about a forwarded story in the chat. Currently holds no information.
+ * This object represents a story.
  *
  * @see     https://core.telegram.org/bots/api#story
  *
@@ -36,6 +36,59 @@ use Telegram\Exception;
  */
 class Story extends Generic
 {
+    /**
+     * Chat that posted the story
+     *
+     * @var Chat
+     */
+    protected $chat;
+
+    /**
+     * Unique identifier for the story in the chat
+     *
+     * @var integer
+     */
+    protected $id;
+
+    /**
+     * @return Chat
+     */
+    public function getChat()
+    {
+        return $this->chat;
+    }
+
+    /**
+     * @param Chat $chat
+     *
+     * @return $this
+     */
+    public function setChat($chat)
+    {
+        $this->chat = $chat;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @param integer $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
 
     /**
      * Run checks
@@ -45,6 +98,7 @@ class Story extends Generic
      */
     protected function _check()
     {
-        // TODO: Implement _check() method.
+        $this->checkVarAndSet('chat', false, Chat::class);
+        $this->checkVarAndSet('id');
     }
 }
