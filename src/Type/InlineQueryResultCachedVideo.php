@@ -43,7 +43,7 @@ class InlineQueryResultCachedVideo extends InlineQueryResult
      *
      * @var string
      */
-    protected $type;
+    protected $type = self::TYPE_VIDEO;
 
     /**
      * Unique identifier for this result, 1-64 bytes
@@ -114,26 +114,6 @@ class InlineQueryResultCachedVideo extends InlineQueryResult
      * @var InputMessageContent
      */
     protected $input_message_content;
-
-    /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     *
-     * @return $this
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
 
     /**
      * @return string
@@ -323,7 +303,7 @@ class InlineQueryResultCachedVideo extends InlineQueryResult
      */
     protected function _check()
     {
-        $this->checkVarAndSet('type');
+        //$this->checkVarAndSet('type');
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('video_file_id');
         $this->checkVarAndSet('title');

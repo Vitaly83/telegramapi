@@ -56,11 +56,11 @@ class KeyboardButton extends Generic
     protected $text;
 
     /**
-     * Optional. If specified, pressing the button will open a list of suitable users. Tapping on any user will send their identifier to the bot in a “user_shared” service message. Available in private chats only.
+     * Optional. If specified, pressing the button will open a list of suitable users. Identifiers of selected users will be sent to the bot in a “users_shared” service message. Available in private chats only.
      *
-     * @var KeyboardButtonRequestUser
+     * @var KeyboardButtonRequestUsers
      */
-    protected $request_user;
+    protected $request_users;
 
     /**
      * Optional. If specified, pressing the button will open a list of suitable chats. Tapping on a chat will send its identifier to the bot in a “chat_shared” service message. Available in private chats only.
@@ -124,21 +124,21 @@ class KeyboardButton extends Generic
     }
 
     /**
-     * @return KeyboardButtonRequestUser
+     * @return KeyboardButtonRequestUsers
      */
-    public function getRequestUser()
+    public function getRequestUsers()
     {
-        return $this->request_user;
+        return $this->request_users;
     }
 
     /**
-     * @param KeyboardButtonRequestUser $request_user
+     * @param KeyboardButtonRequestUsers $request_users
      *
      * @return $this
      */
-    public function setRequestUser($request_user)
+    public function setRequestUsers($request_users)
     {
-        $this->request_user = $request_user;
+        $this->request_users = $request_users;
 
         return $this;
     }
@@ -253,7 +253,7 @@ class KeyboardButton extends Generic
     {
         $this->checkVarAndSet('text');
 
-        $this->checkVarAndSet('request_user', true, KeyboardButtonRequestUser::class);
+        $this->checkVarAndSet('request_users', true, KeyboardButtonRequestUsers::class);
         $this->checkVarAndSet('request_chat', true, KeyboardButtonRequestChat::class);
         $this->checkVarAndSet('request_contact', true);
         $this->checkVarAndSet('request_location', true);

@@ -108,6 +108,46 @@ class Chat extends Generic
     protected $active_usernames;
 
     /**
+     * Optional. List of available reactions allowed in the chat. If omitted, then all emoji reactions are allowed.
+     * Returned only in getChat.
+     *
+     * @var ReactionType[]
+     */
+    protected $available_reactions;
+
+    /**
+     * Optional. Identifier of the accent color for the chat name and backgrounds of the chat photo, reply header, and
+     * link preview. See accent colors for more details. Returned only in getChat. Always returned in getChat.
+     *
+     * @var integer
+     */
+    protected $accent_color_id;
+
+    /**
+     * Optional. Custom emoji identifier of emoji chosen by the chat for the reply header and link preview background.
+     * Returned only in getChat.
+     *
+     * @var string
+     */
+    protected $background_custom_emoji_id;
+
+    /**
+     * Optional. Identifier of the accent color for the chat's profile background. See profile accent colors for more
+     * details. Returned only in getChat.
+     *
+     * @var integer
+     */
+    protected $profile_accent_color_id;
+
+    /**
+     * Optional. Custom emoji identifier of the emoji chosen by the chat for its profile background. Returned only in
+     * getChat.
+     *
+     * @var string
+     */
+    protected $profile_background_custom_emoji_id;
+
+    /**
      * Optional. Custom emoji identifier of emoji status of the other party in a private chat. Returned only in getChat.
      *
      * @var string
@@ -229,7 +269,15 @@ class Chat extends Generic
      *
      * @var boolean
      */
-    protected $has_protected_content;
+    protected $has_protected_content = true;
+
+    /**
+     * Optional. True, if new chat members will have access to old messages; available only to chat administrators.
+     * Returned only in getChat.
+     *
+     * @var boolean
+     */
+    protected $has_visible_history = true;
 
     /**
      * Optional. For supergroups, name of group sticker set. Returned only in getChat.
@@ -403,7 +451,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return ChatPhoto
+     * @return $thisPhoto
      */
     public function getPhoto()
     {
@@ -443,6 +491,106 @@ class Chat extends Generic
     }
 
     /**
+     * @return ReactionType[]
+     */
+    public function getAvailableReactions()
+    {
+        return $this->available_reactions;
+    }
+
+    /**
+     * @param ReactionType[] $available_reactions
+     *
+     * @return $this
+     */
+    public function setAvailableReactions($available_reactions)
+    {
+        $this->available_reactions = $available_reactions;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getAccentColorId()
+    {
+        return $this->accent_color_id;
+    }
+
+    /**
+     * @param integer $accent_color_id
+     *
+     * @return $this
+     */
+    public function setAccentColorId($accent_color_id)
+    {
+        $this->accent_color_id = $accent_color_id;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getBackgroundCustomEmojiId()
+    {
+        return $this->background_custom_emoji_id;
+    }
+
+    /**
+     * @param string $background_custom_emoji_id
+     *
+     * @return $this
+     */
+    public function setBackgroundCustomEmojiId($background_custom_emoji_id)
+    {
+        $this->background_custom_emoji_id = $background_custom_emoji_id;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getProfileAccentColorId()
+    {
+        return $this->profile_accent_color_id;
+    }
+
+    /**
+     * @param integer $profile_accent_color_id
+     *
+     * @return $this
+     */
+    public function setProfileAccentColorId($profile_accent_color_id)
+    {
+        $this->profile_accent_color_id = $profile_accent_color_id;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getProfileBackgroundCustomEmojiId()
+    {
+        return $this->profile_background_custom_emoji_id;
+    }
+
+    /**
+     * @param string $profile_background_custom_emoji_id
+     *
+     * @return $this
+     */
+    public function setProfileBackgroundCustomEmojiId($profile_background_custom_emoji_id)
+    {
+        $this->profile_background_custom_emoji_id = $profile_background_custom_emoji_id;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getEmojiStatusCustomEmojiId()
@@ -463,7 +611,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getEmojiStatusExpirationDate()
     {
@@ -471,7 +619,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param int $emoji_status_expiration_date
+     * @param integer $emoji_status_expiration_date
      *
      * @return $this
      */
@@ -643,7 +791,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return ChatPermissions
+     * @return $thisPermissions
      */
     public function getPermissions()
     {
@@ -763,6 +911,26 @@ class Chat extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isHasVisibleHistory()
+    {
+        return $this->has_visible_history;
+    }
+
+    /**
+     * @param boolean $has_visible_history
+     *
+     * @return $this
+     */
+    public function setHasVisibleHistory($has_visible_history)
+    {
+        $this->has_visible_history = $has_visible_history;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getStickerSetName()
@@ -823,7 +991,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return ChatLocation
+     * @return $thisLocation
      */
     public function getLocation()
     {
@@ -860,6 +1028,12 @@ class Chat extends Generic
         $this->checkVarAndSet('is_forum', true);
         $this->checkVarAndSet('photo', true, ChatPhoto::class);
         $this->checkVarArrayAndSet('active_usernames', true);
+        $this->checkVarArrayAndSet('available_reactions', true, ReactionType::class);
+        $this->checkVarAndSet('available_reactions', true, ReactionType::class);
+        $this->checkVarAndSet('accent_color_id', true);
+        $this->checkVarAndSet('background_custom_emoji_id', true);
+        $this->checkVarAndSet('profile_accent_color_id', true);
+        $this->checkVarAndSet('profile_background_custom_emoji_id', true);
         $this->checkVarAndSet('emoji_status_custom_emoji_id', true);
         $this->checkVarAndSet('emoji_status_expiration_date', true);
         $this->checkVarAndSet('bio', true);
@@ -876,6 +1050,7 @@ class Chat extends Generic
         $this->checkVarAndSet('has_aggressive_anti_spam_enabled', true);
         $this->checkVarAndSet('has_hidden_members', true);
         $this->checkVarAndSet('has_protected_content', true);
+        $this->checkVarAndSet('has_visible_history', true);
         $this->checkVarAndSet('sticker_set_name', true);
         $this->checkVarAndSet('can_set_sticker_set', true);
         $this->checkVarAndSet('linked_chat_id', true);

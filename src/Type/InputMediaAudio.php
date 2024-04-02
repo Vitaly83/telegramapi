@@ -41,7 +41,7 @@ class InputMediaAudio extends InputMedia
      *
      * @var string
      */
-    protected $type;
+    protected $type = self::TYPE_AUDIO;
 
     /**
      * File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL
@@ -113,26 +113,6 @@ class InputMediaAudio extends InputMedia
      * @var string
      */
     protected $title;
-
-    /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     *
-     * @return $this
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
 
     /**
      * @return string
@@ -302,7 +282,7 @@ class InputMediaAudio extends InputMedia
      */
     protected function _check()
     {
-        $this->checkVarAndSet('type');
+        //$this->checkVarAndSet('type');
         $this->checkVarAndSet('media');
 
         $this->checkVar('thumbnail', true, function ($var) {

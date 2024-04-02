@@ -65,14 +65,6 @@ class ChatMemberOwner extends ChatMember
     protected $custom_title;
 
     /**
-     * @return string
-     */
-    public function getStatus()
-    {
-        return $this->status;
-    }
-
-    /**
      * @return User
      */
     public function getUser()

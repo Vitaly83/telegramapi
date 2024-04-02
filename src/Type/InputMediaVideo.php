@@ -41,7 +41,7 @@ class InputMediaVideo extends InputMedia
      *
      * @var string
      */
-    protected $type;
+    protected $type = self::TYPE_VIDEO;
 
     /**
      * File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL
@@ -127,26 +127,6 @@ class InputMediaVideo extends InputMedia
      * @var boolean
      */
     protected $has_spoiler;
-
-    /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     *
-     * @return $this
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
 
     /**
      * @return string
@@ -356,7 +336,7 @@ class InputMediaVideo extends InputMedia
      */
     protected function _check()
     {
-        $this->checkVarAndSet('type');
+        //$this->checkVarAndSet('type');
         $this->checkVarAndSet('media');
 
         $this->checkVar('thumbnail', true, function ($var) {

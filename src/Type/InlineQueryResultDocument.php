@@ -48,7 +48,7 @@ class InlineQueryResultDocument extends InlineQueryResult
      *
      * @var
      */
-    protected $type;
+    protected $type = self::TYPE_DOCUMENT;
 
     /**
      * Unique identifier for this result, 1-64 bytes
@@ -147,26 +147,6 @@ class InlineQueryResultDocument extends InlineQueryResult
      * @var integer
      */
     protected $thumbnail_height;
-
-    /**
-     * @return mixed
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param mixed $type
-     *
-     * @return $this
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
 
     /**
      * @return string
@@ -436,7 +416,7 @@ class InlineQueryResultDocument extends InlineQueryResult
      */
     protected function _check()
     {
-        $this->checkVarAndSet('type');
+        //$this->checkVarAndSet('type');
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('title');
         $this->checkVarAndSet('document_url');

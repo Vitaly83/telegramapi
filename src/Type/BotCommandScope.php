@@ -26,6 +26,7 @@
 namespace Telegram\Type;
 
 use stdClass;
+use Telegram\Exception;
 
 /**
  * This object represents the scope to which bot commands are applied. Currently, the following 7 scopes are supported:
@@ -76,6 +77,31 @@ abstract class BotCommandScope extends Generic
     const TYPE_CHAT                    = 'chat';
     const TYPE_CHAT_ADMINISTRATORS     = 'chat_administrators';
     const TYPE_CHAT_MEMBER             = 'chat_member';
+
+    /**
+     * Scope type
+     *
+     * @var string
+     */
+    protected $type;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     */
+    protected function _check()
+    {
+        //$this->checkVarAndSet('type');
+    }
 
     /**
      * @param stdClass|null $data

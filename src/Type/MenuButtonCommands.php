@@ -41,27 +41,7 @@ class MenuButtonCommands extends MenuButton
      *
      * @var string
      */
-    protected $type;
-
-    /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     *
-     * @return $this
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
+    protected $type = self::TYPE_COMMANDS;
 
     /**
      * Run checks
@@ -71,6 +51,6 @@ class MenuButtonCommands extends MenuButton
      */
     protected function _check()
     {
-        $this->checkVarAndSet('type');
+        //$this->checkVarAndSet('type');
     }
 }

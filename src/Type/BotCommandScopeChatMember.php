@@ -43,7 +43,7 @@ class BotCommandScopeChatMember extends BotCommandScope
      *
      * @var string
      */
-    protected $type;
+    protected $type = self::TYPE_CHAT_MEMBER;
 
     /**
      * Unique identifier for the target chat or username of the target supergroup (in the format @supergroupusername)
@@ -60,27 +60,7 @@ class BotCommandScopeChatMember extends BotCommandScope
     protected $user_id;
 
     /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     *
-     * @return $this
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
-
-    /**
-     * @param integer|string
+     * @return integer|string
      */
     public function getChatId()
     {
@@ -127,7 +107,7 @@ class BotCommandScopeChatMember extends BotCommandScope
      */
     protected function _check()
     {
-        $this->checkVarAndSet('type');
+        //$this->checkVarAndSet('type');
         $this->checkVarAndSet('chat_id');
         $this->checkVarAndSet('user_id');
     }

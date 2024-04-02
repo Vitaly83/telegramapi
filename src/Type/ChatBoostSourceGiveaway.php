@@ -1,0 +1,143 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * The boost was obtained by the creation of a Telegram Premium giveaway. This boosts the chat 4 times for the duration
+ * of the corresponding Telegram Premium subscription.
+ *
+ * @see     https://core.telegram.org/bots/api#chatboostsourcegiveaway
+ *
+ * @package Telegram\Type
+ */
+class ChatBoostSourceGiveaway extends ChatBoostSource
+{
+    /**
+     * Source of the boost, always “giveaway”
+     *
+     * @var string
+     */
+    protected $source = self::SOURCE_GIVEAVAY;
+
+    /**
+     * Identifier of a message in the chat with the giveaway; the message could have been deleted already. May be 0 if
+     * the message isn't sent yet.
+     *
+     * @var integer
+     */
+    protected $giveaway_message_id;
+
+    /**
+     * Optional. User that won the prize in the giveaway if any
+     *
+     * @var User
+     */
+    protected $user;
+
+    /**
+     * Optional. True, if the giveaway was completed, but there was no user to win the prize
+     *
+     * @var boolean
+     */
+    protected $is_unclaimed = true;
+
+    /**
+     * @return int
+     */
+    public function getGiveawayMessageId()
+    {
+        return $this->giveaway_message_id;
+    }
+
+    /**
+     * @param int $giveaway_message_id
+     *
+     * @return $this
+     */
+    public function setGiveawayMessageId($giveaway_message_id)
+    {
+        $this->giveaway_message_id = $giveaway_message_id;
+
+        return $this;
+    }
+
+    /**
+     * @return User
+     */
+    public function getUser()
+    {
+        return $this->user;
+    }
+
+    /**
+     * @param User $user
+     *
+     * @return $this
+     */
+    public function setUser($user)
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isIsUnclaimed()
+    {
+        return $this->is_unclaimed;
+    }
+
+    /**
+     * @param boolean $is_unclaimed
+     *
+     * @return $this
+     */
+    public function setIsUnclaimed($is_unclaimed)
+    {
+        $this->is_unclaimed = $is_unclaimed;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check()
+    {
+        //$this->checkVarAndSet('source');
+        $this->checkVarAndSet('giveaway_message_id');
+
+        $this->checkVarAndSet('user', true, User::class);
+        $this->checkVarAndSet('is_unclaimed', true);
+    }
+}

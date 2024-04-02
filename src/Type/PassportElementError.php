@@ -57,6 +57,21 @@ abstract class PassportElementError extends Generic
     const SOURCE_UNSPECIFIED       = 'unspecified';
 
     /**
+     * Error source
+     *
+     * @var string
+     */
+    protected $source;
+
+    /**
+     * @return string
+     */
+    public function getSource()
+    {
+        return $this->source;
+    }
+
+    /**
      * @param stdClass|null $data
      *
      * @return string|null

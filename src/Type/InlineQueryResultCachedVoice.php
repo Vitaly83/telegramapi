@@ -45,7 +45,7 @@ class InlineQueryResultCachedVoice extends InlineQueryResult
      *
      * @var string
      */
-    protected $type;
+    protected $type = self::TYPE_VOICE;
 
     /**
      * Unique identifier for this result, 1-64 bytes
@@ -109,26 +109,6 @@ class InlineQueryResultCachedVoice extends InlineQueryResult
      * @var InputMessageContent
      */
     protected $input_message_content;
-
-    /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     *
-     * @return $this
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
 
     /**
      * @return string
@@ -298,7 +278,7 @@ class InlineQueryResultCachedVoice extends InlineQueryResult
      */
     protected function _check()
     {
-        $this->checkVarAndSet('type');
+        //$this->checkVarAndSet('type');
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('voice_file_id');
         $this->checkVarAndSet('title');

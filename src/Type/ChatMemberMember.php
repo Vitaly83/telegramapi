@@ -51,14 +51,6 @@ class ChatMemberMember extends ChatMember
     protected $user;
 
     /**
-     * @return string
-     */
-    public function getStatus()
-    {
-        return $this->status;
-    }
-
-    /**
      * @return User
      */
     public function getUser()

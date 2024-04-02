@@ -164,14 +164,6 @@ class ChatMemberRestricted extends ChatMember
     protected $until_date;
 
     /**
-     * @return string
-     */
-    public function getStatus()
-    {
-        return $this->status;
-    }
-
-    /**
      * @return User
      */
     public function getUser()

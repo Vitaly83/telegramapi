@@ -72,6 +72,21 @@ abstract class InlineQueryResult extends Generic
     const TYPE_STICKER   = 'sticker';
 
     /**
+     * Type of the result
+     *
+     * @var string
+     */
+    protected $type;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
      * @param stdClass|null $data
      *
      * @return string|null

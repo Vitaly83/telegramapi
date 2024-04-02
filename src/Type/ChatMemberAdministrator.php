@@ -174,14 +174,6 @@ class ChatMemberAdministrator extends ChatMember
     protected $custom_title;
 
     /**
-     * @return string
-     */
-    public function getStatus()
-    {
-        return $this->status;
-    }
-
-    /**
      * @return User
      */
     public function getUser()
@@ -442,7 +434,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanPostStories()
     {
@@ -450,7 +442,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_post_stories
+     * @param boolean $can_post_stories
      *
      * @return $this
      */
@@ -462,7 +454,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanEditStories()
     {
@@ -470,7 +462,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_edit_stories
+     * @param boolean $can_edit_stories
      *
      * @return $this
      */
@@ -482,7 +474,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanDeleteStories()
     {
@@ -490,7 +482,7 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
-     * @param bool $can_delete_stories
+     * @param boolean $can_delete_stories
      *
      * @return $this
      */

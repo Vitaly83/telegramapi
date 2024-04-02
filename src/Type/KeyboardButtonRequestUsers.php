@@ -28,18 +28,21 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * This object defines the criteria used to request a suitable user. The identifier of the selected user will be shared
- * with the bot when the corresponding button is pressed.
+ * This object defines the criteria used to request suitable users. The identifiers of the selected users will be
+ * shared with the bot when the corresponding button is pressed.
  *
- * @see     https://core.telegram.org/bots/api#keyboardbuttonrequestuser
+ * @see     https://core.telegram.org/bots/api#keyboardbuttonrequestusers
+ * @see     https://core.telegram.org/bots/features#chat-and-user-selection
  *
  * @package Telegram\Type
  */
-class KeyboardButtonRequestUser extends Generic
+class KeyboardButtonRequestUsers extends Generic
 {
     /**
      * Signed 32-bit identifier of the request, which will be received back in the UserShared object. Must be unique
      * within the message
+     *
+     * @see https://core.telegram.org/bots/api#usersshared
      *
      * @var integer
      */
@@ -60,6 +63,13 @@ class KeyboardButtonRequestUser extends Generic
      * @var boolean
      */
     protected $user_is_premium;
+
+    /**
+     * Optional. The maximum number of users to be selected; 1-10. Defaults to 1.
+     *
+     * @var integer
+     */
+    protected $max_quantity;
 
     /**
      * @return integer
@@ -122,6 +132,26 @@ class KeyboardButtonRequestUser extends Generic
     }
 
     /**
+     * @return integer
+     */
+    public function getMaxQuantity()
+    {
+        return $this->max_quantity;
+    }
+
+    /**
+     * @param integer $max_quantity
+     *
+     * @return $this
+     */
+    public function setMaxQuantity($max_quantity)
+    {
+        $this->max_quantity = $max_quantity;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -133,5 +163,6 @@ class KeyboardButtonRequestUser extends Generic
 
         $this->checkVarAndSet('user_is_bot', true);
         $this->checkVarAndSet('user_is_premium', true);
+        $this->checkVarAndSet('max_quantity', true);
     }
 }

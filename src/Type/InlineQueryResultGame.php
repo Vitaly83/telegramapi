@@ -45,7 +45,7 @@ class InlineQueryResultGame extends InlineQueryResult
      *
      * @var string
      */
-    protected $type;
+    protected $type = self::TYPE_GAME;
 
     /**
      * Unique identifier for this result, 1-64 bytes
@@ -69,26 +69,6 @@ class InlineQueryResultGame extends InlineQueryResult
      * @var InlineKeyboardMarkup
      */
     protected $reply_markup;
-
-    /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     *
-     * @return $this
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
 
     /**
      * @return string

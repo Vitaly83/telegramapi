@@ -48,6 +48,21 @@ abstract class InputMedia extends Generic
     const TYPE_DOCUMENT  = 'document';
 
     /**
+     * Type of the result
+     *
+     * @var string
+     */
+    protected $type;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
      * @param stdClass|null $data
      *
      * @return string|null

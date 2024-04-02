@@ -60,10 +60,9 @@ class CallbackQuery extends Generic
     protected $from;
 
     /**
-     * Optional. Message with the callback button that originated the query. Note that message content and message date
-     * will not be available if the message is too old
+     * Optional. Message sent by the bot with the callback button that originated the query
      *
-     * @var Message
+     * @var MaybeInaccessibleMessage
      */
     protected $message;
 
@@ -138,7 +137,7 @@ class CallbackQuery extends Generic
     }
 
     /**
-     * @return Message
+     * @return    MaybeInaccessibleMessage
      */
     public function getMessage()
     {
@@ -146,7 +145,7 @@ class CallbackQuery extends Generic
     }
 
     /**
-     * @param Message $message
+     * @param MaybeInaccessibleMessage $message
      *
      * @return $this
      */
@@ -249,7 +248,7 @@ class CallbackQuery extends Generic
         $this->checkVarAndSet('from', false, User::class);
         $this->checkVarAndSet('chat_instance');
 
-        $this->checkVarAndSet('message', true, Message::class);
+        $this->checkVarAndSet('message', true, MaybeInaccessibleMessage::class);
         $this->checkVarAndSet('inline_message_id', true);
         $this->checkVarAndSet('data', true);
         $this->checkVarAndSet('game_short_name', true);

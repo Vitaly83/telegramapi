@@ -42,7 +42,7 @@ class MenuButtonWebApp extends MenuButton
      *
      * @var string
      */
-    protected $type;
+    protected $type = self::TYPE_WEB_APP;
 
     /**
      * Text on the button
@@ -60,26 +60,6 @@ class MenuButtonWebApp extends MenuButton
      * @var WebAppInfo
      */
     protected $web_app;
-
-    /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     *
-     * @return $this
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
 
     /**
      * @return string
@@ -129,7 +109,7 @@ class MenuButtonWebApp extends MenuButton
      */
     protected function _check()
     {
-        $this->checkVarAndSet('type');
+        //$this->checkVarAndSet('type');
         $this->checkVarAndSet('text');
         $this->checkVarAndSet('web_app', false, WebAppInfo::class);
     }

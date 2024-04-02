@@ -46,6 +46,21 @@ abstract class MenuButton extends Generic
     const TYPE_DEFAULT  = 'default';
 
     /**
+     * Type of the button
+     *
+     * @var string
+     */
+    protected $type;
+
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+
+    /**
      * @param stdClass|null $data
      *
      * @return string|null

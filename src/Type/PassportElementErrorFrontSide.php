@@ -42,7 +42,7 @@ class PassportElementErrorFrontSide extends PassportElementError
      *
      * @var string
      */
-    protected $source;
+    protected $source = self::SOURCE_FRONT_SIDE;
 
     /**
      * The section of the user's Telegram Passport which has the issue, one of “passport”, “driver_license”,
@@ -65,26 +65,6 @@ class PassportElementErrorFrontSide extends PassportElementError
      * @var string
      */
     protected $message;
-
-    /**
-     * @return string
-     */
-    public function getSource()
-    {
-        return $this->source;
-    }
-
-    /**
-     * @param string $source
-     *
-     * @return $this
-     */
-    public function setSource($source)
-    {
-        $this->source = $source;
-
-        return $this;
-    }
 
     /**
      * @return string
@@ -154,7 +134,7 @@ class PassportElementErrorFrontSide extends PassportElementError
      */
     protected function _check()
     {
-        $this->checkVarAndSet('source');
+        //$this->checkVarAndSet('source');
         $this->checkVarAndSet('type');
         $this->checkVarAndSet('file_hash');
         $this->checkVarAndSet('message');

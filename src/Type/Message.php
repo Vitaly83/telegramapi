@@ -51,77 +51,43 @@ class Message extends Generic
     protected $message_thread_id;
 
     /**
-     * Optional. Sender, empty for messages sent to channels
+     * Optional. Sender of the message; empty for messages sent to channels. For backward compatibility, the field
+     * contains a fake sender user in non-channel chats, if the message was sent on behalf of a chat.
      *
      * @var User
      */
     protected $from;
 
     /**
-     * Optional. Sender of the message, sent on behalf of a chat. The channel itself for channel messages. The
-     * supergroup itself for messages from anonymous group administrators. The linked channel for messages
-     * automatically forwarded to the discussion group
+     * Optional. Sender of the message, sent on behalf of a chat. For example, the channel itself for channel posts,
+     * the supergroup itself for messages from anonymous group administrators, the linked channel for messages
+     * automatically forwarded to the discussion group. For backward compatibility, the field from contains a fake
+     * sender user in non-channel chats, if the message was sent on behalf of a chat.
      *
      * @var Chat
      */
     protected $sender_chat;
 
     /**
-     * Date the message was sent in Unix time
+     * Date the message was sent in Unix time. It is always a positive number, representing a valid date.
      *
      * @var integer
      */
     protected $date;
 
     /**
-     * Conversation the message belongs to
+     * Chat the message belongs to
      *
      * @var Chat
      */
     protected $chat;
 
     /**
-     * Optional. For forwarded messages, sender of the original message
+     * Optional. Information about the original message for forwarded messages
      *
-     * @var User
+     * @var MessageOrigin
      */
-    protected $forward_from;
-
-    /**
-     * Optional. For messages forwarded from channels, information about the original channel
-     *
-     * @var Chat
-     */
-    protected $forward_from_chat;
-
-    /**
-     * Optional. For messages forwarded from channels, identifier of the original message in the channel
-     *
-     * @var integer
-     */
-    protected $forward_from_message_id;
-
-    /**
-     * Optional. For messages forwarded from channels, signature of the post author if present
-     *
-     * @var string
-     */
-    protected $forward_signature;
-
-    /**
-     * Optional. Sender's name for messages forwarded from users who disallow adding a link to their account in
-     * forwarded messages
-     *
-     * @var string
-     */
-    protected $forward_sender_name;
-
-    /**
-     * Optional. For forwarded messages, date the original message was sent in Unix time
-     *
-     * @var integer
-     */
-    protected $forward_date;
+    protected $forward_origin;
 
     /**
      * Optional. True, if the message is sent to a forum topic
@@ -139,12 +105,26 @@ class Message extends Generic
     protected $is_automatic_forward = true;
 
     /**
-     * Optional. For replies, the original message. Note that the Message object in this field will not contain further
-     * reply_to_message fields even if it itself is a reply.
+     * Optional. For replies in the same chat and message thread, the original message. Note that the Message object in
+     * this field will not contain further reply_to_message fields even if it itself is a reply.
      *
      * @var Message
      */
     protected $reply_to_message;
+
+    /**
+     * Optional. Information about the message that is being replied to, which may come from another chat or forum topic
+     *
+     * @var ExternalReplyInfo
+     */
+    protected $external_reply;
+
+    /**
+     * Optional. For replies that quote part of the original message, the quoted part of the message
+     *
+     * @var TextQuote
+     */
+    protected $quote;
 
     /**
      * Optional. Bot through which the message was sent
@@ -165,7 +145,7 @@ class Message extends Generic
      *
      * @var boolean
      */
-    protected $has_protected_content;
+    protected $has_protected_content = true;
 
     /**
      * Optional. The unique identifier of a media message group this message belongs to
@@ -175,14 +155,15 @@ class Message extends Generic
     protected $media_group_id;
 
     /**
-     * Optional. Signature of the post author for messages in channels
+     * Optional. Signature of the post author for messages in channels, or the custom title of an anonymous group
+     * administrator
      *
      * @var string
      */
     protected $author_signature;
 
     /**
-     * Optional. For text messages, the actual UTF-8 text of the message, 0-4096 characters.
+     * Optional. For text messages, the actual UTF-8 text of the message
      *
      * @var string
      */
@@ -194,6 +175,14 @@ class Message extends Generic
      * @var MessageEntity[]
      */
     protected $entities;
+
+    /**
+     * Optional. Options used for link preview generation for the message, if it is a text message and link preview
+     * options were changed
+     *
+     * @var LinkPreviewOptions
+     */
+    protected $link_preview_options;
 
     /**
      * Optional. Message is an animation, information about the animation. For backward compatibility, when this field
@@ -248,6 +237,8 @@ class Message extends Generic
     /**
      * Optional. Message is a video note, information about the video message
      *
+     * @see https://telegram.org/blog/video-messages-and-telescope
+     *
      * @var VideoNote
      */
     protected $video_note;
@@ -260,7 +251,7 @@ class Message extends Generic
     protected $voice;
 
     /**
-     * Optional. Caption for the animation, audio, document, photo, video or voice, 0-1024 characters
+     * Optional. Caption for the animation, audio, document, photo, video or voice
      *
      * @var string
      */
@@ -279,7 +270,7 @@ class Message extends Generic
      *
      * @var boolean
      */
-    protected $has_media_spoiler;
+    protected $has_media_spoiler = true;
 
     /**
      * Optional. Message is a shared contact, information about the contact
@@ -289,7 +280,7 @@ class Message extends Generic
     protected $contact;
 
     /**
-     * Optional. Message is a dice with random value from 1 to 6
+     * Optional. Message is a dice with random value
      *
      * @var Dice
      */
@@ -312,7 +303,8 @@ class Message extends Generic
     protected $poll;
 
     /**
-     * Optional. Message is a venue, information about the venue
+     * Optional. Message is a venue, information about the venue. For backward compatibility, when this field is set,
+     * the location field will also be set
      *
      * @var Venue
      */
@@ -369,8 +361,8 @@ class Message extends Generic
     protected $group_chat_created = true;
 
     /**
-     * Optional. Service message: the supergroup has been created. This field can‘t be received in a message coming
-     * through updates, because bot can’t be a member of a supergroup when it is created. It can only be found in
+     * Optional. Service message: the supergroup has been created. This field can't be received in a message coming
+     * through updates, because bot can't be a member of a supergroup when it is created. It can only be found in
      * reply_to_message if someone replies to a very first message in a directly created supergroup.
      *
      * @var boolean
@@ -378,8 +370,8 @@ class Message extends Generic
     protected $supergroup_chat_created = true;
 
     /**
-     * Optional. Service message: the channel has been created. This field can‘t be received in a message coming
-     * through updates, because bot can’t be a member of a channel when it is created. It can only be found in
+     * Optional. Service message: the channel has been created. This field can't be received in a message coming
+     * through updates, because bot can't be a member of a channel when it is created. It can only be found in
      * reply_to_message if someone replies to a very first message in a channel.
      *
      * @var boolean
@@ -394,20 +386,20 @@ class Message extends Generic
     protected $message_auto_delete_timer_changed;
 
     /**
-     * Optional. The group has been migrated to a supergroup with the specified identifier. This number may be greater
-     * than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is
-     * smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this
-     * identifier.
+     * Optional. The group has been migrated to a supergroup with the specified identifier. This number may have more
+     * than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it.
+     * But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for
+     * storing this identifier.
      *
      * @var integer
      */
     protected $migrate_to_chat_id;
 
     /**
-     * Optional. The supergroup has been migrated from a group with the specified identifier. This number may be
-     * greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But
-     * it is smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this
-     * identifier.
+     * Optional. The supergroup has been migrated from a group with the specified identifier. This number may have more
+     * than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it.
+     * But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for
+     * storing this identifier.
      *
      * @var integer
      */
@@ -415,9 +407,9 @@ class Message extends Generic
 
     /**
      * Optional. Specified message was pinned. Note that the Message object in this field will not contain further
-     * reply_to_message fields even if it is itself a reply.
+     * reply_to_message fields even if it itself is a reply.
      *
-     * @var Message
+     * @var MaybeInaccessibleMessage
      */
     protected $pinned_message;
 
@@ -431,7 +423,8 @@ class Message extends Generic
     protected $invoice;
 
     /**
-     * Optional. Message is a service message about a successful payment, information about the payment.
+     * Optional. Message is a service message about a successful payment, information about the payment. More about
+     * payments »
      *
      * @see https://core.telegram.org/bots/api#payments
      *
@@ -440,11 +433,11 @@ class Message extends Generic
     protected $successful_payment;
 
     /**
-     * Optional. Service message: a user was shared with the bot
+     * Optional. Service message: users were shared with the bot
      *
-     * @var UserShared
+     * @var UsersShared
      */
-    protected $user_shared;
+    protected $users_shared;
 
     /**
      * Optional. Service message: a chat was shared with the bot
@@ -463,7 +456,11 @@ class Message extends Generic
     protected $connected_website;
 
     /**
-     * Optional. Service message: the user allowed the bot added to the attachment menu to write messages
+     * Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side
+     * menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method
+     * requestWriteAccess
+     *
+     * @see https://core.telegram.org/bots/webapps#initializing-mini-apps
      *
      * @var WriteAccessAllowed
      */
@@ -527,28 +524,56 @@ class Message extends Generic
     protected $general_forum_topic_unhidden;
 
     /**
-     * Optional. Service message: voice chat scheduled
+     * Optional. Service message: a scheduled giveaway was created
+     *
+     * @var GiveawayCreated
+     */
+    protected $giveaway_created;
+
+    /**
+     * Optional. The message is a scheduled giveaway message
+     *
+     * @var Giveaway
+     */
+    protected $giveaway;
+
+    /**
+     * Optional. A giveaway with public winners was completed
+     *
+     * @var GiveawayWinners
+     */
+    protected $giveaway_winners;
+
+    /**
+     * Optional. Service message: a giveaway without public winners was completed
+     *
+     * @var GiveawayCompleted
+     */
+    protected $giveaway_completed;
+
+    /**
+     * Optional. Service message: video chat scheduled
      *
      * @var VideoChatScheduled
      */
     protected $video_chat_scheduled;
 
     /**
-     * Optional. Service message: voice chat started
+     * Optional. Service message: video chat started
      *
-     * @var VideoChatEnded
+     * @var VideoChatStarted
      */
     protected $video_chat_started;
 
     /**
-     * Optional. Service message: voice chat ended
+     * Optional. Service message: video chat ended
      *
      * @var VideoChatEnded
      */
     protected $video_chat_ended;
 
     /**
-     * Optional. Service message: new participants invited to a voice chat
+     * Optional. Service message: new participants invited to a video chat
      *
      * @var VideoChatParticipantsInvited
      */
@@ -562,9 +587,7 @@ class Message extends Generic
     protected $web_app_data;
 
     /**
-     * Optional. Inline keyboard attached to the message. "login_url" buttons are represented as ordinary "url" buttons.
-     *
-     * @see https://core.telegram.org/bots#inline-keyboards-and-on-the-fly-updating
+     * Optional. Inline keyboard attached to the message. login_url buttons are represented as ordinary url buttons.
      *
      * @var InlineKeyboardMarkup
      */
@@ -691,121 +714,21 @@ class Message extends Generic
     }
 
     /**
-     * @return User
+     * @return $thisOrigin
      */
-    public function getForwardFrom()
+    public function getForwardOrigin()
     {
-        return $this->forward_from;
+        return $this->forward_origin;
     }
 
     /**
-     * @param User $forward_from
+     * @param MessageOrigin $forward_origin
      *
      * @return $this
      */
-    public function setForwardFrom($forward_from)
+    public function setForwardOrigin($forward_origin)
     {
-        $this->forward_from = $forward_from;
-
-        return $this;
-    }
-
-    /**
-     * @return Chat
-     */
-    public function getForwardFromChat()
-    {
-        return $this->forward_from_chat;
-    }
-
-    /**
-     * @param Chat $forward_from_chat
-     *
-     * @return $this
-     */
-    public function setForwardFromChat($forward_from_chat)
-    {
-        $this->forward_from_chat = $forward_from_chat;
-
-        return $this;
-    }
-
-    /**
-     * @return integer
-     */
-    public function getForwardFromMessageId()
-    {
-        return $this->forward_from_message_id;
-    }
-
-    /**
-     * @param integer $forward_from_message_id
-     *
-     * @return $this
-     */
-    public function setForwardFromMessageId($forward_from_message_id)
-    {
-        $this->forward_from_message_id = $forward_from_message_id;
-
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getForwardSignature()
-    {
-        return $this->forward_signature;
-    }
-
-    /**
-     * @param string $forward_signature
-     *
-     * @return $this
-     */
-    public function setForwardSignature($forward_signature)
-    {
-        $this->forward_signature = $forward_signature;
-
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getForwardSenderName()
-    {
-        return $this->forward_sender_name;
-    }
-
-    /**
-     * @param string $forward_sender_name
-     *
-     * @return $this
-     */
-    public function setForwardSenderName($forward_sender_name)
-    {
-        $this->forward_sender_name = $forward_sender_name;
-
-        return $this;
-    }
-
-    /**
-     * @return integer
-     */
-    public function getForwardDate()
-    {
-        return $this->forward_date;
-    }
-
-    /**
-     * @param integer $forward_date
-     *
-     * @return $this
-     */
-    public function setForwardDate($forward_date)
-    {
-        $this->forward_date = $forward_date;
+        $this->forward_origin = $forward_origin;
 
         return $this;
     }
@@ -866,6 +789,46 @@ class Message extends Generic
     public function setReplyToMessage($reply_to_message)
     {
         $this->reply_to_message = $reply_to_message;
+
+        return $this;
+    }
+
+    /**
+     * @return ExternalReplyInfo
+     */
+    public function getExternalReply()
+    {
+        return $this->external_reply;
+    }
+
+    /**
+     * @param ExternalReplyInfo $external_reply
+     *
+     * @return $this
+     */
+    public function setExternalReply($external_reply)
+    {
+        $this->external_reply = $external_reply;
+
+        return $this;
+    }
+
+    /**
+     * @return TextQuote
+     */
+    public function getQuote()
+    {
+        return $this->quote;
+    }
+
+    /**
+     * @param TextQuote $quote
+     *
+     * @return $this
+     */
+    public function setQuote($quote)
+    {
+        $this->quote = $quote;
 
         return $this;
     }
@@ -1006,6 +969,26 @@ class Message extends Generic
     public function setEntities($entities)
     {
         $this->entities = $entities;
+
+        return $this;
+    }
+
+    /**
+     * @return LinkPreviewOptions
+     */
+    public function getLinkPreviewOptions()
+    {
+        return $this->link_preview_options;
+    }
+
+    /**
+     * @param LinkPreviewOptions $link_preview_options
+     *
+     * @return $this
+     */
+    public function setLinkPreviewOptions($link_preview_options)
+    {
+        $this->link_preview_options = $link_preview_options;
 
         return $this;
     }
@@ -1531,7 +1514,7 @@ class Message extends Generic
     }
 
     /**
-     * @return MessageAutoDeleteTimerChanged
+     * @return $thisAutoDeleteTimerChanged
      */
     public function getMessageAutoDeleteTimerChanged()
     {
@@ -1591,7 +1574,7 @@ class Message extends Generic
     }
 
     /**
-     * @return $this
+     * @return MaybeInaccessibleMessage
      */
     public function getPinnedMessage()
     {
@@ -1599,7 +1582,7 @@ class Message extends Generic
     }
 
     /**
-     * @param Message $pinned_message
+     * @param MaybeInaccessibleMessage $pinned_message
      *
      * @return $this
      */
@@ -1651,21 +1634,21 @@ class Message extends Generic
     }
 
     /**
-     * @return UserShared
+     * @return UsersShared
      */
-    public function getUserShared()
+    public function getUsersShared()
     {
-        return $this->user_shared;
+        return $this->users_shared;
     }
 
     /**
-     * @param UserShared $user_shared
+     * @param UsersShared $users_shared
      *
      * @return $this
      */
-    public function setUserShared($user_shared)
+    public function setUsersShared($users_shared)
     {
-        $this->user_shared = $user_shared;
+        $this->users_shared = $users_shared;
 
         return $this;
     }
@@ -1891,6 +1874,86 @@ class Message extends Generic
     }
 
     /**
+     * @return GiveawayCreated
+     */
+    public function getGiveawayCreated()
+    {
+        return $this->giveaway_created;
+    }
+
+    /**
+     * @param GiveawayCreated $giveaway_created
+     *
+     * @return $this
+     */
+    public function setGiveawayCreated($giveaway_created)
+    {
+        $this->giveaway_created = $giveaway_created;
+
+        return $this;
+    }
+
+    /**
+     * @return Giveaway
+     */
+    public function getGiveaway()
+    {
+        return $this->giveaway;
+    }
+
+    /**
+     * @param Giveaway $giveaway
+     *
+     * @return $this
+     */
+    public function setGiveaway($giveaway)
+    {
+        $this->giveaway = $giveaway;
+
+        return $this;
+    }
+
+    /**
+     * @return GiveawayWinners
+     */
+    public function getGiveawayWinners()
+    {
+        return $this->giveaway_winners;
+    }
+
+    /**
+     * @param GiveawayWinners $giveaway_winners
+     *
+     * @return $this
+     */
+    public function setGiveawayWinners($giveaway_winners)
+    {
+        $this->giveaway_winners = $giveaway_winners;
+
+        return $this;
+    }
+
+    /**
+     * @return GiveawayCompleted
+     */
+    public function getGiveawayCompleted()
+    {
+        return $this->giveaway_completed;
+    }
+
+    /**
+     * @param GiveawayCompleted $giveaway_completed
+     *
+     * @return $this
+     */
+    public function setGiveawayCompleted($giveaway_completed)
+    {
+        $this->giveaway_completed = $giveaway_completed;
+
+        return $this;
+    }
+
+    /**
      * @return VideoChatScheduled
      */
     public function getVideoChatScheduled()
@@ -1911,7 +1974,7 @@ class Message extends Generic
     }
 
     /**
-     * @return VideoChatEnded
+     * @return VideoChatStarted
      */
     public function getVideoChatStarted()
     {
@@ -1919,7 +1982,7 @@ class Message extends Generic
     }
 
     /**
-     * @param VideoChatEnded $video_chat_started
+     * @param VideoChatStarted $video_chat_started
      *
      * @return $this
      */
@@ -2025,15 +2088,12 @@ class Message extends Generic
         $this->checkVarAndSet('message_thread_id', true);
         $this->checkVarAndSet('from', true, User::class);
         $this->checkVarAndSet('sender_chat', true, Chat::class);
-        $this->checkVarAndSet('forward_from', true, User::class);
-        $this->checkVarAndSet('forward_from_chat', true, Chat::class);
-        $this->checkVarAndSet('forward_from_message_id', true);
-        $this->checkVarAndSet('forward_signature', true);
-        $this->checkVarAndSet('forward_sender_name', true);
-        $this->checkVarAndSet('forward_date', true);
+        $this->checkVarAndSet('forward_origin', true, MessageOrigin::class);
         $this->checkVarAndSet('is_topic_message', true);
         $this->checkVarAndSet('is_automatic_forward', true);
         $this->checkVarAndSet('reply_to_message', true, Message::class);
+        $this->checkVarAndSet('external_reply', true, ExternalReplyInfo::class);
+        $this->checkVarAndSet('quote', true, TextQuote::class);
         $this->checkVarAndSet('via_bot', true, User::class);
         $this->checkVarAndSet('edit_date', true);
         $this->checkVarAndSet('has_protected_content', true);
@@ -2041,6 +2101,7 @@ class Message extends Generic
         $this->checkVarAndSet('author_signature', true);
         $this->checkVarAndSet('text', true);
         $this->checkVarArrayAndSet('entities', true, MessageEntity::class);
+        $this->checkVarAndSet('link_preview_options', true, LinkPreviewOptions::class);
         $this->checkVarAndSet('animation', true, Animation::class);
         $this->checkVarAndSet('audio', true, Audio::class);
         $this->checkVarAndSet('document', true, Document::class);
@@ -2070,10 +2131,10 @@ class Message extends Generic
         $this->checkVarAndSet('message_auto_delete_timer_changed', true, MessageAutoDeleteTimerChanged::class);
         $this->checkVarAndSet('migrate_to_chat_id', true);
         $this->checkVarAndSet('migrate_from_chat_id', true);
-        $this->checkVarAndSet('pinned_message', true, Message::class);
+        $this->checkVarAndSet('pinned_message', true, MaybeInaccessibleMessage::class);
         $this->checkVarAndSet('invoice', true, Invoice::class);
         $this->checkVarAndSet('successful_payment', true, SuccessfulPayment::class);
-        $this->checkVarAndSet('user_shared', true, UserShared::class);
+        $this->checkVarAndSet('users_shared', true, UsersShared::class);
         $this->checkVarAndSet('chat_shared', true, ChatShared::class);
         $this->checkVarAndSet('connected_website', true);
         $this->checkVarAndSet('write_access_allowed', true, WriteAccessAllowed::class);
@@ -2085,6 +2146,10 @@ class Message extends Generic
         $this->checkVarAndSet('forum_topic_reopened', true, ForumTopicReopened::class);
         $this->checkVarAndSet('general_forum_topic_hidden', true, GeneralForumTopicHidden::class);
         $this->checkVarAndSet('general_forum_topic_unhidden', true, GeneralForumTopicUnhidden::class);
+        $this->checkVarAndSet('giveaway_created', true, GiveawayCreated::class);
+        $this->checkVarAndSet('giveaway', true, Giveaway::class);
+        $this->checkVarAndSet('giveaway_winners', true, GiveawayWinners::class);
+        $this->checkVarAndSet('giveaway_completed', true, GiveawayCompleted::class);
         $this->checkVarAndSet('video_chat_scheduled', true, VideoChatScheduled::class);
         $this->checkVarAndSet('video_chat_started', true, VideoChatStarted::class);
         $this->checkVarAndSet('video_chat_ended', true, VideoChatEnded::class);

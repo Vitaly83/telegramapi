@@ -76,6 +76,24 @@ class Update extends Generic
     protected $edited_channel_post;
 
     /**
+     * Optional. A reaction to a message was changed by a user. The bot must be an administrator in the chat and must
+     * explicitly specify "message_reaction" in the list of allowed_updates to receive these updates. The update isn't
+     * received for reactions set by bots.
+     *
+     * @var MessageReactionUpdated
+     */
+    protected $message_reaction;
+
+    /**
+     * Optional. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the
+     * chat and must explicitly specify "message_reaction_count" in the list of allowed_updates to receive these
+     * updates. The updates are grouped and can be sent with delay up to a few minutes.
+     *
+     * @var MessageReactionCountUpdated
+     */
+    protected $message_reaction_count;
+
+    /**
      * Optional. New incoming inline query
      *
      * @var InlineQuery
@@ -149,6 +167,21 @@ class Update extends Generic
      * @var ChatJoinRequest
      */
     protected $chat_join_request;
+
+    /**
+     * Optional. A chat boost was added or changed. The bot must be an administrator in the chat to receive these
+     * updates.
+     *
+     * @var ChatBoostUpdated
+     */
+    protected $chat_boost;
+
+    /**
+     * Optional. A boost was removed from a chat. The bot must be an administrator in the chat to receive these updates.
+     *
+     * @var ChatBoostRemoved
+     */
+    protected $removed_chat_boost;
 
     /**
      * @return integer
@@ -246,6 +279,46 @@ class Update extends Generic
     public function setEditedChannelPost($edited_channel_post)
     {
         $this->edited_channel_post = $edited_channel_post;
+
+        return $this;
+    }
+
+    /**
+     * @return MessageReactionUpdated
+     */
+    public function getMessageReaction()
+    {
+        return $this->message_reaction;
+    }
+
+    /**
+     * @param MessageReactionUpdated $message_reaction
+     *
+     * @return $this
+     */
+    public function setMessageReaction($message_reaction)
+    {
+        $this->message_reaction = $message_reaction;
+
+        return $this;
+    }
+
+    /**
+     * @return MessageReactionCountUpdated
+     */
+    public function getMessageReactionCount()
+    {
+        return $this->message_reaction_count;
+    }
+
+    /**
+     * @param MessageReactionCountUpdated $message_reaction_count
+     *
+     * @return $this
+     */
+    public function setMessageReactionCount($message_reaction_count)
+    {
+        $this->message_reaction_count = $message_reaction_count;
 
         return $this;
     }
@@ -451,6 +524,46 @@ class Update extends Generic
     }
 
     /**
+     * @return ChatBoostUpdated
+     */
+    public function getChatBoost()
+    {
+        return $this->chat_boost;
+    }
+
+    /**
+     * @param ChatBoostUpdated $chat_boost
+     *
+     * @return $this
+     */
+    public function setChatBoost($chat_boost)
+    {
+        $this->chat_boost = $chat_boost;
+
+        return $this;
+    }
+
+    /**
+     * @return ChatBoostRemoved
+     */
+    public function getRemovedChatBoost()
+    {
+        return $this->removed_chat_boost;
+    }
+
+    /**
+     * @param ChatBoostRemoved $removed_chat_boost
+     *
+     * @return $this
+     */
+    public function setRemovedChatBoost($removed_chat_boost)
+    {
+        $this->removed_chat_boost = $removed_chat_boost;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -463,6 +576,8 @@ class Update extends Generic
         $this->checkVarAndSet('message', true, Message::class);
         $this->checkVarAndSet('edited_message', true, Message::class);
         $this->checkVarAndSet('channel_post', true, Message::class);
+        $this->checkVarAndSet('message_reaction', true, MessageReactionUpdated::class);
+        $this->checkVarAndSet('message_reaction_count', true, MessageReactionCountUpdated::class);
         $this->checkVarAndSet('edited_channel_post', true, Message::class);
         $this->checkVarAndSet('inline_query', true, InlineQuery::class);
         $this->checkVarAndSet('chosen_inline_result', true, ChosenInlineResult::class);
@@ -474,12 +589,15 @@ class Update extends Generic
         $this->checkVarAndSet('my_chat_member', true, ChatMemberUpdated::class);
         $this->checkVarAndSet('chat_member', true, ChatMemberUpdated::class);
         $this->checkVarAndSet('chat_join_request', true, ChatJoinRequest::class);
+        $this->checkVarAndSet('chat_boost', true, ChatBoostUpdated::class);
+        $this->checkVarAndSet('removed_chat_boost', true, ChatBoostRemoved::class);
 
         $this->checkOneOf(array(
             'message',
             'edited_message',
             'channel_post',
             'edited_channel_post',
+            'message_reaction',
             'inline_query',
             'chosen_inline_result',
             'callback_query',
@@ -490,6 +608,8 @@ class Update extends Generic
             'my_chat_member',
             'chat_member',
             'chat_join_request',
+            'chat_boost',
+            'removed_chat_boost',
         ));
     }
 }

@@ -64,11 +64,11 @@ class InputTextMessageContent extends InputMessageContent
     protected $entities;
 
     /**
-     * Optional. Disables link previews for links in the sent message
+     * Optional. Link preview generation options for the message
      *
-     * @var boolean
+     * @var LinkPreviewOptions
      */
-    protected $disable_web_page_preview;
+    protected $link_preview_options;
 
     /**
      * @return string
@@ -131,21 +131,21 @@ class InputTextMessageContent extends InputMessageContent
     }
 
     /**
-     * @return boolean
+     * @return LinkPreviewOptions
      */
-    public function isDisableWebPagePreview()
+    public function getLinkPreviewOptions()
     {
-        return $this->disable_web_page_preview;
+        return $this->link_preview_options;
     }
 
     /**
-     * @param boolean $disable_web_page_preview
+     * @param LinkPreviewOptions $link_preview_options
      *
      * @return $this
      */
-    public function setDisableWebPagePreview($disable_web_page_preview)
+    public function setLinkPreviewOptions($link_preview_options)
     {
-        $this->disable_web_page_preview = $disable_web_page_preview;
+        $this->link_preview_options = $link_preview_options;
 
         return $this;
     }
@@ -162,6 +162,6 @@ class InputTextMessageContent extends InputMessageContent
 
         $this->checkVarAndSet('parse_mode', true);
         $this->checkVarArrayAndSet('entities', true, MessageEntity::class);
-        $this->checkVarAndSet('disable_web_page_preview', true);
+        $this->checkVarAndSet('link_preview_options', true, LinkPreviewOptions::class);
     }
 }

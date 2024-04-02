@@ -43,7 +43,7 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult
      *
      * @var string
      */
-    protected $type;
+    protected $type = self::TYPE_MPEG4_GIF;
 
     /**
      * Unique identifier for this result, 1-64 bytes
@@ -109,26 +109,6 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult
      * @var InputMessageContent
      */
     protected $input_message_content;
-
-    /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     *
-     * @return InlineQueryResultCachedMpeg4Gif
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
 
     /**
      * @return string
@@ -298,7 +278,7 @@ class InlineQueryResultCachedMpeg4Gif extends InlineQueryResult
      */
     protected function _check()
     {
-        $this->checkVarAndSet('type');
+        //$this->checkVarAndSet('type');
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('mpeg4_file_id');
 

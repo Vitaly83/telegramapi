@@ -41,7 +41,7 @@ class PassportElementErrorUnspecified extends PassportElementError
      *
      * @var string
      */
-    protected $source;
+    protected $source = self::SOURCE_UNSPECIFIED;
 
     /**
      * Type of element of the user's Telegram Passport which has the issue
@@ -63,26 +63,6 @@ class PassportElementErrorUnspecified extends PassportElementError
      * @var string
      */
     protected $message;
-
-    /**
-     * @return string
-     */
-    public function getSource()
-    {
-        return $this->source;
-    }
-
-    /**
-     * @param string $source
-     *
-     * @return $this
-     */
-    public function setSource($source)
-    {
-        $this->source = $source;
-
-        return $this;
-    }
 
     /**
      * @return string
@@ -152,7 +132,7 @@ class PassportElementErrorUnspecified extends PassportElementError
      */
     protected function _check()
     {
-        $this->checkVarAndSet('source');
+        //$this->checkVarAndSet('source');
         $this->checkVarAndSet('type');
         $this->checkVarAndSet('element_hash');
         $this->checkVarAndSet('message');

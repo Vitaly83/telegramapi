@@ -1,0 +1,141 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * The message was originally sent on behalf of a chat to a group chat.
+ *
+ * @see     https://core.telegram.org/bots/api#messageoriginchat
+ *
+ * @package Telegram\Type
+ */
+class MessageOriginChat extends MessageOrigin
+{
+    /**
+     * Type of the message origin, always “chat”
+     *
+     * @var string
+     */
+    protected $type = self::TYPE_CHAT;
+
+    /**
+     * Date the message was sent originally in Unix time
+     *
+     * @var integer
+     */
+    protected $date;
+
+    /**
+     * Chat that sent the message originally
+     *
+     * @var Chat
+     */
+    protected $sender_chat;
+
+    /**
+     * Optional. For messages originally sent by an anonymous chat administrator, original message author signature
+     *
+     * @var string
+     */
+    protected $author_signature;
+
+    /**
+     * @return integer
+     */
+    public function getDate()
+    {
+        return $this->date;
+    }
+
+    /**
+     * @param integer $date
+     *
+     * @return $this
+     */
+    public function setDate($date)
+    {
+        $this->date = $date;
+
+        return $this;
+    }
+
+    /**
+     * @return Chat
+     */
+    public function getSenderChat()
+    {
+        return $this->sender_chat;
+    }
+
+    /**
+     * @param Chat $sender_chat
+     *
+     * @return $this
+     */
+    public function setSenderChat($sender_chat)
+    {
+        $this->sender_chat = $sender_chat;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getAuthorSignature()
+    {
+        return $this->author_signature;
+    }
+
+    /**
+     * @param string $author_signature
+     *
+     * @return $this
+     */
+    public function setAuthorSignature($author_signature)
+    {
+        $this->author_signature = $author_signature;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check()
+    {
+        //$this->checkVarAndSet('type');
+        $this->checkVarAndSet('date');
+        $this->checkVarAndSet('sender_chat', false, Chat::class);
+
+        $this->checkVarAndSet('author_signature', true);
+    }
+}

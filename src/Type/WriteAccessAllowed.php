@@ -62,7 +62,7 @@ class WriteAccessAllowed extends Generic
     protected $from_attachment_menu;
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isFromRequest()
     {
@@ -70,7 +70,7 @@ class WriteAccessAllowed extends Generic
     }
 
     /**
-     * @param bool $from_request
+     * @param boolean $from_request
      *
      * @return $this
      */
@@ -102,7 +102,7 @@ class WriteAccessAllowed extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isFromAttachmentMenu()
     {
@@ -110,7 +110,7 @@ class WriteAccessAllowed extends Generic
     }
 
     /**
-     * @param bool $from_attachment_menu
+     * @param boolean $from_attachment_menu
      *
      * @return $this
      */

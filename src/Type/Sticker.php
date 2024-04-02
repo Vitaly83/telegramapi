@@ -417,7 +417,7 @@ class Sticker extends Generic
     }
 
     /**
-     * @param bool $needs_repainting
+     * @param boolean $needs_repainting
      *
      * @return $this
      */

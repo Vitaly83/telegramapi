@@ -366,7 +366,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanPostStories()
     {
@@ -374,7 +374,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param bool $can_post_stories
+     * @param boolean $can_post_stories
      *
      * @return $this
      */
@@ -386,7 +386,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanEditStories()
     {
@@ -394,7 +394,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param bool $can_edit_stories
+     * @param boolean $can_edit_stories
      *
      * @return $this
      */
@@ -406,7 +406,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanDeleteStories()
     {
@@ -414,7 +414,7 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
-     * @param bool $can_delete_stories
+     * @param boolean $can_delete_stories
      *
      * @return $this
      */
