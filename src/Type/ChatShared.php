@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -57,6 +57,27 @@ class ChatShared extends Generic
     protected $chat_id;
 
     /**
+     * Optional. Title of the chat, if the title was requested by the bot.
+     *
+     * @var string
+     */
+    protected $title;
+
+    /**
+     * Optional. Username of the chat, if the username was requested by the bot and available.
+     *
+     * @var string
+     */
+    protected $username;
+
+    /**
+     * Optional. Available sizes of the chat photo, if the photo was requested by the bot
+     *
+     * @var PhotoSize[]
+     */
+    protected $photo;
+
+    /**
      * @return integer
      */
     public function getRequestId()
@@ -97,6 +118,66 @@ class ChatShared extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getUsername()
+    {
+        return $this->username;
+    }
+
+    /**
+     * @param string $username
+     *
+     * @return $this
+     */
+    public function setUsername($username)
+    {
+        $this->username = $username;
+
+        return $this;
+    }
+
+    /**
+     * @return PhotoSize[]
+     */
+    public function getPhoto()
+    {
+        return $this->photo;
+    }
+
+    /**
+     * @param PhotoSize[] $photo
+     *
+     * @return $this
+     */
+    public function setPhoto($photo)
+    {
+        $this->photo = $photo;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -106,5 +187,9 @@ class ChatShared extends Generic
     {
         $this->checkVarAndSet('request_id');
         $this->checkVarAndSet('chat_id');
+
+        $this->checkVarAndSet('title', true);
+        $this->checkVarAndSet('username', true);
+        $this->checkVarAndSet('photo', true, PhotoSize::class);
     }
 }

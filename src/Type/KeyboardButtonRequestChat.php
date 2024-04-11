@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -98,6 +98,27 @@ class KeyboardButtonRequestChat extends Generic
      * @var boolean
      */
     protected $bot_is_member;
+
+    /**
+     * Optional. Pass True to request the chat's title
+     *
+     * @var boolean
+     */
+    protected $request_title;
+
+    /**
+     * Optional. Pass True to request the chat's username
+     *
+     * @var boolean
+     */
+    protected $request_username;
+
+    /**
+     * Optional. Pass True to request the chat's photo
+     *
+     * @var boolean
+     */
+    protected $request_photo;
 
     /**
      * @return integer
@@ -260,6 +281,66 @@ class KeyboardButtonRequestChat extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isRequestTitle()
+    {
+        return $this->request_title;
+    }
+
+    /**
+     * @param boolean $request_title
+     *
+     * @return $this
+     */
+    public function setRequestTitle($request_title)
+    {
+        $this->request_title = $request_title;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isRequestUsername()
+    {
+        return $this->request_username;
+    }
+
+    /**
+     * @param boolean $request_username
+     *
+     * @return $this
+     */
+    public function setRequestUsername($request_username)
+    {
+        $this->request_username = $request_username;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isRequestPhoto()
+    {
+        return $this->request_photo;
+    }
+
+    /**
+     * @param boolean $request_photo
+     *
+     * @return $this
+     */
+    public function setRequestPhoto($request_photo)
+    {
+        $this->request_photo = $request_photo;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -276,5 +357,8 @@ class KeyboardButtonRequestChat extends Generic
         $this->checkVarAndSet('user_administrator_rights', true, ChatAdministratorRights::class);
         $this->checkVarAndSet('bot_administrator_rights', true, ChatAdministratorRights::class);
         $this->checkVarAndSet('bot_is_member', true);
+        $this->checkVarAndSet('request_title', true);
+        $this->checkVarAndSet('request_username', true);
+        $this->checkVarAndSet('request_photo', true);
     }
 }

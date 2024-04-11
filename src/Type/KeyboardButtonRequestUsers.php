@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -70,6 +70,27 @@ class KeyboardButtonRequestUsers extends Generic
      * @var integer
      */
     protected $max_quantity;
+
+    /**
+     * Optional. Pass True to request the users' first and last name
+     *
+     * @var boolean
+     */
+    protected $request_name;
+
+    /**
+     * Optional. Pass True to request the users' username
+     *
+     * @var boolean
+     */
+    protected $request_username;
+
+    /**
+     * Optional. Pass True to request the users' photo
+     *
+     * @var boolean
+     */
+    protected $request_photo;
 
     /**
      * @return integer
@@ -152,6 +173,66 @@ class KeyboardButtonRequestUsers extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isRequestName()
+    {
+        return $this->request_name;
+    }
+
+    /**
+     * @param boolean $request_name
+     *
+     * @return $this
+     */
+    public function setRequestName($request_name)
+    {
+        $this->request_name = $request_name;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isRequestUsername()
+    {
+        return $this->request_username;
+    }
+
+    /**
+     * @param boolean $request_username
+     *
+     * @return $this
+     */
+    public function setRequestUsername($request_username)
+    {
+        $this->request_username = $request_username;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isRequestPhoto()
+    {
+        return $this->request_photo;
+    }
+
+    /**
+     * @param boolean $request_photo
+     *
+     * @return $this
+     */
+    public function setRequestPhoto($request_photo)
+    {
+        $this->request_photo = $request_photo;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -164,5 +245,8 @@ class KeyboardButtonRequestUsers extends Generic
         $this->checkVarAndSet('user_is_bot', true);
         $this->checkVarAndSet('user_is_premium', true);
         $this->checkVarAndSet('max_quantity', true);
+        $this->checkVarAndSet('request_name', true);
+        $this->checkVarAndSet('request_username', true);
+        $this->checkVarAndSet('request_photo', true);
     }
 }

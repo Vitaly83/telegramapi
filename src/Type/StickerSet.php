@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -60,24 +60,6 @@ class StickerSet extends Generic
      * @var string
      */
     protected $sticker_type;
-
-    /**
-     * True, if the sticker set contains animated stickers
-     *
-     * @see https://telegram.org/blog/animated-stickers
-     *
-     * @var boolean
-     */
-    protected $is_animated;
-
-    /**
-     * True, if the sticker set contains video stickers
-     *
-     * @see https://telegram.org/blog/video-stickers-better-reactions
-     *
-     * @var boolean
-     */
-    protected $is_video;
 
     /**
      * List of all set stickers
@@ -154,46 +136,6 @@ class StickerSet extends Generic
     }
 
     /**
-     * @return boolean
-     */
-    public function isIsAnimated()
-    {
-        return $this->is_animated;
-    }
-
-    /**
-     * @param boolean $is_animated
-     *
-     * @return $this
-     */
-    public function setIsAnimated($is_animated)
-    {
-        $this->is_animated = $is_animated;
-
-        return $this;
-    }
-
-    /**
-     * @return boolean
-     */
-    public function isIsVideo()
-    {
-        return $this->is_video;
-    }
-
-    /**
-     * @param boolean $is_video
-     *
-     * @return $this
-     */
-    public function setIsVideo($is_video)
-    {
-        $this->is_video = $is_video;
-
-        return $this;
-    }
-
-    /**
      * @return Sticker[]
      */
     public function getStickers()
@@ -244,8 +186,6 @@ class StickerSet extends Generic
         $this->checkVarAndSet('name');
         $this->checkVarAndSet('title');
         $this->checkVarAndSet('sticker_type');
-        $this->checkVarAndSet('is_animated');
-        $this->checkVarAndSet('is_video');
         $this->checkVarArrayAndSet('stickers', false, Sticker::class);
 
         $this->checkVarAndSet('thumbnail', true, PhotoSize::class);

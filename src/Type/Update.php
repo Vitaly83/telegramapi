@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -74,6 +74,35 @@ class Update extends Generic
      * @var Message
      */
     protected $edited_channel_post;
+
+    /**
+     * Optional. The bot was connected to or disconnected from a business account, or a user edited an existing
+     * connection with the bot
+     *
+     * @var BusinessConnection
+     */
+    protected $business_connection;
+
+    /**
+     * Optional. New non-service message from a connected business account
+     *
+     * @var Message
+     */
+    protected $business_message;
+
+    /**
+     * Optional. New version of a message from a connected business account
+     *
+     * @var Message
+     */
+    protected $edited_business_message;
+
+    /**
+     * Optional. Messages were deleted from a connected business account
+     *
+     * @var BusinessMessagesDeleted
+     */
+    protected $deleted_business_messages;
 
     /**
      * Optional. A reaction to a message was changed by a user. The bot must be an administrator in the chat and must
@@ -279,6 +308,86 @@ class Update extends Generic
     public function setEditedChannelPost($edited_channel_post)
     {
         $this->edited_channel_post = $edited_channel_post;
+
+        return $this;
+    }
+
+    /**
+     * @return BusinessConnection
+     */
+    public function getBusinessConnection()
+    {
+        return $this->business_connection;
+    }
+
+    /**
+     * @param BusinessConnection $business_connection
+     *
+     * @return $this
+     */
+    public function setBusinessConnection($business_connection)
+    {
+        $this->business_connection = $business_connection;
+
+        return $this;
+    }
+
+    /**
+     * @return Message
+     */
+    public function getBusinessMessage()
+    {
+        return $this->business_message;
+    }
+
+    /**
+     * @param Message $business_message
+     *
+     * @return $this
+     */
+    public function setBusinessMessage($business_message)
+    {
+        $this->business_message = $business_message;
+
+        return $this;
+    }
+
+    /**
+     * @return Message
+     */
+    public function getEditedBusinessMessage()
+    {
+        return $this->edited_business_message;
+    }
+
+    /**
+     * @param Message $edited_business_message
+     *
+     * @return $this
+     */
+    public function setEditedBusinessMessage($edited_business_message)
+    {
+        $this->edited_business_message = $edited_business_message;
+
+        return $this;
+    }
+
+    /**
+     * @return BusinessMessagesDeleted
+     */
+    public function getDeletedBusinessMessages()
+    {
+        return $this->deleted_business_messages;
+    }
+
+    /**
+     * @param BusinessMessagesDeleted $deleted_business_messages
+     *
+     * @return $this
+     */
+    public function setDeletedBusinessMessages($deleted_business_messages)
+    {
+        $this->deleted_business_messages = $deleted_business_messages;
 
         return $this;
     }
@@ -576,9 +685,13 @@ class Update extends Generic
         $this->checkVarAndSet('message', true, Message::class);
         $this->checkVarAndSet('edited_message', true, Message::class);
         $this->checkVarAndSet('channel_post', true, Message::class);
+        $this->checkVarAndSet('edited_channel_post', true, Message::class);
+        $this->checkVarAndSet('business_connection', true, BusinessConnection::class);
+        $this->checkVarAndSet('business_message', true, Message::class);
+        $this->checkVarAndSet('edited_business_message', true, Message::class);
+        $this->checkVarAndSet('deleted_business_messages', true, BusinessMessagesDeleted::class);
         $this->checkVarAndSet('message_reaction', true, MessageReactionUpdated::class);
         $this->checkVarAndSet('message_reaction_count', true, MessageReactionCountUpdated::class);
-        $this->checkVarAndSet('edited_channel_post', true, Message::class);
         $this->checkVarAndSet('inline_query', true, InlineQuery::class);
         $this->checkVarAndSet('chosen_inline_result', true, ChosenInlineResult::class);
         $this->checkVarAndSet('callback_query', true, CallbackQuery::class);
@@ -597,6 +710,10 @@ class Update extends Generic
             'edited_message',
             'channel_post',
             'edited_channel_post',
+            'business_connection',
+            'business_message',
+            'edited_business_message',
+            'deleted_business_messages',
             'message_reaction',
             'inline_query',
             'chosen_inline_result',

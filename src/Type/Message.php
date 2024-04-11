@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -76,6 +76,14 @@ class Message extends Generic
     protected $sender_boost_count;
 
     /**
+     * Optional. The bot that actually sent the message on behalf of the business account. Available only for outgoing
+     * messages sent on behalf of the connected business account.
+     *
+     * @var User
+     */
+    protected $sender_business_bot;
+
+    /**
      * Date the message was sent in Unix time. It is always a positive number, representing a valid date.
      *
      * @var integer
@@ -88,6 +96,15 @@ class Message extends Generic
      * @var Chat
      */
     protected $chat;
+
+    /**
+     * Optional. Unique identifier of the business connection from which the message was received. If non-empty, the
+     * message belongs to a chat of the corresponding business account that is independent from any potential bot chat
+     * which might share the same identifier.
+     *
+     * @var string
+     */
+    protected $business_connection_id;
 
     /**
      * Optional. Information about the original message for forwarded messages
@@ -160,6 +177,13 @@ class Message extends Generic
      * @var boolean
      */
     protected $has_protected_content = true;
+
+    /**
+     * Optional. True, if the message was sent by an implicit action, for example, as an away or a greeting business message, or as a scheduled message
+     *
+     * @var boolean
+     */
+    protected $is_from_offline = true;
 
     /**
      * Optional. The unique identifier of a media message group this message belongs to
@@ -715,6 +739,26 @@ class Message extends Generic
     }
 
     /**
+     * @return User
+     */
+    public function getSenderBusinessBot()
+    {
+        return $this->sender_business_bot;
+    }
+
+    /**
+     * @param User $sender_business_bot
+     *
+     * @return $this
+     */
+    public function setSenderBusinessBot($sender_business_bot)
+    {
+        $this->sender_business_bot = $sender_business_bot;
+
+        return $this;
+    }
+
+    /**
      * @return integer
      */
     public function getDate()
@@ -730,6 +774,26 @@ class Message extends Generic
     public function setDate($date)
     {
         $this->date = $date;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getBusinessConnectionId()
+    {
+        return $this->business_connection_id;
+    }
+
+    /**
+     * @param string $business_connection_id
+     *
+     * @return $this
+     */
+    public function setBusinessConnectionId($business_connection_id)
+    {
+        $this->business_connection_id = $business_connection_id;
 
         return $this;
     }
@@ -950,6 +1014,26 @@ class Message extends Generic
     public function setHasProtectedContent($has_protected_content)
     {
         $this->has_protected_content = $has_protected_content;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isIsFromOffline()
+    {
+        return $this->is_from_offline;
+    }
+
+    /**
+     * @param boolean $is_from_offline
+     *
+     * @return $this
+     */
+    public function setIsFromOffline($is_from_offline)
+    {
+        $this->is_from_offline = $is_from_offline;
 
         return $this;
     }
@@ -2170,6 +2254,8 @@ class Message extends Generic
         $this->checkVarAndSet('from', true, User::class);
         $this->checkVarAndSet('sender_chat', true, Chat::class);
         $this->checkVarAndSet('sender_boost_count', true);
+        $this->checkVarAndSet('sender_business_bot', true, User::class);
+        $this->checkVarAndSet('business_connection_id', true);
         $this->checkVarAndSet('forward_origin', true, MessageOrigin::class);
         $this->checkVarAndSet('is_topic_message', true);
         $this->checkVarAndSet('is_automatic_forward', true);
@@ -2180,6 +2266,7 @@ class Message extends Generic
         $this->checkVarAndSet('via_bot', true, User::class);
         $this->checkVarAndSet('edit_date', true);
         $this->checkVarAndSet('has_protected_content', true);
+        $this->checkVarAndSet('is_from_offline', true);
         $this->checkVarAndSet('media_group_id', true);
         $this->checkVarAndSet('author_signature', true);
         $this->checkVarAndSet('text', true);

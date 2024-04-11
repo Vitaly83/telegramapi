@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -106,6 +106,41 @@ class Chat extends Generic
      * @var array
      */
     protected $active_usernames;
+
+    /**
+     * Optional. For private chats, the date of birth of the user. Returned only in getChat.
+     *
+     * @var Birthdate
+     */
+    protected $birthdate;
+
+    /**
+     * Optional. For private chats with business accounts, the intro of the business. Returned only in getChat.
+     *
+     * @var BusinessIntro
+     */
+    protected $business_intro;
+
+    /**
+     * Optional. For private chats with business accounts, the location of the business. Returned only in getChat.
+     *
+     * @var BusinessLocation
+     */
+    protected $business_location;
+
+    /**
+     * Optional. For private chats with business accounts, the opening hours of the business. Returned only in getChat.
+     *
+     * @var BusinessOpeningHours
+     */
+    protected $business_opening_hours;
+
+    /**
+     * Optional. For private chats, the personal channel of the user. Returned only in getChat.
+     *
+     * @var Chat
+     */
+    protected $personal_chat;
 
     /**
      * Optional. List of available reactions allowed in the chat. If omitted, then all emoji reactions are allowed.
@@ -241,7 +276,8 @@ class Chat extends Generic
     protected $slow_mode_delay;
 
     /**
-     * Optional. For supergroups, the minimum number of boosts that a non-administrator user needs to add in order to ignore slow mode and chat permissions. Returned only in getChat.
+     * Optional. For supergroups, the minimum number of boosts that a non-administrator user needs to add in order to
+     * ignore slow mode and chat permissions. Returned only in getChat.
      *
      * @var integer
      */
@@ -301,7 +337,8 @@ class Chat extends Generic
     protected $can_set_sticker_set;
 
     /**
-     * Optional. For supergroups, the name of the group's custom emoji sticker set. Custom emoji from this set can be used by all users and bots in the group. Returned only in getChat.
+     * Optional. For supergroups, the name of the group's custom emoji sticker set. Custom emoji from this set can be
+     * used by all users and bots in the group. Returned only in getChat.
      *
      * @var string
      */
@@ -500,6 +537,106 @@ class Chat extends Generic
     public function setActiveUsernames($active_usernames)
     {
         $this->active_usernames = $active_usernames;
+
+        return $this;
+    }
+
+    /**
+     * @return Birthdate
+     */
+    public function getBirthdate()
+    {
+        return $this->birthdate;
+    }
+
+    /**
+     * @param Birthdate $birthdate
+     *
+     * @return $this
+     */
+    public function setBirthdate($birthdate)
+    {
+        $this->birthdate = $birthdate;
+
+        return $this;
+    }
+
+    /**
+     * @return BusinessIntro
+     */
+    public function getBusinessIntro()
+    {
+        return $this->business_intro;
+    }
+
+    /**
+     * @param BusinessIntro $business_intro
+     *
+     * @return $this
+     */
+    public function setBusinessIntro($business_intro)
+    {
+        $this->business_intro = $business_intro;
+
+        return $this;
+    }
+
+    /**
+     * @return BusinessLocation
+     */
+    public function getBusinessLocation()
+    {
+        return $this->business_location;
+    }
+
+    /**
+     * @param BusinessLocation $business_location
+     *
+     * @return $this
+     */
+    public function setBusinessLocation($business_location)
+    {
+        $this->business_location = $business_location;
+
+        return $this;
+    }
+
+    /**
+     * @return BusinessOpeningHours
+     */
+    public function getBusinessOpeningHours()
+    {
+        return $this->business_opening_hours;
+    }
+
+    /**
+     * @param BusinessOpeningHours $business_opening_hours
+     *
+     * @return $this
+     */
+    public function setBusinessOpeningHours($business_opening_hours)
+    {
+        $this->business_opening_hours = $business_opening_hours;
+
+        return $this;
+    }
+
+    /**
+     * @return $this
+     */
+    public function getPersonalChat()
+    {
+        return $this->personal_chat;
+    }
+
+    /**
+     * @param Chat $personal_chat
+     *
+     * @return $this
+     */
+    public function setPersonalChat($personal_chat)
+    {
+        $this->personal_chat = $personal_chat;
 
         return $this;
     }
@@ -1081,6 +1218,11 @@ class Chat extends Generic
         $this->checkVarAndSet('last_name', true);
         $this->checkVarAndSet('is_forum', true);
         $this->checkVarAndSet('photo', true, ChatPhoto::class);
+        $this->checkVarAndSet('birthdate', true, Birthdate::class);
+        $this->checkVarAndSet('business_intro', true, BusinessIntro::class);
+        $this->checkVarAndSet('business_location', true, BusinessLocation::class);
+        $this->checkVarAndSet('business_opening_hours', true, BusinessOpeningHours::class);
+        $this->checkVarAndSet('personal_chat', true, Chat::class);
         $this->checkVarArrayAndSet('active_usernames', true);
         $this->checkVarArrayAndSet('available_reactions', true, ReactionType::class);
         $this->checkVarAndSet('available_reactions', true, ReactionType::class);

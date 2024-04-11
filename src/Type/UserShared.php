@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -46,15 +46,11 @@ class UserShared extends Generic
     protected $request_id;
 
     /**
-     * Identifier of the shared user. This number may have more than 32 significant bits and some programming languages
-     * may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit
-     * integer or double-precision float type are safe for storing this identifier. The bot may not have access to the
-     * user and could be unable to use this identifier, unless the user is already known to the bot by some other
-     * means.
+     * Information about users shared with the bot.
      *
-     * @var integer
+     * @var SharedUser[]
      */
-    protected $user_id;
+    protected $users;
 
     /**
      * @return integer
@@ -77,21 +73,21 @@ class UserShared extends Generic
     }
 
     /**
-     * @return integer
+     * @return SharedUser[]
      */
-    public function getUserId()
+    public function getUsers()
     {
-        return $this->user_id;
+        return $this->users;
     }
 
     /**
-     * @param integer $user_id
+     * @param SharedUser[] $users
      *
      * @return $this
      */
-    public function setUserId($user_id)
+    public function setUsers($users)
     {
-        $this->user_id = $user_id;
+        $this->users = $users;
 
         return $this;
     }
@@ -105,6 +101,6 @@ class UserShared extends Generic
     protected function _check()
     {
         $this->checkVarAndSet('request_id');
-        $this->checkVarAndSet('user_id');
+        $this->checkVarAndSet('users', false, SharedUser::class);
     }
 }

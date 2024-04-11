@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -124,6 +124,13 @@ class User extends Generic
     {
         return $this->id;
     }
+
+    /**
+     * Optional. True, if the bot can be connected to a Telegram Business account to receive its messages. Returned only in getMe.
+     *
+     * @var boolean
+     */
+    protected $can_connect_to_business;
 
     /**
      * @param integer $id
@@ -338,6 +345,26 @@ class User extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isCanConnectToBusiness()
+    {
+        return $this->can_connect_to_business;
+    }
+
+    /**
+     * @param boolean $can_connect_to_business
+     *
+     * @return $this
+     */
+    public function setCanConnectToBusiness($can_connect_to_business)
+    {
+        $this->can_connect_to_business = $can_connect_to_business;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -357,5 +384,6 @@ class User extends Generic
         $this->checkVarAndSet('can_join_groups', true);
         $this->checkVarAndSet('can_read_all_group_messages', true);
         $this->checkVarAndSet('supports_inline_queries', true);
+        $this->checkVarAndSet('can_connect_to_business', true);
     }
 }

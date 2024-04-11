@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2023 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -30,18 +30,29 @@ use Telegram\Exception;
 /**
  * This object describes a sticker to be added to a sticker set.
  *
- * @see https://core.telegram.org/bots/api#inputsticker
+ * @see     https://core.telegram.org/bots/api#inputsticker
  *
  * @package Telegram\Type
  */
 class InputSticker extends Generic
 {
     /**
-     * The added sticker. Pass a file_id as a String to send a file that already exists on the Telegram servers, pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. Animated and video stickers can't be uploaded via HTTP URL. More information on Sending Files »
+     * The added sticker. Pass a file_id as a String to send a file that already exists on the Telegram servers, pass
+     * an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using
+     * multipart/form-data. Animated and video stickers can't be uploaded via HTTP URL. More information on Sending
+     * Files »
      *
      * @var InputFile|string
      */
     protected $sticker;
+
+    /**
+     * Format of the added sticker, must be one of “static” for a .WEBP or .PNG image, “animated” for a .TGS animation,
+     * “video” for a WEBM video
+     *
+     * @var string
+     */
+    protected $format;
 
     /**
      * List of 1-20 emoji associated with the sticker
@@ -58,7 +69,8 @@ class InputSticker extends Generic
     protected $mask_position;
 
     /**
-     * Optional. List of 0-20 search keywords for the sticker with total length of up to 64 characters. For “regular” and “custom_emoji” stickers only.
+     * Optional. List of 0-20 search keywords for the sticker with total length of up to 64 characters. For “regular”
+     * and “custom_emoji” stickers only.
      *
      * @var string[]
      */
@@ -80,6 +92,26 @@ class InputSticker extends Generic
     public function setSticker($sticker)
     {
         $this->sticker = $sticker;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFormat()
+    {
+        return $this->format;
+    }
+
+    /**
+     * @param string $format
+     *
+     * @return $this
+     */
+    public function setFormat($format)
+    {
+        $this->format = $format;
 
         return $this;
     }
