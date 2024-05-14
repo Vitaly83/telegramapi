@@ -527,6 +527,13 @@ class Message extends Generic
     protected $boost_added;
 
     /**
+     * Optional. Service message: chat background set
+     *
+     * @var ChatBackground
+     */
+    protected $chat_background_set;
+
+    /**
      * Optional. Service message: forum topic created
      *
      * @var ForumTopicCreated
@@ -1919,6 +1926,26 @@ class Message extends Generic
     }
 
     /**
+     * @return ChatBackground
+     */
+    public function getChatBackgroundSet()
+    {
+        return $this->chat_background_set;
+    }
+
+    /**
+     * @param ChatBackground $chat_background_set
+     *
+     * @return $this
+     */
+    public function setChatBackgroundSet($chat_background_set)
+    {
+        $this->chat_background_set = $chat_background_set;
+
+        return $this;
+    }
+
+    /**
      * @return ForumTopicCreated
      */
     public function getForumTopicCreated()
@@ -2311,6 +2338,7 @@ class Message extends Generic
         $this->checkVarAndSet('passport_data', true, PassportData::class);
         $this->checkVarAndSet('proximity_alert_triggered', true, ProximityAlertTriggered::class);
         $this->checkVarAndSet('boost_added', true, ChatBoostAdded::class);
+        $this->checkVarAndSet('chat_background_set', true, ChatBackground::class);
         $this->checkVarAndSet('forum_topic_created', true, ForumTopicCreated::class);
         $this->checkVarAndSet('forum_topic_edited', true, ForumTopicEdited::class);
         $this->checkVarAndSet('forum_topic_closed', true, ForumTopicClosed::class);

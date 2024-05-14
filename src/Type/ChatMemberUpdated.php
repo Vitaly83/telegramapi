@@ -79,6 +79,14 @@ class ChatMemberUpdated extends Generic
     protected $invite_link;
 
     /**
+     * Optional. True, if the user joined the chat after sending a direct join request without using an invite link and
+     * being approved by an administrator
+     *
+     * @var boolean
+     */
+    protected $via_join_request;
+
+    /**
      * Optional. True, if the user joined the chat via a chat folder invite link
      *
      * @var boolean
@@ -206,6 +214,26 @@ class ChatMemberUpdated extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isViaJoinRequest()
+    {
+        return $this->via_join_request;
+    }
+
+    /**
+     * @param bool $via_join_request
+     *
+     * @return $this
+     */
+    public function setViaJoinRequest($via_join_request)
+    {
+        $this->via_join_request = $via_join_request;
+
+        return $this;
+    }
+
+    /**
      * @return boolean
      */
     public function isViaChatFolderInviteLink()
@@ -240,6 +268,7 @@ class ChatMemberUpdated extends Generic
         $this->checkVarAndSet('new_chat_member', false, ChatMember::class);
 
         $this->checkVarAndSet('invite_link', true, ChatInviteLink::class);
+        $this->checkVarAndSet('via_join_request', true);
         $this->checkVarAndSet('via_chat_folder_invite_link', true);
     }
 }

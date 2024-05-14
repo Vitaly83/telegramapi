@@ -44,6 +44,14 @@ class PollOption extends Generic
     protected $text;
 
     /**
+     * Optional. Special entities that appear in the option text. Currently, only custom emoji entities are allowed in
+     * poll option texts
+     *
+     * @var MessageEntity
+     */
+    protected $text_entities;
+
+    /**
      * Number of users that voted for this option
      *
      * @var integer
@@ -66,6 +74,26 @@ class PollOption extends Generic
     public function setText($text)
     {
         $this->text = $text;
+
+        return $this;
+    }
+
+    /**
+     * @return MessageEntity
+     */
+    public function getTextEntities()
+    {
+        return $this->text_entities;
+    }
+
+    /**
+     * @param MessageEntity $text_entities
+     *
+     * @return $this
+     */
+    public function setTextEntities($text_entities)
+    {
+        $this->text_entities = $text_entities;
 
         return $this;
     }
@@ -100,5 +128,7 @@ class PollOption extends Generic
     {
         $this->checkVarAndSet('text');
         $this->checkVarAndSet('voter_count');
+
+        $this->checkVarArrayAndSet('text_entities', true, MessageEntity::class);
     }
 }

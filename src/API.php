@@ -33,8 +33,8 @@ use Telegram\Type\BotDescription;
 use Telegram\Type\BotName;
 use Telegram\Type\BotShortDescription;
 use Telegram\Type\BusinessConnection;
-use Telegram\Type\Chat;
 use Telegram\Type\ChatAdministratorRights;
+use Telegram\Type\ChatFullInfo;
 use Telegram\Type\ChatInviteLink;
 use Telegram\Type\ChatMember;
 use Telegram\Type\ChatPermissions;
@@ -50,6 +50,7 @@ use Telegram\Type\InputMediaAudio;
 use Telegram\Type\InputMediaDocument;
 use Telegram\Type\InputMediaPhoto;
 use Telegram\Type\InputMediaVideo;
+use Telegram\Type\InputPollOption;
 use Telegram\Type\InputSticker;
 use Telegram\Type\LabeledPrice;
 use Telegram\Type\LinkPreviewOptions;
@@ -1455,6 +1456,13 @@ class API
      *                                                     Identifier of the message to edit
      * @param string               $inline_message_id      Optional. Required if chat_id and message_id are not
      *                                                     specified. Identifier of the inline message
+     * @param integer              $live_period            Optional. New period in seconds during which the location
+     *                                                     can be updated, starting from the message send date. If
+     *                                                     0x7FFFFFFF is specified, then the location can be updated
+     *                                                     forever. Otherwise, the new value must not exceed the
+     *                                                     current live_period by more than a day, and the live
+     *                                                     location expiration date must remain within the next 90
+     *                                                     days. If not specified, then live_period remains unchanged
      * @param float                $horizontal_accuracy    Optional. The radius of uncertainty for the location,
      *                                                     measured in meters; 0-1500
      * @param integer              $heading                Optional. Direction in which the user is moving, in degrees.
@@ -1474,6 +1482,7 @@ class API
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $live_period = self::DEFAULT_OPTIONAL_VALUE,
         $horizontal_accuracy = self::DEFAULT_OPTIONAL_VALUE,
         $heading = self::DEFAULT_OPTIONAL_VALUE,
         $proximity_alert_radius = self::DEFAULT_OPTIONAL_VALUE,
@@ -1487,6 +1496,7 @@ class API
                     'chat_id',
                     'message_id',
                     'inline_message_id',
+                    'live_period',
                     'horizontal_accuracy',
                     'heading',
                     'proximity_alert_radius',
@@ -1660,9 +1670,11 @@ class API
      *
      * @param integer                                                                 $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param string                                                                  $question                    Poll question, 1-300 characters
-     * @param string[]                                                                $options                     A JSON-serialized list of answer options, 2-10 strings 1-100 characters each
+     * @param InputPollOption[]                                                       $options                     A JSON-serialized list of 2-10 answer options
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param string                                                                  $question_parse_mode         Optional. Mode for parsing entities in the question. See formatting options for more details. Currently, only custom emoji entities are allowed
+     * @param MessageEntity[]                                                         $question_entities           Optional. A JSON-serialized list of special entities that appear in the poll question. It can be specified instead of question_parse_mode
      * @param boolean                                                                 $is_anonymous                Optional. True, if the poll needs to be anonymous, defaults to True
      * @param string                                                                  $type                        Optional. Poll type, “quiz” or “regular”, defaults to “regular”
      * @param boolean                                                                 $allows_multiple_answers     Optional. True, if the poll allows multiple answers, ignored for polls in quiz mode, defaults to False
@@ -1687,6 +1699,8 @@ class API
         array $options,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $question_parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $question_entities = self::DEFAULT_OPTIONAL_VALUE,
         $is_anonymous = self::DEFAULT_OPTIONAL_VALUE,
         $type = self::DEFAULT_OPTIONAL_VALUE,
         $allows_multiple_answers = self::DEFAULT_OPTIONAL_VALUE,
@@ -1709,6 +1723,8 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'question_parse_mode',
+                    'question_entities',
                     'is_anonymous',
                     'type',
                     'allows_multiple_answers',
@@ -2559,22 +2575,21 @@ class API
     }
 
     /**
-     * Use this method to get up to date information about the chat (current name of the user for one-on-one
-     * conversations, current username of a user, group or channel, etc.). Returns a Chat object on success.
+     * Use this method to get up-to-date information about the chat. Returns a ChatFullInfo object on success.
      *
      * @see https://core.telegram.org/bots/api#getchat
      *
      * @param integer|string $chat_id Unique identifier for the target chat or username of the target supergroup or
      *                                channel (in the format @channelusername)
      *
-     * @return Chat
+     * @return ChatFullInfo
      * @throws Exception
      */
     public function getChat($chat_id)
     {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id'], [], [Chat::class]),
+            new Method(['chat_id'], [], [ChatFullInfo::class]),
             func_get_args()
         );
     }

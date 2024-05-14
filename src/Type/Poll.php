@@ -47,11 +47,19 @@ class Poll extends Generic
     protected $id;
 
     /**
-     * Poll question, 1-255 characters
+     * Poll question, 1-300 characters
      *
      * @var string
      */
     protected $question;
+
+    /**
+     * Optional. Special entities that appear in the question. Currently, only custom emoji entities are allowed in
+     * poll questions
+     *
+     * @var MessageEntity[]
+     */
+    protected $question_entities;
 
     /**
      * List of poll options
@@ -168,6 +176,26 @@ class Poll extends Generic
     public function setQuestion($question)
     {
         $this->question = $question;
+
+        return $this;
+    }
+
+    /**
+     * @return MessageEntity[]
+     */
+    public function getQuestionEntities()
+    {
+        return $this->question_entities;
+    }
+
+    /**
+     * @param MessageEntity[] $question_entities
+     *
+     * @return $this
+     */
+    public function setQuestionEntities($question_entities)
+    {
+        $this->question_entities = $question_entities;
 
         return $this;
     }
@@ -411,6 +439,7 @@ class Poll extends Generic
 
         $this->checkVarAndSet('correct_option_id', true);
         $this->checkVarAndSet('explanation', true);
+        $this->checkVarArrayAndSet('question_entities', true, MessageEntity::class);
         $this->checkVarArrayAndSet('explanation_entities', true, MessageEntity::class);
         $this->checkVarArrayAndSet('open_period', true);
         $this->checkVarArrayAndSet('close_date', true);
