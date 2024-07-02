@@ -94,6 +94,13 @@ class InputMediaVideo extends InputMedia
     protected $caption_entities;
 
     /**
+     * Optional. Pass True, if the caption must be shown above the message media
+     *
+     * @var boolean
+     */
+    protected $show_caption_above_media;
+
+    /**
      * Optional. Video width
      *
      * @var integer
@@ -229,6 +236,26 @@ class InputMediaVideo extends InputMedia
     }
 
     /**
+     * @return boolean
+     */
+    public function isShowCaptionAboveMedia()
+    {
+        return $this->show_caption_above_media;
+    }
+
+    /**
+     * @param boolean $show_caption_above_media
+     *
+     * @return $this
+     */
+    public function setShowCaptionAboveMedia($show_caption_above_media)
+    {
+        $this->show_caption_above_media = $show_caption_above_media;
+
+        return $this;
+    }
+
+    /**
      * @return integer
      */
     public function getWidth()
@@ -348,7 +375,8 @@ class InputMediaVideo extends InputMedia
         });
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);
-        $this->checkVarArrayAndSet('parse_mode', true, MessageEntity::class);
+        $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
+        $this->checkVarAndSet('show_caption_above_media', true);
         $this->checkVarAndSet('width', true);
         $this->checkVarAndSet('height', true);
         $this->checkVarAndSet('duration', true);

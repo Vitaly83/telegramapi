@@ -223,6 +223,13 @@ class Message extends Generic
     protected $link_preview_options;
 
     /**
+     * Optional. Unique identifier of the message effect added to the message
+     *
+     * @var string
+     */
+    protected $effect_id;
+
+    /**
      * Optional. Message is an animation, information about the animation. For backward compatibility, when this field
      * is set, the document field will also be set
      *
@@ -302,6 +309,13 @@ class Message extends Generic
      * @var MessageEntity[]
      */
     protected $caption_entities;
+
+    /**
+     * Optional. True, if the caption must be shown above the message media
+     *
+     * @var boolean
+     */
+    protected $show_caption_above_media = true;
 
     /**
      * Optional. True, if the message media is covered by a spoiler animation
@@ -1146,6 +1160,26 @@ class Message extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getEffectId()
+    {
+        return $this->effect_id;
+    }
+
+    /**
+     * @param string $effect_id
+     *
+     * @return $this
+     */
+    public function setEffectId($effect_id)
+    {
+        $this->effect_id = $effect_id;
+
+        return $this;
+    }
+
+    /**
      * @return Animation
      */
     public function getAnimation()
@@ -1361,6 +1395,26 @@ class Message extends Generic
     public function setCaptionEntities($caption_entities)
     {
         $this->caption_entities = $caption_entities;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isShowCaptionAboveMedia()
+    {
+        return $this->show_caption_above_media;
+    }
+
+    /**
+     * @param boolean $show_caption_above_media
+     *
+     * @return $this
+     */
+    public function setShowCaptionAboveMedia($show_caption_above_media)
+    {
+        $this->show_caption_above_media = $show_caption_above_media;
 
         return $this;
     }
@@ -2299,6 +2353,7 @@ class Message extends Generic
         $this->checkVarAndSet('text', true);
         $this->checkVarArrayAndSet('entities', true, MessageEntity::class);
         $this->checkVarAndSet('link_preview_options', true, LinkPreviewOptions::class);
+        $this->checkVarAndSet('effect_id', true);
         $this->checkVarAndSet('animation', true, Animation::class);
         $this->checkVarAndSet('audio', true, Audio::class);
         $this->checkVarAndSet('document', true, Document::class);
@@ -2310,6 +2365,7 @@ class Message extends Generic
         $this->checkVarAndSet('voice', true, Voice::class);
         $this->checkVarAndSet('caption', true);
         $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
+        $this->checkVarAndSet('show_caption_above_media', true);
         $this->checkVarAndSet('has_media_spoiler', true);
         $this->checkVarAndSet('contact', true, Contact::class);
         $this->checkVarAndSet('dice', true, Dice::class);

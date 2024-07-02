@@ -113,6 +113,13 @@ class InlineQueryResultVideo extends InlineQueryResult
     protected $caption_entities;
 
     /**
+     * Optional. Pass True, if the caption must be shown above the message media
+     *
+     * @var boolean
+     */
+    protected $show_caption_above_media;
+
+    /**
      * Optional. Video width
      *
      * @var integer
@@ -318,6 +325,26 @@ class InlineQueryResultVideo extends InlineQueryResult
     }
 
     /**
+     * @return boolean
+     */
+    public function isShowCaptionAboveMedia()
+    {
+        return $this->show_caption_above_media;
+    }
+
+    /**
+     * @param boolean $show_caption_above_media
+     *
+     * @return $this
+     */
+    public function setShowCaptionAboveMedia($show_caption_above_media)
+    {
+        $this->show_caption_above_media = $show_caption_above_media;
+
+        return $this;
+    }
+
+    /**
      * @return integer
      */
     public function getVideoWidth()
@@ -455,6 +482,7 @@ class InlineQueryResultVideo extends InlineQueryResult
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);
         $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
+        $this->checkVarAndSet('show_caption_above_media', true);
         $this->checkVarAndSet('video_width', true);
         $this->checkVarAndSet('video_height', true);
         $this->checkVarAndSet('video_duration', true);

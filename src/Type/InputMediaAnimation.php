@@ -94,6 +94,13 @@ class InputMediaAnimation extends InputMedia
     protected $caption_entities;
 
     /**
+     * Optional. Pass True, if the caption must be shown above the message media
+     *
+     * @var boolean
+     */
+    protected $show_caption_above_media;
+
+    /**
      * Optional. Animation width
      *
      * @var integer
@@ -205,6 +212,26 @@ class InputMediaAnimation extends InputMedia
     public function setCaptionEntities($caption_entities)
     {
         $this->caption_entities = $caption_entities;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isShowCaptionAboveMedia()
+    {
+        return $this->show_caption_above_media;
+    }
+
+    /**
+     * @param boolean $show_caption_above_media
+     *
+     * @return $this
+     */
+    public function setShowCaptionAboveMedia($show_caption_above_media)
+    {
+        $this->show_caption_above_media = $show_caption_above_media;
 
         return $this;
     }
@@ -322,6 +349,7 @@ class InputMediaAnimation extends InputMedia
         $this->checkVarAndSet('caption', true);
         $this->checkVarAndSet('parse_mode', true);
         $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
+        $this->checkVarAndSet('show_caption_above_media', true);
         $this->checkVarAndSet('width', true);
         $this->checkVarAndSet('height', true);
         $this->checkVarAndSet('duration', true);
