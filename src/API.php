@@ -67,6 +67,7 @@ use Telegram\Type\ReplyKeyboardRemove;
 use Telegram\Type\ReplyParameters;
 use Telegram\Type\SentWebAppMessage;
 use Telegram\Type\ShippingOption;
+use Telegram\Type\StarTransactions;
 use Telegram\Type\Sticker;
 use Telegram\Type\StickerSet;
 use Telegram\Type\Update;
@@ -1489,10 +1490,11 @@ class API
      *
      * @param float                $latitude               Latitude of new location
      * @param float                $longitude              Longitude of new location
+     * @param string               $business_connection_id Optional. Unique identifier of the business connection on
+     *                                                     behalf of which the message to be edited was sent
      * @param integer|string       $chat_id                Optional. Required if inline_message_id is not specified.
      *                                                     Unique identifier for the target chat or username of the
-     *                                                     target channel
-     *                                                     (in the format @channelusername)
+     *                                                     target channel (in the format @channelusername)
      * @param integer              $message_id             Optional. Required if inline_message_id is not specified.
      *                                                     Identifier of the message to edit
      * @param string               $inline_message_id      Optional. Required if chat_id and message_id are not
@@ -1520,6 +1522,7 @@ class API
     public function editMessageLiveLocation(
         $latitude,
         $longitude,
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1534,6 +1537,7 @@ class API
             new Method(
                 ['latitude', 'longitude'],
                 [
+                    'business_connection_id',
                     'chat_id',
                     'message_id',
                     'inline_message_id',
@@ -1555,19 +1559,23 @@ class API
      *
      * @see https://core.telegram.org/bots/api#stopmessagelivelocation
      *
-     * @param integer|string       $chat_id           Optional. Required if inline_message_id is not specified. Unique
-     *                                                identifier for the target chat or username of the target channel
-     *                                                (in the format @channelusername)
-     * @param integer              $message_id        Optional. Required if inline_message_id is not specified.
-     *                                                Identifier of the message with live location to stop
-     * @param string               $inline_message_id Optional. Required if chat_id and message_id are not specified.
-     *                                                Identifier of the inline message
-     * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for a new inline keyboard.
+     * @param string               $business_connection_id Optional. Unique identifier of the business connection on
+     *                                                     behalf of which the message to be edited was sent
+     * @param integer|string       $chat_id                Optional. Required if inline_message_id is not specified.
+     *                                                     Unique identifier for the target chat or username of the
+     *                                                     target channel (in the format @channelusername)
+     * @param integer              $message_id             Optional. Required if inline_message_id is not specified.
+     *                                                     Identifier of the message with live location to stop
+     * @param string               $inline_message_id      Optional. Required if chat_id and message_id are not
+     *                                                     specified. Identifier of the inline message
+     * @param InlineKeyboardMarkup $reply_markup           Optional. A JSON-serialized object for a new inline
+     *                                                     keyboard.
      *
      * @return Message|true
      * @throws Exception
      */
     public function stopMessageLiveLocation(
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1577,7 +1585,7 @@ class API
             __FUNCTION__,
             new Method(
                 [],
-                ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
+                ['business_connection_id', 'chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
                 [Message::class, Method::TYPE_BOOLEAN]
             ),
             func_get_args()
@@ -3537,27 +3545,30 @@ class API
      * @see https://core.telegram.org/bots/api#editmessagetext
      * @see https://core.telegram.org/bots/api#formatting-options
      *
-     * @param string               $text                     New text of the message, 1-4096 characters after entities
-     *                                                       parsing
-     * @param integer|string       $chat_id                  Optional. Required if inline_message_id is not specified.
-     *                                                       Unique identifier for the target chat or username of the
-     *                                                       target channel (in the format @channelusername)
-     * @param integer              $message_id               Optional. Required if inline_message_id is not specified.
-     *                                                       Identifier of the message to edit
-     * @param string               $inline_message_id        Optional. Required if chat_id and message_id are not
-     *                                                       specified. Identifier of the inline message
-     * @param string               $parse_mode               Optional. Mode for parsing entities in the message text. See
-     *                                                       formatting options for more details.
-     * @param MessageEntity[]      $entities                 Optional. List of special entities that appear in message
-     *                                                       text, which can be specified instead of parse_mode
-     * @param LinkPreviewOptions   $link_preview_options     Optional. Link preview generation options for the message
-     * @param InlineKeyboardMarkup $reply_markup             Optional. A JSON-serialized object for an inline keyboard.
+     * @param string               $text                   New text of the message, 1-4096 characters after entities
+     *                                                     parsing
+     * @param string               $business_connection_id Optional. Unique identifier of the business connection on
+     *                                                     behalf of which the message to be edited was sent
+     * @param integer|string       $chat_id                Optional. Required if inline_message_id is not specified.
+     *                                                     Unique identifier for the target chat or username of the
+     *                                                     target channel (in the format @channelusername)
+     * @param integer              $message_id             Optional. Required if inline_message_id is not specified.
+     *                                                     Identifier of the message to edit
+     * @param string               $inline_message_id      Optional. Required if chat_id and message_id are not
+     *                                                     specified. Identifier of the inline message
+     * @param string               $parse_mode             Optional. Mode for parsing entities in the message text. See
+     *                                                     formatting options for more details.
+     * @param MessageEntity[]      $entities               Optional. List of special entities that appear in message
+     *                                                     text, which can be specified instead of parse_mode
+     * @param LinkPreviewOptions   $link_preview_options   Optional. Link preview generation options for the message
+     * @param InlineKeyboardMarkup $reply_markup           Optional. A JSON-serialized object for an inline keyboard.
      *
      * @return Message|true
      * @throws Exception
      */
     public function editMessageText(
         $text,
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -3571,6 +3582,7 @@ class API
             new Method(
                 ['text'],
                 [
+                    'business_connection_id',
                     'chat_id',
                     'message_id',
                     'inline_message_id',
@@ -3592,6 +3604,8 @@ class API
      * @see https://core.telegram.org/bots/api#editmessagecaption
      * @see https://core.telegram.org/bots/api#formatting-options
      *
+     * @param string               $business_connection_id   Optional. Unique identifier of the business connection on
+     *                                                       behalf of which the message to be edited was sent
      * @param integer|string       $chat_id                  Optional. Required if inline_message_id is not specified.
      *                                                       Unique identifier for the target chat or username of the
      *                                                       target channel (in the format @channelusername)
@@ -3612,6 +3626,7 @@ class API
      * @throws Exception
      */
     public function editMessageCaption(
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -3626,6 +3641,7 @@ class API
             new Method(
                 [],
                 [
+                    'business_connection_id',
                     'chat_id',
                     'message_id',
                     'inline_message_id',
@@ -3650,21 +3666,26 @@ class API
      *
      * @see https://core.telegram.org/bots/api#editmessagemedia
      *
-     * @param InputMedia           $media             A JSON-serialized object for a new media content of the message
-     * @param integer|string       $chat_id           Optional. Required if inline_message_id is not specified. Unique
-     *                                                identifier for the target chat or username of the target channel
-     *                                                (in the format @channelusername)
-     * @param integer              $message_id        Optional. Required if inline_message_id is not specified.
-     *                                                Identifier of the message to edit
-     * @param string               $inline_message_id Optional. Required if chat_id and message_id are not specified.
-     *                                                Identifier of the inline message
-     * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for a new inline keyboard.
+     * @param InputMedia           $media                  A JSON-serialized object for a new media content of the
+     *                                                     message
+     * @param string               $business_connection_id Optional. Unique identifier of the business connection on
+     *                                                     behalf of which the message to be edited was sent
+     * @param integer|string       $chat_id                Optional. Required if inline_message_id is not specified.
+     *                                                     Unique identifier for the target chat or username of the
+     *                                                     target channel (in the format @channelusername)
+     * @param integer              $message_id             Optional. Required if inline_message_id is not specified.
+     *                                                     Identifier of the message to edit
+     * @param string               $inline_message_id      Optional. Required if chat_id and message_id are not
+     *                                                     specified. Identifier of the inline message
+     * @param InlineKeyboardMarkup $reply_markup           Optional. A JSON-serialized object for a new inline
+     *                                                     keyboard.
      *
      * @return Message|true
      * @throws Exception
      */
     public function editMessageMedia(
         $media,
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -3674,7 +3695,7 @@ class API
             __FUNCTION__,
             new Method(
                 ['media'],
-                ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
+                ['business_connection_id', 'chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
                 [Message::class, Method::TYPE_BOOLEAN]
             ),
             func_get_args()
@@ -3682,24 +3703,29 @@ class API
     }
 
     /**
-     * Use this method to edit only the reply markup of messages. On success, if edited message is sent by the bot, the
-     * edited Message is returned, otherwise True is returned.
+     * Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline
+     * message, the edited Message is returned, otherwise True is returned. Note that business messages that were not
+     * sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were
+     * sent.
      *
      * @see https://core.telegram.org/bots/api#editmessagereplymarkup
      *
-     * @param integer|string       $chat_id           Optional. Required if inline_message_id is not specified. Unique
-     *                                                identifier for the target chat or username of the target channel
-     *                                                (in the format @channelusername)
-     * @param integer              $message_id        Optional. Required if inline_message_id is not specified.
-     *                                                Identifier of the message to edit
-     * @param string               $inline_message_id Optional. Required if chat_id and message_id are not specified.
-     *                                                Identifier of the inline message
-     * @param InlineKeyboardMarkup $reply_markup      Optional. A JSON-serialized object for an inline keyboard.
+     * @param string               $business_connection_id Optional. Unique identifier of the business connection on
+     *                                                     behalf of which the message to be edited was sent
+     * @param integer|string       $chat_id                Optional. Required if inline_message_id is not specified.
+     *                                                     Unique identifier for the target chat or username of the
+     *                                                     target channel (in the format @channelusername)
+     * @param integer              $message_id             Optional. Required if inline_message_id is not specified.
+     *                                                     Identifier of the message to edit
+     * @param string               $inline_message_id      Optional. Required if chat_id and message_id are not
+     *                                                     specified. Identifier of the inline message
+     * @param InlineKeyboardMarkup $reply_markup           Optional. A JSON-serialized object for an inline keyboard.
      *
      * @return Message|true
      * @throws Exception
      */
     public function editMessageReplyMarkup(
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -3709,7 +3735,7 @@ class API
             __FUNCTION__,
             new Method(
                 [],
-                ['chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
+                ['business_connection_id', 'chat_id', 'message_id', 'inline_message_id', 'reply_markup'],
                 [Message::class, Method::TYPE_BOOLEAN]
             ),
             func_get_args()
@@ -3722,19 +3748,26 @@ class API
      *
      * @see https://core.telegram.org/bots/api#stoppoll
      *
-     * @param integer|string       $chat_id      Unique identifier for the target chat or username of the target
-     *                                           channel (in the format @channelusername)
-     * @param integer              $message_id   Identifier of the original message with the poll
-     * @param InlineKeyboardMarkup $reply_markup Optional. A JSON-serialized object for a new message inline keyboard.
+     * @param integer|string       $chat_id                Unique identifier for the target chat or username of the
+     *                                                     target channel (in the format @channelusername)
+     * @param integer              $message_id             Identifier of the original message with the poll
+     * @param string               $business_connection_id Optional. Unique identifier of the business connection on
+     *                                                     behalf of which the message to be edited was sent
+     * @param InlineKeyboardMarkup $reply_markup           Optional. A JSON-serialized object for a new message inline
+     *                                                     keyboard.
      *
      * @return Poll
      * @throws Exception
      */
-    public function stopPoll($chat_id, $message_id, InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE)
-    {
+    public function stopPoll(
+        $chat_id,
+        $message_id,
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
+        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id, $message_id'], ['reply_markup'], [Poll::class]),
+            new Method(['chat_id, $message_id'], ['business_connection_id', 'reply_markup'], [Poll::class]),
             func_get_args()
         );
     }
@@ -4645,6 +4678,29 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method(['pre_checkout_query_id', 'ok'], ['error_message'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Returns the bot's Telegram Star transactions in chronological order. On success, returns a StarTransactions
+     * object.
+     *
+     * @see https://core.telegram.org/bots/api#getstartransactions
+     * @see https://core.telegram.org/bots/api#startransactions
+     *
+     * @param integer $offset Optional. Number of transactions to skip in the response
+     * @param integer $limit  Optional. The maximum number of transactions to be retrieved. Values between 1-100 are
+     *                        accepted. Defaults to 100.
+     *
+     * @return StarTransactions[]
+     * @throws Exception
+     */
+    public function getStarTransactions($offset = self::DEFAULT_OPTIONAL_VALUE, $limit = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], ['offset', 'limit'], [StarTransactions::class], true),
             func_get_args()
         );
     }
