@@ -179,7 +179,8 @@ class Message extends Generic
     protected $has_protected_content = true;
 
     /**
-     * Optional. True, if the message was sent by an implicit action, for example, as an away or a greeting business message, or as a scheduled message
+     * Optional. True, if the message was sent by an implicit action, for example, as an away or a greeting business
+     * message, or as a scheduled message
      *
      * @var boolean
      */
@@ -250,6 +251,13 @@ class Message extends Generic
      * @var Document
      */
     protected $document;
+
+    /**
+     * Optional. Message contains paid media; information about the paid media
+     *
+     * @var PaidMediaInfo
+     */
+    protected $paid_media;
 
     /**
      * Optional. Message is a photo, available sizes of the photo
@@ -1235,6 +1243,26 @@ class Message extends Generic
     public function setDocument($document)
     {
         $this->document = $document;
+
+        return $this;
+    }
+
+    /**
+     * @return PaidMediaInfo
+     */
+    public function getPaidMedia()
+    {
+        return $this->paid_media;
+    }
+
+    /**
+     * @param PaidMediaInfo $paid_media
+     *
+     * @return $this
+     */
+    public function setPaidMedia($paid_media)
+    {
+        $this->paid_media = $paid_media;
 
         return $this;
     }
@@ -2357,6 +2385,7 @@ class Message extends Generic
         $this->checkVarAndSet('animation', true, Animation::class);
         $this->checkVarAndSet('audio', true, Audio::class);
         $this->checkVarAndSet('document', true, Document::class);
+        $this->checkVarAndSet('paid_media', true, PaidMediaInfo::class);
         $this->checkVarArrayAndSet('photo', true, PhotoSize::class);
         $this->checkVarAndSet('sticker', true, Sticker::class);
         $this->checkVarAndSet('story', true, Story::class);

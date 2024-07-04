@@ -263,6 +263,14 @@ class ChatFullInfo extends Generic
     protected $permissions;
 
     /**
+     * Optional. True, if paid media messages can be sent or forwarded to the channel chat. The field is available only
+     * for channel chats.
+     *
+     * @var boolean
+     */
+    protected $can_send_paid_media = true;
+
+    /**
      * Optional. For supergroups, the minimum allowed delay between consecutive messages sent by each unprivileged
      * user; in seconds
      *
@@ -364,7 +372,7 @@ class ChatFullInfo extends Generic
     /**
      * @param int $id
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setId($id)
     {
@@ -384,7 +392,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $type
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setType($type)
     {
@@ -404,7 +412,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $title
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setTitle($title)
     {
@@ -424,7 +432,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $username
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setUsername($username)
     {
@@ -444,7 +452,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $first_name
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setFirstName($first_name)
     {
@@ -464,7 +472,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $last_name
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setLastName($last_name)
     {
@@ -484,7 +492,7 @@ class ChatFullInfo extends Generic
     /**
      * @param bool $is_forum
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setIsForum($is_forum)
     {
@@ -504,7 +512,7 @@ class ChatFullInfo extends Generic
     /**
      * @param int $accent_color_id
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setAccentColorId($accent_color_id)
     {
@@ -524,7 +532,7 @@ class ChatFullInfo extends Generic
     /**
      * @param int $max_reaction_count
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setMaxReactionCount($max_reaction_count)
     {
@@ -544,7 +552,7 @@ class ChatFullInfo extends Generic
     /**
      * @param ChatPhoto $photo
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setPhoto($photo)
     {
@@ -564,7 +572,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string[] $active_usernames
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setActiveUsernames($active_usernames)
     {
@@ -584,7 +592,7 @@ class ChatFullInfo extends Generic
     /**
      * @param Birthdate $birthdate
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setBirthdate($birthdate)
     {
@@ -604,7 +612,7 @@ class ChatFullInfo extends Generic
     /**
      * @param BusinessIntro $business_intro
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setBusinessIntro($business_intro)
     {
@@ -624,7 +632,7 @@ class ChatFullInfo extends Generic
     /**
      * @param BusinessLocation $business_location
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setBusinessLocation($business_location)
     {
@@ -644,7 +652,7 @@ class ChatFullInfo extends Generic
     /**
      * @param BusinessOpeningHours $business_opening_hours
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setBusinessOpeningHours($business_opening_hours)
     {
@@ -664,7 +672,7 @@ class ChatFullInfo extends Generic
     /**
      * @param Chat $personal_chat
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setPersonalChat($personal_chat)
     {
@@ -684,7 +692,7 @@ class ChatFullInfo extends Generic
     /**
      * @param ReactionType[] $available_reactions
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setAvailableReactions($available_reactions)
     {
@@ -704,7 +712,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $background_custom_emoji_id
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setBackgroundCustomEmojiId($background_custom_emoji_id)
     {
@@ -724,7 +732,7 @@ class ChatFullInfo extends Generic
     /**
      * @param int $profile_accent_color_id
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setProfileAccentColorId($profile_accent_color_id)
     {
@@ -744,7 +752,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $profile_background_custom_emoji_id
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setProfileBackgroundCustomEmojiId($profile_background_custom_emoji_id)
     {
@@ -764,7 +772,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $emoji_status_custom_emoji_id
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setEmojiStatusCustomEmojiId($emoji_status_custom_emoji_id)
     {
@@ -784,7 +792,7 @@ class ChatFullInfo extends Generic
     /**
      * @param int $emoji_status_expiration_date
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setEmojiStatusExpirationDate($emoji_status_expiration_date)
     {
@@ -804,7 +812,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $bio
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setBio($bio)
     {
@@ -824,7 +832,7 @@ class ChatFullInfo extends Generic
     /**
      * @param bool $has_private_forwards
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setHasPrivateForwards($has_private_forwards)
     {
@@ -844,7 +852,7 @@ class ChatFullInfo extends Generic
     /**
      * @param bool $has_restricted_voice_and_video_messages
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setHasRestrictedVoiceAndVideoMessages($has_restricted_voice_and_video_messages)
     {
@@ -864,7 +872,7 @@ class ChatFullInfo extends Generic
     /**
      * @param bool $join_to_send_messages
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setJoinToSendMessages($join_to_send_messages)
     {
@@ -884,7 +892,7 @@ class ChatFullInfo extends Generic
     /**
      * @param bool $join_by_request
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setJoinByRequest($join_by_request)
     {
@@ -904,7 +912,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $description
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setDescription($description)
     {
@@ -924,7 +932,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $invite_link
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setInviteLink($invite_link)
     {
@@ -944,7 +952,7 @@ class ChatFullInfo extends Generic
     /**
      * @param Message $pinned_message
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setPinnedMessage($pinned_message)
     {
@@ -964,11 +972,31 @@ class ChatFullInfo extends Generic
     /**
      * @param ChatPermissions $permissions
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setPermissions($permissions)
     {
         $this->permissions = $permissions;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isCanSendPaidMedia()
+    {
+        return $this->can_send_paid_media;
+    }
+
+    /**
+     * @param bool $can_send_paid_media
+     *
+     * @return $this
+     */
+    public function setCanSendPaidMedia($can_send_paid_media)
+    {
+        $this->can_send_paid_media = $can_send_paid_media;
 
         return $this;
     }
@@ -984,7 +1012,7 @@ class ChatFullInfo extends Generic
     /**
      * @param int $slow_mode_delay
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setSlowModeDelay($slow_mode_delay)
     {
@@ -1004,7 +1032,7 @@ class ChatFullInfo extends Generic
     /**
      * @param int $unrestrict_boost_count
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setUnrestrictBoostCount($unrestrict_boost_count)
     {
@@ -1024,7 +1052,7 @@ class ChatFullInfo extends Generic
     /**
      * @param int $message_auto_delete_time
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setMessageAutoDeleteTime($message_auto_delete_time)
     {
@@ -1044,7 +1072,7 @@ class ChatFullInfo extends Generic
     /**
      * @param bool $has_aggressive_anti_spam_enabled
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setHasAggressiveAntiSpamEnabled($has_aggressive_anti_spam_enabled)
     {
@@ -1064,7 +1092,7 @@ class ChatFullInfo extends Generic
     /**
      * @param bool $has_hidden_members
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setHasHiddenMembers($has_hidden_members)
     {
@@ -1084,7 +1112,7 @@ class ChatFullInfo extends Generic
     /**
      * @param bool $has_protected_content
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setHasProtectedContent($has_protected_content)
     {
@@ -1104,7 +1132,7 @@ class ChatFullInfo extends Generic
     /**
      * @param bool $has_visible_history
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setHasVisibleHistory($has_visible_history)
     {
@@ -1124,7 +1152,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $sticker_set_name
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setStickerSetName($sticker_set_name)
     {
@@ -1144,7 +1172,7 @@ class ChatFullInfo extends Generic
     /**
      * @param bool $can_set_sticker_set
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setCanSetStickerSet($can_set_sticker_set)
     {
@@ -1164,7 +1192,7 @@ class ChatFullInfo extends Generic
     /**
      * @param string $custom_emoji_sticker_set_name
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setCustomEmojiStickerSetName($custom_emoji_sticker_set_name)
     {
@@ -1184,7 +1212,7 @@ class ChatFullInfo extends Generic
     /**
      * @param int $linked_chat_id
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setLinkedChatId($linked_chat_id)
     {
@@ -1204,7 +1232,7 @@ class ChatFullInfo extends Generic
     /**
      * @param ChatLocation $location
      *
-     * @return ChatFullInfo
+     * @return $this
      */
     public function setLocation($location)
     {
@@ -1253,6 +1281,7 @@ class ChatFullInfo extends Generic
         $this->checkVarAndSet('invite_link', true);
         $this->checkVarAndSet('pinned_message', true, Message::class);
         $this->checkVarAndSet('permissions', true, ChatPermissions::class);
+        $this->checkVarAndSet('can_send_paid_media', true);
         $this->checkVarAndSet('slow_mode_delay', true);
         $this->checkVarAndSet('unrestrict_boost_count', true);
         $this->checkVarAndSet('message_auto_delete_time', true);

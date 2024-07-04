@@ -88,6 +88,13 @@ class ExternalReplyInfo extends Generic
     protected $document;
 
     /**
+     * Optional. Message contains paid media; information about the paid media
+     *
+     * @var PaidMediaInfo
+     */
+    protected $paid_media;
+
+    /**
      * Optional. Message is a photo, available sizes of the photo
      *
      * @var PhotoSize[]
@@ -339,6 +346,26 @@ class ExternalReplyInfo extends Generic
     public function setDocument($document)
     {
         $this->document = $document;
+
+        return $this;
+    }
+
+    /**
+     * @return PaidMediaInfo
+     */
+    public function getPaidMedia()
+    {
+        return $this->paid_media;
+    }
+
+    /**
+     * @param PaidMediaInfo $paid_media
+     *
+     * @return $this
+     */
+    public function setPaidMedia($paid_media)
+    {
+        $this->paid_media = $paid_media;
 
         return $this;
     }
@@ -678,6 +705,7 @@ class ExternalReplyInfo extends Generic
         $this->checkVarAndSet('animation', true, Animation::class);
         $this->checkVarAndSet('audio', true, Audio::class);
         $this->checkVarAndSet('document', true, Document::class);
+        $this->checkVarAndSet('paid_media', true, PaidMediaInfo::class);
         $this->checkVarArrayAndSet('photo', true, PhotoSize::class);
         $this->checkVarAndSet('sticker', true, Sticker::class);
         $this->checkVarAndSet('story', true, Story::class);

@@ -50,6 +50,7 @@ use Telegram\Type\InputMediaAudio;
 use Telegram\Type\InputMediaDocument;
 use Telegram\Type\InputMediaPhoto;
 use Telegram\Type\InputMediaVideo;
+use Telegram\Type\InputPaidMedia;
 use Telegram\Type\InputPollOption;
 use Telegram\Type\InputSticker;
 use Telegram\Type\LabeledPrice;
@@ -383,7 +384,7 @@ class API
             curl_setopt($ch, CURLOPT_PROXY, $this->proxy);
         }
         foreach ($params as $param) {
-            if ($param instanceof CURLFile || $param[0] == '@') {
+            if ($param instanceof CURLFile || ((string)$param)[0] == '@') {
                 curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: multipart/form-data'));
             }
         }
@@ -541,7 +542,7 @@ class API
      */
     public function setWebhook(
         $url,
-        InputFile $certificate = self::DEFAULT_OPTIONAL_VALUE,
+        $certificate = self::DEFAULT_OPTIONAL_VALUE,
         $ip_address = self::DEFAULT_OPTIONAL_VALUE,
         $max_connections = self::DEFAULT_OPTIONAL_VALUE,
         array $allowed_updates = self::DEFAULT_OPTIONAL_VALUE,
@@ -652,11 +653,11 @@ class API
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $entities = self::DEFAULT_OPTIONAL_VALUE,
-        LinkPreviewOptions $link_preview_options = self::DEFAULT_OPTIONAL_VALUE,
+        $link_preview_options = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -755,7 +756,7 @@ class API
             __FUNCTION__,
             new Method(
                 ['chat_id', 'from_chat_id', 'message_ids'],
-                ['message_thread_id', 'disable_notification', 'protect_content'],
+                ['message_  thread_id', 'disable_notification', 'protect_content'],
                 [Message::class]
             ),
             func_get_args()
@@ -763,9 +764,10 @@ class API
     }
 
     /**
-     * Use this method to copy messages of any kind. The method is analogous to the method forwardMessages, but the
-     * copied message doesn't have a link to the original message. Returns the MessageId of the sent message on
-     * success.
+     * Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway
+     * winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field
+     * correct_option_id is known to the bot. The method is analogous to the method forwardMessage, but the copied
+     * message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
      *
      * @see https://core.telegram.org/bots/api#copymessage
      * @see https://telegram.org/blog/channels-2-0#silent-messages
@@ -797,7 +799,7 @@ class API
         $show_caption_above_media = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -815,31 +817,36 @@ class API
                     'reply_parameters',
                     'reply_markup',
                 ],
-                [Message::class]
+                [MessageId::class]
             ),
             func_get_args()
         );
     }
 
     /**
-     * Use this method to copy messages of any kind. The method is analogous to the method forwardMessages, but the
-     * copied message doesn't have a link to the original message. Returns the MessageId of the sent message on
-     * success.
+     * Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they
+     * are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice
+     * messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_id is known to
+     * the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the
+     * original message. Album grouping is kept for copied messages. On success, an array of MessageId of the sent
+     * messages is returned.
      *
      * @see https://core.telegram.org/bots/api#copymessage
      * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param integer|string                                                          $from_chat_id                Unique identifier for the chat where the original message was sent (or channel username in the format @channelusername)
-     * @param integer[]                                                               $message_ids                 Identifiers of 1-100 messages in the chat from_chat_id to copy. The identifiers must be specified in a strictly increasing order.
-     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-     * @param string                                                                  $caption                     Optional. New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept
-     * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the new caption. See formatting options for more details.
-     * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in the new caption, which can be specified instead of parse_mode
-     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
-     * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
+     *                                             channel (in the format @channelusername)
+     * @param integer|string $from_chat_id         Unique identifier for the chat where the original message was sent
+     *                                             (or channel username in the format @channelusername)
+     * @param integer[]      $message_ids          Identifiers of 1-100 messages in the chat from_chat_id to copy. The
+     *                                             identifiers must be specified in a strictly increasing order.
+     * @param integer        $message_thread_id    Optional. Unique identifier for the target message thread (topic) of
+     *                                             the forum; for forum supergroups only
+     * @param boolean        $disable_notification Optional. Sends the message silently. Users will receive a
+     *                                             notification with no sound.
+     * @param boolean        $protect_content      Optional. Protects the contents of the sent message from forwarding
+     *                                             and saving
+     * @param boolean        $remove_caption       Optional. Pass True to copy the messages without their captions
      *
      * @return MessageId
      * @throws Exception
@@ -849,13 +856,9 @@ class API
         $from_chat_id,
         $message_ids,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
-        $caption = self::DEFAULT_OPTIONAL_VALUE,
-        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
-        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
-        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+        $remove_caption = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -863,15 +866,11 @@ class API
                 ['chat_id', 'from_chat_id', 'message_ids'],
                 [
                     'message_thread_id',
-                    'caption',
-                    'parse_mode',
-                    'caption_entities',
                     'disable_notification',
                     'protect_content',
-                    'reply_parameters',
-                    'reply_markup',
+                    'remove_caption',
                 ],
-                [Message::class]
+                [MessageId::class]
             ),
             func_get_args()
         );
@@ -915,7 +914,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -988,7 +987,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1056,7 +1055,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1133,7 +1132,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1213,7 +1212,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1283,7 +1282,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1344,7 +1343,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1370,6 +1369,59 @@ class API
     }
 
     /**
+     * Use this method to send paid media to channel chats. On success, the sent Message is returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendpaidmedia
+     *
+     * @param integer|string                                                          $chat_id                  Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param integer                                                                 $star_count               The number of Telegram Stars that must be paid to buy access to the media
+     * @param InputPaidMedia[]                                                        $media                    A JSON-serialized array describing the media to be sent; up to 10 items
+     * @param string                                                                  $caption                  Optional. Media caption, 0-1024 characters after entities parsing
+     * @param string                                                                  $parse_mode               Optional. Mode for parsing entities in the media caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities         Optional. A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+     * @param boolean                                                                 $show_caption_above_media Optional. Pass True, if the caption must be shown above the message media
+     * @param boolean                                                                 $disable_notification     Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content          Optional. Protects the contents of the sent message from forwarding and saving
+     * @param ReplyParameters                                                         $reply_parameters         Optional. Description of the message to reply to
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup             Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user
+     *
+     * @return Message
+     * @throws Exception
+     */
+    public function sendPaidMedia(
+        $chat_id,
+        $star_count,
+        $media,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
+        $show_caption_above_media = self::DEFAULT_OPTIONAL_VALUE,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', '$star_count', 'media'],
+                [
+                    'caption',
+                    'parse_mode',
+                    'caption_entities',
+                    'show_caption_above_media',
+                    'disable_notification',
+                    'protect_content',
+                    'reply_parameters',
+                    'reply_markup',
+                ],
+                [Message::class]
+            ),
+            func_get_args()
+        );
+    }
+
+        /**
      * Use this method to send a group of photos, videos, documents or audios as an album. Documents and audio files
      * can be only group in an album with messages of the same type. On success, an array of Messages that were sent is
      * returned.
@@ -1397,7 +1449,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -1455,7 +1507,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1530,7 +1582,7 @@ class API
         $horizontal_accuracy = self::DEFAULT_OPTIONAL_VALUE,
         $heading = self::DEFAULT_OPTIONAL_VALUE,
         $proximity_alert_radius = self::DEFAULT_OPTIONAL_VALUE,
-        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -1579,7 +1631,7 @@ class API
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
-        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -1633,7 +1685,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1692,7 +1744,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1770,7 +1822,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1832,7 +1884,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -3233,7 +3285,7 @@ class API
      */
     public function setMyCommands(
         array $commands,
-        BotCommandScope $scope = self::DEFAULT_OPTIONAL_VALUE,
+        $scope = self::DEFAULT_OPTIONAL_VALUE,
         $language_code = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -3260,7 +3312,7 @@ class API
      * @throws Exception
      */
     public function deleteMyCommands(
-        BotCommandScope $scope = self::DEFAULT_OPTIONAL_VALUE,
+        $scope = self::DEFAULT_OPTIONAL_VALUE,
         $language_code = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -3284,7 +3336,7 @@ class API
      * @throws Exception
      */
     public function getMyCommands(
-        BotCommandScope $scope = self::DEFAULT_OPTIONAL_VALUE,
+        $scope = self::DEFAULT_OPTIONAL_VALUE,
         $language_code = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -3448,7 +3500,7 @@ class API
      */
     public function setChatMenuButton(
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
-        MenuButton $menu_button = self::DEFAULT_OPTIONAL_VALUE
+        $menu_button = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -3497,7 +3549,7 @@ class API
      * @throws Exception
      */
     public function setMyDefaultAdministratorRights(
-        ChatAdministratorRights $rights = self::DEFAULT_OPTIONAL_VALUE,
+        $rights = self::DEFAULT_OPTIONAL_VALUE,
         $for_channels = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -3574,8 +3626,8 @@ class API
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $entities = self::DEFAULT_OPTIONAL_VALUE,
-        LinkPreviewOptions $link_preview_options = self::DEFAULT_OPTIONAL_VALUE,
-        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+        $link_preview_options = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -3634,7 +3686,7 @@ class API
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
         $show_caption_above_media = self::DEFAULT_OPTIONAL_VALUE,
-        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -3689,7 +3741,7 @@ class API
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
-        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -3729,7 +3781,7 @@ class API
         $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_id = self::DEFAULT_OPTIONAL_VALUE,
         $inline_message_id = self::DEFAULT_OPTIONAL_VALUE,
-        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -3763,7 +3815,7 @@ class API
         $chat_id,
         $message_id,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
-        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -3860,7 +3912,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -4466,8 +4518,8 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
-        InlineKeyboardMarkup $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -4822,7 +4874,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        ReplyParameters $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
