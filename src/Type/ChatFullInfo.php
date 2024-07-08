@@ -362,7 +362,7 @@ class ChatFullInfo extends Generic
     protected $location;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getId()
     {
@@ -370,7 +370,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param int $id
+     * @param integer $id
      *
      * @return $this
      */
@@ -482,7 +482,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsForum()
     {
@@ -490,7 +490,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $is_forum
+     * @param boolean $is_forum
      *
      * @return $this
      */
@@ -502,7 +502,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getAccentColorId()
     {
@@ -510,7 +510,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param int $accent_color_id
+     * @param integer $accent_color_id
      *
      * @return $this
      */
@@ -522,7 +522,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getMaxReactionCount()
     {
@@ -530,7 +530,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param int $max_reaction_count
+     * @param integer $max_reaction_count
      *
      * @return $this
      */
@@ -722,7 +722,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getProfileAccentColorId()
     {
@@ -730,7 +730,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param int $profile_accent_color_id
+     * @param integer $profile_accent_color_id
      *
      * @return $this
      */
@@ -782,7 +782,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getEmojiStatusExpirationDate()
     {
@@ -790,7 +790,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param int $emoji_status_expiration_date
+     * @param integer $emoji_status_expiration_date
      *
      * @return $this
      */
@@ -822,7 +822,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isHasPrivateForwards()
     {
@@ -830,7 +830,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $has_private_forwards
+     * @param boolean $has_private_forwards
      *
      * @return $this
      */
@@ -842,7 +842,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isHasRestrictedVoiceAndVideoMessages()
     {
@@ -850,7 +850,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $has_restricted_voice_and_video_messages
+     * @param boolean $has_restricted_voice_and_video_messages
      *
      * @return $this
      */
@@ -862,7 +862,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isJoinToSendMessages()
     {
@@ -870,7 +870,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $join_to_send_messages
+     * @param boolean $join_to_send_messages
      *
      * @return $this
      */
@@ -882,7 +882,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isJoinByRequest()
     {
@@ -890,7 +890,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $join_by_request
+     * @param boolean $join_by_request
      *
      * @return $this
      */
@@ -982,7 +982,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanSendPaidMedia()
     {
@@ -990,7 +990,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $can_send_paid_media
+     * @param boolean $can_send_paid_media
      *
      * @return $this
      */
@@ -1002,7 +1002,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getSlowModeDelay()
     {
@@ -1010,7 +1010,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param int $slow_mode_delay
+     * @param integer $slow_mode_delay
      *
      * @return $this
      */
@@ -1022,7 +1022,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getUnrestrictBoostCount()
     {
@@ -1030,7 +1030,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param int $unrestrict_boost_count
+     * @param integer $unrestrict_boost_count
      *
      * @return $this
      */
@@ -1042,7 +1042,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getMessageAutoDeleteTime()
     {
@@ -1050,7 +1050,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param int $message_auto_delete_time
+     * @param integer $message_auto_delete_time
      *
      * @return $this
      */
@@ -1062,7 +1062,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isHasAggressiveAntiSpamEnabled()
     {
@@ -1070,7 +1070,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $has_aggressive_anti_spam_enabled
+     * @param boolean $has_aggressive_anti_spam_enabled
      *
      * @return $this
      */
@@ -1082,7 +1082,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isHasHiddenMembers()
     {
@@ -1090,7 +1090,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $has_hidden_members
+     * @param boolean $has_hidden_members
      *
      * @return $this
      */
@@ -1102,7 +1102,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isHasProtectedContent()
     {
@@ -1110,7 +1110,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $has_protected_content
+     * @param boolean $has_protected_content
      *
      * @return $this
      */
@@ -1122,7 +1122,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isHasVisibleHistory()
     {
@@ -1130,7 +1130,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $has_visible_history
+     * @param boolean $has_visible_history
      *
      * @return $this
      */
@@ -1162,7 +1162,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isCanSetStickerSet()
     {
@@ -1170,7 +1170,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param bool $can_set_sticker_set
+     * @param boolean $can_set_sticker_set
      *
      * @return $this
      */
@@ -1202,7 +1202,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getLinkedChatId()
     {
@@ -1210,7 +1210,7 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @param int $linked_chat_id
+     * @param integer $linked_chat_id
      *
      * @return $this
      */

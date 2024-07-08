@@ -51,7 +51,7 @@ class BackgroundFillSolid extends BackgroundFill
     protected $color;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getColor()
     {
@@ -59,7 +59,7 @@ class BackgroundFillSolid extends BackgroundFill
     }
 
     /**
-     * @param int $color
+     * @param integer $color
      *
      * @return $this
      */

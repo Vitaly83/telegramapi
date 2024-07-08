@@ -119,7 +119,7 @@ class BackgroundTypePattern extends BackgroundType
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getIntensity()
     {
@@ -127,7 +127,7 @@ class BackgroundTypePattern extends BackgroundType
     }
 
     /**
-     * @param int $intensity
+     * @param integer $intensity
      *
      * @return $this
      */
@@ -139,7 +139,7 @@ class BackgroundTypePattern extends BackgroundType
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsInverted()
     {
@@ -147,7 +147,7 @@ class BackgroundTypePattern extends BackgroundType
     }
 
     /**
-     * @param bool $is_inverted
+     * @param boolean $is_inverted
      *
      * @return $this
      */
@@ -159,7 +159,7 @@ class BackgroundTypePattern extends BackgroundType
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsMoving()
     {
@@ -167,7 +167,7 @@ class BackgroundTypePattern extends BackgroundType
     }
 
     /**
-     * @param bool $is_moving
+     * @param boolean $is_moving
      *
      * @return $this
      */

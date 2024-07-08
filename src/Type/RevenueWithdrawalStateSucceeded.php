@@ -51,7 +51,7 @@ class RevenueWithdrawalStateSucceeded extends RevenueWithdrawalState
     protected $url;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getDate()
     {
@@ -59,7 +59,7 @@ class RevenueWithdrawalStateSucceeded extends RevenueWithdrawalState
     }
 
     /**
-     * @param int $date
+     * @param integer $date
      *
      * @return $this
      */

@@ -65,7 +65,7 @@ class BackgroundFillGradient extends BackgroundFill
     protected $rotation_angle;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getTopColor()
     {
@@ -73,7 +73,7 @@ class BackgroundFillGradient extends BackgroundFill
     }
 
     /**
-     * @param int $top_color
+     * @param integer $top_color
      *
      * @return $this
      */
@@ -85,7 +85,7 @@ class BackgroundFillGradient extends BackgroundFill
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getBottomColor()
     {
@@ -93,7 +93,7 @@ class BackgroundFillGradient extends BackgroundFill
     }
 
     /**
-     * @param int $bottom_color
+     * @param integer $bottom_color
      *
      * @return $this
      */
@@ -105,7 +105,7 @@ class BackgroundFillGradient extends BackgroundFill
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getRotationAngle()
     {
@@ -113,7 +113,7 @@ class BackgroundFillGradient extends BackgroundFill
     }
 
     /**
-     * @param int $rotation_angle
+     * @param integer $rotation_angle
      *
      * @return $this
      */

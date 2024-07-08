@@ -93,7 +93,7 @@ class Chat extends Generic
     protected $is_forum = true;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getId()
     {
@@ -101,7 +101,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param int $id
+     * @param integer $id
      *
      * @return $this
      */
@@ -213,7 +213,7 @@ class Chat extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsForum()
     {
@@ -221,7 +221,7 @@ class Chat extends Generic
     }
 
     /**
-     * @param bool $is_forum
+     * @param boolean $is_forum
      *
      * @return $this
      */

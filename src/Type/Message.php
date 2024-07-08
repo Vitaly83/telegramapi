@@ -483,14 +483,20 @@ class Message extends Generic
     protected $invoice;
 
     /**
-     * Optional. Message is a service message about a successful payment, information about the payment. More about
-     * payments »
+     * Optional. Message is a service message about a successful payment, information about the payment.
      *
      * @see https://core.telegram.org/bots/api#payments
      *
      * @var SuccessfulPayment
      */
     protected $successful_payment;
+
+    /**
+     * Optional. Message is a service message about a refunded payment, information about the payment.
+     *
+     * @var RefundedPayment
+     */
+    protected $refunded_payment;
 
     /**
      * Optional. Service message: users were shared with the bot
@@ -1868,6 +1874,26 @@ class Message extends Generic
     }
 
     /**
+     * @return RefundedPayment
+     */
+    public function getRefundedPayment()
+    {
+        return $this->refunded_payment;
+    }
+
+    /**
+     * @param RefundedPayment $refunded_payment
+     *
+     * @return $this
+     */
+    public function setRefundedPayment($refunded_payment)
+    {
+        $this->refunded_payment = $refunded_payment;
+
+        return $this;
+    }
+
+    /**
      * @return UsersShared
      */
     public function getUsersShared()
@@ -2416,6 +2442,7 @@ class Message extends Generic
         $this->checkVarAndSet('pinned_message', true, MaybeInaccessibleMessage::class);
         $this->checkVarAndSet('invoice', true, Invoice::class);
         $this->checkVarAndSet('successful_payment', true, SuccessfulPayment::class);
+        $this->checkVarAndSet('refunded_payment', true, RefundedPayment::class);
         $this->checkVarAndSet('users_shared', true, UsersShared::class);
         $this->checkVarAndSet('chat_shared', true, ChatShared::class);
         $this->checkVarAndSet('connected_website', true);

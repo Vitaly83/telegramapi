@@ -214,7 +214,7 @@ class ChatMemberUpdated extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isViaJoinRequest()
     {
@@ -222,7 +222,7 @@ class ChatMemberUpdated extends Generic
     }
 
     /**
-     * @param bool $via_join_request
+     * @param boolean $via_join_request
      *
      * @return $this
      */
