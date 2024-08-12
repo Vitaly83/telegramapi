@@ -118,6 +118,15 @@ class User extends Generic
     protected $supports_inline_queries;
 
     /**
+     * Optional. True, if the bot has a main Web App. Returned only in getMe.
+     *
+     * @see https://core.telegram.org/bots/api#getme
+     *
+     * @var boolean
+     */
+    protected $has_main_web_app;
+
+    /**
      * @return integer
      */
     public function getId()
@@ -126,7 +135,8 @@ class User extends Generic
     }
 
     /**
-     * Optional. True, if the bot can be connected to a Telegram Business account to receive its messages. Returned only in getMe.
+     * Optional. True, if the bot can be connected to a Telegram Business account to receive its messages. Returned
+     * only in getMe.
      *
      * @var boolean
      */
@@ -365,6 +375,26 @@ class User extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isHasMainWebApp()
+    {
+        return $this->has_main_web_app;
+    }
+
+    /**
+     * @param boolean $has_main_web_app
+     *
+     * @return $this
+     */
+    public function setHasMainWebApp($has_main_web_app)
+    {
+        $this->has_main_web_app = $has_main_web_app;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -385,5 +415,6 @@ class User extends Generic
         $this->checkVarAndSet('can_read_all_group_messages', true);
         $this->checkVarAndSet('supports_inline_queries', true);
         $this->checkVarAndSet('can_connect_to_business', true);
+        $this->checkVarAndSet('has_main_web_app', true);
     }
 }

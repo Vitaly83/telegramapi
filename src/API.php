@@ -2597,51 +2597,67 @@ class API
     }
 
     /**
-     * Use this method to pin a message in a group, a supergroup, or a channel. The bot must be an administrator in the
-     * chat for this to work and must have the ‘can_pin_messages’ admin right in the supergroup or ‘can_edit_messages’
-     * admin right in the channel. Returns True on success.
+     * Use this method to add a message to the list of pinned messages in a chat. If the chat is not a private chat,
+     * the bot must be an administrator in the chat for this to work and must have the 'can_pin_messages' administrator
+     * right in a supergroup or 'can_edit_messages' administrator right in a channel. Returns True on success.
      *
      * @see https://core.telegram.org/bots/api#pinchatmessage
      *
-     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
-     *                                             channel (in the format @channelusername)
-     * @param integer        $message_id           Identifier of a message to pin
-     * @param boolean        $disable_notification Optional. Pass True, if it is not necessary to send a notification
-     *                                             to all chat members about the new pinned message. Notifications are
-     *                                             always disabled in channels.
+     * @param integer|string $chat_id                Unique identifier for the target chat or username of the target
+     *                                               channel (in the format @channelusername)
+     * @param integer        $message_id             Identifier of a message to pin
+     * @param boolean        $disable_notification   Optional. Pass True, if it is not necessary to send a notification
+     *                                               to all chat members about the new pinned message. Notifications
+     *                                               are always disabled in channels.
+     * @param string         $business_connection_id Optional. Unique identifier of the business connection on behalf
+     *                                               of which the message will be pinned
      *
      * @return boolean
      * @throws Exception
      */
-    public function pinChatMessage($chat_id, $message_id, $disable_notification = self::DEFAULT_OPTIONAL_VALUE)
-    {
+    public function pinChatMessage(
+        $chat_id,
+        $message_id,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE
+    ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id', 'message_id'], ['disable_notification'], [Method::TYPE_BOOLEAN]),
+            new Method(
+                ['chat_id', 'message_id'],
+                ['disable_notification', 'business_connection_id'],
+                [Method::TYPE_BOOLEAN]
+            ),
             func_get_args()
         );
     }
 
     /**
      * Use this method to remove a message from the list of pinned messages in a chat. If the chat is not a private
-     * chat, the bot must be an administrator in the chat for this to work and must have the 'can_pin_messages' admin
-     * right in a supergroup or 'can_edit_messages' admin right in a channel. Returns True on success.
+     * chat, the bot must be an administrator in the chat for this to work and must have the 'can_pin_messages'
+     * administrator right in a supergroup or 'can_edit_messages' administrator right in a channel. Returns True on
+     * success.
      *
      * @see https://core.telegram.org/bots/api#unpinchatmessage
      *
-     * @param integer|string $chat_id    Unique identifier for the target chat or username of the target channel (in
-     *                                   the format @channelusername)
-     * @param integer        $message_id Optional. Identifier of a message to unpin. If not specified, the most recent
-     *                                   pinned message (by sending date) will be unpinned.
+     * @param integer|string $chat_id                Unique identifier for the target chat or username of the target
+     *                                               channel (in the format @channelusername)
+     * @param integer        $message_id             Optional. Identifier of a message to unpin. If not specified, the
+     *                                               most recent pinned message (by sending date) will be unpinned.
+     * @param string         $business_connection_id Optional. Unique identifier of the business connection on behalf
+     *                                               of which the message will be unpinned
      *
      * @return boolean
      * @throws Exception
      */
-    public function unpinChatMessage($chat_id, $message_id = self::DEFAULT_OPTIONAL_VALUE)
-    {
+    public function unpinChatMessage(
+        $chat_id,
+        $message_id = self::DEFAULT_OPTIONAL_VALUE,
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE
+    ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['chat_id'], ['message_id'], [Method::TYPE_BOOLEAN]),
+            new Method(['chat_id'], ['message_id', 'business_connection_id'], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }
