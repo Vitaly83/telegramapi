@@ -51,6 +51,13 @@ class ChatMemberMember extends ChatMember
     protected $user;
 
     /**
+     * Optional. Date when the user's subscription will expire; Unix time
+     *
+     * @var integer
+     */
+    protected $until_date;
+
+    /**
      * @return User
      */
     public function getUser()
@@ -71,6 +78,26 @@ class ChatMemberMember extends ChatMember
     }
 
     /**
+     * @return integer
+     */
+    public function getUntilDate()
+    {
+        return $this->until_date;
+    }
+
+    /**
+     * @param integer $until_date
+     *
+     * @return $this
+     */
+    public function setUntilDate($until_date)
+    {
+        $this->until_date = $until_date;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -80,5 +107,7 @@ class ChatMemberMember extends ChatMember
     {
         //$this->checkVarAndSet('status');
         $this->checkVarAndSet('user', false, User::class);
+
+        $this->checkVarAndSet('until_date', true);
     }
 }

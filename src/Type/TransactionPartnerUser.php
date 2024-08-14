@@ -58,6 +58,13 @@ class TransactionPartnerUser extends TransactionPartner
     protected $invoice_payload;
 
     /**
+     * Optional. Information about the paid media bought by the user
+     *
+     * @var PaidMedia[]
+     */
+    protected $paid_media;
+
+    /**
      * @return User
      */
     public function getUser()
@@ -98,6 +105,26 @@ class TransactionPartnerUser extends TransactionPartner
     }
 
     /**
+     * @return PaidMedia[]
+     */
+    public function getPaidMedia()
+    {
+        return $this->paid_media;
+    }
+
+    /**
+     * @param PaidMedia[] $paid_media
+     *
+     * @return $this
+     */
+    public function setPaidMedia($paid_media)
+    {
+        $this->paid_media = $paid_media;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -109,5 +136,6 @@ class TransactionPartnerUser extends TransactionPartner
         $this->checkVarAndSet('user', false, User::class);
 
         $this->checkVarAndSet('invoice_payload', true);
+        $this->checkVarArrayAndSet('invoice_payload', true, PaidMedia::class);
     }
 }

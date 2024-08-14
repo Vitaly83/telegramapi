@@ -1376,6 +1376,7 @@ class API
      * @param integer|string                                                          $chat_id                  Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param integer                                                                 $star_count               The number of Telegram Stars that must be paid to buy access to the media
      * @param InputPaidMedia[]                                                        $media                    A JSON-serialized array describing the media to be sent; up to 10 items
+     * @param string                                                                  $business_connection_id   Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param string                                                                  $caption                  Optional. Media caption, 0-1024 characters after entities parsing
      * @param string                                                                  $parse_mode               Optional. Mode for parsing entities in the media caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities         Optional. A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
@@ -1392,6 +1393,7 @@ class API
         $chat_id,
         $star_count,
         $media,
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -1406,6 +1408,7 @@ class API
             new Method(
                 ['chat_id', '$star_count', 'media'],
                 [
+                    'business_connection_id',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -2434,6 +2437,74 @@ class API
             new Method(
                 ['chat_id', 'invite_link'],
                 ['name', 'expire_date', 'member_limit', 'creates_join_request'],
+                [ChatInviteLink::class]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users
+     * administrator rights. The link can be edited using the method editChatSubscriptionInviteLink or revoked using
+     * the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
+     *
+     * @see https://core.telegram.org/bots/api#createchatsubscriptioninvitelink
+     * @see https://telegram.org/blog/superchannels-star-reactions-subscriptions#star-subscriptions
+     * @see https://core.telegram.org/bots/api#editchatsubscriptioninvitelink
+     * @see https://core.telegram.org/bots/api#revokechatinvitelink
+     *
+     * @param integer|string $chat_id             Unique identifier for the target channel chat or username of the
+     *                                            target channel (in the format @channelusername)
+     * @param integer        $subscription_period The number of seconds the subscription will be active for before the
+     *                                            next payment. Currently, it must always be 2592000 (30 days).
+     * @param integer        $subscription_price  The amount of Telegram Stars a user must pay initially and after each
+     *                                            subsequent subscription period to be a member of the chat; 1-2500
+     * @param string         $name                Optional. Invite link name; 0-32 characters
+     *
+     * @return ChatInviteLink
+     * @throws Exception
+     */
+    public function createChatSubscriptionInviteLink(
+        $chat_id,
+        $subscription_period,
+        $subscription_price,
+        $name = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'subscription_period', 'subscription_price'],
+                ['name'],
+                [ChatInviteLink::class]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users
+     * administrator rights. Returns the edited invite link as a ChatInviteLink object.
+     *
+     * @see https://core.telegram.org/bots/api#editchatsubscriptioninvitelink
+     *
+     * @param integer|string $chat_id     Unique identifier for the target channel chat or username of the target
+     *                                    channel (in the format @channelusername)
+     * @param string         $invite_link The invite link to edit
+     * @param string         $name        Optional. Invite link name; 0-32 characters
+     *
+     * @return ChatInviteLink
+     * @throws Exception
+     */
+    public function editChatSubscriptionInviteLink(
+        $chat_id,
+        $invite_link,
+        $name = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'invite_link'],
+                ['name'],
                 [ChatInviteLink::class]
             ),
             func_get_args()

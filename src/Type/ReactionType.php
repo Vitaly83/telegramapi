@@ -31,17 +31,20 @@ use stdClass;
  * This object describes the type of a reaction. Currently, it can be one of
  * - ReactionTypeEmoji
  * - ReactionTypeCustomEmoji
+ * - ReactionTypePaid
  *
- * @see https://core.telegram.org/bots/api#reactiontype
- * @see https://core.telegram.org/bots/api#reactiontypeemoji
- * @see https://core.telegram.org/bots/api#reactiontypecustomemoji
+ * @see     https://core.telegram.org/bots/api#reactiontype
+ * @see     https://core.telegram.org/bots/api#reactiontypeemoji
+ * @see     https://core.telegram.org/bots/api#reactiontypecustomemoji
+ * @see     https://core.telegram.org/bots/api#reactiontypepaid
  *
  * @package Telegram\Type
  */
 abstract class ReactionType extends Generic
 {
-    const TYPE_EMOJI = 'emoji';
+    const TYPE_EMOJI        = 'emoji';
     const TYPE_CUSTOM_EMOJI = 'custom_emoji';
+    const TYPE_PAID         = 'paid';
 
     /**
      * Type of the reaction
@@ -72,6 +75,8 @@ abstract class ReactionType extends Generic
                 return ReactionTypeEmoji::class;
             case self::TYPE_CUSTOM_EMOJI:
                 return ReactionTypeCustomEmoji::class;
+            case self::TYPE_PAID:
+                return ReactionTypePaid::class;
         }
     }
 }
