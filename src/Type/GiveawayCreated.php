@@ -28,13 +28,40 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * This object represents a service message about the creation of a scheduled giveaway. Currently holds no information.
+ * This object represents a service message about the creation of a scheduled giveaway.
  *
  * @see     https://core.telegram.org/bots/api#giveawaycreated
+ *
  * @package Telegram\Type
  */
 class GiveawayCreated extends Generic
 {
+    /**
+     * Optional. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only
+     *
+     * @var integer
+     */
+    protected $prize_star_count;
+
+    /**
+     * @return integer
+     */
+    public function getPrizeStarCount()
+    {
+        return $this->prize_star_count;
+    }
+
+    /**
+     * @param integer $prize_star_count
+     *
+     * @return $this
+     */
+    public function setPrizeStarCount($prize_star_count)
+    {
+        $this->prize_star_count = $prize_star_count;
+
+        return $this;
+    }
 
     /**
      * Run checks
@@ -44,6 +71,6 @@ class GiveawayCreated extends Generic
      */
     protected function _check()
     {
-        // TODO: Implement _check() method.
+        $this->checkVarAndSet('prize_star_count', true);
     }
 }

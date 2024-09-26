@@ -30,7 +30,7 @@ use Telegram\Exception;
 /**
  * This object represents a message about the completion of a giveaway with public winners.
  *
- * @see https://core.telegram.org/bots/api#giveawaywinners
+ * @see     https://core.telegram.org/bots/api#giveawaywinners
  *
  * @package Telegram\Type
  */
@@ -77,6 +77,13 @@ class GiveawayWinners extends Generic
      * @var integer
      */
     protected $additional_chat_count;
+
+    /**
+     * Optional. The number of Telegram Stars that were split between giveaway winners; for Telegram Star giveaways only
+     *
+     * @var integer
+     */
+    protected $prize_star_count;
 
     /**
      * Optional. The number of months the Telegram Premium subscription won from the giveaway will be active for
@@ -236,6 +243,26 @@ class GiveawayWinners extends Generic
     /**
      * @return integer
      */
+    public function getPrizeStarCount()
+    {
+        return $this->prize_star_count;
+    }
+
+    /**
+     * @param integer $prize_star_count
+     *
+     * @return $this
+     */
+    public function setPrizeStarCount($prize_star_count)
+    {
+        $this->prize_star_count = $prize_star_count;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
     public function getPremiumSubscriptionMonthCount()
     {
         return $this->premium_subscription_month_count;
@@ -348,6 +375,7 @@ class GiveawayWinners extends Generic
         $this->checkVarArrayAndSet('winners', false, User::class);
 
         $this->checkVarAndSet('additional_chat_count', true);
+        $this->checkVarAndSet('prize_star_count', true);
         $this->checkVarAndSet('premium_subscription_month_count', true);
         $this->checkVarAndSet('unclaimed_prize_count', true);
         $this->checkVarAndSet('only_new_members', true);

@@ -30,7 +30,7 @@ use Telegram\Exception;
 /**
  * This object represents a service message about the completion of a giveaway without public winners.
  *
- * @see https://core.telegram.org/bots/api#giveawaycompleted
+ * @see     https://core.telegram.org/bots/api#giveawaycompleted
  *
  * @package Telegram\Type
  */
@@ -56,6 +56,14 @@ class GiveawayCompleted extends Generic
      * @var Message
      */
     protected $giveaway_message;
+
+    /**
+     * Optional. True, if the giveaway is a Telegram Star giveaway. Otherwise, currently, the giveaway is a Telegram
+     * Premium giveaway.
+     *
+     * @var boolean
+     */
+    protected $is_star_giveaway = true;
 
     /**
      * @return integer
@@ -118,6 +126,26 @@ class GiveawayCompleted extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isIsStarGiveaway()
+    {
+        return $this->is_star_giveaway;
+    }
+
+    /**
+     * @param boolean $is_star_giveaway
+     *
+     * @return $this
+     */
+    public function setIsStarGiveaway($is_star_giveaway)
+    {
+        $this->is_star_giveaway = $is_star_giveaway;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -126,8 +154,9 @@ class GiveawayCompleted extends Generic
     protected function _check()
     {
         $this->checkVarAndSet('winner_count');
-        $this->checkVarAndSet('unclaimed_prize_count');
 
+        $this->checkVarAndSet('unclaimed_prize_count', true);
         $this->checkVarAndSet('giveaway_message', true, Message::class);
+        $this->checkVarAndSet('is_star_giveaway', true);
     }
 }

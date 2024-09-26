@@ -28,8 +28,9 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * The boost was obtained by the creation of a Telegram Premium giveaway. This boosts the chat 4 times for the duration
- * of the corresponding Telegram Premium subscription.
+ * The boost was obtained by the creation of a Telegram Premium or a Telegram Star giveaway. This boosts the chat 4
+ * times for the duration of the corresponding Telegram Premium subscription for Telegram Premium giveaways and
+ * prize_star_count / 500 times for one year for Telegram Star giveaways.
  *
  * @see     https://core.telegram.org/bots/api#chatboostsourcegiveaway
  *
@@ -58,6 +59,13 @@ class ChatBoostSourceGiveaway extends ChatBoostSource
      * @var User
      */
     protected $user;
+
+    /**
+     * Optional. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only
+     *
+     * @var integer
+     */
+    protected $prize_star_count;
 
     /**
      * Optional. True, if the giveaway was completed, but there was no user to win the prize
@@ -107,6 +115,26 @@ class ChatBoostSourceGiveaway extends ChatBoostSource
     }
 
     /**
+     * @return integer
+     */
+    public function getPrizeStarCount()
+    {
+        return $this->prize_star_count;
+    }
+
+    /**
+     * @param integer $prize_star_count
+     *
+     * @return $this
+     */
+    public function setPrizeStarCount($prize_star_count)
+    {
+        $this->prize_star_count = $prize_star_count;
+
+        return $this;
+    }
+
+    /**
      * @return boolean
      */
     public function isIsUnclaimed()
@@ -138,6 +166,7 @@ class ChatBoostSourceGiveaway extends ChatBoostSource
         $this->checkVarAndSet('giveaway_message_id');
 
         $this->checkVarAndSet('user', true, User::class);
+        $this->checkVarAndSet('prize_star_count', true);
         $this->checkVarAndSet('is_unclaimed', true);
     }
 }

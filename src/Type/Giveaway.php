@@ -30,7 +30,7 @@ use Telegram\Exception;
 /**
  * This object represents a message about a scheduled giveaway.
  *
- * @see https://core.telegram.org/bots/api#giveaway
+ * @see     https://core.telegram.org/bots/api#giveaway
  *
  * @package Telegram\Type
  */
@@ -62,14 +62,14 @@ class Giveaway extends Generic
      *
      * @var boolean
      */
-    protected $only_new_members = True;
+    protected $only_new_members = true;
 
     /**
      * Optional. True, if the list of giveaway winners will be visible to everyone
      *
      * @var boolean
      */
-    protected $has_public_winners = True;
+    protected $has_public_winners = true;
 
     /**
      * Optional. Description of additional giveaway prize
@@ -79,11 +79,20 @@ class Giveaway extends Generic
     protected $prize_description;
 
     /**
-     * Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which eligible users for the giveaway must come. If empty, then all users can participate in the giveaway. Users with a phone number that was bought on Fragment can always participate in giveaways.
+     * Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which eligible
+     * users for the giveaway must come. If empty, then all users can participate in the giveaway. Users with a phone
+     * number that was bought on Fragment can always participate in giveaways.
      *
      * @var string[]
      */
     protected $country_codes;
+
+    /**
+     * Optional. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only
+     *
+     * @var integer
+     */
+    protected $prize_star_count;
 
     /**
      * Optional. The number of months the Telegram Premium subscription won from the giveaway will be active for
@@ -235,6 +244,26 @@ class Giveaway extends Generic
     /**
      * @return integer
      */
+    public function getPrizeStarCount()
+    {
+        return $this->prize_star_count;
+    }
+
+    /**
+     * @param integer $prize_star_count
+     *
+     * @return $this
+     */
+    public function setPrizeStarCount($prize_star_count)
+    {
+        $this->prize_star_count = $prize_star_count;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
     public function getPremiumSubscriptionMonthCount()
     {
         return $this->premium_subscription_month_count;
@@ -268,6 +297,7 @@ class Giveaway extends Generic
         $this->checkVarAndSet('has_public_winners', true);
         $this->checkVarAndSet('prize_description', true);
         $this->checkVarArrayAndSet('country_codes', true);
+        $this->checkVarAndSet('prize_star_count', true);
         $this->checkVarAndSet('premium_subscription_month_count', true);
     }
 }

@@ -65,6 +65,13 @@ class TransactionPartnerUser extends TransactionPartner
     protected $paid_media;
 
     /**
+     * Optional. Bot-specified paid media payload
+     *
+     * @var string
+     */
+    protected $paid_media_payload;
+
+    /**
      * @return User
      */
     public function getUser()
@@ -125,6 +132,26 @@ class TransactionPartnerUser extends TransactionPartner
     }
 
     /**
+     * @return string
+     */
+    public function getPaidMediaPayload()
+    {
+        return $this->paid_media_payload;
+    }
+
+    /**
+     * @param string $paid_media_payload
+     *
+     * @return $this
+     */
+    public function setPaidMediaPayload($paid_media_payload)
+    {
+        $this->paid_media_payload = $paid_media_payload;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -137,5 +164,6 @@ class TransactionPartnerUser extends TransactionPartner
 
         $this->checkVarAndSet('invoice_payload', true);
         $this->checkVarArrayAndSet('invoice_payload', true, PaidMedia::class);
+        $this->checkVarArrayAndSet('paid_media_payload', true);
     }
 }

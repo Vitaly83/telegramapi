@@ -159,6 +159,13 @@ class Update extends Generic
     protected $pre_checkout_query;
 
     /**
+     * Optional. A user purchased paid media with a non-empty payload sent by the bot in a non-channel chat
+     *
+     * @var PaidMediaPurchased
+     */
+    protected $purchased_paid_media;
+
+    /**
      * Optional. New poll state. Bots receive only updates about stopped polls and polls, which are sent by the bot
      *
      * @var Poll
@@ -533,6 +540,26 @@ class Update extends Generic
     }
 
     /**
+     * @return PaidMediaPurchased
+     */
+    public function getPurchasedPaidMedia()
+    {
+        return $this->purchased_paid_media;
+    }
+
+    /**
+     * @param PaidMediaPurchased $purchased_paid_media
+     *
+     * @return $this
+     */
+    public function setPurchasedPaidMedia($purchased_paid_media)
+    {
+        $this->purchased_paid_media = $purchased_paid_media;
+
+        return $this;
+    }
+
+    /**
      * @return Poll
      */
     public function getPoll()
@@ -697,6 +724,7 @@ class Update extends Generic
         $this->checkVarAndSet('callback_query', true, CallbackQuery::class);
         $this->checkVarAndSet('shipping_query', true, ShippingQuery::class);
         $this->checkVarAndSet('pre_checkout_query', true, PreCheckoutQuery::class);
+        $this->checkVarAndSet('purchased_paid_media', true, PaidMediaPurchased::class);
         $this->checkVarAndSet('poll', true, Poll::class);
         $this->checkVarAndSet('poll_answer', true, PollAnswer::class);
         $this->checkVarAndSet('my_chat_member', true, ChatMemberUpdated::class);
@@ -720,6 +748,7 @@ class Update extends Generic
             'callback_query',
             'shipping_query',
             'pre_checkout_query',
+            'purchased_paid_media',
             'poll',
             'poll_answer',
             'my_chat_member',

@@ -1377,6 +1377,7 @@ class API
      * @param integer                                                                 $star_count               The number of Telegram Stars that must be paid to buy access to the media
      * @param InputPaidMedia[]                                                        $media                    A JSON-serialized array describing the media to be sent; up to 10 items
      * @param string                                                                  $business_connection_id   Optional. Unique identifier of the business connection on behalf of which the message will be sent
+     * @param string                                                                  $payload                  Optional. Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
      * @param string                                                                  $caption                  Optional. Media caption, 0-1024 characters after entities parsing
      * @param string                                                                  $parse_mode               Optional. Mode for parsing entities in the media caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities         Optional. A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
@@ -1394,6 +1395,7 @@ class API
         $star_count,
         $media,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
+        $payload = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -1409,6 +1411,7 @@ class API
                 ['chat_id', '$star_count', 'media'],
                 [
                     'business_connection_id',
+                    'payload',
                     'caption',
                     'parse_mode',
                     'caption_entities',
