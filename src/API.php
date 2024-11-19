@@ -639,6 +639,7 @@ class API
      * @param LinkPreviewOptions                                                      $link_preview_options        Optional. Link preview generation options for the message
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -656,6 +657,7 @@ class API
         $link_preview_options = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -672,6 +674,7 @@ class API
                     'link_preview_options',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -782,6 +785,7 @@ class API
      * @param boolean                                                                 $show_caption_above_media    Optional. Pass True, if the caption must be shown above the message media
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -799,6 +803,7 @@ class API
         $show_caption_above_media = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -814,6 +819,7 @@ class API
                     'show_caption_above_media',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -894,6 +900,7 @@ class API
      * @param boolean                                                                 $has_spoiler                 Optional. Pass True if the photo needs to be covered with a spoiler animation
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -913,6 +920,7 @@ class API
         $has_spoiler = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -931,6 +939,7 @@ class API
                     'has_spoiler',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -965,6 +974,7 @@ class API
      * @param InputFile|string                                                        $thumbnail                   Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -986,6 +996,7 @@ class API
         $thumbnail = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1006,6 +1017,7 @@ class API
                     'thumbnail',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -1035,6 +1047,7 @@ class API
      * @param boolean                                                                 $disable_content_type_detection Optional. Disables automatic server-side content type detection for files uploaded using multipart/form-data
      * @param boolean                                                                 $disable_notification           Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content                Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                   Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1054,6 +1067,7 @@ class API
         $disable_content_type_detection = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1072,6 +1086,7 @@ class API
                     'disable_content_type_detection',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -1107,6 +1122,7 @@ class API
      * @param boolean                                                                 $supports_streaming          Optional. Pass True, if the uploaded video is suitable for streaming
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1131,6 +1147,7 @@ class API
         $supports_streaming = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1154,6 +1171,7 @@ class API
                     'supports_streaming',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -1188,6 +1206,7 @@ class API
      * @param boolean                                                                 $has_spoiler                 Optional. Pass True if the photo needs to be covered with a spoiler animation
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1211,6 +1230,7 @@ class API
         $has_spoiler = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1233,6 +1253,7 @@ class API
                     'has_spoiler',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -1263,6 +1284,7 @@ class API
      * @param integer                                                                 $duration                    Optional. Duration of the voice message in seconds
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1281,6 +1303,7 @@ class API
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1298,6 +1321,7 @@ class API
                     'duration',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -1325,6 +1349,7 @@ class API
      * @param InputFile|string                                                        $thumbnail                   Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1342,6 +1367,7 @@ class API
         $thumbnail = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1358,6 +1384,7 @@ class API
                     'thumbnail',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -1384,6 +1411,7 @@ class API
      * @param boolean                                                                 $show_caption_above_media Optional. Pass True, if the caption must be shown above the message media
      * @param boolean                                                                 $disable_notification     Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content          Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param ReplyParameters                                                         $reply_parameters         Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup             Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user
      *
@@ -1402,6 +1430,7 @@ class API
         $show_caption_above_media = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1418,6 +1447,7 @@ class API
                     'show_caption_above_media',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1427,7 +1457,7 @@ class API
         );
     }
 
-        /**
+    /**
      * Use this method to send a group of photos, videos, documents or audios as an album. Documents and audio files
      * can be only group in an album with messages of the same type. On success, an array of Messages that were sent is
      * returned.
@@ -1441,6 +1471,7 @@ class API
      * @param integer                                                                    $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
      * @param boolean                                                                    $disable_notification        Optional. Sends the messages silently. Users will receive a notification with no sound.
      * @param boolean                                                                    $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                    $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                     $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                            $reply_parameters            Optional. Description of the message to reply to
      *
@@ -1454,6 +1485,7 @@ class API
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1466,6 +1498,7 @@ class API
                     'message_thread_id',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_to_message_id',
                 ],
@@ -1493,6 +1526,7 @@ class API
      * @param integer                                                                 $proximity_alert_radius      Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1512,6 +1546,7 @@ class API
         $proximity_alert_radius = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1529,6 +1564,7 @@ class API
                     'proximity_alert_radius',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -1669,6 +1705,7 @@ class API
      * @param string                                                                  $google_place_type           Optional. Google Places type of the venue. (See supported types.)
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1690,6 +1727,7 @@ class API
         $google_place_type = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1707,6 +1745,7 @@ class API
                     'google_place_type',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -1732,6 +1771,7 @@ class API
      * @param string                                                                  $vcard                       Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove keyboard or to force a reply from the user.
@@ -1749,6 +1789,7 @@ class API
         $vcard = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1764,6 +1805,7 @@ class API
                     'vcard',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -1800,6 +1842,7 @@ class API
      * @param boolean                                                                 $is_closed                   Optional. Pass True, if the poll needs to be immediately closed. This can be useful for poll preview.
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1827,6 +1870,7 @@ class API
         $is_closed = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1852,6 +1896,7 @@ class API
                     'is_closed',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -1875,6 +1920,7 @@ class API
      * @param string                                                                  $emoji                       Optional. Emoji on which the dice throw animation is based. Currently, must be one of “🎲”, “🎯”, “🏀”, “⚽”, “🎳”, or “🎰”. Dice can have values 1-6 for “🎲”, “🎯” and “🎳”, values 1-5 for “🏀” and “⚽”, and values 1-64 for “🎰”. Defaults to “🎲”
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -1889,6 +1935,7 @@ class API
         $emoji = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -1903,6 +1950,7 @@ class API
                     'emoji',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -3800,11 +3848,13 @@ class API
     }
 
     /**
-     * Use this method to edit animation, audio, document, photo, or video messages. If a message is a part of a
-     * message album, then it can be edited only to a photo or a video. Otherwise, message type can be changed
-     * arbitrarily. When inline message is edited, new file can't be uploaded. Use previously uploaded file via its
-     * file_id or specify a URL. On success, if the edited message was sent by the bot, the edited Message is returned,
-     * otherwise True is returned.
+     * Use this method to edit animation, audio, document, photo, or video messages, or to add media to text messages.
+     * If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a
+     * document for document albums and to a photo or a video otherwise. When an inline message is edited, a new file
+     * can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited
+     * message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business
+     * messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours
+     * from the time they were sent.
      *
      * @see https://core.telegram.org/bots/api#editmessagemedia
      *
@@ -3986,6 +4036,7 @@ class API
      * @param string                                                                  $emoji                       Optional. Emoji associated with the sticker; only for just uploaded stickers
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
@@ -4001,6 +4052,7 @@ class API
         $emoji = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -4014,6 +4066,7 @@ class API
                     'emoji',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -4518,7 +4571,7 @@ class API
      *                                                            thread (topic) of the forum; for forum supergroups
      *                                                            only
      * @param string               $provider_token                Optional. Payment provider token, obtained via
-     *                                                            @BotFather. Pass an empty string for payments in
+     * @BotFather. Pass an empty string for payments in
      *                                                            Telegram Stars.
      * @param integer              $max_tip_amount                Optional. The maximum accepted amount for tips in the
      *                                                            smallest units of the currency (integer, not
@@ -4570,6 +4623,10 @@ class API
      *                                                            receive a notification with no sound.
      * @param boolean              $protect_content               Optional. Protects the contents of the sent message
      *                                                            from forwarding and saving
+     * @param boolean              $allow_paid_broadcast          Optional. Pass True to allow up to 1000 messages per
+     *                                                            second, ignoring broadcasting limits for a fee of 0.1
+     *                                                            Telegram Stars per message. The relevant Stars will
+     *                                                            be withdrawn from the bot's balance
      * @param string               $message_effect_id             Optional. Unique identifier of the message effect to
      *                                                            be added to the message; for private chats only
      * @param ReplyParameters      $reply_parameters              Optional. Description of the message to reply to
@@ -4607,6 +4664,7 @@ class API
         $is_flexible = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -4642,6 +4700,7 @@ class API
                     'is_flexible',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -4945,6 +5004,10 @@ class API
      *                                                          receive a notification with no sound.
      * @param boolean              $protect_content             Optional. Protects the contents of the sent message
      *                                                          from forwarding and saving
+     * @param boolean              $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per
+     *                                                          second, ignoring broadcasting limits for a fee of 0.1
+     *                                                          Telegram Stars per message. The relevant Stars will be
+     *                                                          withdrawn from the bot's balance
      * @param string               $message_effect_id           Optional. Unique identifier of the message effect to be
      *                                                          added to the message; for private chats only
      * @param ReplyParameters      $reply_parameters            Optional. Description of the message to reply to
@@ -4963,6 +5026,7 @@ class API
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -4975,6 +5039,7 @@ class API
                     'message_thread_id',
                     'disable_notification',
                     'protect_content',
+                    'allow_paid_broadcast',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',

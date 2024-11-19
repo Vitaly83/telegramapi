@@ -58,7 +58,10 @@ class InlineKeyboardButton extends Generic
     protected $callback_data;
 
     /**
-     * Optional. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot.
+     * Optional. Description of the Web App that will be launched when the user presses the button. The Web App will be
+     * able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in
+     * private chats between a user and the bot.
+     *
      * @see https://core.telegram.org/bots/webapps
      * @see https://core.telegram.org/bots/api#answerwebappquery
      *
@@ -69,6 +72,7 @@ class InlineKeyboardButton extends Generic
     /**
      * Optional. An HTTP URL used to automatically authorize the user. Can be used as a replacement for the Telegram
      * Login Widget.
+     *
      * @see https://core.telegram.org/widgets/login
      *
      * @var LoginUrl
@@ -100,11 +104,19 @@ class InlineKeyboardButton extends Generic
     protected $switch_inline_query_current_chat;
 
     /**
-     * Optional. If set, pressing the button will prompt the user to select one of their chats of the specified type, open that chat and insert the bot's username and the specified inline query in the input field
+     * Optional. If set, pressing the button will prompt the user to select one of their chats of the specified type,
+     * open that chat and insert the bot's username and the specified inline query in the input field
      *
      * @var SwitchInlineQueryChosenChat
      */
     protected $switch_inline_query_chosen_chat;
+
+    /**
+     * Optional. Description of the button that copies the specified text to the clipboard.
+     *
+     * @var CopyTextButton
+     */
+    protected $copy_text;
 
     /**
      * Optional. Description of the game that will be launched when the user presses the button.
@@ -285,6 +297,26 @@ class InlineKeyboardButton extends Generic
     }
 
     /**
+     * @return CopyTextButton
+     */
+    public function getCopyText()
+    {
+        return $this->copy_text;
+    }
+
+    /**
+     * @param CopyTextButton $copy_text
+     *
+     * @return $this
+     */
+    public function setCopyText($copy_text)
+    {
+        $this->copy_text = $copy_text;
+
+        return $this;
+    }
+
+    /**
      * @return CallbackGame
      */
     public function getCallbackGame()
@@ -341,6 +373,7 @@ class InlineKeyboardButton extends Generic
         $this->checkVarAndSet('switch_inline_query', true);
         $this->checkVarAndSet('switch_inline_query_current_chat', true);
         $this->checkVarAndSet('switch_inline_query_chosen_chat', true, SwitchInlineQueryChosenChat::class);
+        $this->checkVarAndSet('copy_text', true, CopyTextButton::class);
         $this->checkVarAndSet('callback_game', true, CallbackGame::class);
         $this->checkVarAndSet('pay', true);
 
@@ -352,6 +385,7 @@ class InlineKeyboardButton extends Generic
             'switch_inline_query',
             'switch_inline_query_current_chat',
             'switch_inline_query_chosen_chat',
+            'copy_text',
             'callback_game',
             'pay',
         ));

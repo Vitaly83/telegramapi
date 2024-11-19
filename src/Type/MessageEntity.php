@@ -31,6 +31,8 @@ use Telegram\Exception;
  * This object represents one special entity in a text message. For example, hashtags, usernames, URLs, etc.
  *
  * @see     https://core.telegram.org/bots/api#messageentity
+ * @see     https://core.telegram.org/api/entities#entity-length
+ * @see     https://core.telegram.org/bots/api#getcustomemojistickers
  *
  * @package Telegram\Type
  */
@@ -67,7 +69,7 @@ class MessageEntity extends Generic
     const TYPE_EMAIL = 'email';
 
     /**
-     * Example:  //
+     * Example: +1-212-555-0123
      */
     const TYPE_PHONE_NUMBER = 'phone_number';
 
@@ -98,6 +100,16 @@ class MessageEntity extends Generic
     const TYPE_SPOILER = 'spoiler';
 
     /**
+     * Example: block quotation
+     */
+    const TYPE_BLOCKQUOTE = 'blockquote';
+
+    /**
+     * Example: collapsed-by-default block quotation
+     */
+    const TYPE_EXPANDABLE_BLOCKQUOTE = 'expandable_blockquote';
+
+    /**
      * Example: monowidth string
      */
     const TYPE_CODE = 'code';
@@ -125,12 +137,13 @@ class MessageEntity extends Generic
     const TYPE_CUSTOM_EMOJI = 'custom_emoji';
 
     /**
-     * Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag), “cashtag” ($USD),
-     * “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org),
-     * “phone_number” (+1-212-555-0123), “bold” (bold text), “italic” (italic text), “underline” (underlined text),
-     * “strikethrough” (strikethrough text), “spoiler” (spoiler message), “code” (monowidth string), “pre” (monowidth
-     * block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for
-     * inline custom emoji stickers)
+     * Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag or #hashtag@chatusername),
+     * “cashtag” ($USD or $USD@chatusername), “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email”
+     * (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123), “bold” (bold text), “italic” (italic text),
+     * “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote”
+     * (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string),
+     * “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames),
+     * “custom_emoji” (for inline custom emoji stickers)
      *
      * @var string
      */
