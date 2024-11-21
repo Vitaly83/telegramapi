@@ -42,6 +42,7 @@ use Telegram\Type\File;
 use Telegram\Type\ForceReply;
 use Telegram\Type\ForumTopic;
 use Telegram\Type\GameHighScore;
+use Telegram\Type\Gifts;
 use Telegram\Type\InlineKeyboardMarkup;
 use Telegram\Type\InlineQueryResult;
 use Telegram\Type\InputFile;
@@ -62,6 +63,7 @@ use Telegram\Type\MessageEntity;
 use Telegram\Type\MessageId;
 use Telegram\Type\PassportElementError;
 use Telegram\Type\Poll;
+use Telegram\Type\PreparedInlineMessage;
 use Telegram\Type\ReactionType;
 use Telegram\Type\ReplyKeyboardMarkup;
 use Telegram\Type\ReplyKeyboardRemove;
@@ -2061,6 +2063,37 @@ class API
     }
 
     /**
+     * Changes the emoji status for a given user that previously allowed the bot to manage their emoji status via the
+     * Mini App method requestEmojiStatusAccess. Returns True on success.
+     *
+     * @see    https://core.telegram.org/bots/api#setuseremojistatus
+     * @see    https://core.telegram.org/bots/webapps#initializing-mini-apps
+     *
+     * @param integer $user_id                      Unique identifier of the target user
+     * @param string  $emoji_status_custom_emoji_id Optional. Custom emoji identifier of the emoji status to set. Pass
+     *                                              an empty string to remove the status.
+     * @param integer $emoji_status_expiration_date Optional. Expiration date of the emoji status, if any
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setUserEmojiStatus(
+        $user_id,
+        $emoji_status_custom_emoji_id = self::DEFAULT_OPTIONAL_VALUE,
+        $emoji_status_expiration_date = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['user_id'],
+                ['emoji_status_custom_emoji_id', 'emoji_status_expiration_date'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
      * Use this method to get basic info about a file and prepare it for downloading. For the moment, bots can download
      * files of up to 20MB in size. On success, a File object is returned. The file can then be downloaded via the link
      * https://api.telegram.org/file/bot<token>/<file_path>, where <file_path> is taken from the response. It is
@@ -2574,7 +2607,7 @@ class API
      *                                     the format @channelusername)
      * @param string         $invite_link  The invite link to revoke
      *
-     * @return mixed
+     * @return ChatInviteLink
      * @throws Exception
      */
     public function revokeChatInviteLink($chat_id, $invite_link)
@@ -4452,6 +4485,57 @@ class API
         );
     }
 
+    /**
+     * Returns the list of gifts that can be sent by the bot to users. Requires no parameters. Returns a Gifts object.
+     *
+     * @see https://core.telegram.org/bots/api#getavailablegifts
+     *
+     * @return Gifts
+     * @throws Exception
+     */
+    public function getAvailableGifts()
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], [], [Gifts::class]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Sends a gift to the given user. The gift can't be converted to Telegram Stars by the user. Returns True on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#sendgift
+     *
+     * @param integer         $user_id         Unique identifier of the target user that will receive the gift
+     * @param string          $gift_id         Identifier of the gift
+     * @param string          $text            Optional. Text that will be shown along with the gift; 0-255 characters
+     * @param string          $text_parse_mode Optional. Mode for parsing entities in the text. See formatting options
+     *                                         for more details. Entities other than “bold”, “italic”, “underline”,
+     *                                         “strikethrough”, “spoiler”, and “custom_emoji” are ignored.
+     * @param MessageEntity[] $text_entities   Optional. A JSON-serialized list of special entities that appear in the
+     *                                         gift text. It can be specified instead of text_parse_mode. Entities
+     *                                         other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”,
+     *                                         and “custom_emoji” are ignored.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function sendGift(
+        $user_id,
+        $gift_id,
+        $text = self::DEFAULT_OPTIONAL_VALUE,
+        $text_parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $text_entities = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['user_id', 'gift_id'], ['text', 'text_parse_mode', 'text_entities'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
     /*******************************************************************************************************************
      * Inline mode
      *
@@ -4539,6 +4623,45 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method(['web_app_query_id', 'result'], [], [SentWebAppMessage::class]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Stores a message that can be sent by a user of a Mini App. Returns a PreparedInlineMessage object.
+     *
+     * @see https://core.telegram.org/bots/api#savepreparedinlinemessage
+     * @see https://core.telegram.org/bots/api#preparedinlinemessage
+     *
+     * @param integer           $user_id             Unique identifier of the target user that can use the prepared
+     *                                               message
+     * @param InlineQueryResult $result              A JSON-serialized object describing the message to be sent
+     * @param boolean           $allow_user_chats    Optional. Pass True if the message can be sent to private chats
+     *                                               with users
+     * @param boolean           $allow_bot_chats     Optional. Pass True if the message can be sent to private chats
+     *                                               with bots
+     * @param boolean           $allow_group_chats   Optional. Pass True if the message can be sent to group and
+     *                                               supergroup chats
+     * @param boolean           $allow_channel_chats Optional. Pass True if the message can be sent to channel chats
+     *
+     * @return PreparedInlineMessage
+     * @throws Exception
+     */
+    public function savePreparedInlineMessage(
+        $user_id,
+        $result,
+        $allow_user_chats = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_bot_chats = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_group_chats = self::DEFAULT_OPTIONAL_VALUE,
+        $allow_channel_chats = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['user_id', 'result'],
+                ['allow_user_chats', 'allow_bot_chats', 'allow_group_chats', 'allow_channel_chats'],
+                [PreparedInlineMessage::class]
+            ),
             func_get_args()
         );
     }
@@ -4724,7 +4847,18 @@ class API
      * @param LabeledPrice[] $prices                        Price breakdown, a JSON-serialized list of components (e.g.
      *                                                      product price, tax, discount, delivery cost, delivery tax,
      *                                                      bonus, etc.)
-     * @param string         $provider_token                Optional. Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
+     * @param string         $business_connection_id        Optional. Unique identifier of the business connection on
+     *                                                      behalf of which the link will be created. For payments in
+     *                                                      Telegram Stars only.
+     * @param string         $provider_token                Optional. Payment provider token, obtained via @BotFather.
+     *                                                      Pass an empty string for payments in Telegram Stars.
+     * @param integer        $subscription_period           Optional. The number of seconds the subscription will be
+     *                                                      active for before the next payment. The currency must be
+     *                                                      set to “XTR” (Telegram Stars) if the parameter is used.
+     *                                                      Currently, it must always be 2592000 (30 days) if
+     *                                                      specified. Any number of subscriptions can be active for a
+     *                                                      given bot at the same time, including multiple concurrent
+     *                                                      subscriptions from the same user.
      * @param integer        $max_tip_amount                Optional. The maximum accepted amount for tips in the
      *                                                      smallest units of the currency (integer, not float/double).
      *                                                      For example, for a maximum tip of US$ 1.45 pass
@@ -4763,6 +4897,7 @@ class API
      *                                                      shipping method
      *
      * @return string
+     * @throws Exception
      */
     function createInvoiceLink(
         $title,
@@ -4770,7 +4905,9 @@ class API
         $payload,
         $currency,
         $prices,
+        $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $provider_token = self::DEFAULT_OPTIONAL_VALUE,
+        $subscription_period = self::DEFAULT_OPTIONAL_VALUE,
         $max_tip_amount = self::DEFAULT_OPTIONAL_VALUE,
         $suggested_tip_amounts = self::DEFAULT_OPTIONAL_VALUE,
         $provider_data = self::DEFAULT_OPTIONAL_VALUE,
@@ -4797,7 +4934,9 @@ class API
                     'prices',
                 ],
                 [
+                    'business_connection_id',
                     'provider_token',
+                    'subscription_period',
                     'max_tip_amount',
                     'suggested_tip_amounts',
                     'provider_data',
@@ -4923,6 +5062,31 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method(['user_id', 'telegram_payment_charge_id'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Allows the bot to cancel or re-enable extension of a subscription paid in Telegram Stars. Returns True on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#edituserstarsubscription
+     *
+     * @param integer $user_id                    Identifier of the user whose subscription will be edited
+     * @param string  $telegram_payment_charge_id Telegram payment identifier for the subscription
+     * @param boolean $is_canceled                Pass True to cancel extension of the user subscription; the
+     *                                            subscription must be active up to the end of the current subscription
+     *                                            period. Pass False to allow the user to re-enable a subscription that
+     *                                            was previously canceled by the bot.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function editUserStarSubscription($user_id, $telegram_payment_charge_id, $is_canceled)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['user_id', 'telegram_payment_charge_id', 'is_canceled'], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }

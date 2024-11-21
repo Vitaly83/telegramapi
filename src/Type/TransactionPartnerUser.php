@@ -58,6 +58,13 @@ class TransactionPartnerUser extends TransactionPartner
     protected $invoice_payload;
 
     /**
+     * Optional. The duration of the paid subscription
+     *
+     * @var integer
+     */
+    protected $subscription_period;
+
+    /**
      * Optional. Information about the paid media bought by the user
      *
      * @var PaidMedia[]
@@ -70,6 +77,13 @@ class TransactionPartnerUser extends TransactionPartner
      * @var string
      */
     protected $paid_media_payload;
+
+    /**
+     * Optional. The gift sent to the user by the bot
+     *
+     * @var string
+     */
+    protected $gift;
 
     /**
      * @return User
@@ -97,6 +111,26 @@ class TransactionPartnerUser extends TransactionPartner
     public function getInvoicePayload()
     {
         return $this->invoice_payload;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getSubscriptionPeriod()
+    {
+        return $this->subscription_period;
+    }
+
+    /**
+     * @param integer $subscription_period
+     *
+     * @return $this
+     */
+    public function setSubscriptionPeriod($subscription_period)
+    {
+        $this->subscription_period = $subscription_period;
+
+        return $this;
     }
 
     /**
@@ -152,6 +186,26 @@ class TransactionPartnerUser extends TransactionPartner
     }
 
     /**
+     * @return string
+     */
+    public function getGift()
+    {
+        return $this->gift;
+    }
+
+    /**
+     * @param string $gift
+     *
+     * @return $this
+     */
+    public function setGift($gift)
+    {
+        $this->gift = $gift;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -163,7 +217,9 @@ class TransactionPartnerUser extends TransactionPartner
         $this->checkVarAndSet('user', false, User::class);
 
         $this->checkVarAndSet('invoice_payload', true);
+        $this->checkVarAndSet('subscription_period', true);
         $this->checkVarArrayAndSet('invoice_payload', true, PaidMedia::class);
-        $this->checkVarArrayAndSet('paid_media_payload', true);
+        $this->checkVarAndSet('paid_media_payload', true);
+        $this->checkVarAndSet('gift', true);
     }
 }

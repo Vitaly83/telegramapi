@@ -60,6 +60,27 @@ class SuccessfulPayment extends Generic
     protected $invoice_payload;
 
     /**
+     * Optional. Expiration date of the subscription, in Unix time; for recurring payments only
+     *
+     * @var integer
+     */
+    protected $subscription_expiration_date;
+
+    /**
+     * Optional. True, if the payment is a recurring payment for a subscription
+     *
+     * @var boolean
+     */
+    protected $is_recurring = true;
+
+    /**
+     * Optional. True, if the payment is the first payment for a subscription
+     *
+     * @var boolean
+     */
+    protected $is_first_recurring = true;
+
+    /**
      * Optional. Identifier of the shipping option chosen by the user
      *
      * @var string
@@ -143,6 +164,66 @@ class SuccessfulPayment extends Generic
     public function setInvoicePayload($invoice_payload)
     {
         $this->invoice_payload = $invoice_payload;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getSubscriptionExpirationDate()
+    {
+        return $this->subscription_expiration_date;
+    }
+
+    /**
+     * @param integer $subscription_expiration_date
+     *
+     * @return $this
+     */
+    public function setSubscriptionExpirationDate($subscription_expiration_date)
+    {
+        $this->subscription_expiration_date = $subscription_expiration_date;
+
+        return $this;
+    }
+
+    /**
+     * @return  boolean
+     */
+    public function isIsRecurring()
+    {
+        return $this->is_recurring;
+    }
+
+    /**
+     * @param  boolean $is_recurring
+     *
+     * @return $this
+     */
+    public function setIsRecurring($is_recurring)
+    {
+        $this->is_recurring = $is_recurring;
+
+        return $this;
+    }
+
+    /**
+     * @return  boolean
+     */
+    public function isIsFirstRecurring()
+    {
+        return $this->is_first_recurring;
+    }
+
+    /**
+     * @param  boolean $is_first_recurring
+     *
+     * @return $this
+     */
+    public function setIsFirstRecurring($is_first_recurring)
+    {
+        $this->is_first_recurring = $is_first_recurring;
 
         return $this;
     }
@@ -241,6 +322,9 @@ class SuccessfulPayment extends Generic
         $this->checkVarAndSet('telegram_payment_charge_id');
         $this->checkVarAndSet('provider_payment_charge_id');
 
+        $this->checkVarAndSet('subscription_expiration_date', true);
+        $this->checkVarAndSet('is_recurring', true);
+        $this->checkVarAndSet('is_first_recurring', true);
         $this->checkVarAndSet('shipping_option_id', true);
         $this->checkVarAndSet('order_info', true, OrderInfo::class);
     }
