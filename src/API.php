@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -4510,6 +4510,8 @@ class API
      *
      * @param integer         $user_id         Unique identifier of the target user that will receive the gift
      * @param string          $gift_id         Identifier of the gift
+     * @param boolean         $pay_for_upgrade Optional. Pass True to pay for the gift upgrade from the bot's balance,
+     *                                         thereby making the upgrade free for the receiver
      * @param string          $text            Optional. Text that will be shown along with the gift; 0-255 characters
      * @param string          $text_parse_mode Optional. Mode for parsing entities in the text. See formatting options
      *                                         for more details. Entities other than “bold”, “italic”, “underline”,
@@ -4525,13 +4527,120 @@ class API
     public function sendGift(
         $user_id,
         $gift_id,
+        $pay_for_upgrade = self::DEFAULT_OPTIONAL_VALUE,
         $text = self::DEFAULT_OPTIONAL_VALUE,
         $text_parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $text_entities = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
-            new Method(['user_id', 'gift_id'], ['text', 'text_parse_mode', 'text_entities'], [Method::TYPE_BOOLEAN]),
+            new Method(
+                ['user_id', 'gift_id'],
+                ['pay_for_upgrade', 'text', 'text_parse_mode', 'text_entities'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Verifies a user on behalf of the organization which is represented by the bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#verifyuser
+     *
+     * @param integer $user_id            Unique identifier of the target user
+     * @param string  $custom_description Optional. Custom description for the verification; 0-70 characters. Must be
+     *                                    empty if the organization isn't allowed to provide a custom verification
+     *                                    description.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function verifyUser($user_id, $custom_description = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['user_id'],
+                ['custom_description'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Verifies a chat on behalf of the organization which is represented by the bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#verifychat
+     *
+     * @param integer $chat_id            Unique identifier for the target chat or username of the target channel (in
+     *                                    the format @channelusername)
+     * @param string  $custom_description Optional. Custom description for the verification; 0-70 characters. Must be
+     *                                    empty if the organization isn't allowed to provide a custom verification
+     *                                    description.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function verifyChat($chat_id, $custom_description = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id'],
+                ['custom_description'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Removes verification from a user who is currently verified on behalf of the organization represented by the bot.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#removeuserverification
+     *
+     * @param integer $user_id Unique identifier of the target user
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function removeUserVerification($user_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['user_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Removes verification from a chat that is currently verified on behalf of the organization represented by the
+     * bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#removechatverification
+     *
+     * @param integer $chat_id Unique identifier for the target chat or username of the target channel (in the format
+     *                         @channelusername)
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function removeChatVerification($chat_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
             func_get_args()
         );
     }

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -56,6 +56,13 @@ class Gift extends Generic
      * @var integer
      */
     protected $star_count;
+
+    /**
+     * Optional. The number of Telegram Stars that must be paid to upgrade the gift to a unique one
+     *
+     * @var integer
+     */
+    protected $upgrade_star_count;
 
     /**
      * Optional. The total number of the gifts of this type that can be sent; for limited gifts only
@@ -134,6 +141,26 @@ class Gift extends Generic
     /**
      * @return integer
      */
+    public function getUpgradeStarCount()
+    {
+        return $this->upgrade_star_count;
+    }
+
+    /**
+     * @param integer $upgrade_star_count
+     *
+     * @return $this
+     */
+    public function setUpgradeStarCount($upgrade_star_count)
+    {
+        $this->upgrade_star_count = $upgrade_star_count;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
     public function getTotalCount()
     {
         return $this->total_count;
@@ -183,6 +210,7 @@ class Gift extends Generic
         $this->checkVarAndSet('sticker', false, Sticker::class);
         $this->checkVarAndSet('star_count');
 
+        $this->checkVarAndSet('upgrade_star_count', true);
         $this->checkVarAndSet('total_count', true);
         $this->checkVarAndSet('remaining_count', true);
     }

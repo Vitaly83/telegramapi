@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2024 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -79,13 +79,6 @@ class InlineQueryResultArticle extends InlineQueryResult
      * @var string
      */
     protected $url;
-
-    /**
-     * Optional. Pass True, if you don't want the URL to be shown in the message
-     *
-     * @var boolean
-     */
-    protected $hide_url;
 
     /**
      * Optional. Short description of the result
@@ -216,26 +209,6 @@ class InlineQueryResultArticle extends InlineQueryResult
     }
 
     /**
-     * @return boolean
-     */
-    public function isHideUrl()
-    {
-        return $this->hide_url;
-    }
-
-    /**
-     * @param boolean $hide_url
-     *
-     * @return $this
-     */
-    public function setHideUrl($hide_url)
-    {
-        $this->hide_url = $hide_url;
-
-        return $this;
-    }
-
-    /**
      * @return string
      */
     public function getDescription()
@@ -330,7 +303,6 @@ class InlineQueryResultArticle extends InlineQueryResult
 
         $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
         $this->checkVarAndSet('url', true);
-        $this->checkVarAndSet('hide_url', true);
         $this->checkVarAndSet('description', true);
         $this->checkVarAndSet('thumbnail_url', true);
         $this->checkVarAndSet('thumbnail_width', true);
