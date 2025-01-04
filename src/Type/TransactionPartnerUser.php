@@ -51,6 +51,13 @@ class TransactionPartnerUser extends TransactionPartner
     protected $user;
 
     /**
+     * Optional. Information about the affiliate that received a commission via this transaction
+     *
+     * @var AffiliateInfo
+     */
+    protected $affiliate;
+
+    /**
      * Optional. Bot-specified invoice payload
      *
      * @var string
@@ -101,6 +108,26 @@ class TransactionPartnerUser extends TransactionPartner
     public function setUser($user)
     {
         $this->user = $user;
+
+        return $this;
+    }
+
+    /**
+     * @return AffiliateInfo
+     */
+    public function getAffiliate()
+    {
+        return $this->affiliate;
+    }
+
+    /**
+     * @param AffiliateInfo $affiliate
+     *
+     * @return $this
+     */
+    public function setAffiliate($affiliate)
+    {
+        $this->affiliate = $affiliate;
 
         return $this;
     }
@@ -216,6 +243,7 @@ class TransactionPartnerUser extends TransactionPartner
         //$this->checkVarAndSet('type');
         $this->checkVarAndSet('user', false, User::class);
 
+        $this->checkVarAndSet('affiliate', true, AffiliateInfo::class);
         $this->checkVarAndSet('invoice_payload', true);
         $this->checkVarAndSet('subscription_period', true);
         $this->checkVarArrayAndSet('invoice_payload', true, PaidMedia::class);

@@ -53,6 +53,13 @@ class StarTransaction extends Generic
     protected $amount;
 
     /**
+     * Optional. The number of 1/1000000000 shares of Telegram Stars transferred by the transaction; from 0 to 999999999
+     *
+     * @var integer
+     */
+    protected $nanostar_amount;
+
+    /**
      * Date the transaction was created in Unix time
      *
      * @var integer
@@ -111,6 +118,26 @@ class StarTransaction extends Generic
     public function setAmount($amount)
     {
         $this->amount = $amount;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getNanostarAmount()
+    {
+        return $this->nanostar_amount;
+    }
+
+    /**
+     * @param integer $nanostar_amount
+     *
+     * @return $this
+     */
+    public function setNanostarAmount($nanostar_amount)
+    {
+        $this->nanostar_amount = $nanostar_amount;
 
         return $this;
     }
@@ -187,6 +214,7 @@ class StarTransaction extends Generic
         $this->checkVarAndSet('amount');
         $this->checkVarAndSet('date');
 
+        $this->checkVarAndSet('nanostar_amount', true);
         $this->checkVarAndSet('source', true, TransactionPartner::class);
         $this->checkVarAndSet('receiver', true, TransactionPartner::class);
     }

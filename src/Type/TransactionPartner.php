@@ -41,10 +41,11 @@ use stdClass;
  */
 abstract class TransactionPartner extends Generic
 {
-    const TYPE_USER         = 'user';
-    const TYPE_FRAGMENT     = 'fragment';
-    const TYPE_TELEGRAM_ADS = 'telegram_ads';
-    const TYPE_OTHER        = 'other';
+    const TYPE_USER              = 'user';
+    const TYPE_FRAGMENT          = 'fragment';
+    const TYPE_TELEGRAM_ADS      = 'telegram_ads';
+    const TYPE_OTHER             = 'other';
+    const TYPE_AFFILIATE_PROGRAM = 'affiliate_program';
 
     /**
      * Type of the transaction partner
@@ -79,6 +80,8 @@ abstract class TransactionPartner extends Generic
                 return TransactionPartnerTelegramAds::class;
             case self::TYPE_OTHER:
                 return TransactionPartnerOther::class;
+            case self::TYPE_AFFILIATE_PROGRAM:
+                return TransactionPartnerAffiliateProgram::class;
         }
     }
 }

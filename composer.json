@@ -1,7 +1,7 @@
 {
     "name"              : "vitalyorbitsoft/telegramapi",
-    "description"       : "Telegram API for PHP (Bot API 8.0 on November 17, 2024)",
-    "version"           : "0.1.37",
+    "description"       : "Telegram API for PHP (Bot API 8.1 on December 4, 2024)",
+    "version"           : "0.1.38",
     "type"              : "library",
     "homepage"          : "https://bitbucket.org/VitalyOrbitSoft/telegramapi",
     "config": {
