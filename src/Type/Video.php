@@ -81,6 +81,20 @@ class Video extends Generic
     protected $thumbnail;
 
     /**
+     * Optional. Available sizes of the cover of the video in the message
+     *
+     * @var PhotoSize[]
+     */
+    protected $cover;
+
+    /**
+     * Optional. Timestamp in seconds from which the video will play in the message
+     *
+     * @var integer
+     */
+    protected $start_timestamp;
+
+    /**
      * Optional. Original filename as defined by sender
      *
      * @var string
@@ -224,6 +238,46 @@ class Video extends Generic
     }
 
     /**
+     * @return PhotoSize[]
+     */
+    public function getCover()
+    {
+        return $this->cover;
+    }
+
+    /**
+     * @param PhotoSize[] $cover
+     *
+     * @return $this
+     */
+    public function setCover($cover)
+    {
+        $this->cover = $cover;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getStartTimestamp()
+    {
+        return $this->start_timestamp;
+    }
+
+    /**
+     * @param integer $start_timestamp
+     *
+     * @return $this
+     */
+    public function setStartTimestamp($start_timestamp)
+    {
+        $this->start_timestamp = $start_timestamp;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFileName()
@@ -298,6 +352,8 @@ class Video extends Generic
         $this->checkVarAndSet('duration');
 
         $this->checkVarAndSet('thumbnail', true, PhotoSize::class);
+        $this->checkVarArrayAndSet('cover', true, PhotoSize::class);
+        $this->checkVarAndSet('start_timestamp', true);
         $this->checkVarAndSet('file_name', true);
         $this->checkVarAndSet('mime_type', true);
         $this->checkVarAndSet('file_size', true);

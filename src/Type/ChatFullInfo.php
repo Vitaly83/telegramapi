@@ -263,6 +263,13 @@ class ChatFullInfo extends Generic
     protected $permissions;
 
     /**
+     * Optional. True, if gifts can be sent to the chat
+     *
+     * @var boolean
+     */
+    protected $can_send_gift = true;
+
+    /**
      * Optional. True, if paid media messages can be sent or forwarded to the channel chat. The field is available only
      * for channel chats.
      *
@@ -984,6 +991,26 @@ class ChatFullInfo extends Generic
     /**
      * @return boolean
      */
+    public function isCanSendGift()
+    {
+        return $this->can_send_gift;
+    }
+
+    /**
+     * @param boolean $can_send_gift
+     *
+     * @return $this
+     */
+    public function setCanSendGift($can_send_gift)
+    {
+        $this->can_send_gift = $can_send_gift;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
     public function isCanSendPaidMedia()
     {
         return $this->can_send_paid_media;
@@ -1281,6 +1308,7 @@ class ChatFullInfo extends Generic
         $this->checkVarAndSet('invite_link', true);
         $this->checkVarAndSet('pinned_message', true, Message::class);
         $this->checkVarAndSet('permissions', true, ChatPermissions::class);
+        $this->checkVarAndSet('can_send_gift', true);
         $this->checkVarAndSet('can_send_paid_media', true);
         $this->checkVarAndSet('slow_mode_delay', true);
         $this->checkVarAndSet('unrestrict_boost_count', true);

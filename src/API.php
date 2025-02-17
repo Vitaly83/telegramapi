@@ -386,7 +386,7 @@ class API
             curl_setopt($ch, CURLOPT_PROXY, $this->proxy);
         }
         foreach ($params as $param) {
-            if ($param instanceof CURLFile || ((string)$param)[0] == '@') {
+            if ($param instanceof CURLFile || is_string($param) && $param[0] === '@') {
                 curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: multipart/form-data'));
             }
         }
@@ -417,9 +417,11 @@ class API
                 $response = $info;
             }
             throw new Exception(sprintf(
-                'Unexpected response: %s\ncURL info: %s',
+                'Unexpected response (%d): %s\ncURL info: %s, body: %s',
+                $code,
                 $this->raw_response,
-                json_encode($info)
+                json_encode($info),
+                http_build_query($params)
             ), $code, $params, $response);
         }
         return $json->result;
@@ -688,21 +690,24 @@ class API
     }
 
     /**
-     * Use this method to forward messages of any kind. On success, the sent Message is returned.
+     * Use this method to forward messages of any kind. Service messages and messages with protected content can't be
+     * forwarded. On success, the sent Message is returned.
      *
      * @see https://core.telegram.org/bots/api#forwardmessage
      *
-     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
-     *                                             channel (in the format @channelusername)
-     * @param integer|string $from_chat_id         Unique identifier for the chat where the original message was sent
-     *                                             (or channel username in the format @channelusername)
-     * @param integer        $message_id           Message identifier in the chat specified in from_chat_id
-     * @param integer        $message_thread_id    Optional. Unique identifier for the target message thread (topic) of
-     *                                             the forum; for forum supergroups only
-     * @param boolean        $disable_notification Optional. Sends the message silently. Users will receive a
-     *                                             notification with no sound.
-     * @param boolean        $protect_content      Optional. Protects the contents of the sent message from forwarding
-     *                                             and saving
+     * @param integer|string $chat_id               Unique identifier for the target chat or username of the target
+     *                                              channel (in the format @channelusername)
+     * @param integer|string $from_chat_id          Unique identifier for the chat where the original message was sent
+     *                                              (or channel username in the format @channelusername)
+     * @param integer        $message_id            Message identifier in the chat specified in from_chat_id
+     * @param integer        $message_thread_id     Optional. Unique identifier for the target message thread (topic)
+     *                                              of the forum; for forum supergroups only
+     * @param integer        $video_start_timestamp Optional. New start timestamp for the forwarded video in the
+     *                                              message
+     * @param boolean        $disable_notification  Optional. Sends the message silently. Users will receive a
+     *                                              notification with no sound.
+     * @param boolean        $protect_content       Optional. Protects the contents of the sent message from forwarding
+     *                                              and saving
      *
      * @return Message
      * @throws Exception
@@ -712,6 +717,7 @@ class API
         $from_chat_id,
         $message_id,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $video_start_timestamp = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -719,7 +725,7 @@ class API
             __FUNCTION__,
             new Method(
                 ['chat_id', 'from_chat_id', 'message_id'],
-                ['message_thread_id', 'disable_notification', 'protect_content'],
+                ['message_thread_id', 'video_start_timestamp', 'disable_notification', 'protect_content'],
                 [Message::class]
             ),
             func_get_args()
@@ -781,6 +787,7 @@ class API
      * @param integer|string                                                          $from_chat_id                Unique identifier for the chat where the original message was sent (or channel username in the format @channelusername)
      * @param integer                                                                 $message_id                  Message identifier in the chat specified in from_chat_id
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $video_start_timestamp       Optional. New start timestamp for the copied video in the message
      * @param string                                                                  $caption                     Optional. New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the new caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in the new caption, which can be specified instead of parse_mode
@@ -799,6 +806,7 @@ class API
         $from_chat_id,
         $message_id,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $video_start_timestamp = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -815,6 +823,7 @@ class API
                 ['chat_id', 'from_chat_id', 'message_id'],
                 [
                     'message_thread_id',
+                    'video_start_timestamp',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -1116,6 +1125,8 @@ class API
      * @param integer                                                                 $width                       Optional. Video width
      * @param integer                                                                 $height                      Optional. Video height
      * @param InputFile|string                                                        $thumbnail                   Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param InputFile|string                                                        $cover                       Optional. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
+     * @param integer                                                                 $start_timestamp             Optional. Start timestamp for the video in the message
      * @param string                                                                  $caption                     Optional. Video caption (may also be used when resending videos by file_id), 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
@@ -1141,6 +1152,8 @@ class API
         $width = self::DEFAULT_OPTIONAL_VALUE,
         $height = self::DEFAULT_OPTIONAL_VALUE,
         $thumbnail = self::DEFAULT_OPTIONAL_VALUE,
+        $cover = self::DEFAULT_OPTIONAL_VALUE,
+        $start_timestamp = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -1165,6 +1178,8 @@ class API
                     'width',
                     'height',
                     'thumbnail',
+                    'cover',
+                    'start_timestamp',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -4503,13 +4518,17 @@ class API
     }
 
     /**
-     * Sends a gift to the given user. The gift can't be converted to Telegram Stars by the user. Returns True on
-     * success.
+     * Sends a gift to the given user or channel chat. The gift can't be converted to Telegram Stars by the receiver.
+     * Returns True on success.
      *
      * @see https://core.telegram.org/bots/api#sendgift
      *
-     * @param integer         $user_id         Unique identifier of the target user that will receive the gift
      * @param string          $gift_id         Identifier of the gift
+     * @param integer         $user_id         Optional. Required if chat_id is not specified. Unique identifier of the
+     *                                         target user who will receive the gift.
+     * @param integer|string  $chat_id         Optional. Required if user_id is not specified. Unique identifier for
+     *                                         the chat or username of the channel (in the format @channelusername)
+     *                                         that will receive the gift.
      * @param boolean         $pay_for_upgrade Optional. Pass True to pay for the gift upgrade from the bot's balance,
      *                                         thereby making the upgrade free for the receiver
      * @param string          $text            Optional. Text that will be shown along with the gift; 0-255 characters
@@ -4525,8 +4544,9 @@ class API
      * @throws Exception
      */
     public function sendGift(
-        $user_id,
         $gift_id,
+        $user_id = self::DEFAULT_OPTIONAL_VALUE,
+        $chat_id = self::DEFAULT_OPTIONAL_VALUE,
         $pay_for_upgrade = self::DEFAULT_OPTIONAL_VALUE,
         $text = self::DEFAULT_OPTIONAL_VALUE,
         $text_parse_mode = self::DEFAULT_OPTIONAL_VALUE,
@@ -4535,8 +4555,8 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method(
-                ['user_id', 'gift_id'],
-                ['pay_for_upgrade', 'text', 'text_parse_mode', 'text_entities'],
+                ['gift_id'],
+                ['user_id', 'chat_id', 'pay_for_upgrade', 'text', 'text_parse_mode', 'text_entities'],
                 [Method::TYPE_BOOLEAN]
             ),
             func_get_args()

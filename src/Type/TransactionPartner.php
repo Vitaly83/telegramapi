@@ -31,8 +31,11 @@ use stdClass;
  * This object describes the source of a transaction, or its recipient for outgoing transactions. Currently, it can be
  * one of
  *  - TransactionPartnerUser
+ *  - TransactionPartnerChat
+ *  - TransactionPartnerAffiliateProgram
  *  - TransactionPartnerFragment
  *  - TransactionPartnerTelegramAds
+ *  - TransactionPartnerTelegramApi
  *  - TransactionPartnerOther
  *
  * @see     https://core.telegram.org/bots/api#transactionpartner
@@ -42,10 +45,12 @@ use stdClass;
 abstract class TransactionPartner extends Generic
 {
     const TYPE_USER              = 'user';
+    const TYPE_CHAT              = 'chat';
+    const TYPE_AFFILIATE_PROGRAM = 'affiliate_program';
     const TYPE_FRAGMENT          = 'fragment';
     const TYPE_TELEGRAM_ADS      = 'telegram_ads';
+    const TYPE_TELEGRAM_API      = 'telegram_api';
     const TYPE_OTHER             = 'other';
-    const TYPE_AFFILIATE_PROGRAM = 'affiliate_program';
 
     /**
      * Type of the transaction partner
@@ -74,14 +79,18 @@ abstract class TransactionPartner extends Generic
                 return null;
             case self::TYPE_USER:
                 return TransactionPartnerUser::class;
+            case self::TYPE_CHAT:
+                return TransactionPartnerChat::class;
+            case self::TYPE_AFFILIATE_PROGRAM:
+                return TransactionPartnerAffiliateProgram::class;
             case self::TYPE_FRAGMENT:
                 return TransactionPartnerFragment::class;
             case self::TYPE_TELEGRAM_ADS:
                 return TransactionPartnerTelegramAds::class;
+            case self::TYPE_TELEGRAM_API:
+                return TransactionPartnerTelegramApi::class;
             case self::TYPE_OTHER:
                 return TransactionPartnerOther::class;
-            case self::TYPE_AFFILIATE_PROGRAM:
-                return TransactionPartnerAffiliateProgram::class;
         }
     }
 }

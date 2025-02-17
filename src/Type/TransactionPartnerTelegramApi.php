@@ -35,14 +35,14 @@ use Telegram\Exception;
  *
  * @package Telegram\Type
  */
-class TransactionPartnerTelegramApi extends Generic
+class TransactionPartnerTelegramApi extends TransactionPartner
 {
     /**
      * Type of the transaction partner, always “telegram_api”
      *
      * @var string
      */
-    protected $type;
+    protected $type = self::TYPE_TELEGRAM_API;
 
     /**
      * The number of successful requests that exceeded regular limits and were therefore billed
@@ -50,26 +50,6 @@ class TransactionPartnerTelegramApi extends Generic
      * @var integer
      */
     protected $request_count;
-
-    /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     *
-     * @return $this
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-
-        return $this;
-    }
 
     /**
      * @return integer
@@ -99,7 +79,7 @@ class TransactionPartnerTelegramApi extends Generic
      */
     protected function _check()
     {
-        $this->checkVarAndSet('type');
+        //$this->checkVarAndSet('type');
         $this->checkVarAndSet('request_count');
     }
 }

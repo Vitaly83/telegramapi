@@ -63,6 +63,23 @@ class InputPaidMediaVideo extends InputPaidMedia
     protected $thumbnail;
 
     /**
+     * Optional. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers
+     * (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass
+     * “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More
+     * information on Sending Files »
+     *
+     * @var string
+     */
+    protected $cover;
+
+    /**
+     * Optional. Start timestamp for the video in the message
+     *
+     * @var integer
+     */
+    protected $start_timestamp;
+
+    /**
      * Optional. Video width
      *
      * @var integer
@@ -126,6 +143,46 @@ class InputPaidMediaVideo extends InputPaidMedia
     public function setThumbnail($thumbnail)
     {
         $this->thumbnail = $thumbnail;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCover()
+    {
+        return $this->cover;
+    }
+
+    /**
+     * @param string $cover
+     *
+     * @return $this
+     */
+    public function setCover($cover)
+    {
+        $this->cover = $cover;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getStartTimestamp()
+    {
+        return $this->start_timestamp;
+    }
+
+    /**
+     * @param integer $start_timestamp
+     *
+     * @return $this
+     */
+    public function setStartTimestamp($start_timestamp)
+    {
+        $this->start_timestamp = $start_timestamp;
 
         return $this;
     }
@@ -228,6 +285,8 @@ class InputPaidMediaVideo extends InputPaidMedia
                 $this->$var = $this->_data->$var;
             }
         });
+        $this->checkVarAndSet('cover', true);
+        $this->checkVarAndSet('start_timestamp', true);
         $this->checkVarAndSet('width', true);
         $this->checkVarAndSet('height', true);
         $this->checkVarAndSet('duration', true);
