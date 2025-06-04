@@ -202,6 +202,13 @@ class Message extends Generic
     protected $author_signature;
 
     /**
+     * Optional. The number of Telegram Stars that were paid by the sender of the message to send it
+     *
+     * @var integer
+     */
+    protected $paid_star_count;
+
+    /**
      * Optional. For text messages, the actual UTF-8 text of the message
      *
      * @var string
@@ -513,6 +520,20 @@ class Message extends Generic
     protected $chat_shared;
 
     /**
+     * Optional. Service message: a regular gift was sent or received
+     *
+     * @var GiftInfo
+     */
+    protected $gift;
+
+    /**
+     * Optional. Service message: a unique gift was sent or received
+     *
+     * @var UniqueGiftInfo
+     */
+    protected $unique_gift;
+
+    /**
      * Optional. The domain name of the website on which the user has logged in.
      *
      * @see https://core.telegram.org/widgets/login
@@ -630,6 +651,13 @@ class Message extends Generic
      * @var GiveawayCompleted
      */
     protected $giveaway_completed;
+
+    /**
+     * Optional. Service message: the price for paid messages has changed in the chat
+     *
+     * @var PaidMessagePriceChanged
+     */
+    protected $paid_message_price_changed;
 
     /**
      * Optional. Service message: video chat scheduled
@@ -1109,6 +1137,26 @@ class Message extends Generic
     public function setAuthorSignature($author_signature)
     {
         $this->author_signature = $author_signature;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getPaidStarCount()
+    {
+        return $this->paid_star_count;
+    }
+
+    /**
+     * @param integer $paid_star_count
+     *
+     * @return Message
+     */
+    public function setPaidStarCount($paid_star_count)
+    {
+        $this->paid_star_count = $paid_star_count;
 
         return $this;
     }
@@ -1934,6 +1982,46 @@ class Message extends Generic
     }
 
     /**
+     * @return GiftInfo
+     */
+    public function getGift()
+    {
+        return $this->gift;
+    }
+
+    /**
+     * @param GiftInfo $gift
+     *
+     * @return $this
+     */
+    public function setGift($gift)
+    {
+        $this->gift = $gift;
+
+        return $this;
+    }
+
+    /**
+     * @return UniqueGiftInfo
+     */
+    public function getUniqueGift()
+    {
+        return $this->unique_gift;
+    }
+
+    /**
+     * @param UniqueGiftInfo $unique_gift
+     *
+     * @return $this
+     */
+    public function setUniqueGift($unique_gift)
+    {
+        $this->unique_gift = $unique_gift;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getConnectedWebsite()
@@ -2254,6 +2342,26 @@ class Message extends Generic
     }
 
     /**
+     * @return PaidMessagePriceChanged
+     */
+    public function getPaidMessagePriceChanged()
+    {
+        return $this->paid_message_price_changed;
+    }
+
+    /**
+     * @param PaidMessagePriceChanged $paid_message_price_changed
+     *
+     * @return $this
+     */
+    public function setPaidMessagePriceChanged($paid_message_price_changed)
+    {
+        $this->paid_message_price_changed = $paid_message_price_changed;
+
+        return $this;
+    }
+
+    /**
      * @return VideoChatScheduled
      */
     public function getVideoChatScheduled()
@@ -2404,6 +2512,7 @@ class Message extends Generic
         $this->checkVarAndSet('is_from_offline', true);
         $this->checkVarAndSet('media_group_id', true);
         $this->checkVarAndSet('author_signature', true);
+        $this->checkVarAndSet('paid_star_count', true);
         $this->checkVarAndSet('text', true);
         $this->checkVarArrayAndSet('entities', true, MessageEntity::class);
         $this->checkVarAndSet('link_preview_options', true, LinkPreviewOptions::class);
@@ -2445,6 +2554,8 @@ class Message extends Generic
         $this->checkVarAndSet('refunded_payment', true, RefundedPayment::class);
         $this->checkVarAndSet('users_shared', true, UsersShared::class);
         $this->checkVarAndSet('chat_shared', true, ChatShared::class);
+        $this->checkVarAndSet('gift', true, GiftInfo::class);
+        $this->checkVarAndSet('unique_gift', true, UniqueGiftInfo::class);
         $this->checkVarAndSet('connected_website', true);
         $this->checkVarAndSet('write_access_allowed', true, WriteAccessAllowed::class);
         $this->checkVarAndSet('passport_data', true, PassportData::class);
@@ -2461,6 +2572,7 @@ class Message extends Generic
         $this->checkVarAndSet('giveaway', true, Giveaway::class);
         $this->checkVarAndSet('giveaway_winners', true, GiveawayWinners::class);
         $this->checkVarAndSet('giveaway_completed', true, GiveawayCompleted::class);
+        $this->checkVarAndSet('paid_message_price_changed', true, PaidMessagePriceChanged::class);
         $this->checkVarAndSet('video_chat_scheduled', true, VideoChatScheduled::class);
         $this->checkVarAndSet('video_chat_started', true, VideoChatStarted::class);
         $this->checkVarAndSet('video_chat_ended', true, VideoChatEnded::class);

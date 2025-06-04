@@ -263,11 +263,11 @@ class ChatFullInfo extends Generic
     protected $permissions;
 
     /**
-     * Optional. True, if gifts can be sent to the chat
+     * Information about types of gifts that are accepted by the chat or by the corresponding user for private chats
      *
-     * @var boolean
+     * @var AcceptedGiftTypes
      */
-    protected $can_send_gift = true;
+    protected $accepted_gift_types;
 
     /**
      * Optional. True, if paid media messages can be sent or forwarded to the channel chat. The field is available only
@@ -989,21 +989,21 @@ class ChatFullInfo extends Generic
     }
 
     /**
-     * @return boolean
+     * @return AcceptedGiftTypes
      */
-    public function isCanSendGift()
+    public function getAcceptedGiftTypes()
     {
-        return $this->can_send_gift;
+        return $this->accepted_gift_types;
     }
 
     /**
-     * @param boolean $can_send_gift
+     * @param AcceptedGiftTypes $accepted_gift_types
      *
      * @return $this
      */
-    public function setCanSendGift($can_send_gift)
+    public function setAcceptedGiftTypes($accepted_gift_types)
     {
-        $this->can_send_gift = $can_send_gift;
+        $this->accepted_gift_types = $accepted_gift_types;
 
         return $this;
     }
@@ -1278,14 +1278,15 @@ class ChatFullInfo extends Generic
     {
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('type');
+        $this->checkVarAndSet('accent_color_id', true);
+        $this->checkVarAndSet('max_reaction_count', true);
+        $this->checkVarAndSet('accepted_gift_types', false, AcceptedGiftTypes::class);
 
         $this->checkVarAndSet('title', true);
         $this->checkVarAndSet('username', true);
         $this->checkVarAndSet('first_name', true);
         $this->checkVarAndSet('last_name', true);
         $this->checkVarAndSet('is_forum', true);
-        $this->checkVarAndSet('accent_color_id', true);
-        $this->checkVarAndSet('max_reaction_count', true);
         $this->checkVarAndSet('photo', true, ChatPhoto::class);
         $this->checkVarArrayAndSet('active_usernames', true);
         $this->checkVarAndSet('birthdate', true, Birthdate::class);
@@ -1308,7 +1309,6 @@ class ChatFullInfo extends Generic
         $this->checkVarAndSet('invite_link', true);
         $this->checkVarAndSet('pinned_message', true, Message::class);
         $this->checkVarAndSet('permissions', true, ChatPermissions::class);
-        $this->checkVarAndSet('can_send_gift', true);
         $this->checkVarAndSet('can_send_paid_media', true);
         $this->checkVarAndSet('slow_mode_delay', true);
         $this->checkVarAndSet('unrestrict_boost_count', true);

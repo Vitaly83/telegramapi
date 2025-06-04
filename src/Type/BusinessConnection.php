@@ -75,11 +75,11 @@ class BusinessConnection extends Generic
     protected $can_reply;
 
     /**
-     * True, if the connection is active
+     * Optional. Rights of the business bot
      *
-     * @var boolean
+     * @var BusinessBotRights
      */
-    protected $is_enabled;
+    protected $rights;
 
     /**
      * @return string
@@ -182,21 +182,21 @@ class BusinessConnection extends Generic
     }
 
     /**
-     * @return boolean
+     * @return BusinessBotRights
      */
-    public function isIsEnabled()
+    public function isRights()
     {
-        return $this->is_enabled;
+        return $this->rights;
     }
 
     /**
-     * @param boolean $is_enabled
+     * @param BusinessBotRights $rights
      *
      * @return $this
      */
-    public function setIsEnabled($is_enabled)
+    public function setRights($rights)
     {
-        $this->is_enabled = $is_enabled;
+        $this->rights = $rights;
 
         return $this;
     }
@@ -213,7 +213,8 @@ class BusinessConnection extends Generic
         $this->checkVarAndSet('user', false, User::class);
         $this->checkVarAndSet('user_chat_id');
         $this->checkVarAndSet('date');
-        $this->checkVarAndSet('can_reply');
         $this->checkVarAndSet('is_enabled');
+
+        $this->checkVarAndSet('rights', false, BusinessBotRights::class);
     }
 }

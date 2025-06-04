@@ -4665,6 +4665,556 @@ class API
         );
     }
 
+    /**
+     * Marks incoming message as read on behalf of a business account. Requires the can_read_messages business bot
+     * right. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#readbusinessmessage
+     *
+     * @param string  $business_connection_id Unique identifier of the business connection on behalf of which to read
+     *                                        the message
+     * @param integer $chat_id                Unique identifier of the chat in which the message was received. The chat
+     *                                        must have been active in the last 24 hours.
+     * @param integer $message_id             Unique identifier of the message to mark as read @channelusername)
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function readBusinessMessage($business_connection_id, $chat_id, $message_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'chat_id', 'message_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Delete messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to
+     * delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#deletebusinessmessages
+     *
+     * @param string business_connection_id Unique identifier of the business connection on behalf of which to delete
+     *                                      the messages
+     * @param integer[] $message_ids        A JSON-serialized list of 1-100 identifiers of messages to delete. All
+     *                                      messages must be from the same chat. See deleteMessage for limitations on
+     *                                      which messages can be deleted
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function deleteBusinessMessages($business_connection_id, $message_ids)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'message_ids'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Changes the first and last name of a managed business account. Requires the can_change_name business bot right.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setbusinessaccountname
+     *
+     * @param string $business_connection_id Unique identifier of the business connection
+     * @param string $first_name             The new value of the first name for the business account; 1-64 characters
+     * @param string $last_name              The new value of the last name for the business account; 0-64 characters
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setBusinessAccountName(
+        $business_connection_id,
+        $first_name,
+        $last_name = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'first_name'],
+                ['last_name'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Changes the username of a managed business account. Requires the can_change_username business bot right. Returns
+     * True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setbusinessaccountusername
+     *
+     * @param string $business_connection_id Unique identifier of the business connection
+     * @param string $username               The new value of the username for the business account; 0-32 characters
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setBusinessAccountUsername($business_connection_id, $username = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id'],
+                ['username'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Changes the bio of a managed business account. Requires the can_change_bio business bot right. Returns True on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#setbusinessaccountbio
+     *
+     * @param string $business_connection_id Unique identifier of the business connection
+     * @param string $bio                    The new value of the bio for the business account; 0-140 characters
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setBusinessAccountBio($business_connection_id, $bio = self::DEFAULT_OPTIONAL_VALUE)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id'],
+                ['bio'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Changes the profile photo of a managed business account. Requires the can_edit_profile_photo business bot right.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setbusinessaccountprofilephoto
+     *
+     * @param string            $business_connection_id Unique identifier of the business connection
+     * @param InputProfilePhoto $photo                  The new profile photo to set
+     * @param boolean           $is_public              Pass True to set the public photo, which will be visible even
+     *                                                  if the main photo is hidden by the business account's privacy
+     *                                                  settings. An account can have only one public photo.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setBusinessAccountProfilePhoto(
+        $business_connection_id,
+        $photo,
+        $is_public = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'photo'],
+                ['is_public'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Removes the current profile photo of a managed business account. Requires the can_edit_profile_photo business
+     * bot right. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#removebusinessaccountprofilephoto
+     *
+     * @param string  $business_connection_id Unique identifier of the business connection
+     * @param boolean $is_public              Pass True to remove the public photo, which is visible even if the main
+     *                                        photo is hidden by the business account's privacy settings. After the
+     *                                        main photo is removed, the previous profile photo (if present) becomes
+     *                                        the main photo.
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function removeBusinessAccountProfilePhoto(
+        $business_connection_id,
+        $is_public = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id'],
+                ['is_public'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Changes the privacy settings pertaining to incoming gifts in a managed business account. Requires the
+     * can_change_gift_settings business bot right. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setbusinessaccountgiftsettings
+     *
+     * @param string            $business_connection_id Unique identifier of the business connection
+     * @param boolean           $show_gift_button       Pass True, if a button for sending a gift to the user or by the
+     *                                                  business account must always be shown in the input field
+     * @param AcceptedGiftTypes $accepted_gift_types    Types of gifts accepted by the business account
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function setBusinessAccountGiftSettings($business_connection_id, $show_gift_button, $accepted_gift_types)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'show_gift_button', 'accepted_gift_types'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+
+    /**
+     * Returns the amount of Telegram Stars owned by a managed business account. Requires the can_view_gifts_and_stars
+     * business bot right. Returns StarAmount on success.
+     *
+     * @see https://core.telegram.org/bots/api#getbusinessaccountstarbalance
+     *
+     * @param string $business_connection_id Unique identifier of the business connection
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function getBusinessAccountStarBalance($business_connection_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Transfers Telegram Stars from the business account balance to the bot's balance. Requires the can_transfer_stars
+     * business bot right. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#transferbusinessaccountstars
+     *
+     * @param string  $business_connection_id Unique identifier of the business connection
+     * @param integer $star_count             Number of Telegram Stars to transfer; 1-10000
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function transferBusinessAccountStars($business_connection_id, $star_count)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'star_count'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Returns the gifts received and owned by a managed business account. Requires the can_view_gifts_and_stars
+     * business bot right. Returns OwnedGifts on success.
+     *
+     * @see https://core.telegram.org/bots/api#getbusinessaccountgifts
+     *
+     * @param string  $business_connection_id Unique identifier of the business connection
+     * @param boolean $exclude_unsaved        Pass True to exclude gifts that aren't saved to the account's profile
+     *                                        page
+     * @param boolean $exclude_saved          Pass True to exclude gifts that are saved to the account's profile page
+     * @param boolean $exclude_unlimited      Pass True to exclude gifts that can be purchased an unlimited number of
+     *                                        times
+     * @param boolean $exclude_limited        Pass True to exclude gifts that can be purchased a limited number of
+     *                                        times
+     * @param boolean $exclude_unique         Pass True to exclude unique gifts
+     * @param boolean $sort_by_price          Pass True to sort results by gift price instead of send date. Sorting is
+     *                                        applied before pagination.
+     * @param string  $offset                 Offset of the first entry to return as received from the previous
+     *                                        request; use empty string to get the first chunk of results
+     * @param boolean $limit                  The maximum number of gifts to be returned; 1-100. Defaults to 100
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function getBusinessAccountGifts(
+        $business_connection_id,
+        $exclude_unsaved = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_saved = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_unlimited = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_limited = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_unique = self::DEFAULT_OPTIONAL_VALUE,
+        $sort_by_price = self::DEFAULT_OPTIONAL_VALUE,
+        $offset = self::DEFAULT_OPTIONAL_VALUE,
+        $limit = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id'],
+                [
+                    'exclude_unsaved',
+                    'exclude_saved',
+                    'exclude_unlimited',
+                    'exclude_limited',
+                    'exclude_unique',
+                    'sort_by_price',
+                    'offset',
+                    'limit',
+                ],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Converts a given regular gift to Telegram Stars. Requires the can_convert_gifts_to_stars business bot right.
+     * Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#convertgifttostars
+     *
+     * @param string $business_connection_id Unique identifier of the business connection
+     * @param string $owned_gift_id          Unique identifier of the regular gift that should be converted to Telegram
+     *                                       Stars
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function convertGiftToStars($business_connection_id, $owned_gift_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'owned_gift_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+
+    /**
+     * Upgrades a given regular gift to a unique gift. Requires the can_transfer_and_upgrade_gifts business bot right.
+     * Additionally requires the can_transfer_stars business bot right if the upgrade is paid. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#upgradegift
+     *
+     * @param string  $business_connection_id Unique identifier of the business connection
+     * @param string  $owned_gift_id          Unique identifier of the regular gift that should be upgraded to a unique
+     *                                        one
+     * @param boolean $keep_original_details  Pass True to keep the original gift text, sender and receiver in the
+     *                                        upgraded gift
+     * @param integer $star_count             The amount of Telegram Stars that will be paid for the upgrade from the
+     *                                        business account balance. If gift.prepaid_upgrade_star_count > 0, then
+     *                                        pass 0, otherwise, the can_transfer_stars business bot right is required
+     *                                        and gift.upgrade_star_count must be passed.
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function upgradeGift(
+        $business_connection_id,
+        $owned_gift_id,
+        $keep_original_details = self::DEFAULT_OPTIONAL_VALUE,
+        $star_count = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'owned_gift_id'],
+                ['keep_original_details', 'star_count'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right.
+     * Requires can_transfer_stars business bot right if the transfer is paid. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#transfergift
+     *
+     * @param string  $business_connection_id Unique identifier of the business connection
+     * @param string  $owned_gift_id          Unique identifier of the regular gift that should be transferred
+     * @param boolean $new_owner_chat_id      Unique identifier of the chat which will own the gift. The chat must be
+     *                                        active in the last 24 hours.
+     * @param integer $star_count             The amount of Telegram Stars that will be paid for the transfer from the
+     *                                        business account balance. If positive, then the can_transfer_stars
+     *                                        business bot right is required.
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function transferGift(
+        $business_connection_id,
+        $owned_gift_id,
+        $new_owner_chat_id,
+        $star_count = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'owned_gift_id', 'new_owner_chat_id'],
+                ['star_count'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Posts a story on behalf of a managed business account. Requires the can_manage_stories business bot right.
+     * Returns Story on success.
+     *
+     * @see https://core.telegram.org/bots/api#poststory
+     *
+     * @param string            $business_connection_id Unique identifier of the business connection
+     * @param InputStoryContent $content                Content of the story
+     * @param integer           $active_period          Period after which the story is moved to the archive, in
+     *                                                  seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 *
+     *                                                  86400
+     * @param string            $caption                Caption of the story, 0-2048 characters after entities parsing
+     * @param string            $parse_mode             Mode for parsing entities in the story caption. See formatting
+     *                                                  options for more details.
+     * @param MessageEntity[]   $caption_entities       A JSON-serialized list of special entities that appear in the
+     *                                                  caption, which can be specified instead of parse_mode
+     * @param StoryArea[]       $areas                  A JSON-serialized list of clickable areas to be shown on the
+     *                                                  story
+     * @param boolean           $post_to_chat_page      Pass True to keep the story accessible after it expires
+     * @param boolean           $protect_content        Pass True if the content of the story must be protected from
+     *                                                  forwarding and screenshotting
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function postStory(
+        $business_connection_id,
+        $content,
+        $active_period,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
+        $areas = self::DEFAULT_OPTIONAL_VALUE,
+        $post_to_chat_page = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'content', 'active_period'],
+                [
+                    'caption',
+                    'parse_mode',
+                    'caption_entities',
+                    'areas',
+                    'post_to_chat_page',
+                    'protect_content',
+                ],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Edits a story previously posted by the bot on behalf of a managed business account. Requires the
+     * can_manage_stories business bot right. Returns Story on success.
+     *
+     * @see https://core.telegram.org/bots/api#editstory
+     *
+     * @param string            $business_connection_id Unique identifier of the business connection
+     * @param integer           $story_id               Unique identifier of the story to edit
+     * @param InputStoryContent $content                Content of the story
+     * @param string            $caption                Caption of the story, 0-2048 characters after entities parsing
+     * @param string            $parse_mode             Mode for parsing entities in the story caption. See formatting
+     *                                                  options for more details.
+     * @param MessageEntity[]   $caption_entities       A JSON-serialized list of special entities that appear in the
+     *                                                  caption, which can be specified instead of parse_mode
+     * @param StoryArea[]       $areas                  A JSON-serialized list of clickable areas to be shown on the
+     *                                                  story
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function editStory(
+        $business_connection_id,
+        $story_id,
+        $content,
+        $caption = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
+        $areas = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'story_id', 'content'],
+                [
+                    'caption',
+                    'parse_mode',
+                    'caption_entities',
+                    'areas',
+                ],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Deletes a story previously posted by the bot on behalf of a managed business account. Requires the
+     * can_manage_stories business bot right. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#deletestory
+     *
+     * @param string  $business_connection_id Unique identifier of the business connection
+     * @param integer $story_id               Unique identifier of the story to delete
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function deleteStory($business_connection_id, $story_id)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'story_id'],
+                [],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
     /*******************************************************************************************************************
      * Inline mode
      *
