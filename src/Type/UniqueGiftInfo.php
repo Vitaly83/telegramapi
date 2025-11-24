@@ -44,11 +44,19 @@ class UniqueGiftInfo extends Generic
     protected $gift;
 
     /**
-     * Origin of the gift. Currently, either “upgrade” or “transfer”
+     * Origin of the gift. Currently, either “upgrade” for gifts upgraded from regular gifts, “transfer” for gifts
+     * transferred from other users or channels, or “resale” for gifts bought from other users
      *
      * @var string
      */
     protected $origin;
+
+    /**
+     * Optional. For gifts bought from other users, the price paid for the gift
+     *
+     * @var integer
+     */
+    protected $last_resale_star_count;
 
     /**
      * Optional. Unique identifier of the received gift for the bot; only present for gifts received on behalf of
@@ -65,6 +73,14 @@ class UniqueGiftInfo extends Generic
      * @var integer
      */
     protected $transfer_star_count;
+
+    /**
+     * Optional. Point in time (Unix timestamp) when the gift can be transferred. If it is in the past, then the gift
+     * can be transferred now
+     *
+     * @var integer
+     */
+    protected $next_transfer_date;
 
     /**
      * @return UniqueGift
@@ -102,6 +118,26 @@ class UniqueGiftInfo extends Generic
     public function setOrigin($origin)
     {
         $this->origin = $origin;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getLastResaleStarCount()
+    {
+        return $this->last_resale_star_count;
+    }
+
+    /**
+     * @param integer $last_resale_star_count
+     *
+     * @return $this
+     */
+    public function setLastResaleStarCount($last_resale_star_count)
+    {
+        $this->last_resale_star_count = $last_resale_star_count;
 
         return $this;
     }
@@ -147,6 +183,26 @@ class UniqueGiftInfo extends Generic
     }
 
     /**
+     * @return integer
+     */
+    public function getNextTransferDate()
+    {
+        return $this->next_transfer_date;
+    }
+
+    /**
+     * @param integer $next_transfer_date
+     *
+     * @return $this
+     */
+    public function setNextTransferDate($next_transfer_date)
+    {
+        $this->next_transfer_date = $next_transfer_date;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -157,7 +213,9 @@ class UniqueGiftInfo extends Generic
         $this->checkVarAndSet('gift', false, UniqueGift::class);
         $this->checkVarAndSet('origin');
 
+        $this->checkVarAndSet('last_resale_star_count', true);
         $this->checkVarAndSet('owned_gift_id', true);
         $this->checkVarAndSet('transfer_star_count', true);
+        $this->checkVarAndSet('next_transfer_date', true);
     }
 }

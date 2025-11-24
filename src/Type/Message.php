@@ -158,6 +158,13 @@ class Message extends Generic
     protected $reply_to_story;
 
     /**
+     * Optional. Identifier of the specific checklist task that is being replied to
+     *
+     * @var integer
+     */
+    protected $reply_to_checklist_task_id;
+
+    /**
      * Optional. Bot through which the message was sent
      *
      * @var User
@@ -581,6 +588,28 @@ class Message extends Generic
      * @var ChatBackground
      */
     protected $chat_background_set;
+
+    /**
+     * Optional. Service message: some tasks in a checklist were marked as done or not done
+     *
+     * @var ChecklistTasksDone
+     */
+    protected $checklist_tasks_done;
+
+    /**
+     * Optional. Service message: tasks were added to a checklist
+     *
+     * @var ChecklistTasksAdded
+     */
+    protected $checklist_tasks_added;
+
+    /**
+     * Optional. Service message: the price for paid messages in the corresponding direct messages chat of a channel
+     * has changed
+     *
+     * @var DirectMessagePriceChanged
+     */
+    protected $direct_message_price_changed;
 
     /**
      * Optional. Service message: forum topic created
@@ -1017,6 +1046,26 @@ class Message extends Generic
     public function setReplyToStory($reply_to_story)
     {
         $this->reply_to_story = $reply_to_story;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getReplyToChecklistTaskId()
+    {
+        return $this->reply_to_checklist_task_id;
+    }
+
+    /**
+     * @param integer $reply_to_checklist_task_id
+     *
+     * @return $this
+     */
+    public function setReplyToChecklistTaskId($reply_to_checklist_task_id)
+    {
+        $this->reply_to_checklist_task_id = $reply_to_checklist_task_id;
 
         return $this;
     }
@@ -2142,6 +2191,66 @@ class Message extends Generic
     }
 
     /**
+     * @return ChecklistTasksDone
+     */
+    public function getChecklistTasksDone()
+    {
+        return $this->checklist_tasks_done;
+    }
+
+    /**
+     * @param ChecklistTasksDone $checklist_tasks_done
+     *
+     * @return Message
+     */
+    public function setChecklistTasksDone($checklist_tasks_done)
+    {
+        $this->checklist_tasks_done = $checklist_tasks_done;
+
+        return $this;
+    }
+
+    /**
+     * @return ChecklistTasksAdded
+     */
+    public function getChecklistTasksAdded()
+    {
+        return $this->checklist_tasks_added;
+    }
+
+    /**
+     * @param ChecklistTasksAdded $checklist_tasks_added
+     *
+     * @return Message
+     */
+    public function setChecklistTasksAdded($checklist_tasks_added)
+    {
+        $this->checklist_tasks_added = $checklist_tasks_added;
+
+        return $this;
+    }
+
+    /**
+     * @return DirectMessagePriceChanged
+     */
+    public function getDirectMessagePriceChanged()
+    {
+        return $this->direct_message_price_changed;
+    }
+
+    /**
+     * @param DirectMessagePriceChanged $direct_message_price_changed
+     *
+     * @return Message
+     */
+    public function setDirectMessagePriceChanged($direct_message_price_changed)
+    {
+        $this->direct_message_price_changed = $direct_message_price_changed;
+
+        return $this;
+    }
+
+    /**
      * @return ForumTopicCreated
      */
     public function getForumTopicCreated()
@@ -2506,6 +2615,7 @@ class Message extends Generic
         $this->checkVarAndSet('external_reply', true, ExternalReplyInfo::class);
         $this->checkVarAndSet('quote', true, TextQuote::class);
         $this->checkVarAndSet('reply_to_story', true, Story::class);
+        $this->checkVarAndSet('reply_to_checklist_task_id', true);
         $this->checkVarAndSet('via_bot', true, User::class);
         $this->checkVarAndSet('edit_date', true);
         $this->checkVarAndSet('has_protected_content', true);
@@ -2562,6 +2672,9 @@ class Message extends Generic
         $this->checkVarAndSet('proximity_alert_triggered', true, ProximityAlertTriggered::class);
         $this->checkVarAndSet('boost_added', true, ChatBoostAdded::class);
         $this->checkVarAndSet('chat_background_set', true, ChatBackground::class);
+        $this->checkVarAndSet('checklist_tasks_done', true, ChecklistTasksDone::class);
+        $this->checkVarAndSet('checklist_tasks_added', true, ChecklistTasksAdded::class);
+        $this->checkVarAndSet('direct_message_price_changed', true, DirectMessagePriceChanged::class);
         $this->checkVarAndSet('forum_topic_created', true, ForumTopicCreated::class);
         $this->checkVarAndSet('forum_topic_edited', true, ForumTopicEdited::class);
         $this->checkVarAndSet('forum_topic_closed', true, ForumTopicClosed::class);

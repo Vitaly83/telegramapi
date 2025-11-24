@@ -45,6 +45,7 @@ use Telegram\Type\GameHighScore;
 use Telegram\Type\Gifts;
 use Telegram\Type\InlineKeyboardMarkup;
 use Telegram\Type\InlineQueryResult;
+use Telegram\Type\InputChecklist;
 use Telegram\Type\InputFile;
 use Telegram\Type\InputMedia;
 use Telegram\Type\InputMediaAudio;
@@ -70,6 +71,7 @@ use Telegram\Type\ReplyKeyboardRemove;
 use Telegram\Type\ReplyParameters;
 use Telegram\Type\SentWebAppMessage;
 use Telegram\Type\ShippingOption;
+use Telegram\Type\StarAmount;
 use Telegram\Type\StarTransactions;
 use Telegram\Type\Sticker;
 use Telegram\Type\StickerSet;
@@ -1914,6 +1916,56 @@ class API
                     'disable_notification',
                     'protect_content',
                     'allow_paid_broadcast',
+                    'message_effect_id',
+                    'reply_parameters',
+                    'reply_markup',
+                ],
+                [Message::class]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to send a checklist on behalf of a connected business account. On success, the sent Message is
+     * returned.
+     *
+     * @see https://core.telegram.org/bots/api#sendchecklist
+     *
+     * @param string               $business_connection_id Unique identifier of the business connection on behalf of
+     *                                                     which the message will be sent
+     * @param integer              $chat_id                Unique identifier for the target chat
+     * @param InputChecklist       $checklist              A JSON-serialized object for the checklist to send
+     * @param boolean              $disable_notification   Optional. Sends the message silently. Users will receive a
+     *                                                     notification with no sound.
+     * @param boolean              $protect_content        Optional. Protects the contents of the sent message from
+     *                                                     forwarding and saving
+     * @param string               $message_effect_id      Optional. Unique identifier of the message effect to be
+     *                                                     added to the message
+     * @param ReplyParameters      $reply_parameters       Optional. A JSON-serialized object for description of the
+     *                                                     message to reply to
+     * @param InlineKeyboardMarkup $reply_markup           Optional. A JSON-serialized object for an inline keyboard
+     *
+     * @return mixed
+     * @throws Exception
+     */
+    public function sendChecklist(
+        $business_connection_id,
+        $chat_id,
+        $checklist,
+        $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $reply_markup = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'chat_id', 'checklist'],
+                [
+                    'disable_notification',
+                    'protect_content',
                     'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
@@ -3943,6 +3995,36 @@ class API
     }
 
     /**
+     * Use this method to edit a checklist on behalf of a connected business account. On success, the edited Message is
+     * returned.
+     *
+     * @see   https://core.telegram.org/bots/api#editmessagechecklist
+     *
+     * @patam string $business_connection_id Unique identifier of the business connection on behalf of which the
+     *        message will be sent
+     * @patam integer $chat_id Unique identifier for the target chat
+     * @patam integer $message_id Unique identifier for the target message
+     * @patam InputChecklist $checklist A JSON-serialized object for the new checklist
+     * @patam InlineKeyboardMarkup $reply_markup Optional. A JSON-serialized object for the new inline keyboard for the
+     *        message
+     *
+     * @return Message|true
+     * @throws Exception
+     */
+    public function editMessageChecklist()
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['business_connection_id', 'chat_id', 'message_id', 'checklist'],
+                ['reply_markup'],
+                [Message::class, Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
      * Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline
      * message, the edited Message is returned, otherwise True is returned. Note that business messages that were not
      * sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were
@@ -5697,6 +5779,23 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method(['pre_checkout_query_id', 'ok'], ['error_message'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * A method to get the current Telegram Stars balance of the bot. Requires no parameters. On success, returns a StarAmount object.
+     *
+     * @see https://core.telegram.org/bots/api#getmystarbalance
+     *
+     * @return StarAmount
+     * @throws Exception
+     */
+    public function getMyStarBalance()
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], [], [StarAmount::class]),
             func_get_args()
         );
     }

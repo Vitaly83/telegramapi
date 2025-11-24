@@ -144,6 +144,13 @@ class ExternalReplyInfo extends Generic
     protected $has_media_spoiler = true;
 
     /**
+     * Optional. Message is a checklist
+     *
+     * @var Checklist
+     */
+    protected $checklist;
+
+    /**
      * Optional. Message is a shared contact, information about the contact
      *
      * @var Contact
@@ -511,6 +518,26 @@ class ExternalReplyInfo extends Generic
     }
 
     /**
+     * @return Checklist
+     */
+    public function getChecklist()
+    {
+        return $this->checklist;
+    }
+
+    /**
+     * @param Checklist $checklist
+     *
+     * @return $this
+     */
+    public function setChecklist($checklist)
+    {
+        $this->checklist = $checklist;
+
+        return $this;
+    }
+
+    /**
      * @return Contact
      */
     public function getContact()
@@ -712,7 +739,8 @@ class ExternalReplyInfo extends Generic
         $this->checkVarAndSet('video', true, Video::class);
         $this->checkVarAndSet('video_note', true, VideoNote::class);
         $this->checkVarAndSet('voice', true, Voice::class);
-        $this->checkVarAndSet('has_media_spoiler');
+        $this->checkVarAndSet('has_media_spoiler', true);
+        $this->checkVarAndSet('checklist', true, Checklist::class);
         $this->checkVarAndSet('contact', true, Contact::class);
         $this->checkVarAndSet('dice', true, Dice::class);
         $this->checkVarAndSet('game', true, Game::class);

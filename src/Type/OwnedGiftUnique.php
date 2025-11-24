@@ -97,6 +97,14 @@ class OwnedGiftUnique extends OwnedGift
     protected $transfer_star_count;
 
     /**
+     * Optional. Point in time (Unix timestamp) when the gift can be transferred. If it is in the past, then the gift
+     * can be transferred now
+     *
+     * @var integer
+     */
+    protected $next_transfer_date;
+
+    /**
      * @return UniqueGift
      */
     public function getGift()
@@ -237,6 +245,26 @@ class OwnedGiftUnique extends OwnedGift
     }
 
     /**
+     * @return integer
+     */
+    public function getNextTransferDate()
+    {
+        return $this->next_transfer_date;
+    }
+
+    /**
+     * @param integer $next_transfer_date
+     *
+     * @return $this
+     */
+    public function setNextTransferDate($next_transfer_date)
+    {
+        $this->next_transfer_date = $next_transfer_date;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -253,5 +281,6 @@ class OwnedGiftUnique extends OwnedGift
         $this->checkVarAndSet('is_saved', true);
         $this->checkVarAndSet('can_be_transferred', true);
         $this->checkVarAndSet('transfer_star_count', true);
+        $this->checkVarAndSet('next_transfer_date', true);
     }
 }
