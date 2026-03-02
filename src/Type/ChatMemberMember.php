@@ -58,6 +58,13 @@ class ChatMemberMember extends ChatMember
     protected $until_date;
 
     /**
+     * Optional. Tag of the member
+     *
+     * @var string
+     */
+    protected $tag;
+
+    /**
      * @return User
      */
     public function getUser()
@@ -98,6 +105,26 @@ class ChatMemberMember extends ChatMember
     }
 
     /**
+     * @return string
+     */
+    public function getTag()
+    {
+        return $this->tag;
+    }
+
+    /**
+     * @param string $tag
+     *
+     * @return $this
+     */
+    public function setTag($tag)
+    {
+        $this->tag = $tag;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -109,5 +136,6 @@ class ChatMemberMember extends ChatMember
         $this->checkVarAndSet('user', false, User::class);
 
         $this->checkVarAndSet('until_date', true);
+        $this->checkVarAndSet('tag', true);
     }
 }

@@ -167,11 +167,20 @@ class ChatMemberAdministrator extends ChatMember
     protected $can_manage_topics;
 
     /**
-     * Optional. True, if the administrator can manage direct messages of the channel and decline suggested posts; for channels only
+     * Optional. True, if the administrator can manage direct messages of the channel and decline suggested posts; for
+     * channels only
      *
      * @var boolean
      */
     protected $can_manage_direct_messages;
+
+    /**
+     * Optional. True, if the administrator can edit the tags of regular members; for groups and supergroups only. If
+     * omitted defaults to the value of can_pin_messages.
+     *
+     * @var boolean
+     */
+    protected $can_manage_tags;
 
     /**
      * Optional. Custom title for this user
@@ -541,6 +550,26 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
+     * @return boolean
+     */
+    public function isCanManageTags()
+    {
+        return $this->can_manage_tags;
+    }
+
+    /**
+     * @param boolean $can_manage_tags
+     *
+     * @return $this
+     */
+    public function setCanManageTags($can_manage_tags)
+    {
+        $this->can_manage_tags = $can_manage_tags;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getCustomTitle()
@@ -588,6 +617,7 @@ class ChatMemberAdministrator extends ChatMember
         $this->checkVarAndSet('can_delete_stories', true);
         $this->checkVarAndSet('can_manage_topics', true);
         $this->checkVarAndSet('can_manage_direct_messages', true);
+        $this->checkVarAndSet('can_manage_tags', true);
         $this->checkVarAndSet('custom_title', true);
     }
 }

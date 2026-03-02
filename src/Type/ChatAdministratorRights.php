@@ -154,6 +154,14 @@ class ChatAdministratorRights extends Generic
     protected $can_manage_direct_messages;
 
     /**
+     * Optional. True, if the administrator can edit the tags of regular members; for groups and supergroups only. If
+     * omitted defaults to the value of can_pin_messages.
+     *
+     * @var boolean
+     */
+    protected $can_manage_tags;
+
+    /**
      * @return boolean
      */
     public function isIsAnonymous()
@@ -474,6 +482,26 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isCanManageTags()
+    {
+        return $this->can_manage_tags;
+    }
+
+    /**
+     * @param boolean $can_manage_tags
+     *
+     * @return $this
+     */
+    public function setCanManageTags($can_manage_tags)
+    {
+        $this->can_manage_tags = $can_manage_tags;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -498,5 +526,6 @@ class ChatAdministratorRights extends Generic
         $this->checkVarAndSet('can_delete_stories', true);
         $this->checkVarAndSet('can_manage_topics', true);
         $this->checkVarAndSet('can_manage_direct_messages', true);
+        $this->checkVarAndSet('can_manage_tags', true);
     }
 }

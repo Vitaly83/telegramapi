@@ -164,6 +164,13 @@ class ChatMemberRestricted extends ChatMember
     protected $until_date;
 
     /**
+     * Optional. Tag of the member
+     *
+     * @var string
+     */
+    protected $tag;
+
+    /**
      * @return User
      */
     public function getUser()
@@ -504,6 +511,26 @@ class ChatMemberRestricted extends ChatMember
     }
 
     /**
+     * @return string
+     */
+    public function getTag()
+    {
+        return $this->tag;
+    }
+
+    /**
+     * @param string $tag
+     *
+     * @return $this
+     */
+    public function setTag($tag)
+    {
+        $this->tag = $tag;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -529,5 +556,7 @@ class ChatMemberRestricted extends ChatMember
         $this->checkVarAndSet('can_send_other_messages');
         $this->checkVarAndSet('can_add_web_page_previews');
         $this->checkVarAndSet('until_date');
+
+        $this->checkVarAndSet('tag', true);
     }
 }

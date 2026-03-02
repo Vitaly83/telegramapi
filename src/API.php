@@ -2546,6 +2546,8 @@ class API
      * @param boolean        $can_manage_direct_messages Pass True if the administrator can manage direct messages
      *                                                   within the channel and decline suggested posts; for channels
      *                                                   only
+     * @param boolean        $can_manage_tags            Optional. Pass True if the administrator can edit the tags of
+     *                                                   regular members; for groups and supergroups only
      *
      * @return boolean
      * @throws Exception
@@ -2569,6 +2571,7 @@ class API
         $can_pin_messages = self::DEFAULT_OPTIONAL_VALUE,
         $can_manage_topics = self::DEFAULT_OPTIONAL_VALUE,
         $can_manage_direct_messages = self::DEFAULT_OPTIONAL_VALUE,
+        $can_manage_tags = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -2590,6 +2593,7 @@ class API
                     'can_pin_messages',
                     'can_manage_topics',
                     'can_manage_direct_messages',
+                    'can_manage_tags',
                 ],
                 [Method::TYPE_BOOLEAN]
             ),

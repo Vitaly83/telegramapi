@@ -137,13 +137,18 @@ class MessageEntity extends Generic
     const TYPE_CUSTOM_EMOJI = 'custom_emoji';
 
     /**
+     * Example: for formatted date and time
+     */
+    const TYPE_DATE_TIME = 'date_time';
+
+    /**
      * Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag or #hashtag@chatusername),
      * “cashtag” ($USD or $USD@chatusername), “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email”
      * (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123), “bold” (bold text), “italic” (italic text),
      * “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote”
      * (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string),
      * “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames),
-     * “custom_emoji” (for inline custom emoji stickers)
+     * “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time)
      *
      * @var string
      */
@@ -193,6 +198,20 @@ class MessageEntity extends Generic
      * @var string
      */
     protected $custom_emoji_id;
+
+    /**
+     * Optional. For “date_time” only, the Unix time associated with the entity
+     *
+     * @var integer
+     */
+    protected $unix_time;
+
+    /**
+     * Optional. For “date_time” only, the string that defines the formatting of the date and time. See date-time entity formatting for more details.
+     *
+     * @var string
+     */
+    protected $date_time_format;
 
     /**
      * @return string
@@ -335,6 +354,46 @@ class MessageEntity extends Generic
     }
 
     /**
+     * @return integer
+     */
+    public function getUnixTime()
+    {
+        return $this->unix_time;
+    }
+
+    /**
+     * @param integer $unix_time
+     *
+     * @return $this
+     */
+    public function setUnixTime($unix_time)
+    {
+        $this->unix_time = $unix_time;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getDateTimeFormat()
+    {
+        return $this->date_time_format;
+    }
+
+    /**
+     * @param string $date_time_format
+     *
+     * @return $this
+     */
+    public function setDateTimeFormat($date_time_format)
+    {
+        $this->date_time_format = $date_time_format;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -350,5 +409,7 @@ class MessageEntity extends Generic
         $this->checkVarAndSet('user', true, User::class);
         $this->checkVarAndSet('language', true);
         $this->checkVarAndSet('custom_emoji_id', true);
+        $this->checkVarAndSet('unix_time', true);
+        $this->checkVarAndSet('date_time_format', true);
     }
 }
