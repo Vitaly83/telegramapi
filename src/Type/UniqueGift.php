@@ -37,6 +37,13 @@ use Telegram\Exception;
 class UniqueGift extends Generic
 {
     /**
+     * Identifier of the regular gift from which the gift was upgraded
+     *
+     * @var string
+     */
+    protected $gift_id;
+
+    /**
      * Human-readable name of the regular gift from which this unique gift was upgraded
      *
      * @var string
@@ -79,11 +86,60 @@ class UniqueGift extends Generic
     protected $backdrop;
 
     /**
+     * Optional. True, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers
+     *
+     * @var boolean
+     */
+    protected $is_premium = true;
+
+    /**
+     * Optional. True, if the gift was used to craft another gift and isn't available anymore
+     *
+     * @var boolean
+     */
+    protected $is_burned = true;
+
+    /**
+     * Optional. True, if the gift is assigned from the TON blockchain and can't be resold or transferred in Telegram
+     *
+     * @var boolean
+     */
+    protected $is_from_blockchain = true;
+
+    /**
+     * Optional. The color scheme that can be used by the gift's owner for the chat's name, replies to messages and
+     * link previews; for business account gifts and gifts that are currently on sale only
+     *
+     * @var UniqueGiftColors
+     */
+    protected $colors;
+
+    /**
      * Optional. Information about the chat that published the gift
      *
      * @var Chat
      */
     protected $publisher_chat;
+
+    /**
+     * @return string
+     */
+    public function getGiftId()
+    {
+        return $this->gift_id;
+    }
+
+    /**
+     * @param string $gift_id
+     *
+     * @return $this
+     */
+    public function setGiftId($gift_id)
+    {
+        $this->gift_id = $gift_id;
+
+        return $this;
+    }
 
     /**
      * @return string
@@ -206,6 +262,86 @@ class UniqueGift extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isIsPremium()
+    {
+        return $this->is_premium;
+    }
+
+    /**
+     * @param bool $is_premium
+     *
+     * @return $this
+     */
+    public function setIsPremium($is_premium)
+    {
+        $this->is_premium = $is_premium;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsBurned()
+    {
+        return $this->is_burned;
+    }
+
+    /**
+     * @param bool $is_burned
+     *
+     * @return $this
+     */
+    public function setIsBurned($is_burned)
+    {
+        $this->is_burned = $is_burned;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsFromBlockchain()
+    {
+        return $this->is_from_blockchain;
+    }
+
+    /**
+     * @param bool $is_from_blockchain
+     *
+     * @return $this
+     */
+    public function setIsFromBlockchain($is_from_blockchain)
+    {
+        $this->is_from_blockchain = $is_from_blockchain;
+
+        return $this;
+    }
+
+    /**
+     * @return UniqueGiftColors
+     */
+    public function getColors()
+    {
+        return $this->colors;
+    }
+
+    /**
+     * @param UniqueGiftColors $colors
+     *
+     * @return $this
+     */
+    public function setColors($colors)
+    {
+        $this->colors = $colors;
+
+        return $this;
+    }
+
+    /**
      * @return Chat
      */
     public function getPublisherChat()
@@ -233,6 +369,7 @@ class UniqueGift extends Generic
      */
     protected function _check()
     {
+        $this->checkVarAndSet('gift_id');
         $this->checkVarAndSet('base_name');
         $this->checkVarAndSet('name');
         $this->checkVarAndSet('number');
@@ -240,6 +377,10 @@ class UniqueGift extends Generic
         $this->checkVarAndSet('symbol', false, UniqueGiftSymbol::class);
         $this->checkVarAndSet('backdrop', false, UniqueGiftBackdrop::class);
 
+        $this->checkVarAndSet('is_premium', true);
+        $this->checkVarAndSet('is_burned', true);
+        $this->checkVarAndSet('is_from_blockchain', true);
+        $this->checkVarAndSet('colors', true, UniqueGiftColors::class);
         $this->checkVarAndSet('publisher_chat', true, Chat::class);
     }
 }

@@ -30,7 +30,7 @@ use Telegram\Exception;
 /**
  * This object represents a service message about a new forum topic created in the chat.
  *
- * @see https://core.telegram.org/bots/api#forumtopiccreated
+ * @see     https://core.telegram.org/bots/api#forumtopiccreated
  *
  * @package Telegram\Type
  */
@@ -56,6 +56,14 @@ class ForumTopicCreated extends Generic
      * @var string
      */
     protected $icon_custom_emoji_id;
+
+    /**
+     * Optional. True, if the name of the topic wasn't specified explicitly by its creator and likely needs to be
+     * changed by the bot
+     *
+     * @var boolean
+     */
+    protected $is_name_implicit = true;
 
     /**
      * @return string
@@ -118,6 +126,26 @@ class ForumTopicCreated extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isIsNameImplicit()
+    {
+        return $this->is_name_implicit;
+    }
+
+    /**
+     * @param bool $is_name_implicit
+     *
+     * @return $this
+     */
+    public function setIsNameImplicit($is_name_implicit)
+    {
+        $this->is_name_implicit = $is_name_implicit;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -129,5 +157,6 @@ class ForumTopicCreated extends Generic
         $this->checkVarAndSet('icon_color');
 
         $this->checkVarAndSet('icon_custom_emoji_id', true);
+        $this->checkVarAndSet('is_name_implicit', true);
     }
 }

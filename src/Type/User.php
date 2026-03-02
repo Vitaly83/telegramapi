@@ -127,6 +127,13 @@ class User extends Generic
     protected $has_main_web_app;
 
     /**
+     * Optional. True, if the bot has forum topic mode enabled in private chats. Returned only in getMe.
+     *
+     * @var boolean
+     */
+    protected $has_topics_enabled;
+
+    /**
      * @return integer
      */
     public function getId()
@@ -395,6 +402,26 @@ class User extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isHasTopicsEnabled()
+    {
+        return $this->has_topics_enabled;
+    }
+
+    /**
+     * @param bool $has_topics_enabled
+     *
+     * @return $this
+     */
+    public function setHasTopicsEnabled($has_topics_enabled)
+    {
+        $this->has_topics_enabled = $has_topics_enabled;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -416,5 +443,6 @@ class User extends Generic
         $this->checkVarAndSet('supports_inline_queries', true);
         $this->checkVarAndSet('can_connect_to_business', true);
         $this->checkVarAndSet('has_main_web_app', true);
+        $this->checkVarAndSet('has_topics_enabled', true);
     }
 }

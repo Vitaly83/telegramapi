@@ -36,6 +36,12 @@ use Telegram\Exception;
  */
 class UniqueGiftInfo extends Generic
 {
+    const ORIGIN_UPGRADE        = 'upgrade';
+    const ORIGIN_TRANSFER       = 'transfer';
+    const ORIGIN_RESALE         = 'resale';
+    const ORIGIN_GIFTED_UPGRADE = 'gifted_upgrade';
+    const ORIGIN_OFFER          = 'offer';
+
     /**
      * Information about the gift
      *
@@ -45,18 +51,27 @@ class UniqueGiftInfo extends Generic
 
     /**
      * Origin of the gift. Currently, either “upgrade” for gifts upgraded from regular gifts, “transfer” for gifts
-     * transferred from other users or channels, or “resale” for gifts bought from other users
+     * transferred from other users or channels, “resale” for gifts bought from other users, “gifted_upgrade” for
+     * upgrades purchased after the gift was sent, or “offer” for gifts bought or sold through gift purchase offers
      *
      * @var string
      */
     protected $origin;
 
     /**
-     * Optional. For gifts bought from other users, the price paid for the gift
+     * Optional. For gifts bought from other users, the currency in which the payment for the gift was done. Currently,
+     * one of “XTR” for Telegram Stars or “TON” for toncoins.
+     *
+     * @var string
+     */
+    protected $last_resale_currency;
+
+    /**
+     * Optional. For gifts bought from other users, the price paid for the gift in either Telegram Stars or nanotoncoins
      *
      * @var integer
      */
-    protected $last_resale_star_count;
+    protected $last_resale_amount;
 
     /**
      * Optional. Unique identifier of the received gift for the bot; only present for gifts received on behalf of
@@ -123,21 +138,41 @@ class UniqueGiftInfo extends Generic
     }
 
     /**
-     * @return integer
+     * @return string
      */
-    public function getLastResaleStarCount()
+    public function getLastResaleCurrency()
     {
-        return $this->last_resale_star_count;
+        return $this->last_resale_currency;
     }
 
     /**
-     * @param integer $last_resale_star_count
+     * @param string $last_resale_currency
      *
      * @return $this
      */
-    public function setLastResaleStarCount($last_resale_star_count)
+    public function setLastResaleCurrency($last_resale_currency)
     {
-        $this->last_resale_star_count = $last_resale_star_count;
+        $this->last_resale_currency = $last_resale_currency;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getLastResaleAmount()
+    {
+        return $this->last_resale_amount;
+    }
+
+    /**
+     * @param int $last_resale_amount
+     *
+     * @return $this
+     */
+    public function setLastResaleAmount($last_resale_amount)
+    {
+        $this->last_resale_amount = $last_resale_amount;
 
         return $this;
     }
@@ -213,7 +248,8 @@ class UniqueGiftInfo extends Generic
         $this->checkVarAndSet('gift', false, UniqueGift::class);
         $this->checkVarAndSet('origin');
 
-        $this->checkVarAndSet('last_resale_star_count', true);
+        $this->checkVarAndSet('last_resale_currency', true);
+        $this->checkVarAndSet('last_resale_amount', true);
         $this->checkVarAndSet('owned_gift_id', true);
         $this->checkVarAndSet('transfer_star_count', true);
         $this->checkVarAndSet('next_transfer_date', true);

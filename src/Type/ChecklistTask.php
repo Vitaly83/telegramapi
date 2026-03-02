@@ -65,6 +65,13 @@ class ChecklistTask extends Generic
     protected $completed_by_user;
 
     /**
+     * Optional. Chat that completed the task; omitted if the task wasn't completed by a chat
+     *
+     * @var Chat
+     */
+    protected $completed_by_chat;
+
+    /**
      * Optional. Point in time (Unix timestamp) when the task was completed; 0 if the task wasn't completed
      *
      * @var integer
@@ -152,6 +159,26 @@ class ChecklistTask extends Generic
     }
 
     /**
+     * @return Chat
+     */
+    public function getCompletedByChat()
+    {
+        return $this->completed_by_chat;
+    }
+
+    /**
+     * @param Chat $completed_by_chat
+     *
+     * @return $this
+     */
+    public function setCompletedByChat($completed_by_chat)
+    {
+        $this->completed_by_chat = $completed_by_chat;
+
+        return $this;
+    }
+
+    /**
      * @return integer
      */
     public function getCompletionDate()
@@ -184,6 +211,7 @@ class ChecklistTask extends Generic
 
         $this->checkVarArrayAndSet('text_entities', true, MessageEntity::class);
         $this->checkVarAndSet('completed_by_user', true, User::class);
+        $this->checkVarAndSet('completed_by_chat', true, Chat::class);
         $this->checkVarAndSet('completion_date', true);
     }
 }

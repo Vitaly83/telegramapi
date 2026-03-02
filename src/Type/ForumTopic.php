@@ -30,7 +30,7 @@ use Telegram\Exception;
 /**
  * This object represents a forum topic.
  *
- * @see https://core.telegram.org/bots/api#forumtopic
+ * @see     https://core.telegram.org/bots/api#forumtopic
  *
  * @package Telegram\Type
  */
@@ -63,6 +63,14 @@ class ForumTopic extends Generic
      * @var string
      */
     protected $icon_custom_emoji_id;
+
+    /**
+     * Optional. True, if the name of the topic wasn't specified explicitly by its creator and likely needs to be
+     * changed by the bot
+     *
+     * @var boolean
+     */
+    protected $is_name_implicit = true;
 
     /**
      * @return integer
@@ -145,6 +153,26 @@ class ForumTopic extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isIsNameImplicit()
+    {
+        return $this->is_name_implicit;
+    }
+
+    /**
+     * @param bool $is_name_implicit
+     *
+     * @return $this
+     */
+    public function setIsNameImplicit($is_name_implicit)
+    {
+        $this->is_name_implicit = $is_name_implicit;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -157,5 +185,6 @@ class ForumTopic extends Generic
         $this->checkVarAndSet('icon_color');
 
         $this->checkVarAndSet('icon_custom_emoji_id', true);
+        $this->checkVarAndSet('is_name_implicit', true);
     }
 }

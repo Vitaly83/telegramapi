@@ -65,6 +65,20 @@ class Gift extends Generic
     protected $upgrade_star_count;
 
     /**
+     * Optional. True, if the gift can only be purchased by Telegram Premium subscribers
+     *
+     * @var boolean
+     */
+    protected $is_premium = true;
+
+    /**
+     * Optional. True, if the gift can be used (after being upgraded) to customize a user's appearance
+     *
+     * @var boolean
+     */
+    protected $has_colors = true;
+
+    /**
      * Optional. The total number of the gifts of this type that can be sent; for limited gifts only
      *
      * @var integer
@@ -77,6 +91,34 @@ class Gift extends Generic
      * @var integer
      */
     protected $remaining_count;
+
+    /**
+     * Optional. The total number of gifts of this type that can be sent by the bot; for limited gifts only
+     *
+     * @var integer
+     */
+    protected $personal_total_count;
+
+    /**
+     * Optional. The number of remaining gifts of this type that can be sent by the bot; for limited gifts only
+     *
+     * @var integer
+     */
+    protected $personal_remaining_count;
+
+    /**
+     * Optional. Background of the gift
+     *
+     * @var GiftBackground
+     */
+    protected $background;
+
+    /**
+     * Optional. The total number of different unique gifts that can be obtained by upgrading the gift
+     *
+     * @var integer
+     */
+    protected $unique_gift_variant_count;
 
     /**
      * Optional. Information about the chat that published the gift
@@ -166,6 +208,46 @@ class Gift extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isIsPremium()
+    {
+        return $this->is_premium;
+    }
+
+    /**
+     * @param bool $is_premium
+     *
+     * @return Gift
+     */
+    public function setIsPremium($is_premium)
+    {
+        $this->is_premium = $is_premium;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isHasColors()
+    {
+        return $this->has_colors;
+    }
+
+    /**
+     * @param bool $has_colors
+     *
+     * @return Gift
+     */
+    public function setHasColors($has_colors)
+    {
+        $this->has_colors = $has_colors;
+
+        return $this;
+    }
+
+    /**
      * @return integer
      */
     public function getTotalCount()
@@ -206,6 +288,86 @@ class Gift extends Generic
     }
 
     /**
+     * @return int
+     */
+    public function getPersonalTotalCount()
+    {
+        return $this->personal_total_count;
+    }
+
+    /**
+     * @param int $personal_total_count
+     *
+     * @return $this
+     */
+    public function setPersonalTotalCount($personal_total_count)
+    {
+        $this->personal_total_count = $personal_total_count;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getPersonalRemainingCount()
+    {
+        return $this->personal_remaining_count;
+    }
+
+    /**
+     * @param int $personal_remaining_count
+     *
+     * @return $this
+     */
+    public function setPersonalRemainingCount($personal_remaining_count)
+    {
+        $this->personal_remaining_count = $personal_remaining_count;
+
+        return $this;
+    }
+
+    /**
+     * @return GiftBackground
+     */
+    public function getBackground()
+    {
+        return $this->background;
+    }
+
+    /**
+     * @param GiftBackground $background
+     *
+     * @return $this
+     */
+    public function setBackground($background)
+    {
+        $this->background = $background;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getUniqueGiftVariantCount()
+    {
+        return $this->unique_gift_variant_count;
+    }
+
+    /**
+     * @param int $unique_gift_variant_count
+     *
+     * @return $this
+     */
+    public function setUniqueGiftVariantCount($unique_gift_variant_count)
+    {
+        $this->unique_gift_variant_count = $unique_gift_variant_count;
+
+        return $this;
+    }
+
+    /**
      * @return Chat
      */
     public function getPublisherChat()
@@ -238,8 +400,14 @@ class Gift extends Generic
         $this->checkVarAndSet('star_count');
 
         $this->checkVarAndSet('upgrade_star_count', true);
+        $this->checkVarAndSet('is_premium', true);
+        $this->checkVarAndSet('has_colors', true);
         $this->checkVarAndSet('total_count', true);
         $this->checkVarAndSet('remaining_count', true);
+        $this->checkVarAndSet('personal_total_count', true);
+        $this->checkVarAndSet('personal_remaining_count', true);
+        $this->checkVarAndSet('background', true, GiftBackground::class);
+        $this->checkVarAndSet('unique_gift_variant_count', true);
         $this->checkVarAndSet('publisher_chat', true, Chat::class);
     }
 }

@@ -67,6 +67,13 @@ class GiftInfo extends Generic
     protected $prepaid_upgrade_star_count;
 
     /**
+     * Optional. True, if the gift's upgrade was purchased after the gift was sent
+     *
+     * @var boolean
+     */
+    protected $is_upgrade_separate = true;
+
+    /**
      * Optional. True, if the gift can be upgraded to a unique gift
      *
      * @var boolean
@@ -94,6 +101,13 @@ class GiftInfo extends Generic
      * @var boolean
      */
     protected $is_private = true;
+
+    /**
+     * Optional. Unique number reserved for this gift when upgraded. See the number field in UniqueGift
+     *
+     * @var integer
+     */
+    protected $unique_gift_number;
 
     /**
      * @return Gift
@@ -171,6 +185,26 @@ class GiftInfo extends Generic
     public function setPrepaidUpgradeStarCount($prepaid_upgrade_star_count)
     {
         $this->prepaid_upgrade_star_count = $prepaid_upgrade_star_count;
+
+        return $this;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isIsUpgradeSeparate()
+    {
+        return $this->is_upgrade_separate;
+    }
+
+    /**
+     * @param bool $is_upgrade_separate
+     *
+     * @return $this
+     */
+    public function setIsUpgradeSeparate($is_upgrade_separate)
+    {
+        $this->is_upgrade_separate = $is_upgrade_separate;
 
         return $this;
     }
@@ -256,6 +290,26 @@ class GiftInfo extends Generic
     }
 
     /**
+     * @return int
+     */
+    public function getUniqueGiftNumber()
+    {
+        return $this->unique_gift_number;
+    }
+
+    /**
+     * @param int $unique_gift_number
+     *
+     * @return $this
+     */
+    public function setUniqueGiftNumber($unique_gift_number)
+    {
+        $this->unique_gift_number = $unique_gift_number;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -268,9 +322,11 @@ class GiftInfo extends Generic
         $this->checkVarAndSet('owned_gift_id', true);
         $this->checkVarAndSet('convert_star_count', true);
         $this->checkVarAndSet('prepaid_upgrade_star_count', true);
+        $this->checkVarAndSet('is_upgrade_separate', true);
         $this->checkVarAndSet('can_be_upgraded', true);
         $this->checkVarAndSet('text', true);
         $this->checkVarArrayAndSet('entities', true, MessageEntity::class);
         $this->checkVarAndSet('is_private', true);
+        $this->checkVarAndSet('unique_gift_number', true);
     }
 }

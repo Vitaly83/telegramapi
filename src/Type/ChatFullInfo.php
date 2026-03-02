@@ -383,6 +383,35 @@ class ChatFullInfo extends Generic
     protected $location;
 
     /**
+     * Optional. For private chats, the rating of the user if any
+     *
+     * @var UserRating
+     */
+    protected $rating;
+
+    /**
+     * Optional. For private chats, the first audio added to the profile of the user
+     *
+     * @var Audio
+     */
+    protected $first_profile_audio;
+
+    /**
+     * Optional. The color scheme based on a unique gift that must be used for the chat's name, message replies and
+     * link previews
+     *
+     * @var UniqueGiftColors
+     */
+    protected $unique_gift_colors;
+
+    /**
+     * Optional. The number of Telegram Stars a general user have to pay to send a message to the chat
+     *
+     * @var integer
+     */
+    protected $paid_message_star_count;
+
+    /**
      * @return integer
      */
     public function getId()
@@ -1323,6 +1352,86 @@ class ChatFullInfo extends Generic
     }
 
     /**
+     * @return UserRating
+     */
+    public function getRating()
+    {
+        return $this->rating;
+    }
+
+    /**
+     * @param UserRating $rating
+     *
+     * @return $this
+     */
+    public function setRating($rating)
+    {
+        $this->rating = $rating;
+
+        return $this;
+    }
+
+    /**
+     * @return Audio
+     */
+    public function getFirstProfileAudio()
+    {
+        return $this->first_profile_audio;
+    }
+
+    /**
+     * @param Audio $first_profile_audio
+     *
+     * @return $this
+     */
+    public function setFirstProfileAudio($first_profile_audio)
+    {
+        $this->first_profile_audio = $first_profile_audio;
+
+        return $this;
+    }
+
+    /**
+     * @return UniqueGiftColors
+     */
+    public function getUniqueGiftColors()
+    {
+        return $this->unique_gift_colors;
+    }
+
+    /**
+     * @param UniqueGiftColors $unique_gift_colors
+     *
+     * @return $this
+     */
+    public function setUniqueGiftColors($unique_gift_colors)
+    {
+        $this->unique_gift_colors = $unique_gift_colors;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getPaidMessageStarCount()
+    {
+        return $this->paid_message_star_count;
+    }
+
+    /**
+     * @param int $paid_message_star_count
+     *
+     * @return $this
+     */
+    public function setPaidMessageStarCount($paid_message_star_count)
+    {
+        $this->paid_message_star_count = $paid_message_star_count;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -1332,8 +1441,8 @@ class ChatFullInfo extends Generic
     {
         $this->checkVarAndSet('id');
         $this->checkVarAndSet('type');
-        $this->checkVarAndSet('accent_color_id', true);
-        $this->checkVarAndSet('max_reaction_count', true);
+        $this->checkVarAndSet('accent_color_id');
+        $this->checkVarAndSet('max_reaction_count');
         $this->checkVarAndSet('accepted_gift_types', false, AcceptedGiftTypes::class);
 
         $this->checkVarAndSet('title', true);
@@ -1342,8 +1451,6 @@ class ChatFullInfo extends Generic
         $this->checkVarAndSet('last_name', true);
         $this->checkVarAndSet('is_forum', true);
         $this->checkVarAndSet('is_direct_messages', true);
-        $this->checkVarAndSet('accent_color_id', true);
-        $this->checkVarAndSet('max_reaction_count', true);
         $this->checkVarAndSet('photo', true, ChatPhoto::class);
         $this->checkVarArrayAndSet('active_usernames', true);
         $this->checkVarAndSet('birthdate', true, Birthdate::class);
@@ -1380,5 +1487,9 @@ class ChatFullInfo extends Generic
         $this->checkVarAndSet('custom_emoji_sticker_set_name', true);
         $this->checkVarAndSet('linked_chat_id', true);
         $this->checkVarAndSet('location', true, ChatLocation::class);
+        $this->checkVarAndSet('rating', true, UserRating::class);
+        $this->checkVarAndSet('first_profile_audio', true, Audio::class);
+        $this->checkVarAndSet('unique_gift_colors', true, UniqueGiftColors::class);
+        $this->checkVarAndSet('paid_message_star_count', true);
     }
 }

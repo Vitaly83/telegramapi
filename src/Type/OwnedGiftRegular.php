@@ -132,6 +132,20 @@ class OwnedGiftRegular extends OwnedGift
     protected $prepaid_upgrade_star_count;
 
     /**
+     * Optional. True, if the gift's upgrade was purchased after the gift was sent; for gifts received on behalf of business accounts only
+     *
+     * @var boolean
+     */
+    protected $is_upgrade_separate = true;
+
+    /**
+     * Optional. Unique number reserved for this gift when upgraded. See the number field in UniqueGift
+     *
+     * @var integer
+     */
+    protected $unique_gift_number;
+
+    /**
      * @return Gift
      */
     public function getGift()
@@ -372,6 +386,46 @@ class OwnedGiftRegular extends OwnedGift
     }
 
     /**
+     * @return bool
+     */
+    public function isIsUpgradeSeparate()
+    {
+        return $this->is_upgrade_separate;
+    }
+
+    /**
+     * @param bool $is_upgrade_separate
+     *
+     * @return $this
+     */
+    public function setIsUpgradeSeparate($is_upgrade_separate)
+    {
+        $this->is_upgrade_separate = $is_upgrade_separate;
+
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getUniqueGiftNumber()
+    {
+        return $this->unique_gift_number;
+    }
+
+    /**
+     * @param int $unique_gift_number
+     *
+     * @return $this
+     */
+    public function setUniqueGiftNumber($unique_gift_number)
+    {
+        $this->unique_gift_number = $unique_gift_number;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -393,5 +447,7 @@ class OwnedGiftRegular extends OwnedGift
         $this->checkVarAndSet('was_refunded', true);
         $this->checkVarAndSet('convert_star_count', true);
         $this->checkVarAndSet('prepaid_upgrade_star_count', true);
+        $this->checkVarAndSet('is_upgrade_separate', true);
+        $this->checkVarAndSet('unique_gift_number', true);
     }
 }

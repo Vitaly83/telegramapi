@@ -65,6 +65,13 @@ class AcceptedGiftTypes extends Generic
     protected $premium_subscription;
 
     /**
+     * True, if transfers of unique gifts from channels are accepted
+     *
+     * @var boolean
+     */
+    protected $gifts_from_channels;
+
+    /**
      * @return boolean
      */
     public function isUnlimitedGifts()
@@ -145,6 +152,26 @@ class AcceptedGiftTypes extends Generic
     }
 
     /**
+     * @return bool
+     */
+    public function isGiftsFromChannels()
+    {
+        return $this->gifts_from_channels;
+    }
+
+    /**
+     * @param bool $gifts_from_channels
+     *
+     * @return $this
+     */
+    public function setGiftsFromChannels($gifts_from_channels)
+    {
+        $this->gifts_from_channels = $gifts_from_channels;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -156,5 +183,6 @@ class AcceptedGiftTypes extends Generic
         $this->checkVarAndSet('limited_gifts');
         $this->checkVarAndSet('unique_gifts');
         $this->checkVarAndSet('premium_subscription');
+        $this->checkVarAndSet('gifts_from_channels');
     }
 }

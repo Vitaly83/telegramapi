@@ -55,6 +55,7 @@ use Telegram\Type\InputMediaVideo;
 use Telegram\Type\InputPaidMedia;
 use Telegram\Type\InputPollOption;
 use Telegram\Type\InputSticker;
+use Telegram\Type\InputStoryContent;
 use Telegram\Type\LabeledPrice;
 use Telegram\Type\LinkPreviewOptions;
 use Telegram\Type\MaskPosition;
@@ -62,6 +63,7 @@ use Telegram\Type\MenuButton;
 use Telegram\Type\Message;
 use Telegram\Type\MessageEntity;
 use Telegram\Type\MessageId;
+use Telegram\Type\OwnedGifts;
 use Telegram\Type\PassportElementError;
 use Telegram\Type\Poll;
 use Telegram\Type\PreparedInlineMessage;
@@ -75,6 +77,8 @@ use Telegram\Type\StarAmount;
 use Telegram\Type\StarTransactions;
 use Telegram\Type\Sticker;
 use Telegram\Type\StickerSet;
+use Telegram\Type\Story;
+use Telegram\Type\StoryArea;
 use Telegram\Type\SuggestedPostParameters;
 use Telegram\Type\Update;
 use Telegram\Type\User;
@@ -743,7 +747,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
-        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
             __FUNCTION__,
@@ -820,22 +824,23 @@ class API
      * @see https://core.telegram.org/bots/api#copymessage
      * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param integer|string                                                          $from_chat_id                Unique identifier for the chat where the original message was sent (or channel username in the format @channelusername)
-     * @param integer                                                                 $message_id                  Message identifier in the chat specified in from_chat_id
-     * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
-     * @param integer                                                                 $video_start_timestamp       Optional. New start timestamp for the copied video in the message
-     * @param string                                                                  $caption                     Optional. New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept
-     * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the new caption. See formatting options for more details.
-     * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in the new caption, which can be specified instead of parse_mode
-     * @param boolean                                                                 $show_caption_above_media    Optional. Pass True, if the caption must be shown above the message media
-     * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
-     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
-     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
-     * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                      Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param integer|string                                                          $from_chat_id                 Unique identifier for the chat where the original message was sent (or channel username in the format @channelusername)
+     * @param integer                                                                 $message_id                   Message identifier in the chat specified in from_chat_id
+     * @param integer                                                                 $message_thread_id            Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id     Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+     * @param integer                                                                 $video_start_timestamp        Optional. New start timestamp for the copied video in the message
+     * @param string                                                                  $caption                      Optional. New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept
+     * @param string                                                                  $parse_mode                   Optional. Mode for parsing entities in the new caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities             Optional. List of special entities that appear in the new caption, which can be specified instead of parse_mode
+     * @param boolean                                                                 $show_caption_above_media     Optional. Pass True, if the caption must be shown above the message media
+     * @param boolean                                                                 $disable_notification         Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content              Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast         Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * @param string                                                                  $message_effect_id            Optional. Unique identifier of the message effect to be added to the message; only available when copying to private chats
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters    Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+     * @param ReplyParameters                                                         $reply_parameters             Optional. Description of the message to reply to
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                 Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return MessageId
      * @throws Exception
@@ -854,6 +859,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
+        $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
         $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
@@ -874,6 +880,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'suggested_post_parameters',
+                    'message_effect_id',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -2071,7 +2078,7 @@ class API
      *                                                     message to reply to
      * @param InlineKeyboardMarkup $reply_markup           Optional. A JSON-serialized object for an inline keyboard
      *
-     * @return mixed
+     * @return Message
      * @throws Exception
      */
     public function sendChecklist(
@@ -2157,6 +2164,44 @@ class API
                 ],
                 [Message::class]
             ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to stream a partial message to a user while the message is being generated. Returns True on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#sendmessagedraft
+     *
+     * @param integer         $chat_id           Unique identifier for the target private chat
+     * @param integer         $draft_id          Unique identifier of the message draft; must be non-zero. Changes of
+     *                                           drafts with the same identifier are animated
+     * @param string          $text              Text of the message to be sent, 1-4096 characters after entities
+     *                                           parsing
+     * @param integer         $message_thread_id Optional. Unique identifier for the target message thread
+     * @param string          $parse_mode        Optional. Mode for parsing entities in the message text. See
+     *                                           formatting options for more details.
+     * @param MessageEntity[] $entities          Optional. A JSON-serialized list of special entities that appear in
+     *                                           message text, which can be specified instead of parse_mode
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function sendMessageDraft(
+        $chat_id,
+        $draft_id,
+        $text,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
+        $entities = self::DEFAULT_OPTIONAL_VALUE,
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'draft_id', 'text'],
+                ['message_thread_id', 'parse_mode', 'entities'],
+                [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }
@@ -2447,11 +2492,11 @@ class API
      *                                                   other users and can pin messages, channels only
      * @param boolean        $can_delete_messages        Optional. Pass True, if the administrator can delete messages
      *                                                   of other users
-     * @param boolean        $can_post_stories           Optional    Pass True if the administrator can post stories in
+     * @param boolean        $can_post_stories           Optional. Pass True if the administrator can post stories in
      *                                                   the channel; channels only
-     * @param boolean        $can_edit_stories           Optional    Pass True if the administrator can edit stories
+     * @param boolean        $can_edit_stories           Optional. Pass True if the administrator can edit stories
      *                                                   posted by other users; channels only
-     * @param boolean        $can_delete_stories         Optional    Pass True if the administrator can delete stories
+     * @param boolean        $can_delete_stories         Optional. Pass True if the administrator can delete stories
      *                                                   posted by other users; channels only
      * @param boolean        $can_manage_video_chats     Optional. Pass True, if the administrator can manage video
      *                                                   chats
@@ -5161,7 +5206,7 @@ class API
      *                                                  business account must always be shown in the input field
      * @param AcceptedGiftTypes $accepted_gift_types    Types of gifts accepted by the business account
      *
-     * @return mixed
+     * @return boolean
      * @throws Exception
      */
     public function setBusinessAccountGiftSettings($business_connection_id, $show_gift_button, $accepted_gift_types)
@@ -5186,7 +5231,7 @@ class API
      *
      * @param string $business_connection_id Unique identifier of the business connection
      *
-     * @return mixed
+     * @return boolean
      * @throws Exception
      */
     public function getBusinessAccountStarBalance($business_connection_id)
@@ -5211,7 +5256,7 @@ class API
      * @param string  $business_connection_id Unique identifier of the business connection
      * @param integer $star_count             Number of Telegram Stars to transfer; 1-10000
      *
-     * @return mixed
+     * @return boolean
      * @throws Exception
      */
     public function transferBusinessAccountStars($business_connection_id, $star_count)
@@ -5233,22 +5278,28 @@ class API
      *
      * @see https://core.telegram.org/bots/api#getbusinessaccountgifts
      *
-     * @param string  $business_connection_id Unique identifier of the business connection
-     * @param boolean $exclude_unsaved        Pass True to exclude gifts that aren't saved to the account's profile
-     *                                        page
-     * @param boolean $exclude_saved          Pass True to exclude gifts that are saved to the account's profile page
-     * @param boolean $exclude_unlimited      Pass True to exclude gifts that can be purchased an unlimited number of
-     *                                        times
-     * @param boolean $exclude_limited        Pass True to exclude gifts that can be purchased a limited number of
-     *                                        times
-     * @param boolean $exclude_unique         Pass True to exclude unique gifts
-     * @param boolean $sort_by_price          Pass True to sort results by gift price instead of send date. Sorting is
-     *                                        applied before pagination.
-     * @param string  $offset                 Offset of the first entry to return as received from the previous
-     *                                        request; use empty string to get the first chunk of results
-     * @param boolean $limit                  The maximum number of gifts to be returned; 1-100. Defaults to 100
+     * @param string  $business_connection_id         Unique identifier of the business connection
+     * @param boolean $exclude_unsaved                Pass True to exclude gifts that aren't saved to the account's
+     *                                                profile page
+     * @param boolean $exclude_saved                  Pass True to exclude gifts that are saved to the account's
+     *                                                profile page
+     * @param boolean $exclude_unlimited              Pass True to exclude gifts that can be purchased an unlimited
+     *                                                number of times
+     * @param boolean $exclude_limited_upgradable     Optional. Pass True to exclude gifts that can be purchased a
+     *                                                limited number of times and can be upgraded to unique
+     * @param boolean $exclude_limited_non_upgradable Optional. Pass True to exclude gifts that can be purchased a
+     *                                                limited number of times and can't be upgraded to unique
+     * @param boolean $exclude_unique                 Pass True to exclude unique gifts
+     * @param boolean $exclude_from_blockchain        Optional. Pass True to exclude gifts that were assigned from the
+     *                                                TON blockchain and can't be resold or transferred in Telegram
+     * @param boolean $sort_by_price                  Pass True to sort results by gift price instead of send date.
+     *                                                Sorting is applied before pagination.
+     * @param string  $offset                         Offset of the first entry to return as received from the previous
+     *                                                request; use empty string to get the first chunk of results
+     * @param boolean $limit                          The maximum number of gifts to be returned; 1-100. Defaults to
+     *                                                100
      *
-     * @return mixed
+     * @return boolean
      * @throws Exception
      */
     public function getBusinessAccountGifts(
@@ -5256,8 +5307,10 @@ class API
         $exclude_unsaved = self::DEFAULT_OPTIONAL_VALUE,
         $exclude_saved = self::DEFAULT_OPTIONAL_VALUE,
         $exclude_unlimited = self::DEFAULT_OPTIONAL_VALUE,
-        $exclude_limited = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_limited_upgradable = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_limited_non_upgradable = self::DEFAULT_OPTIONAL_VALUE,
         $exclude_unique = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_from_blockchain = self::DEFAULT_OPTIONAL_VALUE,
         $sort_by_price = self::DEFAULT_OPTIONAL_VALUE,
         $offset = self::DEFAULT_OPTIONAL_VALUE,
         $limit = self::DEFAULT_OPTIONAL_VALUE
@@ -5270,13 +5323,141 @@ class API
                     'exclude_unsaved',
                     'exclude_saved',
                     'exclude_unlimited',
-                    'exclude_limited',
+                    'exclude_limited_upgradable',
+                    'exclude_limited_non_upgradable',
                     'exclude_unique',
+                    'exclude_from_blockchain',
                     'sort_by_price',
                     'offset',
                     'limit',
                 ],
                 [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Returns the gifts owned and hosted by a user. Returns OwnedGifts on success.
+     *
+     * @see https://core.telegram.org/bots/api#getusergifts
+     *
+     * @param integer $user_id                        Unique identifier of the user
+     * @param boolean $exclude_unlimited              Optional. Pass True to exclude gifts that can be purchased an
+     *                                                unlimited number of times
+     * @param boolean $exclude_limited_upgradable     Optional. Pass True to exclude gifts that can be purchased a
+     *                                                limited number of times and can be upgraded to unique
+     * @param boolean $exclude_limited_non_upgradable Optional. Pass True to exclude gifts that can be purchased a
+     *                                                limited number of times and can't be upgraded to unique
+     * @param boolean $exclude_from_blockchain        Optional. Pass True to exclude gifts that were assigned from the
+     *                                                TON blockchain and can't be resold or transferred in Telegram
+     * @param boolean $exclude_unique                 Optional. Pass True to exclude unique gifts
+     * @param boolean $sort_by_price                  Optional. Pass True to sort results by gift price instead of send
+     *                                                date. Sorting is applied before pagination.
+     * @param string  $offset                         Optional. Offset of the first entry to return as received from
+     *                                                the previous request; use an empty string to get the first chunk
+     *                                                of results
+     * @param integer $limit                          Optional. The maximum number of gifts to be returned; 1-100.
+     *                                                Defaults to 100
+     *
+     * @return OwnedGifts
+     * @throws Exception
+     */
+    public function getUserGifts(
+        $user_id,
+        $exclude_unlimited = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_limited_upgradable = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_limited_non_upgradable = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_from_blockchain = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_unique = self::DEFAULT_OPTIONAL_VALUE,
+        $sort_by_price = self::DEFAULT_OPTIONAL_VALUE,
+        $offset = self::DEFAULT_OPTIONAL_VALUE,
+        $limit = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['user_id'],
+                [
+                    'exclude_unlimited',
+                    'exclude_limited_upgradable',
+                    'exclude_limited_non_upgradable',
+                    'exclude_from_blockchain',
+                    'exclude_unique',
+                    'sort_by_price',
+                    'offset',
+                    'limit',
+                ],
+                [OwnedGifts::class]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Returns the gifts owned by a chat. Returns OwnedGifts on success.
+     *
+     * @see https://core.telegram.org/bots/api#getchatgifts
+     *
+     * @param integer|string $chat_id                        Unique identifier for the target chat or username of the
+     *                                                       target channel (in the format @channelusername)
+     * @param boolean        $exclude_unsaved                Optional. Pass True to exclude gifts that aren't saved to
+     *                                                       the chat's profile page. Always True, unless the bot has
+     *                                                       the can_post_messages administrator right in the channel.
+     * @param boolean        $exclude_saved                  Optional. Pass True to exclude gifts that are saved to the
+     *                                                       chat's profile page. Always False, unless the bot has the
+     *                                                       can_post_messages administrator right in the channel.
+     * @param boolean        $exclude_unlimited              Optional. Pass True to exclude gifts that can be purchased
+     *                                                       an unlimited number of times
+     * @param boolean        $exclude_limited_upgradable     Optional. Pass True to exclude gifts that can be purchased
+     *                                                       a limited number of times and can be upgraded to unique
+     * @param boolean        $exclude_limited_non_upgradable Optional. Pass True to exclude gifts that can be purchased
+     *                                                       a limited number of times and can't be upgraded to unique
+     * @param boolean        $exclude_from_blockchain        Optional. Pass True to exclude gifts that were assigned
+     *                                                       from the TON blockchain and can't be resold or transferred
+     *                                                       in Telegram
+     * @param boolean        $exclude_unique                 Optional. Pass True to exclude unique gifts
+     * @param boolean        $sort_by_price                  Optional. Pass True to sort results by gift price instead
+     *                                                       of send date. Sorting is applied before pagination.
+     * @param string         $offset                         Optional. Offset of the first entry to return as received
+     *                                                       from the previous request; use an empty string to get the
+     *                                                       first chunk of results
+     * @param integer        $limit                          Optional. The maximum number of gifts to be returned;
+     *                                                       1-100. Defaults to 100
+     *
+     * @return OwnedGifts
+     * @throws Exception
+     */
+    public function getChatGifts(
+        $chat_id,
+        $exclude_unsaved = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_saved = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_unlimited = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_limited_upgradable = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_limited_non_upgradable = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_from_blockchain = self::DEFAULT_OPTIONAL_VALUE,
+        $exclude_unique = self::DEFAULT_OPTIONAL_VALUE,
+        $sort_by_price = self::DEFAULT_OPTIONAL_VALUE,
+        $offset = self::DEFAULT_OPTIONAL_VALUE,
+        $limit = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id'],
+                [
+                    'exclude_unsaved',
+                    'exclude_saved',
+                    'exclude_unlimited',
+                    'exclude_limited_upgradable',
+                    'exclude_limited_non_upgradable',
+                    'exclude_from_blockchain',
+                    'exclude_unique',
+                    'sort_by_price',
+                    'offset',
+                    'limit',
+                ],
+                [OwnedGifts::class]
             ),
             func_get_args()
         );
@@ -5292,7 +5473,7 @@ class API
      * @param string $owned_gift_id          Unique identifier of the regular gift that should be converted to Telegram
      *                                       Stars
      *
-     * @return mixed
+     * @return boolean
      * @throws Exception
      */
     public function convertGiftToStars($business_connection_id, $owned_gift_id)
@@ -5325,7 +5506,7 @@ class API
      *                                        pass 0, otherwise, the can_transfer_stars business bot right is required
      *                                        and gift.upgrade_star_count must be passed.
      *
-     * @return mixed
+     * @return boolean
      * @throws Exception
      */
     public function upgradeGift(
@@ -5359,7 +5540,7 @@ class API
      *                                        business account balance. If positive, then the can_transfer_stars
      *                                        business bot right is required.
      *
-     * @return mixed
+     * @return boolean
      * @throws Exception
      */
     public function transferGift(
@@ -5401,7 +5582,7 @@ class API
      * @param boolean           $protect_content        Pass True if the content of the story must be protected from
      *                                                  forwarding and screenshotting
      *
-     * @return mixed
+     * @return boolean
      * @throws Exception
      */
     public function postStory(
@@ -5439,6 +5620,52 @@ class API
      *
      * @see https://core.telegram.org/bots/api#editstory
      *
+     * @param string  $business_connection_id Unique identifier of the business connection
+     * @param integer $from_chat_id           Unique identifier of the chat which posted the story that should be
+     *                                        reposted
+     * @param integer $from_story_id          Unique identifier of the story that should be reposted
+     * @param integer $active_period          Period after which the story is moved to the archive, in seconds; must be
+     *                                        one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400
+     * @param boolean $post_to_chat_page      Optional. Pass True to keep the story accessible after it expires
+     * @param boolean $protect_content        Optional. Pass True if the content of the story must be protected from
+     *                                        forwarding and screenshotting
+     *
+     * @return Story
+     * @throws Exception
+     */
+    public function repostStory(
+        $business_connection_id,
+        $from_chat_id,
+        $from_story_id,
+        $active_period,
+        $post_to_chat_page = self::DEFAULT_OPTIONAL_VALUE,
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                [
+                    'business_connection_id',
+                    'from_chat_id',
+                    'from_story_id',
+                    'active_period',
+                ],
+                [
+                    'post_to_chat_page',
+                    'protect_content',
+                ],
+                [Story::class]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Edits a story previously posted by the bot on behalf of a managed business account. Requires the
+     * can_manage_stories business bot right. Returns Story on success.
+     *
+     * @see https://core.telegram.org/bots/api#editstory
+     *
      * @param string            $business_connection_id Unique identifier of the business connection
      * @param integer           $story_id               Unique identifier of the story to edit
      * @param InputStoryContent $content                Content of the story
@@ -5450,7 +5677,7 @@ class API
      * @param StoryArea[]       $areas                  A JSON-serialized list of clickable areas to be shown on the
      *                                                  story
      *
-     * @return mixed
+     * @return Story
      * @throws Exception
      */
     public function editStory(
@@ -5465,14 +5692,18 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method(
-                ['business_connection_id', 'story_id', 'content'],
+                [
+                    'business_connection_id',
+                    'story_id',
+                    'content',
+                ],
                 [
                     'caption',
                     'parse_mode',
                     'caption_entities',
                     'areas',
                 ],
-                [Method::TYPE_BOOLEAN]
+                [Story::class]
             ),
             func_get_args()
         );
@@ -5487,7 +5718,7 @@ class API
      * @param string  $business_connection_id Unique identifier of the business connection
      * @param integer $story_id               Unique identifier of the story to delete
      *
-     * @return mixed
+     * @return boolean
      * @throws Exception
      */
     public function deleteStory($business_connection_id, $story_id)
