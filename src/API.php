@@ -75,6 +75,7 @@ use Telegram\Type\StarAmount;
 use Telegram\Type\StarTransactions;
 use Telegram\Type\Sticker;
 use Telegram\Type\StickerSet;
+use Telegram\Type\SuggestedPostParameters;
 use Telegram\Type\Update;
 use Telegram\Type\User;
 use Telegram\Type\UserChatBoosts;
@@ -640,6 +641,7 @@ class API
      * @param string                                                                  $text                        Text of the message to be sent
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $entities                    Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
      * @param LinkPreviewOptions                                                      $link_preview_options        Optional. Link preview generation options for the message
@@ -647,6 +649,7 @@ class API
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -658,6 +661,7 @@ class API
         $text,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $entities = self::DEFAULT_OPTIONAL_VALUE,
         $link_preview_options = self::DEFAULT_OPTIONAL_VALUE,
@@ -665,6 +669,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -675,6 +680,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'parse_mode',
                     'entities',
                     'link_preview_options',
@@ -682,6 +688,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -695,21 +702,33 @@ class API
      * Use this method to forward messages of any kind. Service messages and messages with protected content can't be
      * forwarded. On success, the sent Message is returned.
      *
-     * @see https://core.telegram.org/bots/api#forwardmessage
+     * @see   https://core.telegram.org/bots/api#forwardmessage
      *
-     * @param integer|string $chat_id               Unique identifier for the target chat or username of the target
-     *                                              channel (in the format @channelusername)
-     * @param integer|string $from_chat_id          Unique identifier for the chat where the original message was sent
-     *                                              (or channel username in the format @channelusername)
-     * @param integer        $message_id            Message identifier in the chat specified in from_chat_id
-     * @param integer        $message_thread_id     Optional. Unique identifier for the target message thread (topic)
-     *                                              of the forum; for forum supergroups only
-     * @param integer        $video_start_timestamp Optional. New start timestamp for the forwarded video in the
-     *                                              message
-     * @param boolean        $disable_notification  Optional. Sends the message silently. Users will receive a
-     *                                              notification with no sound.
-     * @param boolean        $protect_content       Optional. Protects the contents of the sent message from forwarding
-     *                                              and saving
+     * @param integer|string          $chat_id                   Unique identifier for the target chat or username of
+     *                                                           the target channel (in the format @channelusername)
+     * @param integer|string          $from_chat_id              Unique identifier for the chat where the original
+     *                                                           message was sent (or channel username in the format
+     *                                                           @channelusername)
+     * @param integer                 $message_id                Message identifier in the chat specified in
+     *                                                           from_chat_id
+     * @param integer                 $message_thread_id         Optional. Unique identifier for the target message
+     *                                                           thread
+     *                                                           (topic) of the forum; for forum supergroups only
+     * @param integer                 $direct_messages_topic_id  Optional. Identifier of the direct messages topic to
+     *                                                           which the message will be sent; required if the
+     *                                                           message is sent to a direct messages chat
+     * @param integer                 $video_start_timestamp     Optional. New start timestamp for the forwarded video
+     *                                                           in the message
+     * @param boolean                 $disable_notification      Optional. Sends the message silently. Users will
+     *                                                           receive a notification with no sound.
+     * @param boolean                 $protect_content           Optional. Protects the contents of the sent message
+     *                                                           from forwarding and saving
+     * @param string                  $message_effect_id         Optional. Unique identifier of the message effect to
+     *                                                           be added to the message; only available when
+     *                                                           forwarding to private chats
+     * @param SuggestedPostParameters $suggested_post_parameters Optional. A JSON-serialized object containing the
+     *                                                           parameters of the suggested post to send; for direct
+     *                                                           messages chats only
      *
      * @return Message
      * @throws Exception
@@ -719,15 +738,26 @@ class API
         $from_chat_id,
         $message_id,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $video_start_timestamp = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
-        $protect_content = self::DEFAULT_OPTIONAL_VALUE
+        $protect_content = self::DEFAULT_OPTIONAL_VALUE,
+        $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
     ) {
         return $this->call(
             __FUNCTION__,
             new Method(
                 ['chat_id', 'from_chat_id', 'message_id'],
-                ['message_thread_id', 'video_start_timestamp', 'disable_notification', 'protect_content'],
+                [
+                    'message_thread_id',
+                    'direct_messages_topic_id',
+                    'video_start_timestamp',
+                    'disable_notification',
+                    'protect_content',
+                    'message_effect_id',
+                    'suggested_post_parameters',
+                ],
                 [Message::class]
             ),
             func_get_args()
@@ -741,18 +771,22 @@ class API
      *
      * @see https://core.telegram.org/bots/api#forwardmessages
      *
-     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
-     *                                             channel (in the format @channelusername)
-     * @param integer|string $from_chat_id         Unique identifier for the chat where the original message was sent
-     *                                             (or channel username in the format @channelusername)
-     * @param integer[]      $message_ids          Identifiers of 1-100 messages in the chat from_chat_id to forward.
-     *                                             The identifiers must be specified in a strictly increasing order.
-     * @param integer        $message_thread_id    Optional. Unique identifier for the target message thread (topic) of
-     *                                             the forum; for forum supergroups only
-     * @param boolean        $disable_notification Optional. Sends the message silently. Users will receive a
-     *                                             notification with no sound.
-     * @param boolean        $protect_content      Optional. Protects the contents of the sent message from forwarding
-     *                                             and saving
+     * @param integer|string $chat_id                  Unique identifier for the target chat or username of the target
+     *                                                 channel (in the format @channelusername)
+     * @param integer|string $from_chat_id             Unique identifier for the chat where the original message was
+     *                                                 sent (or channel username in the format @channelusername)
+     * @param integer[]      $message_ids              Identifiers of 1-100 messages in the chat from_chat_id to
+     *                                                 forward. The identifiers must be specified in a strictly
+     *                                                 increasing order.
+     * @param integer        $message_thread_id        Optional. Unique identifier for the target message thread
+     *                                                 (topic) of the forum; for forum supergroups only
+     * @param integer        $direct_messages_topic_id Optional. Identifier of the direct messages topic to which the
+     *                                                 message will be sent; required if the message is sent to a
+     *                                                 direct messages chat
+     * @param boolean        $disable_notification     Optional. Sends the message silently. Users will receive a
+     *                                                 notification with no sound.
+     * @param boolean        $protect_content          Optional. Protects the contents of the sent message from
+     *                                                 forwarding and saving
      *
      * @return Message
      * @throws Exception
@@ -762,6 +796,7 @@ class API
         $from_chat_id,
         $message_ids,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -769,7 +804,7 @@ class API
             __FUNCTION__,
             new Method(
                 ['chat_id', 'from_chat_id', 'message_ids'],
-                ['message_  thread_id', 'disable_notification', 'protect_content'],
+                ['message_thread_id', 'direct_messages_topic_id', 'disable_notification', 'protect_content'],
                 [Message::class]
             ),
             func_get_args()
@@ -789,6 +824,7 @@ class API
      * @param integer|string                                                          $from_chat_id                Unique identifier for the chat where the original message was sent (or channel username in the format @channelusername)
      * @param integer                                                                 $message_id                  Message identifier in the chat specified in from_chat_id
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param integer                                                                 $video_start_timestamp       Optional. New start timestamp for the copied video in the message
      * @param string                                                                  $caption                     Optional. New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the new caption. See formatting options for more details.
@@ -797,6 +833,7 @@ class API
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -808,6 +845,7 @@ class API
         $from_chat_id,
         $message_id,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $video_start_timestamp = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
@@ -816,6 +854,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -825,6 +864,7 @@ class API
                 ['chat_id', 'from_chat_id', 'message_id'],
                 [
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'video_start_timestamp',
                     'caption',
                     'parse_mode',
@@ -833,6 +873,7 @@ class API
                     'disable_notification',
                     'protect_content',
                     'allow_paid_broadcast',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -853,19 +894,23 @@ class API
      * @see https://core.telegram.org/bots/api#copymessage
      * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string $chat_id              Unique identifier for the target chat or username of the target
-     *                                             channel (in the format @channelusername)
-     * @param integer|string $from_chat_id         Unique identifier for the chat where the original message was sent
-     *                                             (or channel username in the format @channelusername)
-     * @param integer[]      $message_ids          Identifiers of 1-100 messages in the chat from_chat_id to copy. The
-     *                                             identifiers must be specified in a strictly increasing order.
-     * @param integer        $message_thread_id    Optional. Unique identifier for the target message thread (topic) of
-     *                                             the forum; for forum supergroups only
-     * @param boolean        $disable_notification Optional. Sends the message silently. Users will receive a
-     *                                             notification with no sound.
-     * @param boolean        $protect_content      Optional. Protects the contents of the sent message from forwarding
-     *                                             and saving
-     * @param boolean        $remove_caption       Optional. Pass True to copy the messages without their captions
+     * @param integer|string $chat_id                  Unique identifier for the target chat or username of the target
+     *                                                 channel (in the format @channelusername)
+     * @param integer|string $from_chat_id             Unique identifier for the chat where the original message was
+     *                                                 sent (or channel username in the format @channelusername)
+     * @param integer[]      $message_ids              Identifiers of 1-100 messages in the chat from_chat_id to copy.
+     *                                                 The identifiers must be specified in a strictly increasing
+     *                                                 order.
+     * @param integer        $message_thread_id        Optional. Unique identifier for the target message thread
+     *                                                 (topic) of the forum; for forum supergroups only
+     * @param integer        $direct_messages_topic_id Optional. Identifier of the direct messages topic to which the
+     *                                                 message will be sent; required if the message is sent to a
+     *                                                 direct messages chat
+     * @param boolean        $disable_notification     Optional. Sends the message silently. Users will receive a
+     *                                                 notification with no sound.
+     * @param boolean        $protect_content          Optional. Protects the contents of the sent message from
+     *                                                 forwarding and saving
+     * @param boolean        $remove_caption           Optional. Pass True to copy the messages without their captions
      *
      * @return MessageId
      * @throws Exception
@@ -875,6 +920,7 @@ class API
         $from_chat_id,
         $message_ids,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $remove_caption = self::DEFAULT_OPTIONAL_VALUE
@@ -885,6 +931,7 @@ class API
                 ['chat_id', 'from_chat_id', 'message_ids'],
                 [
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'disable_notification',
                     'protect_content',
                     'remove_caption',
@@ -906,6 +953,7 @@ class API
      * @param InputFile|string                                                        $photo                       Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data.
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param string                                                                  $caption                     Optional. Photo caption (may also be used when resending photos by file_id), 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
@@ -915,6 +963,7 @@ class API
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -926,6 +975,7 @@ class API
         $photo,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -935,6 +985,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -945,6 +996,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -954,6 +1006,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -978,6 +1031,7 @@ class API
      * @param InputFile|string                                                        $audio                       Audio file to send. Pass a file_id as String to send an audio file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an audio file from the Internet, or upload a new one using multipart/form-data.
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param string                                                                  $caption                     Optional. Audio caption, 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
@@ -989,6 +1043,7 @@ class API
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -1000,6 +1055,7 @@ class API
         $audio,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -1011,6 +1067,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1021,6 +1078,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -1032,6 +1090,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1049,21 +1108,23 @@ class API
      * @see https://core.telegram.org/bots/api#formatting-options
      * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                          $chat_id                        Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param InputFile|string                                                        $document                       File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
-     * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
-     * @param integer                                                                 $message_thread_id              Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-     * @param InputFile|string                                                        $thumbnail                      Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
-     * @param string                                                                  $caption                        Optional. Document caption (may also be used when resending documents by file_id), 0-1024 characters
-     * @param string                                                                  $parse_mode                     Optional. Mode for parsing entities in the message caption. See formatting options for more details.
-     * @param MessageEntity[]                                                         $caption_entities               Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
-     * @param boolean                                                                 $disable_content_type_detection Optional. Disables automatic server-side content type detection for files uploaded using multipart/form-data
-     * @param boolean                                                                 $disable_notification           Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param boolean                                                                 $protect_content                Optional. Protects the contents of the sent message from forwarding and saving
-     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
-     * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
-     * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                   Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
+     * @param integer|string                                                          $chat_id                          Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputFile|string                                                        $document                         File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
+     * @param string                                                                  $business_connection_id           Optional. Unique identifier of the business connection on behalf of which the message will be sent
+     * @param integer                                                                 $message_thread_id                Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id         Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+     * @param InputFile|string                                                        $thumbnail                        Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
+     * @param string                                                                  $caption                          Optional. Document caption (may also be used when resending documents by file_id), 0-1024 characters
+     * @param string                                                                  $parse_mode                       Optional. Mode for parsing entities in the message caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities                 Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+     * @param boolean                                                                 $disable_content_type_detection   Optional. Disables automatic server-side content type detection for files uploaded using multipart/form-data
+     * @param boolean                                                                 $disable_notification             Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content                  Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast             Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * @param string                                                                  $message_effect_id                Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters        Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+     * @param ReplyParameters                                                         $reply_parameters                 Optional. Description of the message to reply to
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                     Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
      * @return Message
      * @throws Exception
@@ -1073,6 +1134,7 @@ class API
         $document,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $thumbnail = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
@@ -1082,6 +1144,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1092,6 +1155,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'thumbnail',
                     'caption',
                     'parse_mode',
@@ -1101,6 +1165,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1123,6 +1188,7 @@ class API
      * @param InputFile|string                                                        $video                       Video to send. Pass a file_id as String to send a video that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a video from the Internet, or upload a new video using multipart/form-data.
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param integer                                                                 $duration                    Optional. Duration of sent video in seconds
      * @param integer                                                                 $width                       Optional. Video width
      * @param integer                                                                 $height                      Optional. Video height
@@ -1139,6 +1205,7 @@ class API
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -1150,6 +1217,7 @@ class API
         $video,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $width = self::DEFAULT_OPTIONAL_VALUE,
         $height = self::DEFAULT_OPTIONAL_VALUE,
@@ -1166,6 +1234,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1176,6 +1245,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'duration',
                     'width',
                     'height',
@@ -1192,6 +1262,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1214,6 +1285,7 @@ class API
      * @param InputFile|string                                                        $animation                   Animation to send. Pass a file_id as String to send an animation that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an animation from the Internet, or upload a new animation using multipart/form-data.
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param integer                                                                 $duration                    Optional. Duration of sent animation in seconds
      * @param integer                                                                 $width                       Optional. Animation width
      * @param integer                                                                 $height                      Optional. Animation height
@@ -1227,6 +1299,7 @@ class API
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -1238,6 +1311,7 @@ class API
         $animation,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $width = self::DEFAULT_OPTIONAL_VALUE,
         $height = self::DEFAULT_OPTIONAL_VALUE,
@@ -1251,6 +1325,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1261,6 +1336,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'duration',
                     'width',
                     'height',
@@ -1274,6 +1350,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1297,6 +1374,7 @@ class API
      * @param InputFile|string                                                        $voice                       Audio file to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param string                                                                  $caption                     Optional. Voice message caption, 0-1024 characters
      * @param string                                                                  $parse_mode                  Optional. Mode for parsing entities in the message caption. See formatting options for more details.
      * @param MessageEntity[]                                                         $caption_entities            Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
@@ -1305,6 +1383,7 @@ class API
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -1316,6 +1395,7 @@ class API
         $voice,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $caption_entities = self::DEFAULT_OPTIONAL_VALUE,
@@ -1324,6 +1404,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1334,6 +1415,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'caption',
                     'parse_mode',
                     'caption_entities',
@@ -1342,6 +1424,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1363,6 +1446,7 @@ class API
      * @param InputFile|string                                                        $video_note                  Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. Sending video notes by a URL is currently unsupported
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param integer                                                                 $duration                    Optional. Duration of sent video in seconds
      * @param integer                                                                 $length                      Optional. Video width and height, i.e. diameter of the video message
      * @param InputFile|string                                                        $thumbnail                   Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail‘s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can’t be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
@@ -1370,6 +1454,7 @@ class API
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -1381,6 +1466,7 @@ class API
         $video_note,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $duration = self::DEFAULT_OPTIONAL_VALUE,
         $length = self::DEFAULT_OPTIONAL_VALUE,
         $thumbnail = self::DEFAULT_OPTIONAL_VALUE,
@@ -1388,6 +1474,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1398,6 +1485,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'duration',
                     'length',
                     'thumbnail',
@@ -1405,6 +1493,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1419,20 +1508,23 @@ class API
      *
      * @see https://core.telegram.org/bots/api#sendpaidmedia
      *
-     * @param integer|string                                                          $chat_id                  Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param integer                                                                 $star_count               The number of Telegram Stars that must be paid to buy access to the media
-     * @param InputPaidMedia[]                                                        $media                    A JSON-serialized array describing the media to be sent; up to 10 items
-     * @param string                                                                  $business_connection_id   Optional. Unique identifier of the business connection on behalf of which the message will be sent
-     * @param string                                                                  $payload                  Optional. Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
-     * @param string                                                                  $caption                  Optional. Media caption, 0-1024 characters after entities parsing
-     * @param string                                                                  $parse_mode               Optional. Mode for parsing entities in the media caption. See formatting options for more details.
-     * @param MessageEntity[]                                                         $caption_entities         Optional. A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
-     * @param boolean                                                                 $show_caption_above_media Optional. Pass True, if the caption must be shown above the message media
-     * @param boolean                                                                 $disable_notification     Optional. Sends the message silently. Users will receive a notification with no sound.
-     * @param boolean                                                                 $protect_content          Optional. Protects the contents of the sent message from forwarding and saving
-     * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
-     * @param ReplyParameters                                                         $reply_parameters         Optional. Description of the message to reply to
-     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup             Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user
+     * @param integer|string                                                          $chat_id                      Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param integer                                                                 $star_count                   The number of Telegram Stars that must be paid to buy access to the media
+     * @param InputPaidMedia[]                                                        $media                        A JSON-serialized array describing the media to be sent; up to 10 items
+     * @param string                                                                  $business_connection_id       Optional. Unique identifier of the business connection on behalf of which the message will be sent
+     * @param integer                                                                 $message_thread_id            Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id     Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+     * @param string                                                                  $payload                      Optional. Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
+     * @param string                                                                  $caption                      Optional. Media caption, 0-1024 characters after entities parsing
+     * @param string                                                                  $parse_mode                   Optional. Mode for parsing entities in the media caption. See formatting options for more details.
+     * @param MessageEntity[]                                                         $caption_entities             Optional. A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+     * @param boolean                                                                 $show_caption_above_media     Optional. Pass True, if the caption must be shown above the message media
+     * @param boolean                                                                 $disable_notification         Optional. Sends the message silently. Users will receive a notification with no sound.
+     * @param boolean                                                                 $protect_content              Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                 $allow_paid_broadcast         Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters    Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+     * @param ReplyParameters                                                         $reply_parameters             Optional. Description of the message to reply to
+     * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                 Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user
      *
      * @return Message
      * @throws Exception
@@ -1442,6 +1534,8 @@ class API
         $star_count,
         $media,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
+        $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $payload = self::DEFAULT_OPTIONAL_VALUE,
         $caption = self::DEFAULT_OPTIONAL_VALUE,
         $parse_mode = self::DEFAULT_OPTIONAL_VALUE,
@@ -1450,6 +1544,7 @@ class API
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1459,6 +1554,8 @@ class API
                 ['chat_id', '$star_count', 'media'],
                 [
                     'business_connection_id',
+                    'message_thread_id',
+                    'direct_messages_topic_id',
                     'payload',
                     'caption',
                     'parse_mode',
@@ -1467,6 +1564,7 @@ class API
                     'disable_notification',
                     'protect_content',
                     'allow_paid_broadcast',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1484,15 +1582,17 @@ class API
      * @see https://core.telegram.org/bots/api#sendmediagroup
      * @see https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer|string                                                             $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-     * @param InputMediaAudio[]|InputMediaDocument[]|InputMediaPhoto[]|InputMediaVideo[] $media                       A JSON-serialized array describing messages to be sent, must include 2-10 items
-     * @param string                                                                     $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
-     * @param integer                                                                    $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-     * @param boolean                                                                    $disable_notification        Optional. Sends the messages silently. Users will receive a notification with no sound.
-     * @param boolean                                                                    $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
-     * @param boolean                                                                    $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
-     * @param string                                                                     $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
-     * @param ReplyParameters                                                            $reply_parameters            Optional. Description of the message to reply to
+     * @param integer|string                                                                $chat_id                    Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+     * @param InputMediaAudio[]|InputMediaDocument[]|InputMediaPhoto[]|InputMediaVideo[]    $media                      A JSON-serialized array describing messages to be sent, must include 2-10 items
+     * @param string                                                                        $business_connection_id     Optional. Unique identifier of the business connection on behalf of which the message will be sent
+     * @param integer                                                                       $message_thread_id          Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                       $direct_messages_topic_id   Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+     * @param boolean                                                                       $disable_notification       Optional. Sends the messages silently. Users will receive a notification with no sound.
+     * @param boolean                                                                       $protect_content            Optional. Protects the contents of the sent message from forwarding and saving
+     * @param boolean                                                                       $allow_paid_broadcast       Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
+     * @param string                                                                        $message_effect_id          Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                       $suggested_post_parameters  Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+     * @param ReplyParameters                                                               $reply_parameters           Optional. Description of the message to reply to
      *
      * @return Message[]
      * @throws Exception
@@ -1502,10 +1602,12 @@ class API
         $media,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE
     ) {
         return $this->call(
@@ -1515,10 +1617,12 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'disable_notification',
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_to_message_id',
                 ],
                 [Message::class],
@@ -1539,6 +1643,7 @@ class API
      * @param float                                                                   $longitude                   Longitude of the location
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param float                                                                   $horizontal_accuracy	       Optional. The radius of uncertainty for the location, measured in meters; 0-1500
      * @param integer                                                                 $live_period                 Optional. Period in seconds for which the location will be updated (see Live Locations, should be between 60 and 86400.
      * @param integer                                                                 $heading                     Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
@@ -1547,6 +1652,7 @@ class API
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -1559,6 +1665,7 @@ class API
         $longitude,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $horizontal_accuracy = self::DEFAULT_OPTIONAL_VALUE,
         $live_period = self::DEFAULT_OPTIONAL_VALUE,
         $heading = self::DEFAULT_OPTIONAL_VALUE,
@@ -1567,6 +1674,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1577,6 +1685,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'horizontal_accuracy',
                     'live_period',
                     'heading',
@@ -1585,6 +1694,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1718,6 +1828,7 @@ class API
      * @param string                                                                  $address                     Address of the venue
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param string                                                                  $foursquare_id               Optional. Foursquare identifier of the venue
      * @param string                                                                  $foursquare_type             Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
      * @param string                                                                  $google_place_id             Optional. Google Places identifier of the venue
@@ -1726,6 +1837,7 @@ class API
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -1740,6 +1852,7 @@ class API
         $address,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $foursquare_id = self::DEFAULT_OPTIONAL_VALUE,
         $foursquare_type = self::DEFAULT_OPTIONAL_VALUE,
         $google_place_id = self::DEFAULT_OPTIONAL_VALUE,
@@ -1748,6 +1861,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1758,6 +1872,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'foursquare_id',
                     'foursquare_type',
                     'google_place_id',
@@ -1766,6 +1881,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1786,12 +1902,14 @@ class API
      * @param string                                                                  $first_name                  Contact's first name
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param string                                                                  $last_name                   Optional. Contact's last name
      * @param string                                                                  $vcard                       Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove keyboard or to force a reply from the user.
      *
@@ -1804,12 +1922,14 @@ class API
         $first_name,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $last_name = self::DEFAULT_OPTIONAL_VALUE,
         $vcard = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -1820,12 +1940,14 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'last_name',
                     'vcard',
                     'disable_notification',
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -1847,6 +1969,7 @@ class API
      * @param InputPollOption[]                                                       $options                     A JSON-serialized list of 2-10 answer options
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param string                                                                  $question_parse_mode         Optional. Mode for parsing entities in the question. See formatting options for more details. Currently, only custom emoji entities are allowed
      * @param MessageEntity[]                                                         $question_entities           Optional. A JSON-serialized list of special entities that appear in the poll question. It can be specified instead of question_parse_mode
      * @param boolean                                                                 $is_anonymous                Optional. True, if the poll needs to be anonymous, defaults to True
@@ -1875,6 +1998,7 @@ class API
         array $options,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $question_parse_mode = self::DEFAULT_OPTIONAL_VALUE,
         $question_entities = self::DEFAULT_OPTIONAL_VALUE,
         $is_anonymous = self::DEFAULT_OPTIONAL_VALUE,
@@ -1901,6 +2025,7 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'question_parse_mode',
                     'question_entities',
                     'is_anonymous',
@@ -1986,11 +2111,13 @@ class API
      * @param integer|string                                                          $chat_id                     Unique identifier for the target chat or username of the target channel (in the format @channelusername)
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param string                                                                  $emoji                       Optional. Emoji on which the dice throw animation is based. Currently, must be one of “🎲”, “🎯”, “🏀”, “⚽”, “🎳”, or “🎰”. Dice can have values 1-6 for “🎲”, “🎯” and “🎳”, values 1-5 for “🏀” and “⚽”, and values 1-64 for “🎰”. Defaults to “🎲”
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -2001,11 +2128,13 @@ class API
         $chat_id,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $emoji = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -2016,11 +2145,13 @@ class API
                 [
                     'business_connection_id',
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'emoji',
                     'disable_notification',
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -2298,42 +2429,49 @@ class API
      *
      * @see https://core.telegram.org/bots/api#promotechatmember
      *
-     * @param integer|string $chat_id                Unique identifier for the target chat or username of the target
-     *                                               channel (in the format @channelusername)
-     * @param integer        $user_id                Unique identifier of the target user
-     * @param boolean        $is_anonymous           Optional. Pass True, if the administrator's presence in the chat
-     *                                               is hidden
-     * @param boolean        $can_manage_chat        Optional. Pass True, if the administrator can access the chat
-     *                                               event log, chat statistics, message statistics in channels, see
-     *                                               channel members, see anonymous administrators in supergoups and
-     *                                               ignore slow mode. Implied by any other administrator privilege
-     * @param boolean        $can_post_messages      Optional. Pass True, if the administrator can create channel
-     *                                               posts, channels only
-     * @param boolean        $can_edit_messages      Optional. Pass True, if the administrator can edit messages of
-     *                                               other users and can pin messages, channels only
-     * @param boolean        $can_delete_messages    Optional. Pass True, if the administrator can delete messages of
-     *                                               other users
-     * @param boolean        $can_post_stories       Optional    Pass True if the administrator can post stories in the
-     *                                               channel; channels only
-     * @param boolean        $can_edit_stories       Optional    Pass True if the administrator can edit stories posted
-     *                                               by other users; channels only
-     * @param boolean        $can_delete_stories     Optional    Pass True if the administrator can delete stories
-     *                                               posted by other users; channels only
-     * @param boolean        $can_manage_video_chats Optional. Pass True, if the administrator can manage video chats
-     * @param boolean        $can_restrict_members   Optional. Pass True, if the administrator can restrict, ban or
-     *                                               unban chat members
-     * @param boolean        $can_promote_members    Optional. Pass True, if the administrator can add new
-     *                                               administrators with a subset of his own privileges or demote
-     *                                               administrators that he has promoted, directly or indirectly
-     *                                               (promoted by administrators that were appointed by him)
-     * @param boolean        $can_change_info        Optional. Pass True, if the administrator can change chat title,
-     *                                               photo and other settings
-     * @param boolean        $can_invite_users       Optional. Pass True, if the administrator can invite new users to
-     *                                               the chat
-     * @param boolean        $can_pin_messages       Optional. Pass True, if the administrator can pin messages,
-     *                                               supergroups only
-     * @param boolean        $can_manage_topics      Optional. Pass True if the user is allowed to create, rename,
-     *                                               close, and reopen forum topics, supergroups only
+     * @param integer|string $chat_id                    Unique identifier for the target chat or username of the
+     *                                                   target
+     *                                                   channel (in the format @channelusername)
+     * @param integer        $user_id                    Unique identifier of the target user
+     * @param boolean        $is_anonymous               Optional. Pass True, if the administrator's presence in the
+     *                                                   chat is hidden
+     * @param boolean        $can_manage_chat            Optional. Pass True, if the administrator can access the chat
+     *                                                   event log, chat statistics, message statistics in channels,
+     *                                                   see
+     *                                                   channel members, see anonymous administrators in supergoups
+     *                                                   and
+     *                                                   ignore slow mode. Implied by any other administrator privilege
+     * @param boolean        $can_post_messages          Optional. Pass True, if the administrator can create channel
+     *                                                   posts, channels only
+     * @param boolean        $can_edit_messages          Optional. Pass True, if the administrator can edit messages of
+     *                                                   other users and can pin messages, channels only
+     * @param boolean        $can_delete_messages        Optional. Pass True, if the administrator can delete messages
+     *                                                   of other users
+     * @param boolean        $can_post_stories           Optional    Pass True if the administrator can post stories in
+     *                                                   the channel; channels only
+     * @param boolean        $can_edit_stories           Optional    Pass True if the administrator can edit stories
+     *                                                   posted by other users; channels only
+     * @param boolean        $can_delete_stories         Optional    Pass True if the administrator can delete stories
+     *                                                   posted by other users; channels only
+     * @param boolean        $can_manage_video_chats     Optional. Pass True, if the administrator can manage video
+     *                                                   chats
+     * @param boolean        $can_restrict_members       Optional. Pass True, if the administrator can restrict, ban or
+     *                                                   unban chat members
+     * @param boolean        $can_promote_members        Optional. Pass True, if the administrator can add new
+     *                                                   administrators with a subset of his own privileges or demote
+     *                                                   administrators that he has promoted, directly or indirectly
+     *                                                   (promoted by administrators that were appointed by him)
+     * @param boolean        $can_change_info            Optional. Pass True, if the administrator can change chat
+     *                                                   title, photo and other settings
+     * @param boolean        $can_invite_users           Optional. Pass True, if the administrator can invite new users
+     *                                                   to the chat
+     * @param boolean        $can_pin_messages           Optional. Pass True, if the administrator can pin messages,
+     *                                                   supergroups only
+     * @param boolean        $can_manage_topics          Optional. Pass True if the user is allowed to create, rename,
+     *                                                   close, and reopen forum topics, supergroups only
+     * @param boolean        $can_manage_direct_messages Pass True if the administrator can manage direct messages
+     *                                                   within the channel and decline suggested posts; for channels
+     *                                                   only
      *
      * @return boolean
      * @throws Exception
@@ -2355,7 +2493,8 @@ class API
         $can_change_info = self::DEFAULT_OPTIONAL_VALUE,
         $can_invite_users = self::DEFAULT_OPTIONAL_VALUE,
         $can_pin_messages = self::DEFAULT_OPTIONAL_VALUE,
-        $can_manage_topics = self::DEFAULT_OPTIONAL_VALUE
+        $can_manage_topics = self::DEFAULT_OPTIONAL_VALUE,
+        $can_manage_direct_messages = self::DEFAULT_OPTIONAL_VALUE,
     ) {
         return $this->call(
             __FUNCTION__,
@@ -2376,6 +2515,7 @@ class API
                     'can_invite_users',
                     'can_pin_messages',
                     'can_manage_topics',
+                    'can_manage_direct_messages',
                 ],
                 [Method::TYPE_BOOLEAN]
             ),
@@ -4095,6 +4235,66 @@ class API
     }
 
     /**
+     * Use this method to approve a suggested post in a direct messages chat. The bot must have the 'can_post_messages'
+     * administrator right in the corresponding channel chat. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#approvesuggestedpost
+     *
+     * @param integer $chat_id    Unique identifier for the target direct messages chat
+     * @param integer $message_id Identifier of a suggested post message to approve
+     * @param integer $send_date  Optional.Point in time (Unix timestamp) when the post is expected to be published;
+     *                            omit if the date has already been specified when the suggested post was created. If
+     *                            specified, then the date must be not more than 2678400 seconds (30 days) in the future
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function approveSuggestedPost(
+        $chat_id,
+        $message_id,
+        $send_date = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'message_id'],
+                ['send_date'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to decline a suggested post in a direct messages chat. The bot must have the
+     * 'can_manage_direct_messages' administrator right in the corresponding channel chat. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#declinesuggestedpost
+     *
+     * @param integer $chat_id    Unique identifier for the target direct messages chat
+     * @param integer $message_id Identifier of a suggested post message to decline
+     * @param string  $comment    Optional. Comment for the creator of the suggested post; 0-128 characters
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function declineSuggestedPost(
+        $chat_id,
+        $message_id,
+        $comment = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                ['chat_id', 'message_id'],
+                ['comment'],
+                [Method::TYPE_BOOLEAN]
+            ),
+            func_get_args()
+        );
+    }
+
+    /**
      * Use this method to delete a message, including service messages, with the following limitations:
      * - A message can only be deleted if it was sent less than 48 hours ago.
      * - Service messages about a supergroup, channel, or forum topic creation can't be deleted.
@@ -4163,11 +4363,13 @@ class API
      * @param InputFile|string                                                        $sticker                     Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .WEBP sticker from the Internet, or upload a new .WEBP, .TGS, or .WEBM sticker using multipart/form-data. More information on Sending Files ». Video and animated stickers can't be sent via an HTTP URL.
      * @param string                                                                  $business_connection_id      Optional. Unique identifier of the business connection on behalf of which the message will be sent
      * @param integer                                                                 $message_thread_id           Optional. Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
+     * @param integer                                                                 $direct_messages_topic_id    Optional. Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
      * @param string                                                                  $emoji                       Optional. Emoji associated with the sticker; only for just uploaded stickers
      * @param boolean                                                                 $disable_notification        Optional. Sends the message silently. Users will receive a notification with no sound.
      * @param boolean                                                                 $protect_content             Optional. Protects the contents of the sent message from forwarding and saving
      * @param boolean                                                                 $allow_paid_broadcast        Optional. Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance
      * @param string                                                                  $message_effect_id           Optional. Unique identifier of the message effect to be added to the message; for private chats only
+     * @param SuggestedPostParameters                                                 $suggested_post_parameters   Optional. A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
      * @param ReplyParameters                                                         $reply_parameters            Optional. Description of the message to reply to
      * @param InlineKeyboardMarkup|ReplyKeyboardMarkup|ReplyKeyboardRemove|ForceReply $reply_markup                Optional. Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user.
      *
@@ -4179,11 +4381,13 @@ class API
         $sticker,
         $business_connection_id = self::DEFAULT_OPTIONAL_VALUE,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $emoji = self::DEFAULT_OPTIONAL_VALUE,
         $disable_notification = self::DEFAULT_OPTIONAL_VALUE,
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -4193,11 +4397,13 @@ class API
                 ['chat_id', 'sticker'],
                 [
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'emoji',
                     'disable_notification',
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],
@@ -5437,87 +5643,106 @@ class API
     /**
      * Use this method to send invoices. On success, the sent Message is returned.
      *
-     * @see https://core.telegram.org/bots/api#sendinvoice
-     * @see https://telegram.org/blog/channels-2-0#silent-messages
+     * @see    https://core.telegram.org/bots/api#sendinvoice
+     * @see    https://telegram.org/blog/channels-2-0#silent-messages
      *
-     * @param integer              $chat_id                       Unique identifier for the target private chat
-     * @param string               $title                         Product name, 1-32 characters
-     * @param string               $description                   Product description, 1-255 characters
-     * @param string               $payload                       Bot-defined invoice payload, 1-128 bytes. This will
-     *                                                            not be displayed to the user, use for your internal
-     *                                                            processes.
-     * @param string               $currency                      Three-letter ISO 4217 currency code, see more on
-     *                                                            currencies
-     * @param LabeledPrice[]       $prices                        Price breakdown, a JSON-serialized list of components
-     *                                                            (e.g. product price, tax, discount, delivery cost,
-     *                                                            delivery tax, bonus, etc.)
-     * @param integer              $message_thread_id             Optional. Unique identifier for the target message
-     *                                                            thread (topic) of the forum; for forum supergroups
-     *                                                            only
-     * @param string               $provider_token                Optional. Payment provider token, obtained via
+     * @param integer                 $chat_id                       Unique identifier for the target private chat
+     * @param string                  $title                         Product name, 1-32 characters
+     * @param string                  $description                   Product description, 1-255 characters
+     * @param string                  $payload                       Bot-defined invoice payload, 1-128 bytes. This
+     *                                                               will
+     *                                                               not be displayed to the user, use for your
+     *                                                               internal
+     *                                                               processes.
+     * @param string                  $currency                      Three-letter ISO 4217 currency code, see more on
+     *                                                               currencies
+     * @param LabeledPrice[]          $prices                        Price breakdown, a JSON-serialized list of
+     *                                                               components
+     *                                                               (e.g. product price, tax, discount, delivery cost,
+     *                                                               delivery tax, bonus, etc.)
+     * @param integer                 $message_thread_id             Optional. Unique identifier for the target message
+     *                                                               thread (topic) of the forum; for forum supergroups
+     *                                                               only
+     * @params integer             $direct_messages_topic_id      Optional. Identifier of the direct messages topic to
+     *                                                               which the message will be sent; required if the
+     *                                                               message is sent to a direct messages chat
+     * @param string                  $provider_token                Optional. Payment provider token, obtained via
      * @BotFather. Pass an empty string for payments in
-     *                                                            Telegram Stars.
-     * @param integer              $max_tip_amount                Optional. The maximum accepted amount for tips in the
-     *                                                            smallest units of the currency (integer, not
-     *                                                            float/double). For example, for a maximum tip of US$
-     *                                                            1.45 pass max_tip_amount = 145. See the exp parameter
-     *                                                            in currencies.json, it shows the number of digits
-     *                                                            past the decimal point for each currency (2 for the
-     *                                                            majority of currencies). Defaults to 0
-     * @param integer[]            $suggested_tip_amounts         Optional. A JSON-serialized array of suggested
-     *                                                            amounts of tips in the smallest units of the currency
-     *                                                            (integer, not float/double). At most 4 suggested tip
-     *                                                            amounts can be specified. The suggested tip amounts
-     *                                                            must be positive, passed in a strictly increased
-     *                                                            order and must not exceed max_tip_amount.
-     * @param string               $start_parameter               Optional. Unique deep-linking parameter. If left
-     *                                                            empty, forwarded copies of the sent message will have
-     *                                                            a Pay button, allowing multiple users to pay directly
-     *                                                            from the forwarded message, using the same invoice.
-     *                                                            If non-empty, forwarded copies of the sent message
-     *                                                            will have a URL button with a deep link to the bot
-     *                                                            (instead of a Pay button), with the value used as the
-     *                                                            start parameter
-     * @param string               $provider_data                 Optional. JSON-encoded data about the invoice, which
-     *                                                            will be shared with the payment provider. A detailed
-     *                                                            description of required fields should be provided by
-     *                                                            the payment provider.
-     * @param string               $photo_url                     Optional. URL of the product photo for the invoice.
-     *                                                            Can be a photo of the goods or a marketing image for
-     *                                                            a service. People like it better when they see what
-     *                                                            they are paying for.
-     * @param integer              $photo_size                    Optional. Photo size
-     * @param integer              $photo_width                   Optional. Photo width
-     * @param integer              $photo_height                  Optional. Photo height
-     * @param boolean              $need_name                     Optional. Pass True, if you require the user's full
-     *                                                            name to complete the order
-     * @param boolean              $need_phone_number             Optional. Pass True, if you require the user's phone
-     *                                                            number to complete the order
-     * @param boolean              $need_email                    Optional. Pass True, if you require the user's email
-     *                                                            address to complete the order
-     * @param boolean              $need_shipping_address         Optional. Pass True, if you require the user's
-     *                                                            shipping address to complete the order
-     * @param boolean              $send_phone_number_to_provider Optional. Pass True, if user's phone number should be
-     *                                                            sent to provider
-     * @param boolean              $send_email_to_provider        Optional. Pass True, if user's email address should
-     *                                                            be sent to provider
-     * @param boolean              $is_flexible                   Optional. Pass True, if the final price depends on
-     *                                                            the shipping method
-     * @param boolean              $disable_notification          Optional. Sends the message silently. Users will
-     *                                                            receive a notification with no sound.
-     * @param boolean              $protect_content               Optional. Protects the contents of the sent message
-     *                                                            from forwarding and saving
-     * @param boolean              $allow_paid_broadcast          Optional. Pass True to allow up to 1000 messages per
-     *                                                            second, ignoring broadcasting limits for a fee of 0.1
-     *                                                            Telegram Stars per message. The relevant Stars will
-     *                                                            be withdrawn from the bot's balance
-     * @param string               $message_effect_id             Optional. Unique identifier of the message effect to
-     *                                                            be added to the message; for private chats only
-     * @param ReplyParameters      $reply_parameters              Optional. Description of the message to reply to
-     * @param InlineKeyboardMarkup $reply_markup                  Optional. A JSON-serialized object for an inline
-     *                                                            keyboard. If empty, one 'Pay total price' button will
-     *                                                            be shown. If not empty, the first button must be a
-     *                                                            Pay button.
+     *                                                               Telegram Stars.
+     * @param integer                 $max_tip_amount                Optional. The maximum accepted amount for tips in
+     *                                                               the smallest units of the currency (integer, not
+     *                                                               float/double). For example, for a maximum tip of
+     *                                                               US$
+     *                                                               1.45 pass max_tip_amount = 145. See the exp
+     *                                                               parameter in currencies.json, it shows the number
+     *                                                               of digits past the decimal point for each currency
+     *                                                               (2 for the majority of currencies). Defaults to 0
+     * @param integer[]               $suggested_tip_amounts         Optional. A JSON-serialized array of suggested
+     *                                                               amounts of tips in the smallest units of the
+     *                                                               currency
+     *                                                               (integer, not float/double). At most 4 suggested
+     *                                                               tip amounts can be specified. The suggested tip
+     *                                                               amounts must be positive, passed in a strictly
+     *                                                               increased order and must not exceed
+     *                                                               max_tip_amount.
+     * @param string                  $start_parameter               Optional. Unique deep-linking parameter. If left
+     *                                                               empty, forwarded copies of the sent message will
+     *                                                               have a Pay button, allowing multiple users to pay
+     *                                                               directly from the forwarded message, using the
+     *                                                               same invoice. If non-empty, forwarded copies of
+     *                                                               the sent message will have a URL button with a
+     *                                                               deep link to the bot
+     *                                                               (instead of a Pay button), with the value used as
+     *                                                               the start parameter
+     * @param string                  $provider_data                 Optional. JSON-encoded data about the invoice,
+     *                                                               which will be shared with the payment provider. A
+     *                                                               detailed description of required fields should be
+     *                                                               provided by the payment provider.
+     * @param string                  $photo_url                     Optional. URL of the product photo for the
+     *                                                               invoice.
+     *                                                               Can be a photo of the goods or a marketing image
+     *                                                               for a service. People like it better when they see
+     *                                                               what they are paying for.
+     * @param integer                 $photo_size                    Optional. Photo size
+     * @param integer                 $photo_width                   Optional. Photo width
+     * @param integer                 $photo_height                  Optional. Photo height
+     * @param boolean                 $need_name                     Optional. Pass True, if you require the user's
+     *                                                               full
+     *                                                               name to complete the order
+     * @param boolean                 $need_phone_number             Optional. Pass True, if you require the user's
+     *                                                               phone number to complete the order
+     * @param boolean                 $need_email                    Optional. Pass True, if you require the user's
+     *                                                               email address to complete the order
+     * @param boolean                 $need_shipping_address         Optional. Pass True, if you require the user's
+     *                                                               shipping address to complete the order
+     * @param boolean                 $send_phone_number_to_provider Optional. Pass True, if user's phone number should
+     *                                                               be sent to provider
+     * @param boolean                 $send_email_to_provider        Optional. Pass True, if user's email address
+     *                                                               should
+     *                                                               be sent to provider
+     * @param boolean                 $is_flexible                   Optional. Pass True, if the final price depends on
+     *                                                               the shipping method
+     * @param boolean                 $disable_notification          Optional. Sends the message silently. Users will
+     *                                                               receive a notification with no sound.
+     * @param boolean                 $protect_content               Optional. Protects the contents of the sent
+     *                                                               message
+     *                                                               from forwarding and saving
+     * @param boolean                 $allow_paid_broadcast          Optional. Pass True to allow up to 1000 messages
+     *                                                               per second, ignoring broadcasting limits for a fee
+     *                                                               of 0.1 Telegram Stars per message. The relevant
+     *                                                               Stars will be withdrawn from the bot's balance
+     * @param string                  $message_effect_id             Optional. Unique identifier of the message effect
+     *                                                               to be added to the message; for private chats only
+     * @param SuggestedPostParameters $suggested_post_parameters     Optional. A JSON-serialized object containing the
+     *                                                               parameters of the suggested post to send; for
+     *                                                               direct messages chats only. If the message is sent
+     *                                                               as a reply to another suggested post, then that
+     *                                                               suggested post is automatically declined.
+     * @param ReplyParameters         $reply_parameters              Optional. Description of the message to reply to
+     * @param InlineKeyboardMarkup    $reply_markup                  Optional. A JSON-serialized object for an inline
+     *                                                               keyboard. If empty, one 'Pay total price' button
+     *                                                               will be shown. If not empty, the first button must
+     *                                                               be a Pay button.
      *
      * @return Message
      * @throws Exception
@@ -5530,6 +5755,7 @@ class API
         $currency,
         $prices,
         $message_thread_id = self::DEFAULT_OPTIONAL_VALUE,
+        $direct_messages_topic_id = self::DEFAULT_OPTIONAL_VALUE,
         $provider_token = self::DEFAULT_OPTIONAL_VALUE,
         $max_tip_amount = self::DEFAULT_OPTIONAL_VALUE,
         $suggested_tip_amounts = self::DEFAULT_OPTIONAL_VALUE,
@@ -5550,6 +5776,7 @@ class API
         $protect_content = self::DEFAULT_OPTIONAL_VALUE,
         $allow_paid_broadcast = self::DEFAULT_OPTIONAL_VALUE,
         $message_effect_id = self::DEFAULT_OPTIONAL_VALUE,
+        $suggested_post_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_parameters = self::DEFAULT_OPTIONAL_VALUE,
         $reply_markup = self::DEFAULT_OPTIONAL_VALUE
     ) {
@@ -5566,6 +5793,7 @@ class API
                 ],
                 [
                     'message_thread_id',
+                    'direct_messages_topic_id',
                     'provider_token',
                     'max_tip_amount',
                     'suggested_tip_amounts',
@@ -5586,6 +5814,7 @@ class API
                     'protect_content',
                     'allow_paid_broadcast',
                     'message_effect_id',
+                    'suggested_post_parameters',
                     'reply_parameters',
                     'reply_markup',
                 ],

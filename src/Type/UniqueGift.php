@@ -79,6 +79,13 @@ class UniqueGift extends Generic
     protected $backdrop;
 
     /**
+     * Optional. Information about the chat that published the gift
+     *
+     * @var Chat
+     */
+    protected $publisher_chat;
+
+    /**
      * @return string
      */
     public function getBaseName()
@@ -199,6 +206,26 @@ class UniqueGift extends Generic
     }
 
     /**
+     * @return Chat
+     */
+    public function getPublisherChat()
+    {
+        return $this->publisher_chat;
+    }
+
+    /**
+     * @param Chat $publisher_chat
+     *
+     * @return $this
+     */
+    public function setPublisherChat($publisher_chat)
+    {
+        $this->publisher_chat = $publisher_chat;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -212,5 +239,7 @@ class UniqueGift extends Generic
         $this->checkVarAndSet('model', false, UniqueGiftModel::class);
         $this->checkVarAndSet('symbol', false, UniqueGiftSymbol::class);
         $this->checkVarAndSet('backdrop', false, UniqueGiftBackdrop::class);
+
+        $this->checkVarAndSet('publisher_chat', true, Chat::class);
     }
 }

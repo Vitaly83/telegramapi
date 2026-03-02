@@ -93,6 +93,13 @@ class Chat extends Generic
     protected $is_forum = true;
 
     /**
+     * Optional. True, if the chat is the direct messages chat of a channel
+     *
+     * @var boolean
+     */
+    protected $is_direct_messages = true;
+
+    /**
      * @return integer
      */
     public function getId()
@@ -233,6 +240,26 @@ class Chat extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isIsDirectMessages()
+    {
+        return $this->is_direct_messages;
+    }
+
+    /**
+     * @param boolean $is_direct_messages
+     *
+     * @return $this
+     */
+    public function setIsDirectMessages($is_direct_messages)
+    {
+        $this->is_direct_messages = $is_direct_messages;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -248,5 +275,6 @@ class Chat extends Generic
         $this->checkVarAndSet('first_name', true);
         $this->checkVarAndSet('last_name', true);
         $this->checkVarAndSet('is_forum', true);
+        $this->checkVarAndSet('is_direct_messages', true);
     }
 }

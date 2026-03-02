@@ -37,32 +37,56 @@ use Telegram\Exception;
 class Message extends Generic
 {
     /**
-     * Unique message identifier inside this chat
+     * Unique message identifier inside this chat. In specific instances (e.g., message containing a video sent to a
+     * big chat), the server might automatically schedule a message instead of sending it immediately. In such cases,
+     * this field will be 0 and the relevant message will be unusable until it is actually sent
      *
      * @var integer
      */
     protected $message_id;
 
     /**
-     * Optional. Unique identifier of a message thread to which the message belongs; for supergroups only
+     * Date the message was sent in Unix time. It is always a positive number, representing a valid date.
+     *
+     * @var integer
+     */
+    protected $date;
+
+    /**
+     * Chat the message belongs to
+     *
+     * @var Chat
+     */
+    protected $chat;
+
+    /**
+     * Optional. Unique identifier of a message thread or forum topic to which the message belongs; for supergroups and
+     * private chats only
      *
      * @var integer
      */
     protected $message_thread_id;
 
     /**
-     * Optional. Sender of the message; empty for messages sent to channels. For backward compatibility, the field
-     * contains a fake sender user in non-channel chats, if the message was sent on behalf of a chat.
+     * Optional. Information about the direct messages chat topic that contains the message
+     *
+     * @var DirectMessagesTopic
+     */
+    protected $direct_messages_topic;
+
+    /**
+     * Optional. Sender of the message; may be empty for messages sent to channels. For backward compatibility, if the
+     * message was sent on behalf of a chat, the field contains a fake sender user in non-channel chats
      *
      * @var User
      */
     protected $from;
 
     /**
-     * Optional. Sender of the message, sent on behalf of a chat. For example, the channel itself for channel posts,
-     * the supergroup itself for messages from anonymous group administrators, the linked channel for messages
-     * automatically forwarded to the discussion group. For backward compatibility, the field from contains a fake
-     * sender user in non-channel chats, if the message was sent on behalf of a chat.
+     * Optional. Sender of the message when sent on behalf of a chat. For example, the supergroup itself for messages
+     * sent by its anonymous administrators or a linked channel for messages automatically forwarded to the channel's
+     * discussion group. For backward compatibility, if the message was sent on behalf of a chat, the field from
+     * contains a fake sender user in non-channel chats.
      *
      * @var Chat
      */
@@ -84,18 +108,11 @@ class Message extends Generic
     protected $sender_business_bot;
 
     /**
-     * Date the message was sent in Unix time. It is always a positive number, representing a valid date.
+     * Optional. Tag or custom title of the sender of the message; for supergroups only
      *
-     * @var integer
+     * @var string
      */
-    protected $date;
-
-    /**
-     * Chat the message belongs to
-     *
-     * @var Chat
-     */
-    protected $chat;
+    protected $sender_tag;
 
     /**
      * Optional. Unique identifier of the business connection from which the message was received. If non-empty, the
@@ -114,7 +131,7 @@ class Message extends Generic
     protected $forward_origin;
 
     /**
-     * Optional. True, if the message is sent to a forum topic
+     * Optional. True, if the message is sent to a topic in a forum supergroup or a private chat with the bot
      *
      * @var boolean
      */
@@ -194,7 +211,15 @@ class Message extends Generic
     protected $is_from_offline = true;
 
     /**
-     * Optional. The unique identifier of a media message group this message belongs to
+     * Optional. True, if the message is a paid post. Note that such posts must not be deleted for 24 hours to receive
+     * the payment and can't be edited.
+     *
+     * @var boolean
+     */
+    protected $is_paid_post = true;
+
+    /**
+     * Optional. The unique identifier inside this chat of a media message group this message belongs to
      *
      * @var string
      */
@@ -236,6 +261,14 @@ class Message extends Generic
      * @var LinkPreviewOptions
      */
     protected $link_preview_options;
+
+    /**
+     * Optional. Information about suggested post parameters if the message is a suggested post in a channel direct
+     * messages chat. If the message is an approved or declined suggested post, then it can't be edited.
+     *
+     * @var SuggestedPostInfo
+     */
+    protected $suggested_post_info;
 
     /**
      * Optional. Unique identifier of the message effect added to the message
@@ -304,8 +337,6 @@ class Message extends Generic
     /**
      * Optional. Message is a video note, information about the video message
      *
-     * @see https://telegram.org/blog/video-messages-and-telescope
-     *
      * @var VideoNote
      */
     protected $video_note;
@@ -318,7 +349,7 @@ class Message extends Generic
     protected $voice;
 
     /**
-     * Optional. Caption for the animation, audio, document, photo, video or voice
+     * Optional. Caption for the animation, audio, document, paid media, photo, video or voice
      *
      * @var string
      */
@@ -347,6 +378,13 @@ class Message extends Generic
     protected $has_media_spoiler = true;
 
     /**
+     * Optional. Message is a checklist
+     *
+     * @var Checklist
+     */
+    protected $checklist;
+
+    /**
      * Optional. Message is a shared contact, information about the contact
      *
      * @var Contact
@@ -361,9 +399,7 @@ class Message extends Generic
     protected $dice;
 
     /**
-     * Optional. Message is a game, information about the game.
-     *
-     * @see https://core.telegram.org/bots/api#games
+     * Optional. Message is a game, information about the game. More about games »
      *
      * @var Game
      */
@@ -398,6 +434,20 @@ class Message extends Generic
      * @var User[]
      */
     protected $new_chat_members;
+
+    ///**
+    // * Optional. Service message: chat owner has left
+    // *
+    // * @var ChatOwnerLeft
+    // */
+    //protected $chat_owner_left;
+    //
+    ///**
+    // * Optional. Service message: chat owner has changed
+    // *
+    // * @var ChatOwnerChanged
+    // */
+    //protected $chat_owner_changed;
 
     /**
      * Optional. A member was removed from the group, information about them (this member may be the bot itself)
@@ -488,25 +538,23 @@ class Message extends Generic
     protected $pinned_message;
 
     /**
-     * Optional. Message is an invoice for a payment, information about the invoice.
-     *
-     * @see https://core.telegram.org/bots/api#payments
+     * Optional. Message is an invoice for a payment, information about the invoice. More about payments »
      *
      * @var Invoice
      */
     protected $invoice;
 
     /**
-     * Optional. Message is a service message about a successful payment, information about the payment.
-     *
-     * @see https://core.telegram.org/bots/api#payments
+     * Optional. Message is a service message about a successful payment, information about the payment. More about
+     * payments »
      *
      * @var SuccessfulPayment
      */
     protected $successful_payment;
 
     /**
-     * Optional. Message is a service message about a refunded payment, information about the payment.
+     * Optional. Message is a service message about a refunded payment, information about the payment. More about
+     * payments »
      *
      * @var RefundedPayment
      */
@@ -541,9 +589,14 @@ class Message extends Generic
     protected $unique_gift;
 
     /**
-     * Optional. The domain name of the website on which the user has logged in.
+     * Optional. Service message: upgrade of a gift was purchased after the gift was sent
      *
-     * @see https://core.telegram.org/widgets/login
+     * @var GiftInfo
+     */
+    protected $gift_upgrade_sent;
+
+    /**
+     * Optional. The domain name of the website on which the user has logged in. More about Telegram Login »
      *
      * @var string
      */
@@ -553,8 +606,6 @@ class Message extends Generic
      * Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side
      * menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method
      * requestWriteAccess
-     *
-     * @see https://core.telegram.org/bots/webapps#initializing-mini-apps
      *
      * @var WriteAccessAllowed
      */
@@ -689,6 +740,41 @@ class Message extends Generic
     protected $paid_message_price_changed;
 
     /**
+     * Optional. Service message: a suggested post was approved
+     *
+     * @var SuggestedPostApproved
+     */
+    protected $suggested_post_approved;
+
+    /**
+     * Optional. Service message: approval of a suggested post has failed
+     *
+     * @var SuggestedPostApprovalFailed
+     */
+    protected $suggested_post_approval_failed;
+
+    /**
+     * Optional. Service message: a suggested post was declined
+     *
+     * @var SuggestedPostDeclined
+     */
+    protected $suggested_post_declined;
+
+    /**
+     * Optional. Service message: payment for a suggested post was received
+     *
+     * @var SuggestedPostPaid
+     */
+    protected $suggested_post_paid;
+
+    /**
+     * Optional. Service message: payment for a suggested post was refunded
+     *
+     * @var SuggestedPostRefunded
+     */
+    protected $suggested_post_refunded;
+
+    /**
      * Optional. Service message: video chat scheduled
      *
      * @var VideoChatScheduled
@@ -753,6 +839,46 @@ class Message extends Generic
     /**
      * @return integer
      */
+    public function getDate()
+    {
+        return $this->date;
+    }
+
+    /**
+     * @param integer $date
+     *
+     * @return $this
+     */
+    public function setDate($date)
+    {
+        $this->date = $date;
+
+        return $this;
+    }
+
+    /**
+     * @return Chat
+     */
+    public function getChat()
+    {
+        return $this->chat;
+    }
+
+    /**
+     * @param Chat $chat
+     *
+     * @return $this
+     */
+    public function setChat($chat)
+    {
+        $this->chat = $chat;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
     public function getMessageThreadId()
     {
         return $this->message_thread_id;
@@ -766,6 +892,26 @@ class Message extends Generic
     public function setMessageThreadId($message_thread_id)
     {
         $this->message_thread_id = $message_thread_id;
+
+        return $this;
+    }
+
+    /**
+     * @return DirectMessagesTopic
+     */
+    public function getDirectMessagesTopic()
+    {
+        return $this->direct_messages_topic;
+    }
+
+    /**
+     * @param DirectMessagesTopic $direct_messages_topic
+     *
+     * @return $this
+     */
+    public function setDirectMessagesTopic($direct_messages_topic)
+    {
+        $this->direct_messages_topic = $direct_messages_topic;
 
         return $this;
     }
@@ -851,21 +997,21 @@ class Message extends Generic
     }
 
     /**
-     * @return integer
+     * @return string
      */
-    public function getDate()
+    public function getSenderTag()
     {
-        return $this->date;
+        return $this->sender_tag;
     }
 
     /**
-     * @param integer $date
+     * @param string $sender_tag
      *
      * @return $this
      */
-    public function setDate($date)
+    public function setSenderTag($sender_tag)
     {
-        $this->date = $date;
+        $this->sender_tag = $sender_tag;
 
         return $this;
     }
@@ -886,26 +1032,6 @@ class Message extends Generic
     public function setBusinessConnectionId($business_connection_id)
     {
         $this->business_connection_id = $business_connection_id;
-
-        return $this;
-    }
-
-    /**
-     * @return Chat
-     */
-    public function getChat()
-    {
-        return $this->chat;
-    }
-
-    /**
-     * @param Chat $chat
-     *
-     * @return $this
-     */
-    public function setChat($chat)
-    {
-        $this->chat = $chat;
 
         return $this;
     }
@@ -1151,6 +1277,26 @@ class Message extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isIsPaidPost()
+    {
+        return $this->is_paid_post;
+    }
+
+    /**
+     * @param boolean $is_paid_post
+     *
+     * @return $this
+     */
+    public function setIsPaidPost($is_paid_post)
+    {
+        $this->is_paid_post = $is_paid_post;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getMediaGroupId()
@@ -1201,7 +1347,7 @@ class Message extends Generic
     /**
      * @param integer $paid_star_count
      *
-     * @return Message
+     * @return $this
      */
     public function setPaidStarCount($paid_star_count)
     {
@@ -1266,6 +1412,26 @@ class Message extends Generic
     public function setLinkPreviewOptions($link_preview_options)
     {
         $this->link_preview_options = $link_preview_options;
+
+        return $this;
+    }
+
+    /**
+     * @return SuggestedPostInfo
+     */
+    public function getSuggestedPostInfo()
+    {
+        return $this->suggested_post_info;
+    }
+
+    /**
+     * @param SuggestedPostInfo $suggested_post_info
+     *
+     * @return $this
+     */
+    public function setSuggestedPostInfo($suggested_post_info)
+    {
+        $this->suggested_post_info = $suggested_post_info;
 
         return $this;
     }
@@ -1571,6 +1737,26 @@ class Message extends Generic
     }
 
     /**
+     * @return Checklist
+     */
+    public function getChecklist()
+    {
+        return $this->checklist;
+    }
+
+    /**
+     * @param Checklist $checklist
+     *
+     * @return $this
+     */
+    public function setChecklist($checklist)
+    {
+        $this->checklist = $checklist;
+
+        return $this;
+    }
+
+    /**
      * @return Contact
      */
     public function getContact()
@@ -1709,6 +1895,46 @@ class Message extends Generic
 
         return $this;
     }
+
+    ///**
+    // * @return ChatOwnerLeft
+    // */
+    //public function getChatOwnerLeft()
+    //{
+    //    return $this->chat_owner_left;
+    //}
+    //
+    ///**
+    // * @param ChatOwnerLeft $chat_owner_left
+    // *
+    // * @return $this
+    // */
+    //public function setChatOwnerLeft($chat_owner_left)
+    //{
+    //    $this->chat_owner_left = $chat_owner_left;
+    //
+    //    return $this;
+    //}
+    //
+    ///**
+    // * @return ChatOwnerChanged
+    // */
+    //public function getChatOwnerChanged()
+    //{
+    //    return $this->chat_owner_changed;
+    //}
+    //
+    ///**
+    // * @param ChatOwnerChanged $chat_owner_changed
+    // *
+    // * @return $this
+    // */
+    //public function setChatOwnerChanged($chat_owner_changed)
+    //{
+    //    $this->chat_owner_changed = $chat_owner_changed;
+    //
+    //    return $this;
+    //}
 
     /**
      * @return User
@@ -2071,6 +2297,26 @@ class Message extends Generic
     }
 
     /**
+     * @return GiftInfo
+     */
+    public function getGiftUpgradeSent()
+    {
+        return $this->gift_upgrade_sent;
+    }
+
+    /**
+     * @param GiftInfo $gift_upgrade_sent
+     *
+     * @return $this
+     */
+    public function setGiftUpgradeSent($gift_upgrade_sent)
+    {
+        $this->gift_upgrade_sent = $gift_upgrade_sent;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getConnectedWebsite()
@@ -2201,7 +2447,7 @@ class Message extends Generic
     /**
      * @param ChecklistTasksDone $checklist_tasks_done
      *
-     * @return Message
+     * @return $this
      */
     public function setChecklistTasksDone($checklist_tasks_done)
     {
@@ -2221,7 +2467,7 @@ class Message extends Generic
     /**
      * @param ChecklistTasksAdded $checklist_tasks_added
      *
-     * @return Message
+     * @return $this
      */
     public function setChecklistTasksAdded($checklist_tasks_added)
     {
@@ -2241,7 +2487,7 @@ class Message extends Generic
     /**
      * @param DirectMessagePriceChanged $direct_message_price_changed
      *
-     * @return Message
+     * @return $this
      */
     public function setDirectMessagePriceChanged($direct_message_price_changed)
     {
@@ -2471,6 +2717,106 @@ class Message extends Generic
     }
 
     /**
+     * @return SuggestedPostApproved
+     */
+    public function getSuggestedPostApproved()
+    {
+        return $this->suggested_post_approved;
+    }
+
+    /**
+     * @param SuggestedPostApproved $suggested_post_approved
+     *
+     * @return $this
+     */
+    public function setSuggestedPostApproved($suggested_post_approved)
+    {
+        $this->suggested_post_approved = $suggested_post_approved;
+
+        return $this;
+    }
+
+    /**
+     * @return SuggestedPostApprovalFailed
+     */
+    public function getSuggestedPostApprovalFailed()
+    {
+        return $this->suggested_post_approval_failed;
+    }
+
+    /**
+     * @param SuggestedPostApprovalFailed $suggested_post_approval_failed
+     *
+     * @return $this
+     */
+    public function setSuggestedPostApprovalFailed($suggested_post_approval_failed)
+    {
+        $this->suggested_post_approval_failed = $suggested_post_approval_failed;
+
+        return $this;
+    }
+
+    /**
+     * @return SuggestedPostDeclined
+     */
+    public function getSuggestedPostDeclined()
+    {
+        return $this->suggested_post_declined;
+    }
+
+    /**
+     * @param SuggestedPostDeclined $suggested_post_declined
+     *
+     * @return $this
+     */
+    public function setSuggestedPostDeclined($suggested_post_declined)
+    {
+        $this->suggested_post_declined = $suggested_post_declined;
+
+        return $this;
+    }
+
+    /**
+     * @return SuggestedPostPaid
+     */
+    public function getSuggestedPostPaid()
+    {
+        return $this->suggested_post_paid;
+    }
+
+    /**
+     * @param SuggestedPostPaid $suggested_post_paid
+     *
+     * @return $this
+     */
+    public function setSuggestedPostPaid($suggested_post_paid)
+    {
+        $this->suggested_post_paid = $suggested_post_paid;
+
+        return $this;
+    }
+
+    /**
+     * @return SuggestedPostRefunded
+     */
+    public function getSuggestedPostRefunded()
+    {
+        return $this->suggested_post_refunded;
+    }
+
+    /**
+     * @param SuggestedPostRefunded $suggested_post_refunded
+     *
+     * @return $this
+     */
+    public function setSuggestedPostRefunded($suggested_post_refunded)
+    {
+        $this->suggested_post_refunded = $suggested_post_refunded;
+
+        return $this;
+    }
+
+    /**
      * @return VideoChatScheduled
      */
     public function getVideoChatScheduled()
@@ -2603,10 +2949,12 @@ class Message extends Generic
         $this->checkVarAndSet('chat', false, Chat::class);
 
         $this->checkVarAndSet('message_thread_id', true);
+        $this->checkVarAndSet('direct_messages_topic', true, DirectMessagesTopic::class);
         $this->checkVarAndSet('from', true, User::class);
         $this->checkVarAndSet('sender_chat', true, Chat::class);
         $this->checkVarAndSet('sender_boost_count', true);
         $this->checkVarAndSet('sender_business_bot', true, User::class);
+        $this->checkVarAndSet('sender_tag', true);
         $this->checkVarAndSet('business_connection_id', true);
         $this->checkVarAndSet('forward_origin', true, MessageOrigin::class);
         $this->checkVarAndSet('is_topic_message', true);
@@ -2620,12 +2968,14 @@ class Message extends Generic
         $this->checkVarAndSet('edit_date', true);
         $this->checkVarAndSet('has_protected_content', true);
         $this->checkVarAndSet('is_from_offline', true);
+        $this->checkVarAndSet('is_paid_post', true);
         $this->checkVarAndSet('media_group_id', true);
         $this->checkVarAndSet('author_signature', true);
         $this->checkVarAndSet('paid_star_count', true);
         $this->checkVarAndSet('text', true);
         $this->checkVarArrayAndSet('entities', true, MessageEntity::class);
         $this->checkVarAndSet('link_preview_options', true, LinkPreviewOptions::class);
+        $this->checkVarAndSet('suggested_post_info', true, SuggestedPostInfo::class);
         $this->checkVarAndSet('effect_id', true);
         $this->checkVarAndSet('animation', true, Animation::class);
         $this->checkVarAndSet('audio', true, Audio::class);
@@ -2641,6 +2991,7 @@ class Message extends Generic
         $this->checkVarArrayAndSet('caption_entities', true, MessageEntity::class);
         $this->checkVarAndSet('show_caption_above_media', true);
         $this->checkVarAndSet('has_media_spoiler', true);
+        $this->checkVarAndSet('checklist', true, Checklist::class);
         $this->checkVarAndSet('contact', true, Contact::class);
         $this->checkVarAndSet('dice', true, Dice::class);
         $this->checkVarAndSet('game', true, Game::class);
@@ -2649,6 +3000,8 @@ class Message extends Generic
         $this->checkVarAndSet('location', true, Location::class);
         $this->checkVarArrayAndSet('new_chat_members', true, User::class);
         $this->checkVarAndSet('left_chat_member', true, User::class);
+        //$this->checkVarAndSet('chat_owner_left', true, ChatOwnerLeft::class);
+        //$this->checkVarAndSet('chat_owner_changed', true, ChatOwnerChanged::class);
         $this->checkVarAndSet('new_chat_title', true);
         $this->checkVarArrayAndSet('new_chat_photo', true, PhotoSize::class);
         $this->checkVarAndSet('delete_chat_photo', true);
@@ -2666,6 +3019,7 @@ class Message extends Generic
         $this->checkVarAndSet('chat_shared', true, ChatShared::class);
         $this->checkVarAndSet('gift', true, GiftInfo::class);
         $this->checkVarAndSet('unique_gift', true, UniqueGiftInfo::class);
+        $this->checkVarAndSet('gift_upgrade_sent', true, GiftInfo::class);
         $this->checkVarAndSet('connected_website', true);
         $this->checkVarAndSet('write_access_allowed', true, WriteAccessAllowed::class);
         $this->checkVarAndSet('passport_data', true, PassportData::class);
@@ -2686,6 +3040,11 @@ class Message extends Generic
         $this->checkVarAndSet('giveaway_winners', true, GiveawayWinners::class);
         $this->checkVarAndSet('giveaway_completed', true, GiveawayCompleted::class);
         $this->checkVarAndSet('paid_message_price_changed', true, PaidMessagePriceChanged::class);
+        $this->checkVarAndSet('suggested_post_approved', true, SuggestedPostApproved::class);
+        $this->checkVarAndSet('suggested_post_approval_failed', true, SuggestedPostApprovalFailed::class);
+        $this->checkVarAndSet('suggested_post_declined', true, SuggestedPostDeclined::class);
+        $this->checkVarAndSet('suggested_post_paid', true, SuggestedPostPaid::class);
+        $this->checkVarAndSet('suggested_post_refunded', true, SuggestedPostRefunded::class);
         $this->checkVarAndSet('video_chat_scheduled', true, VideoChatScheduled::class);
         $this->checkVarAndSet('video_chat_started', true, VideoChatStarted::class);
         $this->checkVarAndSet('video_chat_ended', true, VideoChatEnded::class);

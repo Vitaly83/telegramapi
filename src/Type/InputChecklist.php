@@ -61,14 +61,14 @@ class InputChecklist extends Generic
     /**
      * Optional. Pass True if other users can add tasks to the checklist
      *
-     * @var bool
+     * @var boolean
      */
     protected $others_can_add_tasks;
 
     /**
      * Optional. Pass True if other users can mark tasks as done or not done in the checklist
      *
-     * @var bool
+     * @var boolean
      */
     protected $others_can_mark_tasks_as_done;
 
@@ -153,7 +153,7 @@ class InputChecklist extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isOthersCanAddTasks()
     {
@@ -161,7 +161,7 @@ class InputChecklist extends Generic
     }
 
     /**
-     * @param bool $others_can_add_tasks
+     * @param boolean $others_can_add_tasks
      *
      * @return InputChecklist
      */
@@ -173,7 +173,7 @@ class InputChecklist extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isOthersCanMarkTasksAsDone()
     {
@@ -181,7 +181,7 @@ class InputChecklist extends Generic
     }
 
     /**
-     * @param bool $others_can_mark_tasks_as_done
+     * @param boolean $others_can_mark_tasks_as_done
      *
      * @return InputChecklist
      */

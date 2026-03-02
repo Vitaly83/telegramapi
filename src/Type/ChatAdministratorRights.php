@@ -146,6 +146,14 @@ class ChatAdministratorRights extends Generic
     protected $can_manage_topics;
 
     /**
+     * Optional. True, if the administrator can manage direct messages of the channel and decline suggested posts; for
+     * channels only
+     *
+     * @var boolean
+     */
+    protected $can_manage_direct_messages;
+
+    /**
      * @return boolean
      */
     public function isIsAnonymous()
@@ -446,6 +454,26 @@ class ChatAdministratorRights extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isCanManageDirectMessages()
+    {
+        return $this->can_manage_direct_messages;
+    }
+
+    /**
+     * @param boolean $can_manage_direct_messages
+     *
+     * @return $this
+     */
+    public function setCanManageDirectMessages($can_manage_direct_messages)
+    {
+        $this->can_manage_direct_messages = $can_manage_direct_messages;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -469,5 +497,6 @@ class ChatAdministratorRights extends Generic
         $this->checkVarAndSet('can_edit_stories', true);
         $this->checkVarAndSet('can_delete_stories', true);
         $this->checkVarAndSet('can_manage_topics', true);
+        $this->checkVarAndSet('can_manage_direct_messages', true);
     }
 }

@@ -72,7 +72,7 @@ class ChecklistTask extends Generic
     protected $completion_date;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getId()
     {
@@ -80,7 +80,7 @@ class ChecklistTask extends Generic
     }
 
     /**
-     * @param int $id
+     * @param integer $id
      *
      * @return $this
      */
@@ -152,7 +152,7 @@ class ChecklistTask extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getCompletionDate()
     {
@@ -160,7 +160,7 @@ class ChecklistTask extends Generic
     }
 
     /**
-     * @param int $completion_date
+     * @param integer $completion_date
      *
      * @return $this
      */

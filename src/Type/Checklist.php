@@ -60,14 +60,14 @@ class Checklist extends Generic
     /**
      * Optional. True, if users other than the creator of the list can add tasks to the list
      *
-     * @var bool
+     * @var boolean
      */
     protected $others_can_add_tasks = true;
 
     /**
      * Optional. True, if users other than the creator of the list can mark tasks as done or not done
      *
-     * @var bool
+     * @var boolean
      */
     protected $others_can_mark_tasks_as_done = true;
 
@@ -132,7 +132,7 @@ class Checklist extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isOthersCanAddTasks()
     {
@@ -140,7 +140,7 @@ class Checklist extends Generic
     }
 
     /**
-     * @param bool $others_can_add_tasks
+     * @param boolean $others_can_add_tasks
      *
      * @return $this
      */
@@ -152,7 +152,7 @@ class Checklist extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isOthersCanMarkTasksAsDone()
     {
@@ -160,7 +160,7 @@ class Checklist extends Generic
     }
 
     /**
-     * @param bool $others_can_mark_tasks_as_done
+     * @param boolean $others_can_mark_tasks_as_done
      *
      * @return $this
      */

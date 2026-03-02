@@ -134,10 +134,10 @@ class Method
             try {
                 switch ($type) {
                     case self::TYPE_BOOLEAN:
-                        $result = (bool)$value;
+                        $result = (boolean)$value;
                         break;
                     case self::TYPE_INTEGER:
-                        $result = (int)$value;
+                        $result = (integer)$value;
                         break;
                     case self::TYPE_STRING:
                         $result = (string)$value;

@@ -88,6 +88,13 @@ class ChatFullInfo extends Generic
     protected $is_forum = true;
 
     /**
+     * Optional. True, if the chat is the direct messages chat of a channel
+     *
+     * @var boolean
+     */
+    protected $is_direct_messages = true;
+
+    /**
      * Identifier of the accent color for the chat name and backgrounds of the chat photo, reply header, and link
      * preview. See accent colors for more details.
      *
@@ -150,6 +157,13 @@ class ChatFullInfo extends Generic
      * @var Chat
      */
     protected $personal_chat;
+
+    /**
+     * Optional. Information about the corresponding channel chat; for direct messages chats only
+     *
+     * @var Chat
+     */
+    protected $parent_chat;
 
     /**
      * Optional. List of available reactions allowed in the chat. If omitted, then all emoji reactions are allowed.
@@ -509,6 +523,26 @@ class ChatFullInfo extends Generic
     }
 
     /**
+     * @return boolean
+     */
+    public function isIsDirectMessages()
+    {
+        return $this->is_direct_messages;
+    }
+
+    /**
+     * @param boolean $is_direct_messages
+     *
+     * @return $this
+     */
+    public function setIsDirectMessages($is_direct_messages)
+    {
+        $this->is_direct_messages = $is_direct_messages;
+
+        return $this;
+    }
+
+    /**
      * @return integer
      */
     public function getAccentColorId()
@@ -684,6 +718,26 @@ class ChatFullInfo extends Generic
     public function setPersonalChat($personal_chat)
     {
         $this->personal_chat = $personal_chat;
+
+        return $this;
+    }
+
+    /**
+     * @return Chat
+     */
+    public function getParentChat()
+    {
+        return $this->parent_chat;
+    }
+
+    /**
+     * @param Chat $parent_chat
+     *
+     * @return $this
+     */
+    public function setParentChat($parent_chat)
+    {
+        $this->parent_chat = $parent_chat;
 
         return $this;
     }
@@ -1287,6 +1341,9 @@ class ChatFullInfo extends Generic
         $this->checkVarAndSet('first_name', true);
         $this->checkVarAndSet('last_name', true);
         $this->checkVarAndSet('is_forum', true);
+        $this->checkVarAndSet('is_direct_messages', true);
+        $this->checkVarAndSet('accent_color_id', true);
+        $this->checkVarAndSet('max_reaction_count', true);
         $this->checkVarAndSet('photo', true, ChatPhoto::class);
         $this->checkVarArrayAndSet('active_usernames', true);
         $this->checkVarAndSet('birthdate', true, Birthdate::class);
@@ -1294,6 +1351,7 @@ class ChatFullInfo extends Generic
         $this->checkVarAndSet('business_location', true, BusinessLocation::class);
         $this->checkVarAndSet('business_opening_hours', true, BusinessOpeningHours::class);
         $this->checkVarAndSet('personal_chat', true, Chat::class);
+        $this->checkVarAndSet('parent_chat', true, Chat::class);
         $this->checkVarArrayAndSet('available_reactions', true, ReactionType::class);
         $this->checkVarAndSet('background_custom_emoji_id', true);
         $this->checkVarAndSet('profile_accent_color_id', true);

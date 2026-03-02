@@ -69,7 +69,7 @@ class InputChecklistTask extends Generic
     protected $text_entities;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getId()
     {
@@ -77,7 +77,7 @@ class InputChecklistTask extends Generic
     }
 
     /**
-     * @param int $id
+     * @param integer $id
      *
      * @return $this
      */

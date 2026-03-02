@@ -92,6 +92,13 @@ class ReplyParameters extends Generic
     protected $quote_position;
 
     /**
+     * Optional. Identifier of the specific checklist task to be replied to
+     *
+     * @var integer
+     */
+    protected $checklist_task_id;
+
+    /**
      * @return integer
      */
     public function getMessageId()
@@ -232,6 +239,26 @@ class ReplyParameters extends Generic
     }
 
     /**
+     * @return integer
+     */
+    public function getChecklistTaskId()
+    {
+        return $this->checklist_task_id;
+    }
+
+    /**
+     * @param integer $checklist_task_id
+     *
+     * @return $this
+     */
+    public function setChecklistTaskId($checklist_task_id)
+    {
+        $this->checklist_task_id = $checklist_task_id;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -247,5 +274,6 @@ class ReplyParameters extends Generic
         $this->checkVarAndSet('quote_parse_mode', true);
         $this->checkVarAndSet('quote_entities', true, MessageEntity::class);
         $this->checkVarAndSet('quote_position', true);
+        $this->checkVarAndSet('checklist_task_id', true);
     }
 }

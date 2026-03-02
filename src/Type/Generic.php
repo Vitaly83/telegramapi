@@ -81,7 +81,7 @@ abstract class Generic
             }, substr($name, 2));
             $var = ltrim($var, '_');
             if (property_exists($this, $var)) {
-                return (bool)$this->$var;
+                return (boolean)$this->$var;
             } else {
                 throw new Exception(sprintf('Variable "%s" not exists', $var));
             }

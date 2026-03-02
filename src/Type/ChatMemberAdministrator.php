@@ -167,6 +167,13 @@ class ChatMemberAdministrator extends ChatMember
     protected $can_manage_topics;
 
     /**
+     * Optional. True, if the administrator can manage direct messages of the channel and decline suggested posts; for channels only
+     *
+     * @var boolean
+     */
+    protected $can_manage_direct_messages;
+
+    /**
      * Optional. Custom title for this user
      *
      * @var string
@@ -514,6 +521,26 @@ class ChatMemberAdministrator extends ChatMember
     }
 
     /**
+     * @return boolean
+     */
+    public function isCanManageDirectMessages()
+    {
+        return $this->can_manage_direct_messages;
+    }
+
+    /**
+     * @param boolean $can_manage_direct_messages
+     *
+     * @return $this
+     */
+    public function setCanManageDirectMessages($can_manage_direct_messages)
+    {
+        $this->can_manage_direct_messages = $can_manage_direct_messages;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getCustomTitle()
@@ -560,6 +587,7 @@ class ChatMemberAdministrator extends ChatMember
         $this->checkVarAndSet('can_edit_stories', true);
         $this->checkVarAndSet('can_delete_stories', true);
         $this->checkVarAndSet('can_manage_topics', true);
+        $this->checkVarAndSet('can_manage_direct_messages', true);
         $this->checkVarAndSet('custom_title', true);
     }
 }

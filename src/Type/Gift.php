@@ -79,6 +79,13 @@ class Gift extends Generic
     protected $remaining_count;
 
     /**
+     * Optional. Information about the chat that published the gift
+     *
+     * @var Chat
+     */
+    protected $publisher_chat;
+
+    /**
      * @return string
      */
     public function getId()
@@ -199,6 +206,26 @@ class Gift extends Generic
     }
 
     /**
+     * @return Chat
+     */
+    public function getPublisherChat()
+    {
+        return $this->publisher_chat;
+    }
+
+    /**
+     * @param Chat $publisher_chat
+     *
+     * @return $this
+     */
+    public function setPublisherChat($publisher_chat)
+    {
+        $this->publisher_chat = $publisher_chat;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -213,5 +240,6 @@ class Gift extends Generic
         $this->checkVarAndSet('upgrade_star_count', true);
         $this->checkVarAndSet('total_count', true);
         $this->checkVarAndSet('remaining_count', true);
+        $this->checkVarAndSet('publisher_chat', true, Chat::class);
     }
 }
