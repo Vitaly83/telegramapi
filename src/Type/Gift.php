@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -208,7 +208,7 @@ class Gift extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsPremium()
     {
@@ -216,7 +216,7 @@ class Gift extends Generic
     }
 
     /**
-     * @param bool $is_premium
+     * @param boolean $is_premium
      *
      * @return Gift
      */
@@ -228,7 +228,7 @@ class Gift extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isHasColors()
     {
@@ -236,7 +236,7 @@ class Gift extends Generic
     }
 
     /**
-     * @param bool $has_colors
+     * @param boolean $has_colors
      *
      * @return Gift
      */
@@ -288,7 +288,7 @@ class Gift extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getPersonalTotalCount()
     {
@@ -296,7 +296,7 @@ class Gift extends Generic
     }
 
     /**
-     * @param int $personal_total_count
+     * @param integer $personal_total_count
      *
      * @return $this
      */
@@ -308,7 +308,7 @@ class Gift extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getPersonalRemainingCount()
     {
@@ -316,7 +316,7 @@ class Gift extends Generic
     }
 
     /**
-     * @param int $personal_remaining_count
+     * @param integer $personal_remaining_count
      *
      * @return $this
      */
@@ -348,7 +348,7 @@ class Gift extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getUniqueGiftVariantCount()
     {
@@ -356,7 +356,7 @@ class Gift extends Generic
     }
 
     /**
-     * @param int $unique_gift_variant_count
+     * @param integer $unique_gift_variant_count
      *
      * @return $this
      */

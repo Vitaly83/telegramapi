@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -120,7 +120,7 @@ class UniqueGiftColors extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getLightThemeMainColor()
     {
@@ -128,7 +128,7 @@ class UniqueGiftColors extends Generic
     }
 
     /**
-     * @param int $light_theme_main_color
+     * @param integer $light_theme_main_color
      *
      * @return $this
      */
@@ -160,7 +160,7 @@ class UniqueGiftColors extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getDarkThemeMainColor()
     {
@@ -168,7 +168,7 @@ class UniqueGiftColors extends Generic
     }
 
     /**
-     * @param int $dark_theme_main_color
+     * @param integer $dark_theme_main_color
      *
      * @return $this
      */

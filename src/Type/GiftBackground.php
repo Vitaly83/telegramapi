@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -58,7 +58,7 @@ class GiftBackground extends Generic
     protected $text_color;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getCenterColor()
     {
@@ -66,7 +66,7 @@ class GiftBackground extends Generic
     }
 
     /**
-     * @param int $center_color
+     * @param integer $center_color
      *
      * @return $this
      */
@@ -78,7 +78,7 @@ class GiftBackground extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getEdgeColor()
     {
@@ -86,7 +86,7 @@ class GiftBackground extends Generic
     }
 
     /**
-     * @param int $edge_color
+     * @param integer $edge_color
      *
      * @return $this
      */
@@ -98,7 +98,7 @@ class GiftBackground extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getTextColor()
     {
@@ -106,7 +106,7 @@ class GiftBackground extends Generic
     }
 
     /**
-     * @param int $text_color
+     * @param integer $text_color
      *
      * @return $this
      */

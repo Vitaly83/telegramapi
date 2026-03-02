@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -93,6 +93,13 @@ class Video extends Generic
      * @var integer
      */
     protected $start_timestamp;
+
+    /**
+     * Optional. List of available qualities of the video
+     *
+     * @var VideoQuality[]
+     */
+    protected $qualities;
 
     /**
      * Optional. Original filename as defined by sender
@@ -278,6 +285,26 @@ class Video extends Generic
     }
 
     /**
+     * @return VideoQuality[]
+     */
+    public function getQualities()
+    {
+        return $this->qualities;
+    }
+
+    /**
+     * @param VideoQuality[] $qualities
+     *
+     * @return $this
+     */
+    public function setQualities($qualities)
+    {
+        $this->qualities = $qualities;
+
+        return $this;
+    }
+
+    /**
      * @return string
      */
     public function getFileName()
@@ -354,6 +381,7 @@ class Video extends Generic
         $this->checkVarAndSet('thumbnail', true, PhotoSize::class);
         $this->checkVarArrayAndSet('cover', true, PhotoSize::class);
         $this->checkVarAndSet('start_timestamp', true);
+        $this->checkVarArrayAndSet('qualities', true, VideoQuality::class);
         $this->checkVarAndSet('file_name', true);
         $this->checkVarAndSet('mime_type', true);
         $this->checkVarAndSet('file_size', true);

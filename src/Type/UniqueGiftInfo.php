@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -158,7 +158,7 @@ class UniqueGiftInfo extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getLastResaleAmount()
     {
@@ -166,7 +166,7 @@ class UniqueGiftInfo extends Generic
     }
 
     /**
-     * @param int $last_resale_amount
+     * @param integer $last_resale_amount
      *
      * @return $this
      */

@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -54,6 +54,7 @@ use Telegram\Type\InputMediaPhoto;
 use Telegram\Type\InputMediaVideo;
 use Telegram\Type\InputPaidMedia;
 use Telegram\Type\InputPollOption;
+use Telegram\Type\InputProfilePhoto;
 use Telegram\Type\InputSticker;
 use Telegram\Type\InputStoryContent;
 use Telegram\Type\LabeledPrice;
@@ -83,6 +84,7 @@ use Telegram\Type\SuggestedPostParameters;
 use Telegram\Type\Update;
 use Telegram\Type\User;
 use Telegram\Type\UserChatBoosts;
+use Telegram\Type\UserProfileAudios;
 use Telegram\Type\UserProfilePhotos;
 use Telegram\Type\WebhookInfo;
 
@@ -2282,7 +2284,7 @@ class API
      * Use this method to get a list of profile pictures for a user. Returns a UserProfilePhotos object.
      *
      * @see https://core.telegram.org/bots/api#getuserprofilephotos
-        * @see https://core.telegram.org/bots/api#userprofilephotos
+     * @see https://core.telegram.org/bots/api#userprofilephotos
      *
      * @param integer|string $user_id Unique identifier of the target user
      * @param integer        $offset  Sequential number of the first photo to be returned. By default, all photos are
@@ -2301,6 +2303,33 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method(['user_id'], ['offset', 'limit'], [UserProfilePhotos::class]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to get a list of profile audios for a user. Returns a UserProfileAudios object.
+     *
+     * @see https://core.telegram.org/bots/api#getuserprofileaudios
+     * @see https://core.telegram.org/bots/api#userprofileaudios
+     *
+     * @param integer|string $user_id Unique identifier of the target user
+     * @param integer        $offset  Sequential number of the first audio to be returned. By default, all audios are
+     *                                returned.
+     * @param integer        $limit   Limits the number of audios to be retrieved. Values between 1-100 are accepted.
+     *                                Defaults to 100.
+     *
+     * @return UserProfileAudios
+     * @throws Exception
+     */
+    public function getUserProfileAudios(
+        $user_id,
+        $offset = self::DEFAULT_OPTIONAL_VALUE,
+        $limit = self::DEFAULT_OPTIONAL_VALUE
+    ) {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['user_id'], ['offset', 'limit'], [UserProfileAudios::class]),
             func_get_args()
         );
     }
@@ -3903,6 +3932,39 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method([], ['language_code'], [BotShortDescription::class]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Changes the profile photo of the bot. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#setmyprofilephoto
+     *
+     * @param InputProfilePhoto $photo
+     */
+    public function setMyProfilePhoto($photo)
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method(['photo'], [], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Removes the profile photo of the bot. Requires no parameters. Returns True on success.
+     *
+     * @see https://core.telegram.org/bots/api#removemyprofilephoto
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function removeMyProfilePhoto()
+    {
+        return $this->call(
+            __FUNCTION__,
+            new Method([], [], [Method::TYPE_BOOLEAN]),
             func_get_args()
         );
     }

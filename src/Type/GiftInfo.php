@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -190,7 +190,7 @@ class GiftInfo extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsUpgradeSeparate()
     {
@@ -198,7 +198,7 @@ class GiftInfo extends Generic
     }
 
     /**
-     * @param bool $is_upgrade_separate
+     * @param boolean $is_upgrade_separate
      *
      * @return $this
      */
@@ -290,7 +290,7 @@ class GiftInfo extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getUniqueGiftNumber()
     {
@@ -298,7 +298,7 @@ class GiftInfo extends Generic
     }
 
     /**
-     * @param int $unique_gift_number
+     * @param integer $unique_gift_number
      *
      * @return $this
      */

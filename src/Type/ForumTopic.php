@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -153,7 +153,7 @@ class ForumTopic extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsNameImplicit()
     {
@@ -161,7 +161,7 @@ class ForumTopic extends Generic
     }
 
     /**
-     * @param bool $is_name_implicit
+     * @param boolean $is_name_implicit
      *
      * @return $this
      */

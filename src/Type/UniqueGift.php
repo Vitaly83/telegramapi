@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -262,7 +262,7 @@ class UniqueGift extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsPremium()
     {
@@ -270,7 +270,7 @@ class UniqueGift extends Generic
     }
 
     /**
-     * @param bool $is_premium
+     * @param boolean $is_premium
      *
      * @return $this
      */
@@ -282,7 +282,7 @@ class UniqueGift extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsBurned()
     {
@@ -290,7 +290,7 @@ class UniqueGift extends Generic
     }
 
     /**
-     * @param bool $is_burned
+     * @param boolean $is_burned
      *
      * @return $this
      */
@@ -302,7 +302,7 @@ class UniqueGift extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isIsFromBlockchain()
     {
@@ -310,7 +310,7 @@ class UniqueGift extends Generic
     }
 
     /**
-     * @param bool $is_from_blockchain
+     * @param boolean $is_from_blockchain
      *
      * @return $this
      */

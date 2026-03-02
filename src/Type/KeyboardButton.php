@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,18 +28,9 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * This object represents one button of the reply keyboard. For simple text buttons String can be used instead of this
- * object to specify text of the button. Optional. fields request_contact, request_location, and request_poll are
- * mutually exclusive.
- *
- * Note: request_contact and request_location options will only work in Telegram versions released after 9 April, 2016.
- * Older clients will display unsupported message.
- *
- * Note: request_poll option will only work in Telegram versions released after 23 January, 2020. Older clients will
- * display unsupported message.
- *
- * Note: web_app option will only work in Telegram versions released after 16 April, 2022. Older clients will display
- * unsupported message.
+ * This object represents one button of the reply keyboard. At most one of the fields other than text,
+ * icon_custom_emoji_id, and style must be used to specify the type of the button. For simple text buttons, String can
+ * be used instead of this object to specify the button text.
  *
  * @see     https://core.telegram.org/bots/api#keyboardbutton
  *
@@ -56,14 +47,33 @@ class KeyboardButton extends Generic
     protected $text;
 
     /**
-     * Optional. If specified, pressing the button will open a list of suitable users. Identifiers of selected users will be sent to the bot in a “users_shared” service message. Available in private chats only.
+     * Optional. Unique identifier of the custom emoji shown before the text of the button. Can only be used by bots
+     * that purchased additional usernames on Fragment or in the messages directly sent by the bot to private, group
+     * and supergroup chats if the owner of the bot has a Telegram Premium subscription.
+     *
+     * @var string
+     */
+    protected $icon_custom_emoji_id;
+
+    /**
+     * Optional. Style of the button. Must be one of “danger” (red), “success” (green) or “primary” (blue). If omitted,
+     * then an app-specific style is used.
+     *
+     * @var string
+     */
+    protected $style;
+
+    /**
+     * Optional. If specified, pressing the button will open a list of suitable users. Identifiers of selected users
+     * will be sent to the bot in a “users_shared” service message. Available in private chats only.
      *
      * @var KeyboardButtonRequestUsers
      */
     protected $request_users;
 
     /**
-     * Optional. If specified, pressing the button will open a list of suitable chats. Tapping on a chat will send its identifier to the bot in a “chat_shared” service message. Available in private chats only.
+     * Optional. If specified, pressing the button will open a list of suitable chats. Tapping on a chat will send its
+     * identifier to the bot in a “chat_shared” service message. Available in private chats only.
      *
      * @var KeyboardButtonRequestChat
      */
@@ -119,6 +129,46 @@ class KeyboardButton extends Generic
     public function setText($text)
     {
         $this->text = $text;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getIconCustomEmojiId()
+    {
+        return $this->icon_custom_emoji_id;
+    }
+
+    /**
+     * @param string $icon_custom_emoji_id
+     *
+     * @return $this
+     */
+    public function setIconCustomEmojiId($icon_custom_emoji_id)
+    {
+        $this->icon_custom_emoji_id = $icon_custom_emoji_id;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getStyle()
+    {
+        return $this->style;
+    }
+
+    /**
+     * @param string $style
+     *
+     * @return $this
+     */
+    public function setStyle($style)
+    {
+        $this->style = $style;
 
         return $this;
     }
@@ -253,6 +303,8 @@ class KeyboardButton extends Generic
     {
         $this->checkVarAndSet('text');
 
+        $this->checkVarAndSet('icon_custom_emoji_id', true);
+        $this->checkVarAndSet('style', true);
         $this->checkVarAndSet('request_users', true, KeyboardButtonRequestUsers::class);
         $this->checkVarAndSet('request_chat', true, KeyboardButtonRequestChat::class);
         $this->checkVarAndSet('request_contact', true);

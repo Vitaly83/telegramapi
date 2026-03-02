@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -66,7 +66,7 @@ class UserRating extends Generic
     protected $next_level_rating;
 
     /**
-     * @return int
+     * @return integer
      */
     public function getLevel()
     {
@@ -74,7 +74,7 @@ class UserRating extends Generic
     }
 
     /**
-     * @param int $level
+     * @param integer $level
      *
      * @return $this
      */
@@ -86,7 +86,7 @@ class UserRating extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getRating()
     {
@@ -94,7 +94,7 @@ class UserRating extends Generic
     }
 
     /**
-     * @param int $rating
+     * @param integer $rating
      *
      * @return $this
      */
@@ -106,7 +106,7 @@ class UserRating extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getCurrentLevelRating()
     {
@@ -114,7 +114,7 @@ class UserRating extends Generic
     }
 
     /**
-     * @param int $current_level_rating
+     * @param integer $current_level_rating
      *
      * @return $this
      */
@@ -126,7 +126,7 @@ class UserRating extends Generic
     }
 
     /**
-     * @return int
+     * @return integer
      */
     public function getNextLevelRating()
     {
@@ -134,7 +134,7 @@ class UserRating extends Generic
     }
 
     /**
-     * @param int $next_level_rating
+     * @param integer $next_level_rating
      *
      * @return $this
      */

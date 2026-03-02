@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -435,19 +435,19 @@ class Message extends Generic
      */
     protected $new_chat_members;
 
-    ///**
-    // * Optional. Service message: chat owner has left
-    // *
-    // * @var ChatOwnerLeft
-    // */
-    //protected $chat_owner_left;
-    //
-    ///**
-    // * Optional. Service message: chat owner has changed
-    // *
-    // * @var ChatOwnerChanged
-    // */
-    //protected $chat_owner_changed;
+    /**
+     * Optional. Service message: chat owner has left
+     *
+     * @var ChatOwnerLeft
+     */
+    protected $chat_owner_left;
+
+    /**
+     * Optional. Service message: chat owner has changed
+     *
+     * @var ChatOwnerChanged
+     */
+    protected $chat_owner_changed;
 
     /**
      * Optional. A member was removed from the group, information about them (this member may be the bot itself)
@@ -1896,45 +1896,45 @@ class Message extends Generic
         return $this;
     }
 
-    ///**
-    // * @return ChatOwnerLeft
-    // */
-    //public function getChatOwnerLeft()
-    //{
-    //    return $this->chat_owner_left;
-    //}
-    //
-    ///**
-    // * @param ChatOwnerLeft $chat_owner_left
-    // *
-    // * @return $this
-    // */
-    //public function setChatOwnerLeft($chat_owner_left)
-    //{
-    //    $this->chat_owner_left = $chat_owner_left;
-    //
-    //    return $this;
-    //}
-    //
-    ///**
-    // * @return ChatOwnerChanged
-    // */
-    //public function getChatOwnerChanged()
-    //{
-    //    return $this->chat_owner_changed;
-    //}
-    //
-    ///**
-    // * @param ChatOwnerChanged $chat_owner_changed
-    // *
-    // * @return $this
-    // */
-    //public function setChatOwnerChanged($chat_owner_changed)
-    //{
-    //    $this->chat_owner_changed = $chat_owner_changed;
-    //
-    //    return $this;
-    //}
+    /**
+     * @return ChatOwnerLeft
+     */
+    public function getChatOwnerLeft()
+    {
+        return $this->chat_owner_left;
+    }
+
+    /**
+     * @param ChatOwnerLeft $chat_owner_left
+     *
+     * @return $this
+     */
+    public function setChatOwnerLeft($chat_owner_left)
+    {
+        $this->chat_owner_left = $chat_owner_left;
+
+        return $this;
+    }
+
+    /**
+     * @return ChatOwnerChanged
+     */
+    public function getChatOwnerChanged()
+    {
+        return $this->chat_owner_changed;
+    }
+
+    /**
+     * @param ChatOwnerChanged $chat_owner_changed
+     *
+     * @return $this
+     */
+    public function setChatOwnerChanged($chat_owner_changed)
+    {
+        $this->chat_owner_changed = $chat_owner_changed;
+
+        return $this;
+    }
 
     /**
      * @return User
@@ -3000,8 +3000,8 @@ class Message extends Generic
         $this->checkVarAndSet('location', true, Location::class);
         $this->checkVarArrayAndSet('new_chat_members', true, User::class);
         $this->checkVarAndSet('left_chat_member', true, User::class);
-        //$this->checkVarAndSet('chat_owner_left', true, ChatOwnerLeft::class);
-        //$this->checkVarAndSet('chat_owner_changed', true, ChatOwnerChanged::class);
+        $this->checkVarAndSet('chat_owner_left', true, ChatOwnerLeft::class);
+        $this->checkVarAndSet('chat_owner_changed', true, ChatOwnerChanged::class);
         $this->checkVarAndSet('new_chat_title', true);
         $this->checkVarArrayAndSet('new_chat_photo', true, PhotoSize::class);
         $this->checkVarAndSet('delete_chat_photo', true);

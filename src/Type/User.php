@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -118,6 +118,14 @@ class User extends Generic
     protected $supports_inline_queries;
 
     /**
+     * Optional. True, if the bot can be connected to a Telegram Business account to receive its messages. Returned
+     * only in getMe.
+     *
+     * @var boolean
+     */
+    protected $can_connect_to_business;
+
+    /**
      * Optional. True, if the bot has a main Web App. Returned only in getMe.
      *
      * @see https://core.telegram.org/bots/api#getme
@@ -134,20 +142,19 @@ class User extends Generic
     protected $has_topics_enabled;
 
     /**
+     * Optional. True, if the bot allows users to create and delete topics in private chats. Returned only in getMe.
+     *
+     * @var boolean
+     */
+    protected $allows_users_to_create_topics;
+
+    /**
      * @return integer
      */
     public function getId()
     {
         return $this->id;
     }
-
-    /**
-     * Optional. True, if the bot can be connected to a Telegram Business account to receive its messages. Returned
-     * only in getMe.
-     *
-     * @var boolean
-     */
-    protected $can_connect_to_business;
 
     /**
      * @param integer $id
@@ -402,7 +409,7 @@ class User extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isHasTopicsEnabled()
     {
@@ -410,13 +417,33 @@ class User extends Generic
     }
 
     /**
-     * @param bool $has_topics_enabled
+     * @param boolean $has_topics_enabled
      *
      * @return $this
      */
     public function setHasTopicsEnabled($has_topics_enabled)
     {
         $this->has_topics_enabled = $has_topics_enabled;
+
+        return $this;
+    }
+
+    /**
+     * @return boolean
+     */
+    public function isAllowsUsersToCreateTopics()
+    {
+        return $this->allows_users_to_create_topics;
+    }
+
+    /**
+     * @param boolean $allows_users_to_create_topics
+     *
+     * @return $this
+     */
+    public function setAllowsUsersToCreateTopics($allows_users_to_create_topics)
+    {
+        $this->allows_users_to_create_topics = $allows_users_to_create_topics;
 
         return $this;
     }
@@ -444,5 +471,6 @@ class User extends Generic
         $this->checkVarAndSet('can_connect_to_business', true);
         $this->checkVarAndSet('has_main_web_app', true);
         $this->checkVarAndSet('has_topics_enabled', true);
+        $this->checkVarAndSet('allows_users_to_create_topics', true);
     }
 }

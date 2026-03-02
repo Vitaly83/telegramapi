@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -152,7 +152,7 @@ class AcceptedGiftTypes extends Generic
     }
 
     /**
-     * @return bool
+     * @return boolean
      */
     public function isGiftsFromChannels()
     {
@@ -160,7 +160,7 @@ class AcceptedGiftTypes extends Generic
     }
 
     /**
-     * @param bool $gifts_from_channels
+     * @param boolean $gifts_from_channels
      *
      * @return $this
      */

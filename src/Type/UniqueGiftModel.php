@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -56,6 +56,14 @@ class UniqueGiftModel extends Generic
      * @var integer
      */
     protected $rarity_per_mille;
+
+    /**
+     * Optional. Rarity of the model if it is a crafted model. Currently, can be “uncommon”, “rare”, “epic”, or
+     * “legendary”.
+     *
+     * @var string
+     */
+    protected $rarity;
 
     /**
      * @return string
@@ -118,6 +126,26 @@ class UniqueGiftModel extends Generic
     }
 
     /**
+     * @return string
+     */
+    public function getRarity()
+    {
+        return $this->rarity;
+    }
+
+    /**
+     * @param string $rarity
+     *
+     * @return $this
+     */
+    public function setRarity($rarity)
+    {
+        $this->rarity = $rarity;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -128,5 +156,7 @@ class UniqueGiftModel extends Generic
         $this->checkVarAndSet('name');
         $this->checkVarAndSet('sticker', false, Sticker::class);
         $this->checkVarAndSet('rarity_per_mille');
+
+        $this->checkVarAndSet('rarity', true);
     }
 }

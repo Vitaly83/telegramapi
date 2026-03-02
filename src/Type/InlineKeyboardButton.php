@@ -2,7 +2,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2017-2025 Vitaly Khatlamadzhiyan
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,7 +28,8 @@ namespace Telegram\Type;
 use Telegram\Exception;
 
 /**
- * This object represents one button of an inline keyboard. You must use exactly one of the optional fields.
+ * This object represents one button of an inline keyboard. Exactly one of the fields other than text,
+ * icon_custom_emoji_id, and style must be used to specify the type of the button.
  *
  * @see     https://core.telegram.org/bots/api#inlinekeyboardbutton
  *
@@ -42,6 +43,23 @@ class InlineKeyboardButton extends Generic
      * @var string
      */
     protected $text;
+
+    /**
+     * Optional. Unique identifier of the custom emoji shown before the text of the button. Can only be used by bots
+     * that purchased additional usernames on Fragment or in the messages directly sent by the bot to private, group
+     * and supergroup chats if the owner of the bot has a Telegram Premium subscription.
+     *
+     * @var string
+     */
+    protected $icon_custom_emoji_id;
+
+    /**
+     * Optional. Style of the button. Must be one of “danger” (red), “success” (green) or “primary” (blue). If omitted,
+     * then an app-specific style is used.
+     *
+     * @var string
+     */
+    protected $style;
 
     /**
      * Optional. HTTP or tg:// url to be opened when button is pressed
@@ -152,6 +170,46 @@ class InlineKeyboardButton extends Generic
     public function setText($text)
     {
         $this->text = $text;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getIconCustomEmojiId()
+    {
+        return $this->icon_custom_emoji_id;
+    }
+
+    /**
+     * @param string $icon_custom_emoji_id
+     *
+     * @return $this
+     */
+    public function setIconCustomEmojiId($icon_custom_emoji_id)
+    {
+        $this->icon_custom_emoji_id = $icon_custom_emoji_id;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getStyle()
+    {
+        return $this->style;
+    }
+
+    /**
+     * @param string $style
+     *
+     * @return $this
+     */
+    public function setStyle($style)
+    {
+        $this->style = $style;
 
         return $this;
     }
@@ -366,6 +424,8 @@ class InlineKeyboardButton extends Generic
     {
         $this->checkVarAndSet('text');
 
+        $this->checkVarAndSet('icon_custom_emoji_id', true);
+        $this->checkVarAndSet('style', true);
         $this->checkVarAndSet('url', true);
         $this->checkVarAndSet('callback_data', true);
         $this->checkVarAndSet('login_url', true, LoginUrl::class);
