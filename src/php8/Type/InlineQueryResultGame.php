@@ -1,0 +1,144 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * Represents a Game.
+ *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresultgame
+ *
+ * @package Telegram\Type
+ */
+class InlineQueryResultGame extends InlineQueryResult
+{
+    /**
+     * Type of the result, must be game
+     *
+     * @var string
+     */
+    protected ?string $type = self::TYPE_GAME;
+
+    /**
+     * Unique identifier for this result, 1-64 bytes
+     *
+     * @var string
+     */
+    protected ?string $id = null;
+
+    /**
+     * Short name of the game
+     *
+     * @var string
+     */
+    protected ?string $game_short_name = null;
+
+    /**
+     * Optional. Inline keyboard attached to the message
+     *
+     * @see https://core.telegram.org/bots/features#inline-keyboards
+     *
+     * @var InlineKeyboardMarkup
+     */
+    protected ?InlineKeyboardMarkup $reply_markup = null;
+
+    /**
+     * @return string
+     */
+    public function getId(): ?string
+    {
+        return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId(?string $id): static
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getGameShortName(): ?string
+    {
+        return $this->game_short_name;
+    }
+
+    /**
+     * @param string $game_short_name
+     *
+     * @return $this
+     */
+    public function setGameShortName(?string $game_short_name): static
+    {
+        $this->game_short_name = $game_short_name;
+
+        return $this;
+    }
+
+    /**
+     * @return InlineKeyboardMarkup
+     */
+    public function getReplyMarkup(): ?InlineKeyboardMarkup
+    {
+        return $this->reply_markup;
+    }
+
+    /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return $this
+     */
+    public function setReplyMarkup(?InlineKeyboardMarkup $reply_markup): static
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    #[\Override]
+    protected function _check(): void
+    {
+        //$this->checkVarAndSet('type');
+        $this->checkVarAndSet('id');
+        $this->checkVarAndSet('game_short_name');
+
+        $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
+    }
+}

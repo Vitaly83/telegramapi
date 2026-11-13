@@ -1,0 +1,106 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * Contains parameters of a post that is being suggested by the bot.
+ *
+ * @see     https://core.telegram.org/bots/api#suggestedpostparameters
+ *
+ * @package Telegram\Type
+ */
+class SuggestedPostParameters extends Generic
+{
+    /**
+     * Optional. Proposed price for the post. If the field is omitted, then the post is unpaid.
+     *
+     * @var SuggestedPostPrice
+     */
+    protected ?SuggestedPostPrice $price = null;
+
+    /**
+     * Optional. Proposed send date of the post. If specified, then the date must be between 300 second and 2678400
+     * seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30
+     * days at the sole discretion of the user who approves it.
+     *
+     * @var integer
+     */
+    protected ?int $send_date = null;
+
+    /**
+     * @return SuggestedPostPrice
+     */
+    public function getPrice(): ?SuggestedPostPrice
+    {
+        return $this->price;
+    }
+
+    /**
+     * @param SuggestedPostPrice $price
+     *
+     * @return $this
+     */
+    public function setPrice(?SuggestedPostPrice $price): self
+    {
+        $this->price = $price;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getSendDate(): ?int
+    {
+        return $this->send_date;
+    }
+
+    /**
+     * @param integer $send_date
+     *
+     * @return $this
+     */
+    public function setSendDate(?int $send_date): self
+    {
+        $this->send_date = $send_date;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check(): void
+    {
+        $this->checkVarAndSet('price', true, SuggestedPostPrice::class);
+        $this->checkVarAndSet('send_date', true);
+    }
+}

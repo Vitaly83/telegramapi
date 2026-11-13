@@ -1,0 +1,114 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use stdClass;
+use Telegram\Exception;
+
+/**
+ * A section heading, corresponding to the HTML tags <h1>, <h2>, <h3>, <h4>, <h5>, or <h6>.
+ *
+ * @see     https://core.telegram.org/bots/api#richblocksectionheading
+ *
+ * @package Telegram\Type
+ */
+class RichBlockSectionHeading extends RichBlock
+{
+    /**
+     * Type of the block, always “heading”
+     *
+     * @var string
+     */
+    protected ?string $type = self::TYPE_HEADING;
+
+    /**
+     * Text of the block
+     *
+     * @var RichText
+     */
+    protected RichText|stdClass|null $text = null;
+
+    /**
+     * Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
+     *
+     * @var integer
+     */
+    protected ?int $size = null;
+
+    /**
+     * @return RichText
+     */
+    public function getText(): RichText|stdClass|null
+    {
+        return $this->text;
+    }
+
+    /**
+     * @param RichText $text
+     *
+     * @return $this
+     */
+    public function setText(RichText|stdClass|null $text): static
+    {
+        $this->text = $text;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getSize(): ?int
+    {
+        return $this->size;
+    }
+
+    /**
+     * @param integer $size
+     *
+     * @return $this
+     */
+    public function setSize(?int $size): static
+    {
+        $this->size = $size;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    #[\Override]
+    protected function _check(): void
+    {
+        //$this->checkVarAndSet('type');
+        $this->checkVarAndSet('text', false, RichText::class);
+        $this->checkVarAndSet('size');
+    }
+}

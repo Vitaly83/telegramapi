@@ -1,0 +1,311 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * Represents a link to an article or web page.
+ *
+ * @see     https://core.telegram.org/bots/api#inlinequeryresultarticle
+ *
+ * @package Telegram\Type
+ */
+class InlineQueryResultArticle extends InlineQueryResult
+{
+    /**
+     * Type of the result, must be article
+     *
+     * @var string
+     */
+    protected ?string $type = self::TYPE_ARTICLE;
+
+    /**
+     * Unique identifier for this result, 1-64 Bytes
+     *
+     * @var string
+     */
+    protected ?string $id = null;
+
+    /**
+     * Title of the result
+     *
+     * @var string
+     */
+    protected ?string $title = null;
+
+    /**
+     * Content of the message to be sent
+     *
+     * @var InputMessageContent
+     */
+    protected $input_message_content = null;
+
+    /**
+     * Optional. Inline keyboard attached to the message
+     *
+     * @see https://core.telegram.org/bots/features#inline-keyboards
+     *
+     * @var InlineKeyboardMarkup
+     */
+    protected ?InlineKeyboardMarkup $reply_markup = null;
+
+    /**
+     * Optional. URL of the result
+     *
+     * @var string
+     */
+    protected ?string $url = null;
+
+    /**
+     * Optional. Short description of the result
+     *
+     * @var string
+     */
+    protected ?string $description = null;
+
+    /**
+     * Optional. Url of the thumbnail for the result
+     *
+     * @var string
+     */
+    protected ?string $thumbnail_url = null;
+
+    /**
+     * Optional. Thumbnail width
+     *
+     * @var integer
+     */
+    protected ?int $thumbnail_width = null;
+
+    /**
+     * Optional. Thumbnail height
+     *
+     * @var integer
+     */
+    protected ?int $thumbnail_height = null;
+
+    /**
+     * @return string
+     */
+    public function getId(): ?string
+    {
+        return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId(?string $id): self
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    /**
+     * @param string $title
+     *
+     * @return $this
+     */
+    public function setTitle(?string $title): self
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    /**
+     * @return InputMessageContent
+     */
+    public function getInputMessageContent()
+    {
+        return $this->input_message_content;
+    }
+
+    /**
+     * @param InputMessageContent $input_message_content
+     *
+     * @return $this
+     */
+    public function setInputMessageContent($input_message_content): self
+    {
+        $this->input_message_content = $input_message_content;
+
+        return $this;
+    }
+
+    /**
+     * @return InlineKeyboardMarkup
+     */
+    public function getReplyMarkup(): ?InlineKeyboardMarkup
+    {
+        return $this->reply_markup;
+    }
+
+    /**
+     * @param InlineKeyboardMarkup $reply_markup
+     *
+     * @return $this
+     */
+    public function setReplyMarkup(?InlineKeyboardMarkup $reply_markup): self
+    {
+        $this->reply_markup = $reply_markup;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getUrl(): ?string
+    {
+        return $this->url;
+    }
+
+    /**
+     * @param string $url
+     *
+     * @return $this
+     */
+    public function setUrl(?string $url): self
+    {
+        $this->url = $url;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    /**
+     * @param string $description
+     *
+     * @return $this
+     */
+    public function setDescription(?string $description): self
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getThumbnailUrl(): ?string
+    {
+        return $this->thumbnail_url;
+    }
+
+    /**
+     * @param string $thumbnail_url
+     *
+     * @return $this
+     */
+    public function setThumbnailUrl(?string $thumbnail_url): self
+    {
+        $this->thumbnail_url = $thumbnail_url;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getThumbnailWidth(): ?int
+    {
+        return $this->thumbnail_width;
+    }
+
+    /**
+     * @param integer $thumbnail_width
+     *
+     * @return $this
+     */
+    public function setThumbnailWidth(?int $thumbnail_width): self
+    {
+        $this->thumbnail_width = $thumbnail_width;
+
+        return $this;
+    }
+
+    /**
+     * @return integer
+     */
+    public function getThumbnailHeight(): ?int
+    {
+        return $this->thumbnail_height;
+    }
+
+    /**
+     * @param integer $thumbnail_height
+     *
+     * @return $this
+     */
+    public function setThumbnailHeight(?int $thumbnail_height): self
+    {
+        $this->thumbnail_height = $thumbnail_height;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check(): void
+    {
+        //$this->checkVarAndSet('type');
+        $this->checkVarAndSet('id');
+        $this->checkVarAndSet('title');
+        $this->checkVarAndSet('input_message_content', false, InputMessageContent::class);
+
+        $this->checkVarAndSet('reply_markup', true, InlineKeyboardMarkup::class);
+        $this->checkVarAndSet('url', true);
+        $this->checkVarAndSet('description', true);
+        $this->checkVarAndSet('thumbnail_url', true);
+        $this->checkVarAndSet('thumbnail_width', true);
+        $this->checkVarAndSet('thumbnail_height', true);
+    }
+}

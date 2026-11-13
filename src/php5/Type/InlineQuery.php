@@ -1,0 +1,226 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * This object represents an incoming inline query. When the user sends an empty query, your bot could return some
+ * default or trending results.
+ *
+ * @see     https://core.telegram.org/bots/api#inlinequery
+ *
+ * @package Telegram\Type
+ */
+class InlineQuery extends Generic
+{
+    const CHAT_TYPE_SENDER     = 'sender';
+    const CHAT_TYPE_PRIVATE    = 'private';
+    const CHAT_TYPE_GROUP      = 'group';
+    const CHAT_TYPE_SUPERGROUP = 'supergroup';
+    const CHAT_TYPE_CHANNEL    = 'channel';
+
+    /**
+     * Unique identifier for this query
+     *
+     * @var string
+     */
+    protected $id;
+
+    /**
+     * Sender
+     *
+     * @var User
+     */
+    protected $from;
+
+    /**
+     * Text of the query (up to 256 characters)
+     *
+     * @var string
+     */
+    protected $query;
+
+    /**
+     * Offset of the results to be returned, can be controlled by the bot
+     *
+     * @var string
+     */
+    protected $offset;
+
+    /**
+     * Optional. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with
+     * the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should be always known for
+     * requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
+     *
+     * @var string
+     */
+    protected $chat_type;
+
+    /**
+     * Optional. Sender location, only for bots that request user location
+     *
+     * @var Location
+     */
+    protected $location;
+
+    /**
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @param string $id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    /**
+     * @return User
+     */
+    public function getFrom()
+    {
+        return $this->from;
+    }
+
+    /**
+     * @param User $from
+     *
+     * @return $this
+     */
+    public function setFrom($from)
+    {
+        $this->from = $from;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getQuery()
+    {
+        return $this->query;
+    }
+
+    /**
+     * @param string $query
+     *
+     * @return $this
+     */
+    public function setQuery($query)
+    {
+        $this->query = $query;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getOffset()
+    {
+        return $this->offset;
+    }
+
+    /**
+     * @param string $offset
+     *
+     * @return $this
+     */
+    public function setOffset($offset)
+    {
+        $this->offset = $offset;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getChatType()
+    {
+        return $this->chat_type;
+    }
+
+    /**
+     * @param string $chat_type
+     *
+     * @return $this
+     */
+    public function setChatType($chat_type)
+    {
+        $this->chat_type = $chat_type;
+
+        return $this;
+    }
+
+    /**
+     * @return Location
+     */
+    public function getLocation()
+    {
+        return $this->location;
+    }
+
+    /**
+     * @param Location $location
+     *
+     * @return $this
+     */
+    public function setLocation($location)
+    {
+        $this->location = $location;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check()
+    {
+        $this->checkVarAndSet('id');
+        $this->checkVarAndSet('from', false, User::class);
+        $this->checkVarAndSet('query');
+        $this->checkVarAndSet('offset');
+
+        $this->checkVarAndSet('chat_type', true);
+        $this->checkVarAndSet('location', true, Location::class);
+    }
+}

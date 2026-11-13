@@ -1,0 +1,113 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * A collage, corresponding to the custom HTML tag <tg-collage>.
+ *
+ * @see     https://core.telegram.org/bots/api#richblockcollage
+ *
+ * @package Telegram\Type
+ */
+class RichBlockCollage extends RichBlock
+{
+    /**
+     * Type of the block, always “collage”
+     *
+     * @var string
+     */
+    protected $type = self::TYPE_COLLAGE;
+
+    /**
+     * Elements of the collage
+     *
+     * @var RichBlock[]
+     */
+    protected $blocks;
+
+    /**
+     * Optional. Caption of the block
+     *
+     * @var RichBlockCaption
+     */
+    protected $caption;
+
+    /**
+     * @return RichBlock[]
+     */
+    public function getBlocks()
+    {
+        return $this->blocks;
+    }
+
+    /**
+     * @param RichBlock[] $blocks
+     *
+     * @return $this
+     */
+    public function setBlocks($blocks)
+    {
+        $this->blocks = $blocks;
+
+        return $this;
+    }
+
+    /**
+     * @return RichBlockCaption
+     */
+    public function getCaption()
+    {
+        return $this->caption;
+    }
+
+    /**
+     * @param RichBlockCaption $caption
+     *
+     * @return $this
+     */
+    public function setCaption($caption)
+    {
+        $this->caption = $caption;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check()
+    {
+        //$this->checkVarAndSet('type');
+        $this->checkVarArrayAndSet('blocks', false, RichBlock::class);
+
+        $this->checkVarAndSet('caption', true, RichBlockCaption::class);
+    }
+}

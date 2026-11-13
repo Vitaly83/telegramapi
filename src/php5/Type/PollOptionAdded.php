@@ -1,0 +1,162 @@
+<?php
+/*
+ * MIT License
+ *
+ * Copyright (c) 2017-2026 Vitaly Khatlamadzhiyan
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+namespace Telegram\Type;
+
+use Telegram\Exception;
+
+/**
+ * Describes a service message about an option added to a poll.
+ *
+ * @see     https://core.telegram.org/bots/api#polloptionadded
+ *
+ * @package Telegram\Type
+ */
+class PollOptionAdded extends Generic
+{
+    /**
+     * Optional. Message containing the poll to which the option was added, if known. Note that the Message object in
+     * this field will not contain the reply_to_message field even if it itself is a reply.
+     *
+     * @var MaybeInaccessibleMessage
+     */
+    protected $poll_message;
+
+    /**
+     * Unique identifier of the added option
+     *
+     * @var string
+     */
+    protected $option_persistent_id;
+
+    /**
+     * Option text
+     *
+     * @var string
+     */
+    protected $option_text;
+
+    /**
+     * Optional. Special entities that appear in the option_text
+     *
+     * @var MessageEntity[]
+     */
+    protected $option_text_entities;
+
+    /**
+     * @return MaybeInaccessibleMessage
+     */
+    public function getPollMessage()
+    {
+        return $this->poll_message;
+    }
+
+    /**
+     * @param MaybeInaccessibleMessage $poll_message
+     *
+     * @return $this
+     */
+    public function setPollMessage($poll_message)
+    {
+        $this->poll_message = $poll_message;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getOptionPersistentId()
+    {
+        return $this->option_persistent_id;
+    }
+
+    /**
+     * @param string $option_persistent_id
+     *
+     * @return $this
+     */
+    public function setOptionPersistentId($option_persistent_id)
+    {
+        $this->option_persistent_id = $option_persistent_id;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getOptionText()
+    {
+        return $this->option_text;
+    }
+
+    /**
+     * @param string $option_text
+     *
+     * @return $this
+     */
+    public function setOptionText($option_text)
+    {
+        $this->option_text = $option_text;
+
+        return $this;
+    }
+
+    /**
+     * @return MessageEntity[]
+     */
+    public function getOptionTextEntities()
+    {
+        return $this->option_text_entities;
+    }
+
+    /**
+     * @param MessageEntity[] $option_text_entities
+     *
+     * @return $this
+     */
+    public function setOptionTextEntities($option_text_entities)
+    {
+        $this->option_text_entities = $option_text_entities;
+
+        return $this;
+    }
+
+    /**
+     * Run checks
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function _check()
+    {
+        $this->checkVarAndSet('option_persistent_id');
+        $this->checkVarAndSet('option_text');
+
+        $this->checkVarAndSet('poll_message', true, MaybeInaccessibleMessage::class);
+        $this->checkVarArrayAndSet('option_text_entities', true, MessageEntity::class);
+    }
+}
