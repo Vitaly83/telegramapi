@@ -30,7 +30,7 @@ use Telegram\Exception;
 /**
  * This object represents a service message about a user allowing a bot to write messages after adding it to the
  * attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method
- * requestWriteAccess.
+ * requestWriteAccess, or about a user being invited to the private chat with the bot by the owner of the bot.
  *
  * @see     https://core.telegram.org/bots/api#writeaccessallowed
  * @see     https://core.telegram.org/bots/webapps#initializing-mini-apps
@@ -62,6 +62,15 @@ class WriteAccessAllowed extends Generic
      * @var boolean
      */
     protected ?bool $from_attachment_menu = null;
+
+    /**
+     * Optional. The owner of the bot, if the access was granted when the owner invited the user to the private chat
+     * with the bot. Bot owners can invite up to 10 users at once by pressing the link
+     * https://t.me/botinvite/<bot_username>.
+     *
+     * @var User
+     */
+    protected ?User $inviter = null;
 
     /**
      * @return boolean
@@ -124,6 +133,26 @@ class WriteAccessAllowed extends Generic
     }
 
     /**
+     * @return User
+     */
+    public function getInviter(): ?User
+    {
+        return $this->inviter;
+    }
+
+    /**
+     * @param User $inviter
+     *
+     * @return $this
+     */
+    public function setInviter(?User $inviter): self
+    {
+        $this->inviter = $inviter;
+
+        return $this;
+    }
+
+    /**
      * Run checks
      *
      * @return void
@@ -134,5 +163,6 @@ class WriteAccessAllowed extends Generic
         $this->checkVarAndSet('from_request', true);
         $this->checkVarAndSet('web_app_name', true);
         $this->checkVarAndSet('from_attachment_menu', true);
+        $this->checkVarAndSet('inviter', true, User::class);
     }
 }

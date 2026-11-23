@@ -46,9 +46,9 @@ class InputRichBlockExpandableBlockQuotation extends InputRichBlock
     /**
      * Content of the block
      *
-     * @var RichText
+     * @var InputRichBlock[]
      */
-    protected $text = null;
+    protected ?array $blocks = null;
 
     /**
      * Optional. Credit of the block
@@ -58,21 +58,21 @@ class InputRichBlockExpandableBlockQuotation extends InputRichBlock
     protected $credit = null;
 
     /**
-     * @return RichText
+     * @return InputRichBlock[]
      */
-    public function getText()
+    public function getBlocks(): ?array
     {
-        return $this->text;
+        return $this->blocks;
     }
 
     /**
-     * @param RichText $text
+     * @param InputRichBlock[] $blocks
      *
      * @return $this
      */
-    public function setText($text): self
+    public function setBlocks(?array $blocks): self
     {
-        $this->text = $text;
+        $this->blocks = $blocks;
 
         return $this;
     }
@@ -106,7 +106,7 @@ class InputRichBlockExpandableBlockQuotation extends InputRichBlock
     protected function _check(): void
     {
         //$this->checkVarAndSet('type');
-        $this->checkVarAndSet('text', false, RichText::class);
+        $this->checkVarArrayAndSet('blocks', false, InputRichBlock::class);
 
         $this->checkVarAndSet('credit', true, RichText::class);
     }

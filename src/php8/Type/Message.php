@@ -687,7 +687,7 @@ class Message extends MaybeInaccessibleMessage
     /**
      * Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side
      * menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method
-     * requestWriteAccess
+     * requestWriteAccess, or the user was invited to the private chat with the bot by the owner of the bot
      *
      * @see https://core.telegram.org/bots/webapps#initializing-mini-apps
      *

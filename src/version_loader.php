@@ -26,8 +26,8 @@
 /**
  * Autoloader of the Telegram Bot API library: the variant of the code for the current PHP version
  *
- *  - src/php8: PHP 8.5+
- *  - src/php7: PHP 7.4+, below 8.5
+ *  - src/php8: PHP 8.6+
+ *  - src/php7: PHP 7.4+, below 8.6
  *  - src/php5: PHP 5.6+, below 7.4
  *
  * The file is generated: the thresholds are the target versions of the variants.
@@ -39,7 +39,7 @@ spl_autoload_register(function ($class) {
         return;
     }
     if ($dir === null) {
-        if (PHP_VERSION_ID >= 80500) {
+        if (PHP_VERSION_ID >= 80600) {
             $dir = __DIR__ . '/php8';
         } elseif (PHP_VERSION_ID >= 70400) {
             $dir = __DIR__ . '/php7';

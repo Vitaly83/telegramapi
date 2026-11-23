@@ -81,7 +81,10 @@ class InlineQuery extends Generic
     protected $chat_type;
 
     /**
-     * Optional. Sender location, only for bots that request user location
+     * Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the
+     * parameter needs_inline_query_location of the method setMySettings
+     *
+     * @see https://t.me/botfather
      *
      * @var Location
      */

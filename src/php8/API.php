@@ -32,6 +32,7 @@ use Telegram\Type\BotAccessSettings;
 use Telegram\Type\BotCommand;
 use Telegram\Type\BotCommandScope;
 use Telegram\Type\BotDescription;
+use Telegram\Type\BotFullInfo;
 use Telegram\Type\BotName;
 use Telegram\Type\BotShortDescription;
 use Telegram\Type\BusinessConnection;
@@ -95,7 +96,6 @@ use Telegram\Type\StoryArea;
 use Telegram\Type\SuggestedPostParameters;
 use Telegram\Type\UniqueGift;
 use Telegram\Type\Update;
-use Telegram\Type\User;
 use Telegram\Type\UserChatBoosts;
 use Telegram\Type\UserProfileAudios;
 use Telegram\Type\UserProfilePhotos;
@@ -105,7 +105,7 @@ use Telegram\Type\WebhookInfo;
  * The Bot API is an HTTP-based interface created for developers keen on building bots for Telegram. To learn how to
  * create and set up a bot, please consult our Introduction to Bots and Bot FAQ.
  *
- * Bot API 10.4 (November 9, 2026)
+ * Bot API 10.5 (November 22, 2026)
  *
  * @see     https://core.telegram.org/bots/api
  * @see     https://core.telegram.org/bots
@@ -117,12 +117,12 @@ class API
     /**
      * Bot API version
      */
-    const string API_VERSION = '10.4';
+    const string API_VERSION = '10.5';
 
     /**
      * Bot API version date
      */
-    const string API_DATE = 'November 9, 2026';
+    const string API_DATE = 'November 22, 2026';
 
     /**
      * API calls URL: sprintf() format with bot token and method name
@@ -772,19 +772,19 @@ class API
     }
 
     /**
-     * A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information
-     * about the bot in form of a User object.
+     * A simple method for testing your bot's authentication token. Requires no parameters. Returns information about
+     * the bot in form of a BotFullInfo object.
      *
      * @see https://core.telegram.org/bots/api#getme
      *
-     * @return User
+     * @return BotFullInfo
      * @throws Exception
      */
-    public function getMe(): User
+    public function getMe(): BotFullInfo
     {
         return $this->call(
             __FUNCTION__,
-            new Method([], [], [User::class]),
+            new Method([], [], [BotFullInfo::class]),
             func_get_args()
         );
     }
@@ -4966,8 +4966,9 @@ class API
     }
 
     /**
-     * Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to
-     * the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
+     * Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will
+     * be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is
+     * returned.
      *
      * Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first
      * create a game for your bot via @BotFather and accept the terms. Otherwise, you may use links like
@@ -5171,6 +5172,104 @@ class API
         return $this->call(
             __FUNCTION__,
             new Method(['user_id', 'is_access_restricted'], ['added_user_ids'], [Method::TYPE_BOOLEAN]),
+            func_get_args()
+        );
+    }
+
+    /**
+     * Use this method to change settings of the bot. Settings that aren't specified remain unchanged. Returns True on
+     * success.
+     *
+     * @see https://core.telegram.org/bots/api#setmysettings
+     * @see https://core.telegram.org/bots/api#inline-mode
+     * @see https://core.telegram.org/bots/features#privacy-mode
+     *
+     * @param boolean $supports_inline_queries           Optional. Pass True to enable inline mode for the bot or False
+     *                                                   to disable it
+     * @param string  $inline_query_placeholder          Optional. New placeholder for inline queries, which is shown in
+     *                                                   the input field after the bot's username. Pass an empty string
+     *                                                   to use the default placeholder.
+     * @param boolean $needs_inline_query_location       Optional. Pass True to request the location of the user with
+     *                                                   every inline query to the bot or False to stop requesting it
+     * @param integer $inline_feedback_share_denominator Optional. Denominator of the share of chosen inline results
+     *                                                   received by the bot; the bot receives 1 out of
+     *                                                   inline_feedback_share_denominator chosen results. Must be one
+     *                                                   of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline
+     *                                                   results.
+     * @param boolean $can_join_groups                   Optional. Pass True to allow adding the bot to groups or False
+     *                                                   to disallow it
+     * @param boolean $can_read_all_group_messages       Optional. Pass True to disable privacy mode for the bot or
+     *                                                   False to enable it
+     * @param boolean $can_connect_to_business           Optional. Pass True to allow connecting the bot to user
+     *                                                   accounts to manage them or False to disallow it
+     * @param boolean $can_manage_bots                   Optional. Pass True to allow creating other bots that will be
+     *                                                   controlled by the bot or False to disallow it
+     * @param boolean $supports_guest_queries            Optional. Pass True to allow guest queries to the bot from
+     *                                                   chats it isn't a member of or False to disallow them
+     * @param boolean $supports_join_request_queries     Optional. Pass True to allow assigning the bot to process join
+     *                                                   request queries or False to disallow it
+     * @param boolean $has_topics_enabled                Optional. Pass True to enable forum topic mode in private chats
+     *                                                   with the bot or False to disable it
+     * @param boolean $allows_users_to_create_topics     Optional. Pass True to allow users to create and delete topics
+     *                                                   in private chats with the bot or False to disallow it
+     * @param boolean $has_topic_sidebar                 Optional. Pass True to show topics in private chats with the
+     *                                                   bot in a sidebar or False to stop showing them in a sidebar
+     * @param boolean $can_communicate_with_bots         Optional. Pass True to allow the bot to communicate with other
+     *                                                   bots in groups, private chats, and through business accounts or
+     *                                                   False to disallow it
+     * @param string  $callback_query_mode               Optional. Mode in which the bot receives callback queries from
+     *                                                   buttons in messages sent by the bot. Must be one of “default”
+     *                                                   (the field message is always used and contains an
+     *                                                   InaccessibleMessage if the message is inaccessible to the bot),
+     *                                                   “auto” (the field inline_message_id is used instead of the
+     *                                                   field message if the message is inaccessible to the bot; the
+     *                                                   field message can still contain an inaccessible message if the
+     *                                                   message has just been deleted), or “inline” (the field
+     *                                                   inline_message_id is always used instead of the field message).
+     *
+     * @return boolean
+     * @throws Exception
+     */
+    public function setMySettings(
+        ?bool $supports_inline_queries = null,
+        ?string $inline_query_placeholder = null,
+        ?bool $needs_inline_query_location = null,
+        ?int $inline_feedback_share_denominator = null,
+        ?bool $can_join_groups = null,
+        ?bool $can_read_all_group_messages = null,
+        ?bool $can_connect_to_business = null,
+        ?bool $can_manage_bots = null,
+        ?bool $supports_guest_queries = null,
+        ?bool $supports_join_request_queries = null,
+        ?bool $has_topics_enabled = null,
+        ?bool $allows_users_to_create_topics = null,
+        ?bool $has_topic_sidebar = null,
+        ?bool $can_communicate_with_bots = null,
+        ?string $callback_query_mode = null
+    ): bool {
+        return $this->call(
+            __FUNCTION__,
+            new Method(
+                [],
+                [
+                    'supports_inline_queries',
+                    'inline_query_placeholder',
+                    'needs_inline_query_location',
+                    'inline_feedback_share_denominator',
+                    'can_join_groups',
+                    'can_read_all_group_messages',
+                    'can_connect_to_business',
+                    'can_manage_bots',
+                    'supports_guest_queries',
+                    'supports_join_request_queries',
+                    'has_topics_enabled',
+                    'allows_users_to_create_topics',
+                    'has_topic_sidebar',
+                    'can_communicate_with_bots',
+                    'callback_query_mode',
+                ],
+                [Method::TYPE_BOOLEAN]
+            ),
             func_get_args()
         );
     }

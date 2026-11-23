@@ -47,9 +47,9 @@ class RichBlockExpandableBlockQuotation extends RichBlock
     /**
      * Content of the block
      *
-     * @var RichText
+     * @var RichBlock[]
      */
-    protected RichText|stdClass|null $text = null;
+    protected ?array $blocks = null;
 
     /**
      * Optional. Credit of the block
@@ -59,21 +59,21 @@ class RichBlockExpandableBlockQuotation extends RichBlock
     protected RichText|stdClass|null $credit = null;
 
     /**
-     * @return RichText
+     * @return RichBlock[]
      */
-    public function getText(): RichText|stdClass|null
+    public function getBlocks(): ?array
     {
-        return $this->text;
+        return $this->blocks;
     }
 
     /**
-     * @param RichText $text
+     * @param RichBlock[] $blocks
      *
      * @return $this
      */
-    public function setText(RichText|stdClass|null $text): static
+    public function setBlocks(?array $blocks): static
     {
-        $this->text = $text;
+        $this->blocks = $blocks;
 
         return $this;
     }
@@ -108,7 +108,7 @@ class RichBlockExpandableBlockQuotation extends RichBlock
     protected function _check(): void
     {
         //$this->checkVarAndSet('type');
-        $this->checkVarAndSet('text', false, RichText::class);
+        $this->checkVarArrayAndSet('blocks', false, RichBlock::class);
 
         $this->checkVarAndSet('credit', true, RichText::class);
     }

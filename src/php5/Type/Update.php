@@ -144,7 +144,8 @@ class Update extends Generic
 
     /**
      * Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our
-     * documentation on the feedback collecting for details on how to enable these updates for your bot.
+     * documentation on the feedback collecting for details on how to enable these updates for your bot. The updates can
+     * also be enabled using the parameter inline_feedback_share_denominator of the method setMySettings.
      *
      * @see https://core.telegram.org/bots/api#inline-mode
      * @see https://core.telegram.org/bots/inline#collecting-feedback
